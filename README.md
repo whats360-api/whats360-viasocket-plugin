@@ -5,7 +5,7 @@ This repository is generated from that manifest, not written by hand.
 
 - Marketplace: https://viasocket.com/integrations/whats360
 - App id: `rowytqjdijwn` · slug `whats360` · org 20642
-- Status: published · audience Public · 21 actions · 4 triggers
+- Status: published · audience Public · 22 actions · 5 triggers
 - Connection: Basic (token + device id), preferred version `rowr6gf7jpc4`
 - Manifest generated: 2026-12-10T22:46:17.404333Z
 
@@ -14,6 +14,9 @@ This repository is generated from that manifest, not written by hand.
 - `manifest/whats360-manifest.json` — machine-readable app definition: every action and trigger with inputs, outputs, version ids, plus listing, auth and webhook facts.
 - `docs/actions/*.md`, `docs/triggers/*.md` — one page per item, generated from the manifest.
 - `docs/audit/whats360-audit-report.md` — the six-check audit and its verdict.
+- `docs/reference/build-decisions.md` — the standing rules and build decisions for this plug and for every workflow-platform plug after it (Zapier, Make, n8n): what was settled, what was proven by test, what stays unproven and why.
+- `docs/reference/subscription-and-failure-signals.md` — the documented error codes, the in-band 403 reporting, and the no-polling decision.
+- `docs/actions/numbered-options.md` — the numbered options pair and what it actually does.
 - `docs/reference/whats360-reply-to-patch.md` — reference patch for reply support, kept for the record; the Whats360 server code is closed, so it is not applied.
 - `assets/whats360-icon-512.png` — the icon used in the listing.
 - `guide/` — the bilingual PDF guide generated from the same manifest.
@@ -25,6 +28,7 @@ This repository is generated from that manifest, not written by hand.
 - [Send Video](docs/actions/send_video.md)
 - [Send Audio](docs/actions/send_audio.md)
 - [Send Document](docs/actions/send_document.md)
+- [Send Numbered Options](docs/actions/send_numbered_options.md)
 - [List Devices](docs/actions/list_devices.md)
 - [Get Device Status](docs/actions/get_device_status.md)
 - [Get Device QR Code](docs/actions/get_device_qr.md)
