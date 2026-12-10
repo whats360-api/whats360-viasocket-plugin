@@ -1,0 +1,56 @@
+# Whats360 — WhatsApp API (viaSocket plug)
+
+Source of truth: the live ViaSocket app definition, exported to `manifest/whats360-manifest.json`.
+This repository is generated from that manifest, not written by hand.
+
+- Marketplace: https://viasocket.com/integrations/whats360
+- App id: `rowytqjdijwn` · slug `whats360` · org 20642
+- Status: published · audience Public · 21 actions · 4 triggers
+- Connection: Basic (token + device id), preferred version `rowr6gf7jpc4`
+- Manifest generated: 2026-12-10T22:46:17.404333Z
+
+## Layout
+
+- `manifest/whats360-manifest.json` — machine-readable app definition: every action and trigger with inputs, outputs, version ids, plus listing, auth and webhook facts.
+- `docs/actions/*.md`, `docs/triggers/*.md` — one page per item, generated from the manifest.
+- `docs/audit/whats360-audit-report.md` — the six-check audit and its verdict.
+- `docs/reference/whats360-reply-to-patch.md` — reference patch for reply support, kept for the record; the Whats360 server code is closed, so it is not applied.
+- `assets/whats360-icon-512.png` — the icon used in the listing.
+- `guide/` — the bilingual PDF guide generated from the same manifest.
+
+## Actions (21)
+
+- [Send Text Message](docs/actions/send_text_message.md)
+- [Send Image](docs/actions/send_image.md)
+- [Send Video](docs/actions/send_video.md)
+- [Send Audio](docs/actions/send_audio.md)
+- [Send Document](docs/actions/send_document.md)
+- [List Devices](docs/actions/list_devices.md)
+- [Get Device Status](docs/actions/get_device_status.md)
+- [Get Device QR Code](docs/actions/get_device_qr.md)
+- [List Campaigns](docs/actions/list_campaigns.md)
+- [Get Campaign Status](docs/actions/get_campaign_status.md)
+- [Create Campaign](docs/actions/create_campaign.md)
+- [Add Campaign Recipients](docs/actions/add_campaign_recipients.md)
+- [Start Campaign](docs/actions/start_campaign.md)
+- [Pause Campaign](docs/actions/pause_campaign.md)
+- [Resume Campaign](docs/actions/resume_campaign.md)
+- [Stop Campaign](docs/actions/stop_campaign.md)
+- [Delete Campaign](docs/actions/delete_campaign.md)
+- [Create Device](docs/actions/create_device.md)
+- [Connect Device](docs/actions/connect_device.md)
+- [Disconnect Device](docs/actions/disconnect_device.md)
+- [Delete Device](docs/actions/delete_device.md)
+
+## Triggers (4)
+
+- [New Incoming Message](docs/triggers/new_incoming_message.md)
+- [Outgoing Message Sent](docs/triggers/outgoing_message_sent.md)
+- [Message Send Failed](docs/triggers/message_send_failed.md)
+- [Subscription Ending](docs/triggers/subscription_ending.md)
+
+## Known limitations
+
+- Reply to a specific message is not supported: the Whats360 send endpoint has no reply parameter and the server code is closed to changes.
+- Whats360 webhooks carry no signature or secret header; use `body.message.id` as the duplicate guard.
+- An unknown `instance_id` does not error on the Whats360 API; it can fall back to another device on the same token.
