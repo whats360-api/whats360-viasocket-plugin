@@ -14,6 +14,8 @@ This repository is generated from that manifest, not written by hand.
 - `manifest/whats360-manifest.json` — machine-readable app definition: every action and trigger with inputs, outputs, version ids, plus listing, auth and webhook facts.
 - `docs/actions/*.md`, `docs/triggers/*.md` — one page per item, generated from the manifest.
 - `docs/audit/whats360-audit-report.md` — the six-check audit and its verdict.
+- `docs/audit/re-audit-2026-12-11.md` — the re-audit after the numbered options pair: security scan, documentation surfaces, cleanup state and the current unproven list.
+- `docs/reference/dashboard-sweep.md` — what else the dashboard and API surface can do, and the two candidate additions that were not built.
 - `docs/reference/build-decisions.md` — the standing rules and build decisions for this plug and for every workflow-platform plug after it (Zapier, Make, n8n): what was settled, what was proven by test, what stays unproven and why.
 - `docs/reference/subscription-and-failure-signals.md` — the documented error codes, the in-band 403 reporting, and the no-polling decision.
 - `docs/actions/numbered-options.md` — the numbered options pair and what it actually does.
