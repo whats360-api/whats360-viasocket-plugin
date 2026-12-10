@@ -9,6 +9,10 @@ h2 { font-size: 14pt; color:#075E54; border-bottom: 2px solid #25D366; padding-b
 h3 { font-size: 11.5pt; color:#128C7E; margin: 14px 0 4px; }
 .sub { color:#555; font-size: 10pt; }
 table { width:100%; border-collapse: collapse; margin: 6px 0 10px; }
+thead { display: table-header-group; }
+tr { page-break-inside: avoid; }
+h3 { page-break-after: avoid; }
+h2 { page-break-after: avoid; }
 th, td { border:1px solid #cfd8d3; padding: 5px 6px; text-align: right; vertical-align: top; font-size: 9.5pt; }
 th { background:#e8f5ee; }
 code, .en { font-family: "DejaVu Sans Mono", monospace; direction: ltr; unicode-bidi: embed; font-size: 9pt; }
@@ -58,9 +62,9 @@ li { margin: 2px 0; }
 <tr><td>List Campaigns</td><td>كل الحملات.</td></tr>
 <tr><td>Get Campaign Status</td><td>حالة وعدّادات حملة واحدة.</td></tr>
 </table>
-<div class="warn"><strong>معرّف جهاز غير معروف:</strong> Whats360 بيرجع جهازًا تاني من نفس التوكن من غير خطأ. خُد المعرّف من <span class="en">List Devices</span> ومتكتبوش بإيدك.</div>
+<div class="warn"><strong>معرّف جهاز غير معروف:</strong> Whats360 مش بيرجّع خطأ، بيرجّع جهازًا تاني على نفس التوكن. خُد المعرّف من الجهاز اللي أنشأته، وأكّده بـ <span class="en">Get Device Status</span> قبل ما تستخدمه.</div>
 
-<h2 class="pagebreak">3. المحفزات (5)</h2>
+<h2>3. المحفزات (5)</h2>
 <table><tr><th>المحفز</th><th>الحدث</th></tr>
 <tr><td>New Incoming Message</td><td>رسالة واردة.</td></tr>
 <tr><td>Outgoing Message Sent</td><td>رسالة صادرة.</td></tr>
@@ -99,7 +103,7 @@ li { margin: 2px 0; }
 <div class="warn"><strong>نصيحة لكاتب الخريطة:</strong> حطّ الكلمات الأطول والأدق فوق الأقصر. في نمط «تحتوي على الكلمة» الكلمة الأقصر اللي هي بادئة لكلمة أطول بتفوز حسب ترتيب السطور، فلازم <span class="en">الشحنة</span> تكون فوق <span class="en">شحن</span>.</div>
 <div class="warn"><strong>التخزين:</strong> الأكشن مش بيخزّن حاجة، والمحفز بيطابق على خريطته هو، فكل flow بيتعامل مع سؤال مفتوح واحد في المرة. عدة أسئلة مفتوحة في نفس الوقت محتاجة تخزين خارجي، مثل صف في Google Sheets لكل سؤال — والتطبيق ده <strong>مش</strong> بيكتب في Sheets.</div>
 
-<h2 class="pagebreak">5. إشارات الاشتراك وفشل الإرسال</h2>
+<h2>5. إشارات الاشتراك وفشل الإرسال</h2>
 <p><strong>التحذير:</strong> محفز <span class="en">Subscription Ending</span> شغال على حدث «انتهاء اشتراك» بتاع المنتج نفسه. مفيش polling على أي endpoint لحالة الاشتراك.</p>
 <p><strong>الإشارة داخل المسار:</strong> أكشنات الإرسال الخمسة لما Whats360 يرفض، الأكشن بيفشل ومعاه <strong>HTTP status</strong> ونص رسالة السيرفر زي ما هو.</p>
 <table><tr><th>الكود</th><th>المعنى الموثّق</th></tr>
