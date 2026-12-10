@@ -52,6 +52,23 @@ imply the platform stores the state.
 - Make: a module plus an instant webhook with a router.
 - n8n: an HTTP Request node plus a Webhook node with a Switch on the matched index.
 
-## Not built yet
+## What was actually built
 
-This is a spec, not a published component. Nothing in it has been added to the plug.
+Published public as two items: Send Numbered Options (action, rowjft0iu8w0) and Numbered Option Reply
+(trigger, rowimgvzknr4). Two parts of this spec changed when it was built, both to keep the pair
+honest about what it can prove:
+
+1. No storage. The action stores nothing and the trigger matches against its own keyword map, so one
+   flow handles one open question at a time. Holding several open questions at once needs external
+   storage (for example a Google Sheets row per question); this plug does not write to Sheets, and
+   the field help says so instead of implying it does.
+2. The option number is an implicit keyword. Each line's number, in Latin and Arabic-Indic digits
+   (1 and ١), matches that option in every mode, and the leading number is stripped from the label.
+   Without this, a customer replying "1" would never match.
+
+Verified by running the trigger's own modify code against a set of replies, not by inspection:
+"1" matches option 1, "١" matches in whole-message mode, "أريد الشحنة" matches by whole word on
+option 2 while the default contains mode matches option 1 because شحنة contains شحن, an unmatched
+reply returns matched=false with the catch-all label, and an empty map matches nothing. The first of
+those contains-mode results is the map authoring caveat worth knowing: in contains mode a shorter
+keyword that is a prefix of a longer one wins by list order.
