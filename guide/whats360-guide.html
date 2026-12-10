@@ -1,0 +1,269 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><style>
+@page { size: A4; margin: 18mm 14mm; }
+body { font-family: 'DejaVu Sans', Arial, sans-serif; font-size: 10pt; color:#111; line-height:1.45; }
+h1 { color:#075E54; font-size:22pt; margin:0 0 4pt; }
+h2 { color:#075E54; font-size:13pt; margin:16pt 0 4pt; border-bottom:1px solid #25D366; padding-bottom:2pt; }
+h3 { color:#128C7E; font-size:11pt; margin:10pt 0 3pt; }
+small { color:#666; font-weight:normal; font-size:9pt; }
+table { border-collapse:collapse; width:100%; margin:4pt 0 8pt; font-size:8.5pt; }
+th,td { border:1px solid #ddd; padding:3pt 4pt; text-align:left; vertical-align:top; }
+th { background:#f0f7f5; }
+code { background:#f4f4f4; padding:0 2pt; font-size:8.5pt; }
+.en { white-space:normal; }
+.cover { text-align:center; margin-top:60mm; }
+.badge { display:inline-block; background:#25D366; color:#fff; padding:2pt 8pt; border-radius:3pt; font-size:9pt; }
+.out { font-size:8.5pt; color:#333; }
+.ar { direction:rtl; text-align:right; font-size:10pt; }
+</style></head><body>
+<div class="cover">
+<h1>Whats360 — WhatsApp API</h1>
+<p class="badge">viaSocket integration guide · دليل التكامل</p>
+<p>https://viasocket.com/integrations/whats360</p>
+<p>Version 2026-12-10T22:43:20.000Z · 21 actions · 4 triggers · published / Public</p>
+<p class="ar">دليل عربي وإنجليزي لكل الإجراءات والمحفزات في بلجن Whats360 على viaSocket.</p>
+</div>
+<h2>1. Before you start · قبل أن تبدأ</h2>
+<p>You need a Whats360 account with a connected device. In Whats360 open <b>Developers (API)</b>, copy the access token, and connect the app in viaSocket with that token. The device list comes from Whats360; the device id is what the actions call <b>Device</b>.</p>
+<p class="ar">تحتاج حساب Whats360 وجهازًا متصلًا. من لوحة Whats360 افتح «المطورين (API)» وانسخ الـAccess Token، ثم اربط التطبيق في viaSocket بهذا التوكن. معرّف الجهاز هو نفسه الـinstance id في Whats360.</p>
+<h2>2. Support · الدعم الفني</h2>
+<p>Official Whats360 support on WhatsApp: <b>+201030741766</b> · <a href="https://wa.me/201030741766">wa.me/201030741766</a></p>
+<p class="ar">الدعم الفني الرسمي لواتس 360 على واتساب: +201030741766</p>
+<h2>3. Actions · الإجراءات (21)</h2>
+<h2 id='send_text_message'>Send Text Message <small>(action, <code>send_text_message</code>)</small></h2>
+<div class='en'>Sends one WhatsApp text message from a Whats360 device to one chat and returns Whats360&#x27;s envelope: message, success, and response with id, chat_jid, timestamp, type and sent_by_staff. Example: a WooCommerce order is paid, then send &quot;Order #1234 is confirmed&quot; to 201030741766@s.whatsapp.net. Recipient takes a phone number (201030741766) or a full JID (201030741766@s.whatsapp.net, a linked ID ending in @lid, or a group ending in @g.us); a plain number is converted to &lt;number&gt;@s.whatsapp.net. Message is the text body itself, not a template name or an ID. Device is the Whats360 device that sends, not the recipient. Fails with Whats360&#x27;s own error when the device is not connected or WhatsApp rejects the send (HTTP 463).<br><br>يرسل رسالة واتساب نصية واحدة من جهاز Whats360 إلى محادثة واحدة ويعيد معرّف الرسالة وحالة الإرسال. المستقبل يقبل رقم هاتف أو معرّف JID كامل، والنص هو جسم الرسالة نفسه.</div>
+<table><tr><th>Field</th><th>Label</th><th>Type</th><th>Req</th><th>Help</th></tr>
+<tr><td><code>instance_id</code></td><td>Device</td><td>dropdown</td><td>✓</td><td>Select the WhatsApp device that sends the message.</td></tr>
+<tr><td><code>jid</code></td><td>Chat ID</td><td>string</td><td>✓</td><td>Enter the recipient&#x27;s WhatsApp ID: country code and number, then @s.whatsapp.net (201234567890@s.whatsapp.net), or a group ID ending in @g.us.</td></tr>
+<tr><td><code>msg</code></td><td>Message</td><td>string</td><td>✓</td><td>Enter the message text to send (Your order #1234 is confirmed).</td></tr>
+</table>
+<p class='out'><b>Returns:</b> <code>message</code>, <code>success</code></p>
+<h2 id='send_image'>Send Image <small>(action, <code>send_image</code>)</small></h2>
+<div class='en'>Sends one image from a public URL to one chat and returns Whats360&#x27;s envelope with the message id, media_url, media_mime and timestamp. Example: send https://example.com/invoice.png with the caption &quot;Your invoice&quot; to 201030741766@s.whatsapp.net. Image URL must be a public link Whats360 can fetch, not a local file and not a base64 string; the file is downloaded by Whats360, so a link behind a login fails. Caption is the text shown under the image, leave it empty for a bare image. Recipient rules are the same as Send Text Message: phone number or full JID, and a plain number is converted to &lt;number&gt;@s.whatsapp.net.<br><br>يرسل صورة واحدة من رابط عام إلى محادثة واحدة ويعيد معرّف الرسالة ونوع الملف ورابط الوسيط.</div>
+<table><tr><th>Field</th><th>Label</th><th>Type</th><th>Req</th><th>Help</th></tr>
+<tr><td><code>instance_id</code></td><td>Device</td><td>dropdown</td><td>✓</td><td>Select the WhatsApp device that sends the message.</td></tr>
+<tr><td><code>jid</code></td><td>Chat ID</td><td>string</td><td>✓</td><td>Enter the recipient&#x27;s WhatsApp ID: country code and number, then @s.whatsapp.net (201234567890@s.whatsapp.net), or a group ID ending in @g.us.</td></tr>
+<tr><td><code>imageurl</code></td><td>Image URL</td><td>string</td><td>✓</td><td>Enter a public link to the image (https://example.com/photo.jpg). WhatsApp must be able to open it.</td></tr>
+<tr><td><code>caption</code></td><td>Caption</td><td>string</td><td></td><td>Enter a caption to send with the media. Leave empty to send without one.</td></tr>
+</table>
+<p class='out'><b>Returns:</b> <code>message</code>, <code>success</code></p>
+<h2 id='send_video'>Send Video <small>(action, <code>send_video</code>)</small></h2>
+<div class='en'>Sends one video from a public URL to one chat and returns Whats360&#x27;s envelope with the message id, media_url, media_mime and timestamp. Example: send https://example.com/demo.mp4 with the caption &quot;Product demo&quot; to 201030741766@s.whatsapp.net. Video URL must be publicly reachable by Whats360; the link is fetched server side, so a private or expiring link fails. Caption is the text shown with the video, leave it empty for a bare video. Recipient takes a phone number or a full JID, and a plain number is converted to &lt;number&gt;@s.whatsapp.net.<br><br>يرسل فيديو واحد من رابط عام إلى محادثة واحدة ويعيد معرّف الرسالة ونوع الملف.</div>
+<table><tr><th>Field</th><th>Label</th><th>Type</th><th>Req</th><th>Help</th></tr>
+<tr><td><code>instance_id</code></td><td>Device</td><td>dropdown</td><td>✓</td><td>Select the WhatsApp device that sends the message.</td></tr>
+<tr><td><code>jid</code></td><td>Chat ID</td><td>string</td><td>✓</td><td>Enter the recipient&#x27;s WhatsApp ID: country code and number, then @s.whatsapp.net (201234567890@s.whatsapp.net), or a group ID ending in @g.us.</td></tr>
+<tr><td><code>videourl</code></td><td>Video URL</td><td>string</td><td>✓</td><td>Enter a public link to the video (https://example.com/clip.mp4). WhatsApp must be able to open it.</td></tr>
+<tr><td><code>caption</code></td><td>Caption</td><td>string</td><td></td><td>Enter a caption to send with the media. Leave empty to send without one.</td></tr>
+</table>
+<p class='out'><b>Returns:</b> <code>message</code>, <code>success</code></p>
+<h2 id='send_audio'>Send Audio <small>(action, <code>send_audio</code>)</small></h2>
+<div class='en'>Sends one audio file from a public URL to one chat as a voice note and returns Whats360&#x27;s envelope with the message id, media_url, media_mime and timestamp. Example: send https://example.com/greeting.mp3 to 201030741766@s.whatsapp.net. Audio URL must be public and directly downloadable; Whats360 converts it, and the response reports the converted type, for example audio/ogg with the opus codec. There is no caption field for audio: use Send Text Message for text that should accompany the file. Recipient takes a phone number or a full JID.<br><br>يرسل ملف صوتي واحد من رابط عام كرسالة صوتية ويعيد معرّف الرسالة ونوع الملف بعد التحويل.</div>
+<table><tr><th>Field</th><th>Label</th><th>Type</th><th>Req</th><th>Help</th></tr>
+<tr><td><code>instance_id</code></td><td>Device</td><td>dropdown</td><td>✓</td><td>Select the WhatsApp device that sends the message.</td></tr>
+<tr><td><code>jid</code></td><td>Chat ID</td><td>string</td><td>✓</td><td>Enter the recipient&#x27;s WhatsApp ID: country code and number, then @s.whatsapp.net (201234567890@s.whatsapp.net), or a group ID ending in @g.us.</td></tr>
+<tr><td><code>audiourl</code></td><td>Audio URL</td><td>string</td><td>✓</td><td>Enter a public link to the audio file (https://example.com/note.mp3). WhatsApp must be able to open it.</td></tr>
+</table>
+<p class='out'><b>Returns:</b> <code>message</code>, <code>success</code></p>
+<h2 id='send_document'>Send Document <small>(action, <code>send_document</code>)</small></h2>
+<div class='en'>Sends one document from a public URL to one chat and returns Whats360&#x27;s envelope with the message id, media_url, media_mime and timestamp. Example: send https://example.com/invoice.pdf with the caption &quot;Invoice 1234&quot; to 201030741766@s.whatsapp.net. Document URL must be publicly downloadable; the file name shown in WhatsApp comes from that URL, so end it with the real name and extension. Caption is the text shown with the file. Recipient takes a phone number or a full JID, and a plain number is converted to &lt;number&gt;@s.whatsapp.net.<br><br>يرسل مستندًا واحدًا من رابط عام إلى محادثة واحدة ويعيد معرّف الرسالة ونوع الملف.</div>
+<table><tr><th>Field</th><th>Label</th><th>Type</th><th>Req</th><th>Help</th></tr>
+<tr><td><code>instance_id</code></td><td>Device</td><td>dropdown</td><td>✓</td><td>Select the WhatsApp device that sends the message.</td></tr>
+<tr><td><code>jid</code></td><td>Chat ID</td><td>string</td><td>✓</td><td>Enter the recipient&#x27;s WhatsApp ID: country code and number, then @s.whatsapp.net (201234567890@s.whatsapp.net), or a group ID ending in @g.us.</td></tr>
+<tr><td><code>docurl</code></td><td>Document URL</td><td>string</td><td>✓</td><td>Enter a public link to the document (https://example.com/invoice.pdf). WhatsApp must be able to open it.</td></tr>
+<tr><td><code>caption</code></td><td>Caption</td><td>string</td><td></td><td>Enter a caption to send with the media. Leave empty to send without one.</td></tr>
+</table>
+<p class='out'><b>Returns:</b> <code>message</code>, <code>success</code></p>
+<h2 id='list_devices'>List Devices <small>(action, <code>list_devices</code>)</small></h2>
+<div class='en'>Lists every Whats360 device in the account and returns data.count plus data.instances, each with id, name, phone, status, auto_connect and unread counts. Example: run it once at the start of a flow to get the device id, then pass that id to Send Text Message instead of hardcoding it. This is a read: it changes nothing and sends nothing. Optional Response Fields narrows the returned columns; leave it empty to get all of them. Use Get Device Status when you already know the device id and need only its connection state.<br><br>يسرد كل أجهزة Whats360 في الحساب مع المعرّف والاسم والرقم والحالة، ولا يغير أي شيء.</div>
+<table><tr><th>Field</th><th>Label</th><th>Type</th><th>Req</th><th>Help</th></tr>
+<tr><td><code>response_fields</code></td><td>Response Fields</td><td>multiselect</td><td></td><td>Select the fields to return. Leave empty to return every field.</td></tr>
+</table>
+<p class='out'><b>Returns:</b> <code>data.count</code>, <code>data.success</code>, <code>data.instances[].id</code>, <code>data.instances[].name</code>, <code>data.instances[].phone</code>, <code>data.instances[].status</code>, <code>data.instances[].channel</code>, <code>data.instances[].created_at</code>, <code>data.instances[].unread_msgs</code>, <code>data.instances[].auto_connect</code>, <code>data.instances[].unread_chats</code>, <code>message</code></p>
+<h2 id='get_device_status'>Get Device Status <small>(action, <code>get_device_status</code>)</small></h2>
+<div class='en'>Reads one device and returns connected, logged_in, status, phone, push_name and name. Example: check it before sending so a flow can stop when the device is disconnected instead of failing at the send. Device is the Whats360 device id from List Devices (whats360user in this account), not the phone number and not the chat recipient. Returns status disconnected, qr_pending or connected; qr_pending means the device still needs a QR scan. This is a read: it changes nothing.<br><br>يقرأ حالة جهاز واحد ويعيد هل هو متصل ومسجل الدخول، مع الاسم واسم العرض.</div>
+<table><tr><th>Field</th><th>Label</th><th>Type</th><th>Req</th><th>Help</th></tr>
+<tr><td><code>instance_id</code></td><td>Device</td><td>dropdown</td><td>✓</td><td>Select the device to check.</td></tr>
+</table>
+<p class='out'><b>Returns:</b> <code>id</code>, <code>name</code>, <code>phone</code>, <code>status</code>, <code>success</code>, <code>connected</code>, <code>logged_in</code>, <code>push_name</code></p>
+<h2 id='get_device_qr'>Get Device QR Code <small>(action, <code>get_device_qr</code>)</small></h2>
+<div class='en'>Returns the QR code of one device as {qr, status, success}. Example: a flow that creates a device runs this, shows qr to the operator, and polls Get Device Status until status becomes connected. qr is null when the device is already connected, so a null value means nothing to scan, not an error. Device is the device id from List Devices. This is a read: it changes nothing and starts nothing.<br><br>يعيد رمز QR لجهاز واحد مع حالته، وqr يكون null عندما يكون الجهاز متصلًا بالفعل.</div>
+<table><tr><th>Field</th><th>Label</th><th>Type</th><th>Req</th><th>Help</th></tr>
+<tr><td><code>instance_id</code></td><td>Device</td><td>dropdown</td><td>✓</td><td>Select the device to get the QR code for.</td></tr>
+</table>
+<p class='out'><b>Returns:</b> <code>qr</code>, <code>status</code>, <code>success</code></p>
+<h2 id='list_campaigns'>List Campaigns <small>(action, <code>list_campaigns</code>)</small></h2>
+<div class='en'>Lists the WhatsApp campaigns of one device and returns data.count plus data.campaigns, each with id, name, status, total, sent, failed and skipped. Example: run it to find the campaign id before Get Campaign Status, or to report how many campaigns are still running. Device is the Whats360 device id, not the campaign. Optional Response Fields narrows the returned columns. This is a read: it changes nothing and sends nothing.<br><br>يسرد حملات واتساب لجهاز واحد مع الحالة وعدد المرسل والفاشل، ولا يرسل شيئًا.</div>
+<table><tr><th>Field</th><th>Label</th><th>Type</th><th>Req</th><th>Help</th></tr>
+<tr><td><code>instance_id</code></td><td>Device</td><td>dropdown</td><td>✓</td><td>Select the device whose campaigns to list.</td></tr>
+<tr><td><code>response_fields</code></td><td>Response Fields</td><td>multiselect</td><td></td><td>Select the fields to return. Leave empty to return every field.</td></tr>
+</table>
+<p class='out'><b>Returns:</b> <code>data.success</code>, <code>data.campaigns[].id</code>, <code>data.campaigns[].name</code>, <code>data.campaigns[].sent</code>, <code>data.campaigns[].error</code>, <code>data.campaigns[].total</code>, <code>data.campaigns[].failed</code>, <code>data.campaigns[].status</code>, <code>data.campaigns[].skipped</code>, <code>data.campaigns[].user_id</code>, <code>data.campaigns[].timezone</code>, <code>data.campaigns[].media_url</code></p>
+<h2 id='get_campaign_status'>Get Campaign Status <small>(action, <code>get_campaign_status</code>)</small></h2>
+<div class='en'>Reads one campaign and returns its progress: status, total, sent, failed, skipped, started_at, completed_at and error. Example: poll it after Start Campaign until status is completed, then write the result to a sheet. Campaign is the campaign id from List Campaigns or from Create Campaign, not the campaign name. Device is the Whats360 device the campaign belongs to. Status values seen in practice: draft, running, paused, completed, cancelled. This is a read.<br><br>يقرأ تقدم حملة واحدة ويعيد المرسل والفاشل والحالة والتواريخ.</div>
+<table><tr><th>Field</th><th>Label</th><th>Type</th><th>Req</th><th>Help</th></tr>
+<tr><td><code>instance_id</code></td><td>Device</td><td>dropdown</td><td>✓</td><td>Select the device the campaign runs on.</td></tr>
+<tr><td><code>campaign_id</code></td><td>Campaign</td><td>dropdown</td><td>✓</td><td>Select the campaign.</td></tr>
+</table>
+<p class='out'><b>Returns:</b> <code>success</code>, <code>campaign.id</code>, <code>campaign.name</code>, <code>campaign.sent</code>, <code>campaign.error</code>, <code>campaign.total</code>, <code>campaign.failed</code>, <code>campaign.status</code>, <code>campaign.skipped</code>, <code>campaign.created_at</code>, <code>campaign.started_at</code>, <code>campaign.completed_at</code></p>
+<h2 id='create_campaign'>Create Campaign <small>(action, <code>create_campaign</code>)</small></h2>
+<div class='en'>Creates a campaign on a device in draft state and returns the new campaign with its id. Example: create &quot;November offers&quot; with the message text, then Add Campaign Recipients and Start Campaign. Creating does not send anything: a campaign only sends after Start Campaign. Campaign Name is the label you will see in the dashboard, Message is the text body every recipient receives, and Campaign Type decides whether it is a text or a media campaign. Daily Limit, Minimum/Maximum Delay, Batch Size and Batch Pause control the pace; Send From/Until Hour keep sends inside a time window; Variables feed placeholders in the message.<br><br>ينشئ حملة جديدة بحالة مسودة ويعيد معرّفها. الإنشاء وحده لا يرسل أي رسالة، والإرسال يبدأ فقط بعد Start Campaign.</div>
+<table><tr><th>Field</th><th>Label</th><th>Type</th><th>Req</th><th>Help</th></tr>
+<tr><td><code>instance_id</code></td><td>Device</td><td>dropdown</td><td>✓</td><td>Select the device that runs the campaign.</td></tr>
+<tr><td><code>name</code></td><td>Campaign Name</td><td>string</td><td>✓</td><td>Enter a name for the campaign (August offers).</td></tr>
+<tr><td><code>message_content</code></td><td>Message</td><td>string</td><td>✓</td><td>Enter the message text; {{name}} inserts the recipient&#x27;s name (Hello {{name}}, our offers are live).</td></tr>
+<tr><td><code>campaign_type</code></td><td>Campaign Type</td><td>dropdown</td><td></td><td>Select the campaign type. Leave empty to use the account default.</td></tr>
+<tr><td><code>daily_limit</code></td><td>Daily Limit</td><td>number</td><td></td><td>Enter the maximum messages per day. Whats360&#x27;s default is 500 and its maximum 1000.</td></tr>
+<tr><td><code>min_delay_ms</code></td><td>Minimum Delay (ms)</td><td>number</td><td></td><td>Enter the shortest wait between two messages, in milliseconds. Default 3000.</td></tr>
+<tr><td><code>max_delay_ms</code></td><td>Maximum Delay (ms)</td><td>number</td><td></td><td>Enter the longest wait between two messages, in milliseconds. Default 7000.</td></tr>
+<tr><td><code>batch_size</code></td><td>Batch Size</td><td>number</td><td></td><td>Enter how many messages go in one batch, 1 to 50. Default 20.</td></tr>
+<tr><td><code>batch_pause_min</code></td><td>Batch Pause</td><td>number</td><td></td><td>Enter the rest between batches. The Whats360 dashboard labels this value in seconds.</td></tr>
+<tr><td><code>send_hour_start</code></td><td>Send From Hour</td><td>dropdown</td><td></td><td>Select the hour sending starts. Default 08:00.</td></tr>
+<tr><td><code>send_hour_end</code></td><td>Send Until Hour</td><td>dropdown</td><td></td><td>Select the hour sending stops. Default 22:00.</td></tr>
+<tr><td><code>variables</code></td><td>Variables</td><td>dictionary</td><td></td><td>Enter global variables available to every recipient (store: Whats360). Leave empty for none.</td></tr>
+</table>
+<p class='out'><b>Returns:</b> <code>message</code>, <code>success</code></p>
+<h2 id='add_campaign_recipients'>Add Campaign Recipients <small>(action, <code>add_campaign_recipients</code>)</small></h2>
+<div class='en'>Adds recipients to an existing campaign and returns {added, success}. Example: create the campaign, then add [{&quot;phone&quot;:&quot;201030741766&quot;,&quot;name&quot;:&quot;Ahmed&quot;}] before starting it. Recipients accepts a JSON array of objects with a phone field, or a plain list of numbers separated by commas, spaces or new lines; every phone needs the country code without +. Campaign is the campaign id, not its name, and the campaign must belong to the same device. Adding recipients does not send; Start Campaign sends. Adding to a campaign that already ran adds more people to the same campaign.<br><br>يضيف مستقبلين إلى حملة قائمة ويعيد عدد من أُضيف. الإضافة لا ترسل شيئًا، الإرسال يبدأ بـ Start Campaign.</div>
+<table><tr><th>Field</th><th>Label</th><th>Type</th><th>Req</th><th>Help</th></tr>
+<tr><td><code>instance_id</code></td><td>Device</td><td>dropdown</td><td>✓</td><td>Select the device the campaign runs on.</td></tr>
+<tr><td><code>campaign_id</code></td><td>Campaign</td><td>dropdown</td><td>✓</td><td>Select the campaign.</td></tr>
+<tr><td><code>recipients</code></td><td>Recipients</td><td>string</td><td>✓</td><td>Enter the recipients as a JSON array; phone is required. Example: [{&quot;phone&quot;:&quot;201234567890&quot;,&quot;name&quot;:&quot;Ahmed&quot;}]</td></tr>
+</table>
+<p class='out'><b>Returns:</b> <code>message</code>, <code>success</code></p>
+<h2 id='start_campaign'>Start Campaign <small>(action, <code>start_campaign</code>)</small></h2>
+<div class='en'>Starts a campaign and returns {message, success}. Example: after the campaign has recipients, run this and then poll Get Campaign Status until it completes. Campaign is the campaign id from Create Campaign, not the campaign name. A campaign with no recipients fails with &quot;Campaign has no recipients&quot;, so add recipients first. Starting a paused campaign is the same call as starting a draft one; use Resume Campaign for a paused campaign you want to continue. This is the action that actually sends messages to every recipient in the campaign.<br><br>يرسل كل مستقبلي الحملة ويبدأ التنفيذ. لا يعمل إذا لم يكن للحملة مستقبلون.</div>
+<table><tr><th>Field</th><th>Label</th><th>Type</th><th>Req</th><th>Help</th></tr>
+<tr><td><code>instance_id</code></td><td>Device</td><td>dropdown</td><td>✓</td><td>Select the device the campaign runs on.</td></tr>
+<tr><td><code>campaign_id</code></td><td>Campaign</td><td>dropdown</td><td>✓</td><td>Select the campaign.</td></tr>
+</table>
+<p class='out'><b>Returns:</b> <code>message</code>, <code>success</code></p>
+<h2 id='pause_campaign'>Pause Campaign <small>(action, <code>pause_campaign</code>)</small></h2>
+<div class='en'>Pauses a running campaign and returns {message, success}. Example: pause a campaign when a stock item runs out, then Resume Campaign when it is back. Campaign is the campaign id, not the name. Pausing keeps the recipients that were not sent yet, so nothing is lost; Stop Campaign is the call that discards the rest. Returns success false with Whats360&#x27;s message when the campaign is not in a state that can be paused.<br><br>يوقف حملة جارية مؤقتًا ويحفظ بقية المستقبلين لاستكمالهم لاحقًا.</div>
+<table><tr><th>Field</th><th>Label</th><th>Type</th><th>Req</th><th>Help</th></tr>
+<tr><td><code>instance_id</code></td><td>Device</td><td>dropdown</td><td>✓</td><td>Select the device the campaign runs on.</td></tr>
+<tr><td><code>campaign_id</code></td><td>Campaign</td><td>dropdown</td><td>✓</td><td>Select the campaign.</td></tr>
+</table>
+<p class='out'><b>Returns:</b> <code>message</code>, <code>success</code></p>
+<h2 id='resume_campaign'>Resume Campaign <small>(action, <code>resume_campaign</code>)</small></h2>
+<div class='en'>Resumes a paused campaign and returns {message, success} plus pending, the number of recipients still to send. Example: resume after a pause and check pending to know how many messages are left. Campaign is the campaign id, not the name. When nothing is pending the call still succeeds and answers &quot;No pending recipients — campaign completed&quot;. Use Start Campaign for a draft campaign that never ran.<br><br>يكمل حملة موقوفة مؤقتًا ويعيد عدد المستقبلين المتبقين.</div>
+<table><tr><th>Field</th><th>Label</th><th>Type</th><th>Req</th><th>Help</th></tr>
+<tr><td><code>instance_id</code></td><td>Device</td><td>dropdown</td><td>✓</td><td>Select the device the campaign runs on.</td></tr>
+<tr><td><code>campaign_id</code></td><td>Campaign</td><td>dropdown</td><td>✓</td><td>Select the campaign.</td></tr>
+</table>
+<p class='out'><b>Returns:</b> <code>message</code>, <code>success</code></p>
+<h2 id='stop_campaign'>Stop Campaign <small>(action, <code>stop_campaign</code>)</small></h2>
+<div class='en'>Stops a campaign for good and returns {message, success}. Example: stop a campaign that was created with the wrong message before it reaches everyone. Campaign is the campaign id, not the name. Stopping discards the recipients that were not sent yet and cannot be undone: to continue later you would create a new campaign. Use Pause Campaign when the stop is temporary. The campaign stays in the dashboard with status cancelled until you delete it.<br><br>يوقف الحملة نهائيًا ويلغي بقية المستقبلين. لا يمكن استكمالها بعد ذلك، استخدم Pause للإيقاف المؤقت.</div>
+<table><tr><th>Field</th><th>Label</th><th>Type</th><th>Req</th><th>Help</th></tr>
+<tr><td><code>instance_id</code></td><td>Device</td><td>dropdown</td><td>✓</td><td>Select the device the campaign runs on.</td></tr>
+<tr><td><code>campaign_id</code></td><td>Campaign</td><td>dropdown</td><td>✓</td><td>Select the campaign.</td></tr>
+</table>
+<p class='out'><b>Returns:</b> <code>message</code>, <code>success</code></p>
+<h2 id='delete_campaign'>Delete Campaign <small>(action, <code>delete_campaign</code>)</small></h2>
+<div class='en'>Deletes a campaign and its recipient list and returns {message, success}. Example: remove a test campaign after its run. Campaign is the campaign id, not the name. Deletion is permanent: the campaign disappears from the dashboard and cannot be restored, and its counters are lost. Stop Campaign first when the campaign is still running. This does not delete any message already delivered.<br><br>يحذف الحملة وقائمة مستقبليها نهائيًا. لا يمكن التراجع، والحملة تختفي من لوحة التحكم.</div>
+<table><tr><th>Field</th><th>Label</th><th>Type</th><th>Req</th><th>Help</th></tr>
+<tr><td><code>instance_id</code></td><td>Device</td><td>dropdown</td><td>✓</td><td>Select the device the campaign runs on.</td></tr>
+<tr><td><code>campaign_id</code></td><td>Campaign</td><td>dropdown</td><td>✓</td><td>Select the campaign.</td></tr>
+</table>
+<p class='out'><b>Returns:</b> <code>message</code>, <code>success</code></p>
+<h2 id='create_device'>Create Device <small>(action, <code>create_device</code>)</small></h2>
+<div class='en'>Creates a new Whats360 device and returns {instance: {id, name, status}, success}. Example: create device id store2 with name &quot;Store 2 support&quot;, then Connect Device to get its QR. Device ID is a slug you choose, letters and digits, and it cannot be changed or reused after deletion; Device Name is the friendly label shown in the dashboard. A new device starts disconnected and cannot send until it is connected by QR scan. Creating a device uses a slot on the Whats360 subscription.<br><br>ينشئ جهاز Whats360 جديدًا ويعيد معرّفه. الجهاز يبدأ غير متصل ولا يرسل قبل ربطه بمسح QR.</div>
+<table><tr><th>Field</th><th>Label</th><th>Type</th><th>Req</th><th>Help</th></tr>
+<tr><td><code>device_id</code></td><td>Device ID</td><td>string</td><td>✓</td><td>Enter a short ID for the new device, using letters, digits and dashes only, for example store-2. This ID is how other actions and flows refer to the device.</td></tr>
+<tr><td><code>device_name</code></td><td>Device Name</td><td>string</td><td></td><td>Enter a name to recognise the device in the dashboard, for example Cairo store. Leave empty to use the device ID as the name.</td></tr>
+</table>
+<p class='out'><b>Returns:</b> <code>message</code>, <code>success</code></p>
+<h2 id='connect_device'>Connect Device <small>(action, <code>connect_device</code>)</small></h2>
+<div class='en'>Starts the connection of a device and returns {qr, phone, status, success}. Example: run it on a new device, then poll Get Device Status until status is connected. Device is the device id, not the phone number. The answer is usually status qr_pending with an empty qr, and the QR itself comes from Get Device QR Code or the dashboard; a device that is already connected answers without a QR. Connecting does not send any message.<br><br>يبدأ ربط الجهاز ويعيد حالته. عادة تكون qr_pending ويُقرأ رمز QR من Get Device QR Code أو من لوحة التحكم.</div>
+<table><tr><th>Field</th><th>Label</th><th>Type</th><th>Req</th><th>Help</th></tr>
+<tr><td><code>instance_id</code></td><td>Device</td><td>dropdown</td><td>✓</td><td>Select the device to connect. It must be a device in your Whats360 account.</td></tr>
+</table>
+<p class='out'><b>Returns:</b> <code>message</code>, <code>success</code></p>
+<h2 id='disconnect_device'>Disconnect Device <small>(action, <code>disconnect_device</code>)</small></h2>
+<div class='en'>Disconnects a device from WhatsApp and returns {message, success}. Example: disconnect a device that is being moved to another phone. Device is the device id, not the phone number. Disconnecting logs the WhatsApp session out but keeps the device and its campaigns in the account, so it can be connected again later with a new QR scan. While disconnected, every send action on that device fails. Use Delete Device to remove it entirely.<br><br>يفصل الجهاز عن واتساب ويبقي عليه في الحساب. أي إرسال من الجهاز يفشل وهو مفصول.</div>
+<table><tr><th>Field</th><th>Label</th><th>Type</th><th>Req</th><th>Help</th></tr>
+<tr><td><code>instance_id</code></td><td>Device</td><td>dropdown</td><td>✓</td><td>Select the device to disconnect. It stays in your Whats360 account and can be connected again later.</td></tr>
+</table>
+<p class='out'><b>Returns:</b> <code>message</code>, <code>success</code></p>
+<h2 id='delete_device'>Delete Device <small>(action, <code>delete_device</code>)</small></h2>
+<div class='en'>Deletes a device and returns {message, success}. Example: remove a test device after checking it. Device is the device id, not the phone number. Deletion is permanent: the device disappears from the dashboard, its WhatsApp session ends, and its campaigns and chats are no longer reachable through the API; the id can be reused for a new device only as a fresh, disconnected device. Disconnect Device first when you only want to stop sending.<br><br>يحذف الجهاز نهائيًا من الحساب وينهي جلسته. لا يمكن التراجع.</div>
+<table><tr><th>Field</th><th>Label</th><th>Type</th><th>Req</th><th>Help</th></tr>
+<tr><td><code>instance_id</code></td><td>Device</td><td>dropdown</td><td>✓</td><td>Select the device to delete. Deleting removes it from your Whats360 account permanently.</td></tr>
+</table>
+<p class='out'><b>Returns:</b> <code>message</code>, <code>success</code></p>
+<h2>4. Triggers · المحفزات (4)</h2>
+<h2 id='new_incoming_message'>New Incoming Message <small>(trigger, <code>new_incoming_message</code>)</small></h2>
+<div class='en'>Fires once for every WhatsApp message that arrives on a device in the account, with the message text, sender and message id. Example: a customer writes to the shop number, the flow saves the message to a sheet or answers with Send Text Message. The webhook body is {body: {event, instance_id, message, phone, timestamp}, headers, query, requestType, url, attachment}: body.phone is your own device number, while the person who wrote in is body.message.sender_jid, a linked ID such as 211883739074807@lid that is not a phone number, with body.message.sender_name as their WhatsApp name. The text is body.message.content, the id is body.message.id, and body.message.type says text, image, video, audio or document with media_url for the file. Use body.message.id as the duplicate guard: Whats360 sends no signature or secret, so the body is data, not proof of origin.<br><br>يعمل مرة لكل رسالة واردة على جهاز في الحساب. phone هو رقم جهازك، والمرسل هو sender_jid وهو معرّف مرتبط وليس رقم هاتف.</div>
+<table><tr><th>Field</th><th>Label</th><th>Type</th><th>Req</th><th>Help</th></tr>
+<tr><td><code>setup_guide</code></td><td></td><td>help</td><td></td><td>&lt;div style=&quot;font-family: Arial, sans-serif; line-height: 1.6;&quot;&gt;
+  &lt;p&gt;&lt;strong&gt;🔗 Webhook Setup Guide&lt;/strong&gt;&lt;/p&gt;
+  &lt;ol&gt;
+    &lt;li&gt;In Whats360, open &lt;strong&gt;Webhooks&lt;/strong&gt; from the left menu and click &lt;strong&gt;New&lt;/strong&gt;.&lt;/li&gt;
+    &lt;li&gt;Choose the &lt;strong&gt;Incoming message&lt;/strong&gt; event, paste the &lt;strong&gt;Webhook URL&lt;/strong&gt; shown above, and save.&lt;/li&gt;
+    &lt;li&gt;Turn the webhook on with its &lt;strong&gt;Activate&lt;/strong&gt; switch.&lt;/li&gt;
+  &lt;/ol&gt;
+  &lt;p&gt;&lt;strong&gt;📤 What happens next?&lt;/strong&gt;&lt;/p&gt;
+  &lt;ul&gt;
+    &lt;li&gt;Whats360 sends every new incoming WhatsApp message to this URL, and the flow runs once for each message.&lt;/li&gt;
+  &lt;/ul&gt;
+&lt;p&gt;&lt;strong&gt;⚠️ What this webhook does not give you&lt;/strong&gt;&lt;/p&gt;&lt;ul&gt;&lt;li&gt;Whats360&#x27;s outgoing webhook carries &lt;strong&gt;no signature and no secret header&lt;/strong&gt;, so this trigger cannot verify who sent the event. Treat the body as data, not as proof of origin.&lt;/li&gt;&lt;li&gt;Use &lt;strong&gt;message_id&lt;/strong&gt; as the duplicate guard: the same event delivered twice carries the same id, so a filter on it stops a message being processed twice.&lt;/li&gt;&lt;/ul&gt;&lt;/div&gt;</td></tr>
+</table>
+<p class='out'><b>Returns:</b> <code>phone</code>, <code>message</code>, <code>chat_jid</code>, <code>media_url</code>, <code>timestamp</code>, <code>message_id</code>, <code>instance_id</code>, <code>sender_name</code>, <code>viasocket_help</code></p>
+<h2 id='outgoing_message_sent'>Outgoing Message Sent <small>(trigger, <code>outgoing_message_sent</code>)</small></h2>
+<div class='en'>Fires once for every message Whats360 sends from a device, whether it came from a flow action, the dashboard or the API. Example: log every outgoing reply to a CRM, or count daily sends. The body has the same envelope as the incoming trigger, with body.event message_outgoing, body.message.is_from_me true, body.message.source api:v1 when it came from the API, and body.message.sender_jid like 201154257224:1@s.whatsapp.net. body.phone is the device number, body.message.chat_jid is the chat the message went to, and body.message.content is the text. Beware loops: a flow that sends on this trigger will see its own send and can trigger itself again, so filter on body.message.source or on the sender.<br><br>يعمل مرة لكل رسالة يرسلها Whats360 من أي جهاز. احترس من الحلقات: إرسال من داخل نفس الـflow سيظهر هنا ويستطيع تشغيله مرة أخرى.</div>
+<table><tr><th>Field</th><th>Label</th><th>Type</th><th>Req</th><th>Help</th></tr>
+<tr><td><code>setup_guide</code></td><td></td><td>help</td><td></td><td>&lt;div style=&quot;font-family: Arial, sans-serif; line-height: 1.6;&quot;&gt;
+  &lt;p&gt;&lt;strong&gt;🔗 Webhook Setup Guide&lt;/strong&gt;&lt;/p&gt;
+  &lt;ol&gt;
+    &lt;li&gt;In Whats360, open &lt;strong&gt;Webhooks&lt;/strong&gt; from the left menu and click &lt;strong&gt;New&lt;/strong&gt;.&lt;/li&gt;
+    &lt;li&gt;Choose the &lt;strong&gt;Outgoing message&lt;/strong&gt; event, paste the &lt;strong&gt;Webhook URL&lt;/strong&gt; shown above, and save.&lt;/li&gt;
+    &lt;li&gt;Turn the webhook on with its &lt;strong&gt;Activate&lt;/strong&gt; switch.&lt;/li&gt;
+  &lt;/ol&gt;
+  &lt;p&gt;&lt;strong&gt;📤 What happens next?&lt;/strong&gt;&lt;/p&gt;
+  &lt;ul&gt;
+    &lt;li&gt;Whats360 sends every message it sends out to this URL, and the flow runs once for each one.&lt;/li&gt;
+  &lt;/ul&gt;
+&lt;p&gt;&lt;strong&gt;⚠️ What this webhook does not give you&lt;/strong&gt;&lt;/p&gt;&lt;ul&gt;&lt;li&gt;Whats360&#x27;s outgoing webhook carries &lt;strong&gt;no signature and no secret header&lt;/strong&gt;, so this trigger cannot verify who sent the event. Treat the body as data, not as proof of origin.&lt;/li&gt;&lt;li&gt;Use &lt;strong&gt;message_id&lt;/strong&gt; as the duplicate guard: the same event delivered twice carries the same id, so a filter on it stops a message being processed twice.&lt;/li&gt;&lt;/ul&gt;&lt;/div&gt;</td></tr>
+</table>
+<p class='out'><b>Returns:</b> <code>phone</code>, <code>message</code>, <code>chat_jid</code>, <code>media_url</code>, <code>timestamp</code>, <code>message_id</code>, <code>instance_id</code>, <code>sender_name</code>, <code>viasocket_help</code></p>
+<h2 id='message_send_failed'>Message Send Failed <small>(trigger, <code>message_send_failed</code>)</small></h2>
+<div class='en'>Fires when Whats360 cannot deliver a message from a device, with the same webhook envelope as the other message triggers. Example: alert the support team when an order confirmation fails, then retry with Send Text Message. Read body.message.id and body.message.chat_jid to know which message and which chat failed, and body.event for the event name Whats360 sends for this webhook. Treat it as a signal to check, not as proof the message never arrived: delivery can fail silently on the recipient side after WhatsApp accepted it. Use body.message.id as the duplicate guard, since Whats360 sends no signature.<br><br>يعمل عندما يفشل توصيل رسالة من جهاز. يعيد نفس هيكل باقي التنبيهات، ويستخدم message.id كحارس للتكرار.</div>
+<table><tr><th>Field</th><th>Label</th><th>Type</th><th>Req</th><th>Help</th></tr>
+<tr><td><code>setup_guide</code></td><td></td><td>help</td><td></td><td>&lt;div style=&quot;font-family: Arial, sans-serif; line-height: 1.6;&quot;&gt;
+  &lt;p&gt;&lt;strong&gt;🔗 Webhook Setup Guide&lt;/strong&gt;&lt;/p&gt;
+  &lt;ol&gt;
+    &lt;li&gt;In Whats360, open &lt;strong&gt;Webhooks&lt;/strong&gt; from the left menu and click &lt;strong&gt;New&lt;/strong&gt;.&lt;/li&gt;
+    &lt;li&gt;Choose the &lt;strong&gt;Send failure&lt;/strong&gt; event, paste the &lt;strong&gt;Webhook URL&lt;/strong&gt; shown above, and save.&lt;/li&gt;
+    &lt;li&gt;Turn the webhook on with its &lt;strong&gt;Activate&lt;/strong&gt; switch.&lt;/li&gt;
+  &lt;/ol&gt;
+  &lt;p&gt;&lt;strong&gt;📤 What happens next?&lt;/strong&gt;&lt;/p&gt;
+  &lt;ul&gt;
+    &lt;li&gt;Whats360 sends every failed send to this URL, and the flow runs once for each failure.&lt;/li&gt;
+  &lt;/ul&gt;
+&lt;p&gt;&lt;strong&gt;⚠️ What this webhook does not give you&lt;/strong&gt;&lt;/p&gt;&lt;ul&gt;&lt;li&gt;Whats360&#x27;s outgoing webhook carries &lt;strong&gt;no signature and no secret header&lt;/strong&gt;, so this trigger cannot verify who sent the event. Treat the body as data, not as proof of origin.&lt;/li&gt;&lt;li&gt;Use &lt;strong&gt;message_id&lt;/strong&gt; as the duplicate guard: the same event delivered twice carries the same id, so a filter on it stops a message being processed twice.&lt;/li&gt;&lt;/ul&gt;&lt;/div&gt;</td></tr>
+</table>
+<p class='out'><b>Returns:</b> <code>phone</code>, <code>message</code>, <code>chat_jid</code>, <code>media_url</code>, <code>timestamp</code>, <code>message_id</code>, <code>instance_id</code>, <code>sender_name</code>, <code>viasocket_help</code></p>
+<h2 id='subscription_ending'>Subscription Ending <small>(trigger, <code>subscription_ending</code>)</small></h2>
+<div class='en'>Fires when the Whats360 subscription is near or at its end, so a flow can warn the owner before sending stops. Example: on this event, send a WhatsApp message to the owner and create a task in the CRM. The payload uses the same envelope as the other webhooks; read body.event for the event name Whats360 sends and body.instance_id for the device concerned. This trigger carries no customer message, so do not map message fields here. Whats360 sends no signature, so treat the body as data.<br><br>يعمل عند اقتراب انتهاء اشتراك Whats360 أو انتهائه، لإرسال تنبيه للمالك قبل توقف الإرسال.</div>
+<table><tr><th>Field</th><th>Label</th><th>Type</th><th>Req</th><th>Help</th></tr>
+<tr><td><code>setup_guide</code></td><td></td><td>help</td><td></td><td>&lt;div style=&quot;font-family: Arial, sans-serif; line-height: 1.6;&quot;&gt;
+  &lt;p&gt;&lt;strong&gt;🔗 Webhook Setup Guide&lt;/strong&gt;&lt;/p&gt;
+  &lt;ol&gt;
+    &lt;li&gt;In Whats360, open &lt;strong&gt;Webhooks&lt;/strong&gt; from the left menu and click &lt;strong&gt;New&lt;/strong&gt;.&lt;/li&gt;
+    &lt;li&gt;Choose the &lt;strong&gt;Subscription end&lt;/strong&gt; event, paste the &lt;strong&gt;Webhook URL&lt;/strong&gt; shown above, and save.&lt;/li&gt;
+    &lt;li&gt;Turn the webhook on with its &lt;strong&gt;Activate&lt;/strong&gt; switch.&lt;/li&gt;
+  &lt;/ol&gt;
+  &lt;p&gt;&lt;strong&gt;📤 What happens next?&lt;/strong&gt;&lt;/p&gt;
+  &lt;ul&gt;
+    &lt;li&gt;Whats360 sends the notice to this URL when the subscription is near or at its end.&lt;/li&gt;
+  &lt;/ul&gt;
+&lt;p&gt;&lt;strong&gt;⚠️ What this webhook does not give you&lt;/strong&gt;&lt;/p&gt;&lt;ul&gt;&lt;li&gt;Whats360&#x27;s outgoing webhook carries &lt;strong&gt;no signature and no secret header&lt;/strong&gt;, so this trigger cannot verify who sent the event. Treat the body as data, not as proof of origin.&lt;/li&gt;&lt;li&gt;Use &lt;strong&gt;message_id&lt;/strong&gt; as the duplicate guard: the same event delivered twice carries the same id, so a filter on it stops a message being processed twice.&lt;/li&gt;&lt;/ul&gt;&lt;/div&gt;</td></tr>
+</table>
+<p class='out'><b>Returns:</b> <code>phone</code>, <code>message</code>, <code>chat_jid</code>, <code>media_url</code>, <code>timestamp</code>, <code>message_id</code>, <code>instance_id</code>, <code>sender_name</code>, <code>viasocket_help</code></p>
+<h2>5. Known limitations · حدود معروفة</h2>
+<ul>
+<li>Reply to a specific message is not supported: the Whats360 send endpoint has no reply parameter.</li>
+<li>Whats360 webhooks carry no signature or secret header. Use <code>body.message.id</code> as the duplicate guard.</li>
+<li><code>body.phone</code> is your own device number; the sender is <code>body.message.sender_jid</code>, a linked ID, not a phone number.</li>
+<li>An unknown device id does not error on the Whats360 API; it can fall back to another device on the same token.</li>
+</ul>
+<p class="ar">الرد على رسالة محددة غير مدعوم حاليًا في واجهة Whats360. التنبيهات لا تحمل توقيعًا، استخدم message.id كحارس للتكرار. الحقل phone هو رقم جهازك، والمرسل هو sender_jid وهو معرّف مرتبط وليس رقم هاتف.</p>
+</body></html>
