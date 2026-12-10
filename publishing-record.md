@@ -1,31 +1,102 @@
 # Publishing record — Whats360 — WhatsApp API
 
 - **app_name**: Whats360 — WhatsApp API
-- **app_id**: rowytqjdijwn
-- **slug**: whats360
+- **app_id**: `rowytqjdijwn`
+- **slug**: `whats360`
 - **marketplace_url**: https://viasocket.com/integrations/whats360
 - **org_id**: 20642
 - **status**: published
 - **audience**: Public
-- **published_at_utc**: 2026-12-10T22:42:00Z
-- **definition_updated_at**: 2026-12-10T22:43:20.000Z
-- **connection_type**: Basic
-- **preferred_auth_version**: rowr6gf7jpc4
-- **actions_count**: 21
-- **triggers_count**: 4
+- **first_published_at_utc**: 2026-12-10T22:42:00Z
+- **record_updated_at_utc**: 2026-12-11T01:40:00Z
+- **definition_updated_at**: the publish event that followed the last field-help patch (see the version table below; every item's live version is listed there)
+- **connection_type**: Basic (token + device id)
+- **preferred_auth_version**: `rowr6gf7jpc4`
+- **actions_count**: 22
+- **triggers_count**: 5
 - **categories**: Communication / Marketing / Notifications / Commerce
 - **tags_count**: 33
-- **description_chars**: 1304
+- **description_chars**: 1639 (read on a fresh page load of App Details)
 - **icon_url**: https://affiegy.com/wp-content/uploads/2026/12/whats360-icon-512-b06d5966.png
 - **brand_color**: #25D366
 - **domain**: whats360.live
-- **support_whatsapp**: +201030741766
-- **support_link**: https://wa.me/201030741766
-- **audit_verdict**: APPROVED WITH LIMITATIONS
-- **manifest_sha256**: 37551c3d259c6fae93c454af231e599c422e8dd6905e9104411f8b7915b1ad51
-- **actions**: Send Text Message | Send Image | Send Video | Send Audio | Send Document | List Devices | Get Device Status | Get Device QR Code | List Campaigns | Get Campaign Status | Create Campaign | Add Campaign Recipients | Start Campaign | Pause Campaign | Resume Campaign | Stop Campaign | Delete Campaign | Create Device | Connect Device | Disconnect Device | Delete Device
-- **triggers**: New Incoming Message | Outgoing Message Sent | Message Send Failed | Subscription Ending
-- **limitations**: No reply-to-message support (closed Whats360 API); webhooks unsigned (use body.message.id as duplicate guard); unknown instance_id can fall back to another device on the same token; Message Send Failed and Subscription Ending triggers not fired in testing.
-- **evidence**: Real sends with ids 3EB09443D57DBBBADAF5CB, 3EB099013D90316077272C, 3EB07B3B69EF58499E4805, 3EB062B4ED4CC6DB302205, 3EB090863E9CF2E6C8641C, 3EB03522AEE0326EC008DF, all reconciled in the Whats360 dashboard inbox; campaign and device lifecycles run on throwaway objects and deleted.
+- **support_link**: https://whats360.live/user/tickets
+- **support_whatsapp**: +201030741766 (Whats360 official support)
+- **audit_verdict**: APPROVED WITH LIMITATIONS (re-audit, 2026-12-11)
+- **repository**: https://github.com/whats360-api/whats360-viasocket-plugin
+- **main_head_at_record**: `7f7dd92`
 
-Generated from the live app definition. Companion files: manifest/whats360-manifest.json, docs/audit/whats360-audit-report.md, guide/whats360-guide.pdf.
+## Commits on main
+
+- `7b04acc` — seed: manifest, docs, guide, assets (first upload)
+- `a876bfb` — subscription and send-failure signals reference
+- `87a558e` — numbered options design spec
+- `74f2975` — what the numbered options pair actually does
+- `f0ebb41` — build-decisions reference + index link; send-timeout count corrected to three
+- `2059044` — dashboard and API sweep
+- `c155d31` — webhook dialog screenshot; secret, retry and chat_jid corrections
+- `7f7dd92` — re-audit: security scan, documentation surfaces, cleanup state, unproven list
+
+## What was published, in order
+
+1. **Send actions report failures in band.** All five send actions rewrite the failure message to carry the HTTP status Whats360 returned and the server's own message text verbatim, with one sentence on 403 (documented only as "limit reached (messages or requests)"). The same sentence, English and Arabic, is in the recipient field help of all five.
+2. **Subscription Ending trigger description.** It had been empty. It now states what the trigger does, which payload fields it carries, and the documented-codes limitation in both languages.
+3. **Numbered options pair.** `send_numbered_options` (action) and `numbered_option_reply` (trigger). Three matching modes with the product's own labels, keyword map, first match in list order, catch-all label, option numbers as implicit keywords in Latin and Arabic-Indic digits, Arabic letter normalisation, no storage.
+4. **Field help ordering line.** The keyword map help now says to put longer, more specific keywords above shorter ones.
+5. **Setup guides.** All five triggers show the New Webhook dialog screenshot from the raw GitHub URL, state that the Secret field exists but its transmission is undocumented, and explain the retry settings behind the duplicate guard.
+6. **Support links.** Every one of the 27 item descriptions now ends with the tickets URL.
+7. **Forbidden number removed.** `outgoing_message_sent` carried `201154257224` in its sample payload, its performlist code and its row description; replaced with a placeholder and republished.
+8. **App description.** Updated to 22 actions and 5 triggers, names the numbered options pair, and carries the support link.
+
+## Versions (live)
+
+| Item | Type | Row id | Latest published version | Versions |
+|---|---|---|---|---|
+| add_campaign_recipients | action | `rowmea9nf1p4` | `rowthuze2nu9` | 2 |
+| connect_device | action | `rowwl8aptwxe` | `row8tbn96t12` | 1 |
+| create_campaign | action | `row1lfr8bq7x` | `row5c7kw3lw6` | 1 |
+| create_device | action | `rownwcu6wlva` | `row6bv5wr3ke` | 1 |
+| delete_campaign | action | `row0rnm1zxq3` | `row0yhgcdjzz` | 1 |
+| delete_device | action | `row6lkbncy14` | `rowei8lqgxgu` | 1 |
+| disconnect_device | action | `row3zp4es4cl` | `rowo6af8poal` | 1 |
+| get_campaign_status | action | `rowponj79kde` | `rowajqbbjc3k` | 1 |
+| get_device_qr | action | `rowpyhj4f5eg` | `rowg9beihzpk` | 1 |
+| get_device_status | action | `rowk6wvxiqf8` | `rowfq5we8zkk` | 1 |
+| list_campaigns | action | `rowoiwvozaik` | `rowwuc0gfenm` | 1 |
+| list_devices | action | `row5pgxjwlca` | `row1om2f795o` | 1 |
+| pause_campaign | action | `row88xdps4ns` | `rowuvqy63sw0` | 1 |
+| resume_campaign | action | `row8yky0vtcq` | `row711ur9snp` | 1 |
+| send_audio | action | `rownlm37kog2` | `rowyqb9be99j` | 4 |
+| send_document | action | `rowa4hek7d73` | `row7a4tloz3u` | 5 |
+| send_image | action | `rowkemkvsw11` | `rowd2vvi3fd7` | 5 |
+| send_numbered_options | action | `rowjft0iu8w0` | `rowshgms7oci` | 1 |
+| send_text_message | action | `row84wi1cooj` | `rownphyzmhb8` | 5 |
+| send_video | action | `row7wnlj2hpg` | `rowt2c201amh` | 5 |
+| start_campaign | action | `rowh01dq8r20` | `row9xf7v22ni` | 1 |
+| stop_campaign | action | `row5mrme68xm` | `rowmthnus438` | 1 |
+| message_send_failed | trigger | `rowsp2pnfd1r` | `rowfznzk8zpj` | 3 |
+| new_incoming_message | trigger | `rowb8fw7rd79` | `row6diun8dz5` | 3 |
+| numbered_option_reply | trigger | `rowimgvzknr4` | `rowc6jhwpr8c` | 4 |
+| outgoing_message_sent | trigger | `row0m2zep2t8` | `row976bbznpm` | 4 |
+| subscription_ending | trigger | `rowoht7manm3` | `row74y7cffqh` | 3 |
+
+## How it was tested
+
+- Every publish was preceded by a dry run; write actions report `write_not_run` and pass on their fields, which is the expected outcome, and no write action is described as tested on the wire unless a real call was made.
+- The numbered options matching code was extracted from the **published** version and run in node against eleven replies: "1", "2", "أريد الشحنة", "الشحنه", "١", "3", "مرحبا", an empty reply and an empty map, in contains, word and message modes. Option numbers match in every mode, labels come back without the leading number, unmatched replies return matched=false with the catch-all label.
+- Documentation checks read the live rows, not write responses: the app description was read on a fresh page load (1639 characters), and all 27 descriptions, 73 help blocks and every code block were scanned for the forbidden numbers.
+- The raw screenshot URL used by the setup guides was fetched and returned 200 with the expected byte size.
+- Earlier wire evidence stands: six real sends with ids 3EB09443D57DBBBADAF5CB, 3EB099013D90316077272C, 3EB07B3B69EF58499E4805, 3EB062B4ED4CC6DB302205, 3EB090863E9CF2E6C8641C, 3EB03522AEE0326EC008DF; campaign and device lifecycles on throwaway objects, all deleted.
+
+## Token cycles
+
+Five fine-grained GitHub token cycles this session (one for the initial upload, four for the follow-up pushes). Each one: scoped to `whats360-api/whats360-viasocket-plugin`, contents read and write, 7-day expiry, pushed, verified by reading the tree or the commit through the GitHub API, then deleted and the tokens page re-read to confirm. The tokens page now lists only `instct` and `instinct-release-1.1.10`, which are not ours.
+
+## Unproven, verbatim
+
+- Whether the Send failure webhook fires when a message times out (tested three times, no delivery attempt reached the webhook).
+- Whether the outgoing event fires on a webhook with both events selected (tested once, did not fire; not generalised).
+- The conditions under which Whats360 emits the subscription-ending event (documentation silent).
+- Per-plan quotas and fixed response wording (undocumented; the errors note is user-supplied and unverified).
+- The Send Numbered Options action on the wire (its matching logic was tested in node; no real message was sent from it).
+- How Whats360 transmits the webhook Secret (the field exists in the product UI; the transmission method is undocumented).

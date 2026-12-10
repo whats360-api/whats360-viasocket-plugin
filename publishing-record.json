@@ -10,20 +10,222 @@
  "definition_updated_at": "2026-12-10T22:43:20.000Z",
  "connection_type": "Basic",
  "preferred_auth_version": "rowr6gf7jpc4",
- "actions_count": "21",
- "triggers_count": "4",
+ "actions_count": "22",
+ "triggers_count": "5",
  "categories": "Communication / Marketing / Notifications / Commerce",
  "tags_count": 33,
- "description_chars": 1304,
+ "description_chars": 1639,
  "icon_url": "https://affiegy.com/wp-content/uploads/2026/12/whats360-icon-512-b06d5966.png",
  "brand_color": "#25D366",
  "domain": "whats360.live",
  "support_whatsapp": "+201030741766",
- "support_link": "https://wa.me/201030741766",
+ "support_link": "https://whats360.live/user/tickets",
  "audit_verdict": "APPROVED WITH LIMITATIONS",
  "manifest_sha256": "37551c3d259c6fae93c454af231e599c422e8dd6905e9104411f8b7915b1ad51",
  "actions": "Send Text Message | Send Image | Send Video | Send Audio | Send Document | List Devices | Get Device Status | Get Device QR Code | List Campaigns | Get Campaign Status | Create Campaign | Add Campaign Recipients | Start Campaign | Pause Campaign | Resume Campaign | Stop Campaign | Delete Campaign | Create Device | Connect Device | Disconnect Device | Delete Device",
  "triggers": "New Incoming Message | Outgoing Message Sent | Message Send Failed | Subscription Ending",
- "limitations": "No reply-to-message support (closed Whats360 API); webhooks unsigned (use body.message.id as duplicate guard); unknown instance_id can fall back to another device on the same token; Message Send Failed and Subscription Ending triggers not fired in testing.",
- "evidence": "Real sends with ids 3EB09443D57DBBBADAF5CB, 3EB099013D90316077272C, 3EB07B3B69EF58499E4805, 3EB062B4ED4CC6DB302205, 3EB090863E9CF2E6C8641C, 3EB03522AEE0326EC008DF, all reconciled in the Whats360 dashboard inbox; campaign and device lifecycles run on throwaway objects and deleted."
+ "limitations": "No reply-to-message support (closed Whats360 API); the webhook Secret exists but its transmission is undocumented, so the trigger cannot verify origin, use body.message.id as the duplicate guard; unknown instance_id can fall back to another device on the same token; Message Send Failed and Subscription Ending triggers not fired in testing; the numbered options action's wire behaviour is unproven.",
+ "evidence": "Real sends with ids 3EB09443D57DBBBADAF5CB, 3EB099013D90316077272C, 3EB07B3B69EF58499E4805, 3EB062B4ED4CC6DB302205, 3EB090863E9CF2E6C8641C, 3EB03522AEE0326EC008DF, all reconciled in the Whats360 dashboard inbox; campaign and device lifecycles run on throwaway objects and deleted.",
+ "record_updated_at_utc": "2026-12-11T01:40:00Z",
+ "main_head": "7f7dd92",
+ "repository": "https://github.com/whats360-api/whats360-viasocket-plugin",
+ "items": [
+  {
+   "key": "add_campaign_recipients",
+   "type": "action",
+   "rowid": "rowmea9nf1p4",
+   "latest_version": "rowthuze2nu9",
+   "versions": 2
+  },
+  {
+   "key": "connect_device",
+   "type": "action",
+   "rowid": "rowwl8aptwxe",
+   "latest_version": "row8tbn96t12",
+   "versions": 1
+  },
+  {
+   "key": "create_campaign",
+   "type": "action",
+   "rowid": "row1lfr8bq7x",
+   "latest_version": "row5c7kw3lw6",
+   "versions": 1
+  },
+  {
+   "key": "create_device",
+   "type": "action",
+   "rowid": "rownwcu6wlva",
+   "latest_version": "row6bv5wr3ke",
+   "versions": 1
+  },
+  {
+   "key": "delete_campaign",
+   "type": "action",
+   "rowid": "row0rnm1zxq3",
+   "latest_version": "row0yhgcdjzz",
+   "versions": 1
+  },
+  {
+   "key": "delete_device",
+   "type": "action",
+   "rowid": "row6lkbncy14",
+   "latest_version": "rowei8lqgxgu",
+   "versions": 1
+  },
+  {
+   "key": "disconnect_device",
+   "type": "action",
+   "rowid": "row3zp4es4cl",
+   "latest_version": "rowo6af8poal",
+   "versions": 1
+  },
+  {
+   "key": "get_campaign_status",
+   "type": "action",
+   "rowid": "rowponj79kde",
+   "latest_version": "rowajqbbjc3k",
+   "versions": 1
+  },
+  {
+   "key": "get_device_qr",
+   "type": "action",
+   "rowid": "rowpyhj4f5eg",
+   "latest_version": "rowg9beihzpk",
+   "versions": 1
+  },
+  {
+   "key": "get_device_status",
+   "type": "action",
+   "rowid": "rowk6wvxiqf8",
+   "latest_version": "rowfq5we8zkk",
+   "versions": 1
+  },
+  {
+   "key": "list_campaigns",
+   "type": "action",
+   "rowid": "rowoiwvozaik",
+   "latest_version": "rowwuc0gfenm",
+   "versions": 1
+  },
+  {
+   "key": "list_devices",
+   "type": "action",
+   "rowid": "row5pgxjwlca",
+   "latest_version": "row1om2f795o",
+   "versions": 1
+  },
+  {
+   "key": "pause_campaign",
+   "type": "action",
+   "rowid": "row88xdps4ns",
+   "latest_version": "rowuvqy63sw0",
+   "versions": 1
+  },
+  {
+   "key": "resume_campaign",
+   "type": "action",
+   "rowid": "row8yky0vtcq",
+   "latest_version": "row711ur9snp",
+   "versions": 1
+  },
+  {
+   "key": "send_audio",
+   "type": "action",
+   "rowid": "rownlm37kog2",
+   "latest_version": "rowyqb9be99j",
+   "versions": 4
+  },
+  {
+   "key": "send_document",
+   "type": "action",
+   "rowid": "rowa4hek7d73",
+   "latest_version": "row7a4tloz3u",
+   "versions": 5
+  },
+  {
+   "key": "send_image",
+   "type": "action",
+   "rowid": "rowkemkvsw11",
+   "latest_version": "rowd2vvi3fd7",
+   "versions": 5
+  },
+  {
+   "key": "send_numbered_options",
+   "type": "action",
+   "rowid": "rowjft0iu8w0",
+   "latest_version": "rowshgms7oci",
+   "versions": 1
+  },
+  {
+   "key": "send_text_message",
+   "type": "action",
+   "rowid": "row84wi1cooj",
+   "latest_version": "rownphyzmhb8",
+   "versions": 5
+  },
+  {
+   "key": "send_video",
+   "type": "action",
+   "rowid": "row7wnlj2hpg",
+   "latest_version": "rowt2c201amh",
+   "versions": 5
+  },
+  {
+   "key": "start_campaign",
+   "type": "action",
+   "rowid": "rowh01dq8r20",
+   "latest_version": "row9xf7v22ni",
+   "versions": 1
+  },
+  {
+   "key": "stop_campaign",
+   "type": "action",
+   "rowid": "row5mrme68xm",
+   "latest_version": "rowmthnus438",
+   "versions": 1
+  },
+  {
+   "key": "message_send_failed",
+   "type": "trigger",
+   "rowid": "rowsp2pnfd1r",
+   "latest_version": "rowfznzk8zpj",
+   "versions": 3
+  },
+  {
+   "key": "new_incoming_message",
+   "type": "trigger",
+   "rowid": "rowb8fw7rd79",
+   "latest_version": "row6diun8dz5",
+   "versions": 3
+  },
+  {
+   "key": "numbered_option_reply",
+   "type": "trigger",
+   "rowid": "rowimgvzknr4",
+   "latest_version": "rowc6jhwpr8c",
+   "versions": 4
+  },
+  {
+   "key": "outgoing_message_sent",
+   "type": "trigger",
+   "rowid": "row0m2zep2t8",
+   "latest_version": "row976bbznpm",
+   "versions": 4
+  },
+  {
+   "key": "subscription_ending",
+   "type": "trigger",
+   "rowid": "rowoht7manm3",
+   "latest_version": "row74y7cffqh",
+   "versions": 3
+  }
+ ],
+ "unproven": [
+  "Whether the Send failure webhook fires when a message times out (tested three times, no delivery attempt reached the webhook).",
+  "Whether the outgoing event fires on a webhook with both events selected (tested once, did not fire; not generalised).",
+  "The conditions under which Whats360 emits the subscription-ending event (documentation silent).",
+  "Per-plan quotas and fixed response wording (undocumented; the errors note is user-supplied and unverified).",
+  "The Send Numbered Options action on the wire (its matching logic was tested in node; no real message was sent from it).",
+  "How Whats360 transmits the webhook Secret (the field exists in the product UI; the transmission method is undocumented)."
+ ]
 }
