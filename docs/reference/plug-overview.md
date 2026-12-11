@@ -1,0 +1,103 @@
+# The plug at a glance
+
+<!-- hand-added page, written for the documentation freeze of 2026-12-11. -->
+
+What this ViaSocket app is, how a connection to it works, where the webhook URL comes from, and where
+to get help. Every other page in this repo goes deeper; this one is the front door.
+
+Arabic: [plug-overview-ar.md](plug-overview-ar.md).
+
+## What it is
+
+**Whats360 — WhatsApp API** on ViaSocket: send WhatsApp messages from your own Whats360 device
+inside a flow, and react to the messages that arrive on it.
+
+- Marketplace: https://viasocket.com/integrations/whats360
+- App id `rowytqjdijwn` · slug `whats360` · org 20642 · audience Public
+- 24 actions and 5 triggers, in Communication / Marketing / Notifications / Commerce
+- Site: https://whats360.live
+- Support: https://whats360.live/user/tickets · support WhatsApp +201030741766
+
+Nothing is hosted by us: the message goes out from your own Whats360 account and device, and the
+webhook events come from Whats360 to the flow. The plug is the bridge.
+
+## How a connection works
+
+**One ViaSocket connection is tied to a single Whats360 account.** That account may hold several
+devices and the sending device is chosen per send action; a flow runs on one account. With more than
+one account, each gets its own connection.
+
+- The connection is Basic: a token plus a device id from Whats360. You make it once per account, on
+  the first node you add, and reuse it on every node after that.
+- The Device field on an action is a required single-select over every device on that account, so one
+  flow can send from a different device on each node. Measured: one flow run sent from two different
+  devices at once and the recipient saw two separate threads, one per sending number.
+- There is no flow-level connection selector: the connection is a property of each node. On an account
+  with two Whats360 accounts connected, both appear in the node panel, but the stored connection is
+  chosen per node, and ViaSocket registers the pick per node rather than per flow.
+- A node cannot receive. Only a trigger receives; every flow starts at a trigger.
+
+## Getting the webhook URL
+
+The URL a store or a server posts to is the trigger's own URL, and it is produced by the trigger, not
+by any action:
+
+1. Add the trigger to the flow (New Incoming Message, or a generic webhook trigger).
+2. Copy the Webhook URL the step shows.
+3. In Whats360, open **Webhooks** from the left menu, click **New**, choose the **Incoming message**
+   event, paste the URL, save, and switch the webhook on with its **Activate** switch.
+4. Post a test event, then run the flow once to see the payload the next node will read.
+
+Whats360's `hookurl` field only records an address; it does not forward events. A whats360.live URL
+therefore cannot stand in for the trigger, and Whats360 sends no signature or secret header, so treat
+every webhook body as data rather than as proof of origin.
+
+## What is in the app
+
+**The seven you build flows with** (see [node-map.md](node-map.md)): New Incoming Message, Whats360
+Order Alert, Send Text Message, Send Image, Send Video, Send Audio, Send Document.
+
+**Campaign actions:** Create Campaign, Add Campaign Recipients, Start Campaign, Pause Campaign,
+Resume Campaign, Stop Campaign, Delete Campaign, List Campaigns, Get Campaign Status. Bulk sending
+lives here: campaign sends are paced on Whats360's side, and Add Campaign Recipients takes a whole
+list in one call.
+
+**Device actions:** Create Device, Connect Device, Disconnect Device, Delete Device, List Devices, Get
+Device Status, Get Device QR Code.
+
+**Numbered options:** Send Numbered Options (action) and Numbered Option Reply (trigger), plus Match
+Numbered Reply, which matches a reply against a keyword map.
+
+**Other triggers:** Outgoing Message Sent, Message Send Failed, Subscription Ending, Numbered Option
+Reply.
+
+## The one rule to read before building
+
+> ⚠️ إرسال فردي: رقم واحد ورسالة واحدة. ممنوع تستخدمها لقايمة مستلمين، لأنها بتبعت ورا بعضها من غير فواصل. للإرسال الجماعي استخدم نود الحملات.
+>
+> ⚠️ Single send only: one recipient, one message. Do not use with a recipient list, sends fire back to back with no spacing. Use the campaign action for bulk sends.
+
+The five send actions deliver back to back with no spacing, a flow is aborted at 50 seconds, and
+there is no loop node. A recipient list belongs in a campaign.
+
+## Known limits
+
+- Reply to a specific message is not supported: the Whats360 send endpoint has no reply parameter and
+  the server code is closed to changes. The Quote Reference field quotes the incoming text above the
+  reply, which is the closest the API allows.
+- Whats360 webhooks carry no signature or secret header; use `body.message.id` as the duplicate guard.
+- An unknown `instance_id` does not error on the Whats360 API; it can fall back to another device on
+  the same token.
+- 403 is documented only as "limit reached (messages or requests)"; the docs do not separate an
+  expired subscription from an exhausted package.
+
+## Where to go next
+
+| you want | read |
+|---|---|
+| the nodes and the order they run in | [node-map.md](node-map.md) |
+| every field of every item, with an example | [field-reference.md](field-reference.md) |
+| the trigger and the five send actions field by field, with the mapping table | [incoming-message-and-send-actions.md](incoming-message-and-send-actions.md) |
+| what the plug does about failures and subscription state | [subscription-and-failure-signals.md](subscription-and-failure-signals.md) |
+| blueprints you can rebuild by hand | [../templates/README.md](../templates/README.md) |
+| the flow nodes documented end to end | [../nodes](../nodes) |
