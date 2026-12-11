@@ -1,0 +1,128 @@
+{
+ "schema": "viasocket-flow-blueprint/1",
+ "name": "Blueprint - Three Nodes",
+ "note": "ViaSocket flow, three Whats360 Send Text nodes. This file is the flow as the platform stores it: structure plus the field values. Field values are the part a person installing it must supply themselves.",
+ "flow": {
+  "title": "Blueprint - Three Nodes",
+  "identifier": "{{FLOW_ID}}",
+  "version": "1.1.0",
+  "trigger": {
+   "type": "published",
+   "userId": "{{ACCOUNT_USER_ID}}",
+   "triggerType": "webhook"
+  },
+  "order": {
+   "root": [
+    "Send_Text_Message",
+    "Send_Text_Message_1",
+    "Send_Text_Message_2"
+   ]
+  },
+  "blocks": {
+   "response": {
+    "data": "",
+    "type": "response",
+    "status": "DRAFTED",
+    "identifier": "response",
+    "responseType": "default"
+   },
+   "Send_Text_Message": {
+    "type": "plugin",
+    "status": "ACTIVE",
+    "iconUrl": "https://affiegy.com/wp-content/uploads/2026/12/whats360-icon-512-b06d5966.png",
+    "service": {
+     "eventId": "row84wi1cooj",
+     "serviceId": "rowytqjdijwn",
+     "authVersionId": "{{WHATS360_CONNECTION_1_rowytqjdijwn}}",
+     "actionVersionId": "rowm08i3ax3f"
+    },
+    "identifier": "{{NODE_FUNCTION_ID_2}}"
+   },
+   "Send_Text_Message_1": {
+    "type": "plugin",
+    "status": "ACTIVE",
+    "iconUrl": "https://affiegy.com/wp-content/uploads/2026/12/whats360-icon-512-b06d5966.png",
+    "service": {
+     "eventId": "row84wi1cooj",
+     "serviceId": "rowytqjdijwn",
+     "authVersionId": "{{WHATS360_CONNECTION_1_rowytqjdijwn}}",
+     "actionVersionId": "rowm08i3ax3f"
+    },
+    "identifier": "{{NODE_FUNCTION_ID_3}}"
+   },
+   "Send_Text_Message_2": {
+    "type": "plugin",
+    "status": "ACTIVE",
+    "iconUrl": "https://affiegy.com/wp-content/uploads/2026/12/whats360-icon-512-b06d5966.png",
+    "service": {
+     "eventId": "row84wi1cooj",
+     "serviceId": "rowytqjdijwn",
+     "authVersionId": "{{WHATS360_CONNECTION_2_rowytqjdijwn}}",
+     "actionVersionId": "rowm08i3ax3f"
+    },
+    "identifier": "{{NODE_FUNCTION_ID_1}}"
+   }
+  }
+ },
+ "field_values": {
+  "Send_Text_Message": {
+   "jid": "{{RECIPIENT_PHONE_E164}}",
+   "msg": "البلوبرنت نود ١ — من الجهاز {{SENDER_PHONE_1}} ({{SENDER_LABEL_1}})",
+   "_jid": "{{RECIPIENT_PHONE_E164}}",
+   "_msg": "البلوبرنت نود ١ — من الجهاز {{SENDER_PHONE_1}} ({{SENDER_LABEL_1}})",
+   "_jid-Type": "string",
+   "_msg-Type": "string",
+   "instance_id": "{{DEVICE_ID_1}}",
+   "_instance_id": "{{DEVICE_ID_1}}",
+   "_instance_id-Type": "dropdown"
+  },
+  "Send_Text_Message_1": {
+   "jid": "{{RECIPIENT_PHONE_E164}}",
+   "msg": "البلوبرنت نود ٢ — من الجهاز {{SENDER_PHONE_2}} ({{SENDER_LABEL_1}})",
+   "_jid": "{{RECIPIENT_PHONE_E164}}",
+   "_msg": "البلوبرنت نود ٢ — من الجهاز {{SENDER_PHONE_2}} ({{SENDER_LABEL_1}})",
+   "_jid-Type": "string",
+   "_msg-Type": "string",
+   "instance_id": "{{DEVICE_ID_2}}",
+   "_instance_id": "{{DEVICE_ID_2}}",
+   "_instance_id-Type": "dropdown"
+  },
+  "Send_Text_Message_2": {
+   "jid": "{{RECIPIENT_PHONE_E164}}",
+   "msg": "البلوبرنت نود ٣ — من الجهاز {{SENDER_PHONE_3}} (حساب 011)",
+   "_jid": "{{RECIPIENT_PHONE_E164}}",
+   "_msg": "البلوبرنت نود ٣ — من الجهاز {{SENDER_PHONE_3}} (حساب 011)",
+   "_jid-Type": "string",
+   "_msg-Type": "string",
+   "instance_id": "{{DEVICE_ID_3}}",
+   "_instance_id": "{{DEVICE_ID_3}}",
+   "_instance_id-Type": "dropdown"
+  }
+ },
+ "metadata": {
+  "published": {
+   "AISchema": {
+    "required": [],
+    "properties": {}
+   },
+   "allauthids": {
+    "{{NODE_FUNCTION_ID_1}}": "{{WHATS360_CONNECTION_2_rowytqjdijwn}}",
+    "{{NODE_FUNCTION_ID_2}}": "{{WHATS360_CONNECTION_1_rowytqjdijwn}}",
+    "{{NODE_FUNCTION_ID_3}}": "{{WHATS360_CONNECTION_1_rowytqjdijwn}}"
+   },
+   "staticVariables": {}
+  },
+  "drafted": {
+   "AISchema": {
+    "required": [],
+    "properties": {}
+   },
+   "allauthids": {
+    "{{NODE_FUNCTION_ID_1}}": "{{WHATS360_CONNECTION_2_rowytqjdijwn}}",
+    "{{NODE_FUNCTION_ID_2}}": "{{WHATS360_CONNECTION_1_rowytqjdijwn}}",
+    "{{NODE_FUNCTION_ID_3}}": "{{WHATS360_CONNECTION_1_rowytqjdijwn}}"
+   },
+   "staticVariables": {}
+  }
+ }
+}
