@@ -5,7 +5,7 @@ This repository is generated from that manifest, not written by hand.
 
 - Marketplace: https://viasocket.com/integrations/whats360
 - App id: `rowytqjdijwn` · slug `whats360` · org 20642
-- Status: published · audience Public · 23 actions · 5 triggers
+- Status: published · audience Public · 24 actions · 5 triggers (23 of them in the manifest export of 2026-12-10; Whats360 Order Alert was published after that export)
 - Connection: Basic (token + device id), preferred version `rowr6gf7jpc4`
 - Manifest generated: 2026-12-10T22:46:17.404333Z
 
@@ -34,13 +34,15 @@ marketplace items: you build them in a flow the same way the pages describe.
 
 - [The collect-info node «جمع المعلومات»](docs/nodes/collect-info.md) · [بالعربي](docs/nodes/collect-info-ar.md) — a guided Arabic conversation (start keyword, ordered questions, a per-question error message, state in ViaSocket Memory, the finished order to one number).
 - [The chat-bot node of the شحن flow](docs/nodes/chat-bot-shipping.md) · [بالعربي](docs/nodes/chat-bot-shipping-ar.md) — keyword matching with a catch-all path that sends nothing on an unmatched message.
+- [Whats360 Order Alert](docs/actions/whats360_order_alert.md) — the seventh item and the only one that is a translator: a store posts an order at the trigger, this node turns the payload into phone, name, message, media_url and media_type, and the send actions take it from there. Published V1 in the app; documented here by hand until the next manifest export carries it.
 
-## Actions (23)
+## Actions (24)
 
 > ⚠️ إرسال فردي: رقم واحد ورسالة واحدة. ممنوع تستخدمها لقايمة مستلمين، لأنها بتبعت ورا بعضها من غير فواصل. للإرسال الجماعي استخدم نود الحملات.
 >
 > ⚠️ Single send only: one recipient, one message. Do not use with a recipient list, sends fire back to back with no spacing. Use the campaign action for bulk sends.
 
+- [Whats360 Order Alert](docs/actions/whats360_order_alert.md) — turns a store order payload into the five values the send actions use
 - [Send Text Message](docs/actions/send_text_message.md)
 - [Send Image](docs/actions/send_image.md)
 - [Send Video](docs/actions/send_video.md)
