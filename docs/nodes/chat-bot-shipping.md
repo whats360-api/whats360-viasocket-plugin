@@ -33,7 +33,7 @@ step asked, so one flow handles one open question at a time.
 
 | # | Step | Type | What it does |
 |---|------|------|--------------|
-| 1 | New Incoming Message | Trigger (Whats360) | Receives the WhatsApp message |
+| 1 | Whats360 Webhook | Trigger (Whats360) | Receives the WhatsApp message |
 | 2 | Match Numbered Reply | Action | Keyword match, returns `matched`, `option_label`, `option_index` |
 | 3 | IF | IF group | `context.res.Match_Numbered_Reply.matched === false` |
 | 3a | Break | Break (`terminate`) | On the unmatched path: ends the run, sends nothing |

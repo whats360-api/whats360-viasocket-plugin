@@ -113,7 +113,7 @@
      "type": "string",
      "required": true,
      "default": null,
-     "help": "⚠️ إرسال فردي: رقم واحد ورسالة واحدة. ممنوع تستخدمها لقايمة مستلمين، لأنها بتبعت ورا بعضها من غير فواصل. للإرسال الجماعي استخدم نود الحملات. Single send only: one recipient, one message. Do not use with a recipient list, sends fire back to back with no spacing. Use the campaign action for bulk sends. Enter a number, or bind a variable with the field's map icon: message > chat_jid from New Incoming Message. Typed {{...}} is sent as-is.",
+     "help": "⚠️ إرسال فردي: رقم واحد ورسالة واحدة. ممنوع تستخدمها لقايمة مستلمين، لأنها بتبعت ورا بعضها من غير فواصل. للإرسال الجماعي استخدم نود الحملات. Single send only: one recipient, one message. Do not use with a recipient list, sends fire back to back with no spacing. Use the campaign action for bulk sends. Enter a number, or bind a variable with the field's map icon: message > chat_jid from Whats360 Webhook. Typed {{...}} is sent as-is.",
      "placeholder": "201234567890@s.whatsapp.net",
      "dynamic": false
     },
@@ -214,7 +214,7 @@
      "type": "string",
      "required": true,
      "default": null,
-     "help": "⚠️ إرسال فردي: رقم واحد ورسالة واحدة. ممنوع تستخدمها لقايمة مستلمين، لأنها بتبعت ورا بعضها من غير فواصل. للإرسال الجماعي استخدم نود الحملات. Single send only: one recipient, one message. Do not use with a recipient list, sends fire back to back with no spacing. Use the campaign action for bulk sends. Enter a number, or bind a variable with the field's map icon: message > chat_jid from New Incoming Message. Typed {{...}} is sent as-is.",
+     "help": "⚠️ إرسال فردي: رقم واحد ورسالة واحدة. ممنوع تستخدمها لقايمة مستلمين، لأنها بتبعت ورا بعضها من غير فواصل. للإرسال الجماعي استخدم نود الحملات. Single send only: one recipient, one message. Do not use with a recipient list, sends fire back to back with no spacing. Use the campaign action for bulk sends. Enter a number, or bind a variable with the field's map icon: message > chat_jid from Whats360 Webhook. Typed {{...}} is sent as-is.",
      "placeholder": "201234567890@s.whatsapp.net",
      "dynamic": false
     },
@@ -325,7 +325,7 @@
      "type": "string",
      "required": true,
      "default": null,
-     "help": "⚠️ إرسال فردي: رقم واحد ورسالة واحدة. ممنوع تستخدمها لقايمة مستلمين، لأنها بتبعت ورا بعضها من غير فواصل. للإرسال الجماعي استخدم نود الحملات. Single send only: one recipient, one message. Do not use with a recipient list, sends fire back to back with no spacing. Use the campaign action for bulk sends. Enter a number, or bind a variable with the field's map icon: message > chat_jid from New Incoming Message. Typed {{...}} is sent as-is.",
+     "help": "⚠️ إرسال فردي: رقم واحد ورسالة واحدة. ممنوع تستخدمها لقايمة مستلمين، لأنها بتبعت ورا بعضها من غير فواصل. للإرسال الجماعي استخدم نود الحملات. Single send only: one recipient, one message. Do not use with a recipient list, sends fire back to back with no spacing. Use the campaign action for bulk sends. Enter a number, or bind a variable with the field's map icon: message > chat_jid from Whats360 Webhook. Typed {{...}} is sent as-is.",
      "placeholder": "201234567890@s.whatsapp.net",
      "dynamic": false
     },
@@ -436,7 +436,7 @@
      "type": "string",
      "required": true,
      "default": null,
-     "help": "⚠️ إرسال فردي: رقم واحد ورسالة واحدة. ممنوع تستخدمها لقايمة مستلمين، لأنها بتبعت ورا بعضها من غير فواصل. للإرسال الجماعي استخدم نود الحملات. Single send only: one recipient, one message. Do not use with a recipient list, sends fire back to back with no spacing. Use the campaign action for bulk sends. Enter a number, or bind a variable with the field's map icon: message > chat_jid from New Incoming Message. Typed {{...}} is sent as-is.",
+     "help": "⚠️ إرسال فردي: رقم واحد ورسالة واحدة. ممنوع تستخدمها لقايمة مستلمين، لأنها بتبعت ورا بعضها من غير فواصل. للإرسال الجماعي استخدم نود الحملات. Single send only: one recipient, one message. Do not use with a recipient list, sends fire back to back with no spacing. Use the campaign action for bulk sends. Enter a number, or bind a variable with the field's map icon: message > chat_jid from Whats360 Webhook. Typed {{...}} is sent as-is.",
      "placeholder": "201234567890@s.whatsapp.net",
      "dynamic": false
     },
@@ -507,7 +507,7 @@
      "type": "string",
      "required": true,
      "default": null,
-     "help": "⚠️ إرسال فردي: رقم واحد ورسالة واحدة. ممنوع تستخدمها لقايمة مستلمين، لأنها بتبعت ورا بعضها من غير فواصل. للإرسال الجماعي استخدم نود الحملات. Single send only: one recipient, one message. Do not use with a recipient list, sends fire back to back with no spacing. Use the campaign action for bulk sends. Enter a number, or bind a variable with the field's map icon: message > chat_jid from New Incoming Message. Typed {{...}} is sent as-is.",
+     "help": "⚠️ إرسال فردي: رقم واحد ورسالة واحدة. ممنوع تستخدمها لقايمة مستلمين، لأنها بتبعت ورا بعضها من غير فواصل. للإرسال الجماعي استخدم نود الحملات. Single send only: one recipient, one message. Do not use with a recipient list, sends fire back to back with no spacing. Use the campaign action for bulk sends. Enter a number, or bind a variable with the field's map icon: message > chat_jid from Whats360 Webhook. Typed {{...}} is sent as-is.",
      "placeholder": "201234567890@s.whatsapp.net",
      "dynamic": false
     },
@@ -1262,7 +1262,7 @@
   },
   {
    "key": "new_incoming_message",
-   "name": "New Incoming Message",
+   "name": "Whats360 Webhook",
    "type": "trigger",
    "category": null,
    "sub_category": null,
@@ -1823,7 +1823,7 @@
    "type": "action",
    "category": "CREATE",
    "sub_category": "Send",
-   "description": "Matches an incoming WhatsApp reply against a numbered keyword map and returns which option it was, so the flow can branch or answer. Map the message text here (body.message.content from New Incoming Message), write the keyword map, choose the matching mode and an optional catch-all label.\n\nHow the keyword map works: one line per option, the label first, then a pipe, then the keywords that mean it, separated by commas. Example:\n1) شحن | شحن, شحنة\n2) الشحنة | الشحنة, الطلب\nThe number in front is only for reading; the order of the lines is the order of matching, and the first line that matches wins.\n\nOutput: matched (true or false), option_label, option_index (1-based, null when nothing matched), match_mode and options_known.\n\nThree matching modes, named as in the Whats360 dashboard: تحتوي على الكلمة (contains, the default) matches when the keyword appears anywhere in the reply; كلمة كاملة matches only when the keyword appears as a whole word; الرسالة كلها matches only when the whole reply equals the keyword. Matching ignores case, extra spaces, Arabic diacritics, and the common letter variants (أ إ آ vs ا, ى vs ي, ة vs ه), so شحنة and شحنه both match.\n\nWhen nothing matches, matched is false and option_label is the catch-all label you enter, so no reply is dropped silently. This action stores nothing: it matches against the map you give it, not against a question an earlier action sent. One flow therefore handles one open question at a time; several open questions at once need external storage, for example a Google Sheets row per question, and this plug does not write to Sheets.\n\nيطابق هذا الإجراء رد واتساب وارد مع خريطة كلمات مرقّمة ويعيد الاختيار الذي طابقه، ليفرّع الـflow أو يرد. ضع نص الرسالة هنا (body.message.content من New Incoming Message) واكتب خريطة الكلمات واختر طريقة المطابقة وعنوان الرد الاحتياطي إن أردت.\n\nخريطة الكلمات: سطر لكل اختيار، العنوان أولًا ثم علامة | ثم الكلمات مفصولة بفواصل، مثال: 1) شحن | شحن, شحنة و 2) الشحنة | الشحنة, الطلب. الرقم في البداية للقراءة فقط، وترتيب السطور هو ترتيب المطابقة وأول سطر يطابق هو الفائز.\n\nالمخرجات: matched و option_label و option_index (يبدأ من 1 ويكون null عند عدم المطابقة) و match_mode و options_known. وثلاث طرق للمطابقة بأسماء لوحة Whats360: تحتوي على الكلمة (الافتراضية)، وكلمة كاملة، والرسالة كلها. يُهمل التشكيل والمسافات الزائدة وصور الحروف الشائعة (أ إ آ مع ا، وى مع ي، وة مع ه).\n\nوإذا لم يطابق شيء يبقى matched=false و option_label يساوي عنوان الرد الاحتياطي، فلا يُسقط أي رد بصمت. ولا يخزّن الإجراء شيئًا، فهو يطابق على الخريطة التي تعطيها له لا على سؤال أرسله إجراء سابق، لذلك يتعامل كل flow مع سؤال مفتوح واحد في المرة.\n\nSupport / الدعم: https://whats360.live/user/tickets — for help with the plug or with your Whats360 account. / للمساعدة في الـplug أو في حساب Whats360.",
+   "description": "Matches an incoming WhatsApp reply against a numbered keyword map and returns which option it was, so the flow can branch or answer. Map the message text here (body.message.content from Whats360 Webhook), write the keyword map, choose the matching mode and an optional catch-all label.\n\nHow the keyword map works: one line per option, the label first, then a pipe, then the keywords that mean it, separated by commas. Example:\n1) شحن | شحن, شحنة\n2) الشحنة | الشحنة, الطلب\nThe number in front is only for reading; the order of the lines is the order of matching, and the first line that matches wins.\n\nOutput: matched (true or false), option_label, option_index (1-based, null when nothing matched), match_mode and options_known.\n\nThree matching modes, named as in the Whats360 dashboard: تحتوي على الكلمة (contains, the default) matches when the keyword appears anywhere in the reply; كلمة كاملة matches only when the keyword appears as a whole word; الرسالة كلها matches only when the whole reply equals the keyword. Matching ignores case, extra spaces, Arabic diacritics, and the common letter variants (أ إ آ vs ا, ى vs ي, ة vs ه), so شحنة and شحنه both match.\n\nWhen nothing matches, matched is false and option_label is the catch-all label you enter, so no reply is dropped silently. This action stores nothing: it matches against the map you give it, not against a question an earlier action sent. One flow therefore handles one open question at a time; several open questions at once need external storage, for example a Google Sheets row per question, and this plug does not write to Sheets.\n\nيطابق هذا الإجراء رد واتساب وارد مع خريطة كلمات مرقّمة ويعيد الاختيار الذي طابقه، ليفرّع الـflow أو يرد. ضع نص الرسالة هنا (body.message.content من Whats360 Webhook) واكتب خريطة الكلمات واختر طريقة المطابقة وعنوان الرد الاحتياطي إن أردت.\n\nخريطة الكلمات: سطر لكل اختيار، العنوان أولًا ثم علامة | ثم الكلمات مفصولة بفواصل، مثال: 1) شحن | شحن, شحنة و 2) الشحنة | الشحنة, الطلب. الرقم في البداية للقراءة فقط، وترتيب السطور هو ترتيب المطابقة وأول سطر يطابق هو الفائز.\n\nالمخرجات: matched و option_label و option_index (يبدأ من 1 ويكون null عند عدم المطابقة) و match_mode و options_known. وثلاث طرق للمطابقة بأسماء لوحة Whats360: تحتوي على الكلمة (الافتراضية)، وكلمة كاملة، والرسالة كلها. يُهمل التشكيل والمسافات الزائدة وصور الحروف الشائعة (أ إ آ مع ا، وى مع ي، وة مع ه).\n\nوإذا لم يطابق شيء يبقى matched=false و option_label يساوي عنوان الرد الاحتياطي، فلا يُسقط أي رد بصمت. ولا يخزّن الإجراء شيئًا، فهو يطابق على الخريطة التي تعطيها له لا على سؤال أرسله إجراء سابق، لذلك يتعامل كل flow مع سؤال مفتوح واحد في المرة.\n\nSupport / الدعم: https://whats360.live/user/tickets — for help with the plug or with your Whats360 account. / للمساعدة في الـplug أو في حساب Whats360.",
    "status": "published",
    "version": "V1",
    "version_rowid": "rowjq7tt0hpx",
@@ -1834,7 +1834,7 @@
      "type": "string",
      "required": true,
      "default": null,
-     "help": "Map the incoming message text here, for example body.message.content from New Incoming Message. هذا هو النص الذي يُطابق على خريطة الكلمات.",
+     "help": "Map the incoming message text here, for example body.message.content from Whats360 Webhook. هذا هو النص الذي يُطابق على خريطة الكلمات.",
      "placeholder": "1",
      "dynamic": false
     },

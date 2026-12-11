@@ -18,7 +18,7 @@ numbers. Everywhere a connection or a number is needed, pick your own.
 
 Order of nodes:
 
-1. Trigger - New Incoming Message (Whats360)
+1. Trigger - Whats360 Webhook (Whats360)
 2. Send Text Message (Whats360)
 3. Send Image (Whats360)
 4. Send Video (Whats360)
@@ -29,13 +29,26 @@ All five send nodes hang off the trigger in a single chain. No JS step, no parsi
 
 ---
 
-## Node 1 - New Incoming Message
+## Node 1 - Whats360 Webhook
 
-* Action: Whats360 > New Incoming Message
-* Connection: **pick your own Whats360 connection**
-* Device: **pick your own device** (the device that should receive the messages)
-* ViaSocket gives you a webhook URL for this flow. Register it in the Whats360 dashboard
-  under Webhooks: direction "send data", event "incoming message" only.
+* Action: Whats360 > Whats360 Webhook
+* Connection: **none.** The node holds no connection, no device and no account field, and asks for no
+  key. Do not go looking for a dropdown on it; there is not one.
+* The node makes its own webhook URL. The account is chosen on the Whats360 side, by the webhook row
+  that posts to that URL, so this one manual step is required, in this order:
+  1. Copy the **Webhook URL** the step shows.
+  2. In Whats360 open **Webhooks** (`whats360.live/user/webhooks`); the form **إنشاء ويب هوك جديد** is
+     at the top of the page.
+  3. Fill **اسم الويب هوك** (webhook name) with anything you will recognise.
+  4. Leave the direction on **إرسال بيانات (عند الإرسال)**.
+  5. Paste the URL into **URL**.
+  6. Under **أنواع الأحداث** tick **رسالة واردة** only.
+  7. Leave **Secret (اختياري - للتحقق من مصدر الطلبات)** empty.
+  8. Save the row, then turn it on with the row's activate switch. The row shows as active.
+  9. Send a WhatsApp message to the device: a run appears in the flow's run log.
+
+  The device that receives is whatever device sits on the account that owns that webhook row. Nothing
+  on this node picks it.
 
 Fields you will use downstream:
 

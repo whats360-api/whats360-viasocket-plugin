@@ -10,7 +10,7 @@
 
 Takes the text of an incoming message and a keyword map, and returns which option it matched, so a
 flow can branch without a second trigger. Example: the message text comes from
-[New Incoming Message](../triggers/new_incoming_message.md) and this action returns the label and the
+[Whats360 Webhook](../triggers/new_incoming_message.md) and this action returns the label and the
 index the flow branches on. It sends nothing and stores nothing; it is pure matching, and its code was
 run against a set of replies rather than inspected.
 

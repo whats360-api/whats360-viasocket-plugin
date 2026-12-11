@@ -33,7 +33,7 @@
 
 | # | الخطوة | النوع | بتعمل إيه |
 |---|--------|-------|-----------|
-| 1 | New Incoming Message | Trigger (Whats360) | تستقبل رسالة واتساب |
+| 1 | Whats360 Webhook | Trigger (Whats360) | تستقبل رسالة واتساب |
 | 2 | Match Numbered Reply | أكشن | مطابقة الكلمات، وترجّع `matched` و`option_label` و`option_index` |
 | 3 | IF | مجموعة IF | `context.res.Match_Numbered_Reply.matched === false` |
 | 3أ | Break | Break (`terminate`) | على مسار عدم المطابقة: ينهي التشغيل وما يبعتش حاجة |

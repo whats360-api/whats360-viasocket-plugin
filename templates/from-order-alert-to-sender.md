@@ -21,7 +21,7 @@ placeholder is obviously fake: `201234567890` for a number, `ab12cd34ef56` for a
 
 Order of nodes, exactly as the reference run:
 
-1. Webhook trigger (ViaSocket, or Whats360 > New Incoming Message)
+1. Webhook trigger (ViaSocket, or Whats360 > Whats360 Webhook)
 2. Whats360 Order Alert
 3. Send Text Message
 4. Send Image
@@ -36,8 +36,12 @@ every one of them takes the same recipient.
 
 ## Node 1 - the webhook trigger
 
-* Connection: **pick your own**
-* Copy the **Webhook URL** the trigger shows and give it to the store for its order-created event.
+* Connection: **none.** The trigger holds no connection, no device and no account field.
+* Copy the **Webhook URL** the trigger shows. In Whats360, on **Webhooks**, create the row with
+  direction **إرسال بيانات (عند الإرسال)**, paste that URL, tick **رسالة واردة**, save it, then turn the
+  row on. That row is what binds the account; the node cannot choose one. Every label, in order:
+  [Whats360 Webhook](../docs/triggers/new_incoming_message.md).
+* For a store's order-created event, give the same URL to the store instead of creating the row.
 
 The trigger receives; the Order Alert node does not. Whats360's `hookurl` only records an address and
 does not forward events, so the URL the store is given is always this trigger's.

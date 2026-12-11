@@ -11,9 +11,13 @@ Arabic: [node-map-ar.md](node-map-ar.md).
 
 ## The seven, in the order they run
 
-1. **New Incoming Message** (trigger) — the only node that receives. It fires when a WhatsApp message
+1. **Whats360 Webhook** (trigger) — the only node that receives. It fires when a WhatsApp message
    arrives on a device and hands the flow `chat_jid`, `message`, `sender_name`, `message_id` and the
-   media URL.
+   media URL. It holds no connection, no device and no account field: it makes its own webhook URL, and
+   the account is bound by the Whats360 webhook row that posts to that URL
+   ([the setup steps](../triggers/new_incoming_message.md#setup-the-required-manual-step--خطوات-الإعداد-إجباري)). It holds no connection, no device and no account field: it makes its own webhook URL, and
+   the account is bound by the Whats360 webhook row that posts to that URL
+   ([the setup steps](../triggers/new_incoming_message.md#setup-the-required-manual-step--خطوات-الإعداد-إجباري)).
 2. **Whats360 Order Alert** (translator) — takes the payload a webhook trigger received from a store
    and turns it into `phone`, `name`, `message`, `media_url` and `media_type`. It sits after a
    webhook trigger, never instead of one.
@@ -33,7 +37,7 @@ Two shapes cover almost everything:
 
 | the job | the node | why that one |
 |---|---|---|
-| Reply in the chat someone just wrote in | New Incoming Message → Send Text Message | the trigger already carries `chat_jid`, so the reply lands in the right thread |
+| Reply in the chat someone just wrote in | Whats360 Webhook → Send Text Message | the trigger already carries `chat_jid`, so the reply lands in the right thread |
 | Send a picture, a clip, a voice note or a PDF | Send Image / Video / Audio / Document | one node per media type; each takes a public URL, not an upload |
 | Send several kinds at once to one person | the send actions, one per kind | they are separate nodes and each one sends once; the tested run sent text, image, video, audio and document to one recipient in under three seconds |
 | Turn a Shopify or WooCommerce order into a message | Whats360 Order Alert, then a send action | the node reads the store's own field names and normalises the phone |
@@ -44,7 +48,7 @@ Two shapes cover almost everything:
 
 | node | returns | what the next node does with it |
 |---|---|---|
-| New Incoming Message | `phone`, `message`, `chat_jid`, `media_url`, `timestamp`, `message_id`, `instance_id`, `sender_name` | `chat_jid` becomes a send action's recipient; `message` is what was asked |
+| Whats360 Webhook | `phone`, `message`, `chat_jid`, `media_url`, `timestamp`, `message_id`, `instance_id`, `sender_name` | `chat_jid` becomes a send action's recipient; `message` is what was asked |
 | Whats360 Order Alert | `phone`, `name`, `message`, `media_url`, `media_type` | `phone` becomes the recipient, `message` the text, `media_url` the file, `media_type` tells you which send action to use |
 | Send Text Message | `message`, `success`, and the message id and `chat_jid` in the step's response | the id proves the send landed |
 | Send Image / Video / Audio / Document | the same shape, plus the media `mime` in the step's response | the same |

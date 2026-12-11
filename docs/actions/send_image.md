@@ -26,10 +26,10 @@ Sends one image from a public URL to one chat and returns Whats360's envelope wi
 **مستقبل واحد ورسالة واحدة.** خانة المستقبل بتاخد رقم واحد أو chat_jid واحد، وكل تشغيل بيبعت رسالة واحدة. الإرسال بيبدأ فورًا وورا بعضه من غير أي فواصل.
 *إزاي عرفنا:* فلو حقيقي فيه خمس عقد إرسال وصّل خمس رسايل في أقل من تلات ثواني، واتنين منهم في نفس الثانية، من التوقيتات اللي Whats360 رجّعها في كل عقدة.
 
-**The normal way to fill the recipient is the map icon, not typing.** The trigger hands you `chat_jid`, and that is the value a send needs: Actions → New Incoming Message → message → chat_jid. A typed value works too, but a mapped one cannot drift from the event that caused the send.
+**The normal way to fill the recipient is the map icon, not typing.** The trigger hands you `chat_jid`, and that is the value a send needs: Actions → Whats360 Webhook → message → chat_jid. A typed value works too, but a mapped one cannot drift from the event that caused the send.
 *How we know:* `chat_jid` is on the trigger's output list and the send field accepts a number or a full JID; a mapped path is what the published sheet flow uses.
 
-**الطريق الطبيعي لخانة المستقبل هو أيقونة الربط، مش الكتابة بإيدك.** التريجر بيطلع `chat_jid`، وده اللي الإرسال محتاجه: Actions → New Incoming Message → message → chat_jid. القيمة المكتوبة بإيدك بتنفع برضه، بس المربوطة ما ينفعش تختلف عن الحدث اللي عمل الإرسال.
+**الطريق الطبيعي لخانة المستقبل هو أيقونة الربط، مش الكتابة بإيدك.** التريجر بيطلع `chat_jid`، وده اللي الإرسال محتاجه: Actions → Whats360 Webhook → message → chat_jid. القيمة المكتوبة بإيدك بتنفع برضه، بس المربوطة ما ينفعش تختلف عن الحدث اللي عمل الإرسال.
 *إزاي عرفنا:* `chat_jid` موجود في حقول التريجر، وخانة الإرسال بتقبل رقم أو JID كامل، والفلو المنشور بيستخدم مسار مربوط.
 
 **Self-send goes to the account's own chat.** If the recipient is the sending device's own number, the send is accepted and returns a message id, but the message lands in that account's self chat, not as a normal incoming message to a customer.
@@ -113,9 +113,9 @@ error you see is the error Whats360 sent. Arabic: نفس السلوك — الر
 ## Worked example / مثال
 
 
-A shop confirms an order with the product photo. Trigger: New Incoming Message. Map Chat ID from `chat_jid`, Image URL to `https://example.com/photo.jpg`, Caption to `Your order #1234 is confirmed.`
+A shop confirms an order with the product photo. Trigger: Whats360 Webhook. Map Chat ID from `chat_jid`, Image URL to `https://example.com/photo.jpg`, Caption to `Your order #1234 is confirmed.`
 
-متجر بيأكد طلب بصورة المنتج. التريجر: New Incoming Message. اربط Chat ID من `chat_jid`، ورابط الصورة على `https://example.com/photo.jpg`، والتعليق على `Your order #1234 is confirmed.`
+متجر بيأكد طلب بصورة المنتج. التريجر: Whats360 Webhook. اربط Chat ID من `chat_jid`، ورابط الصورة على `https://example.com/photo.jpg`، والتعليق على `Your order #1234 is confirmed.`
 
 
 ## Where it fits / مكانها في الفلو

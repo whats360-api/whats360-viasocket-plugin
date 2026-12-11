@@ -23,7 +23,7 @@
  "audit_verdict": "APPROVED WITH LIMITATIONS",
  "manifest_sha256": "37551c3d259c6fae93c454af231e599c422e8dd6905e9104411f8b7915b1ad51",
  "actions": "Send Text Message | Send Image | Send Video | Send Audio | Send Document | List Devices | Get Device Status | Get Device QR Code | List Campaigns | Get Campaign Status | Create Campaign | Add Campaign Recipients | Start Campaign | Pause Campaign | Resume Campaign | Stop Campaign | Delete Campaign | Create Device | Connect Device | Disconnect Device | Delete Device",
- "triggers": "New Incoming Message | Outgoing Message Sent | Message Send Failed | Subscription Ending",
+ "triggers": "Whats360 Webhook | Outgoing Message Sent | Message Send Failed | Subscription Ending",
  "limitations": "No reply-to-message support (closed Whats360 API); the webhook Secret exists but its transmission is undocumented, so the trigger cannot verify origin, use body.message.id as the duplicate guard; unknown instance_id can fall back to another device on the same token; Message Send Failed and Subscription Ending triggers not fired in testing; the numbered options action's wire behaviour is unproven.",
  "evidence": "Real sends with ids 3EB09443D57DBBBADAF5CB, 3EB099013D90316077272C, 3EB07B3B69EF58499E4805, 3EB062B4ED4CC6DB302205, 3EB090863E9CF2E6C8641C, 3EB03522AEE0326EC008DF, all reconciled in the Whats360 dashboard inbox; campaign and device lifecycles run on throwaway objects and deleted.",
  "record_updated_at_utc": "2026-12-11T01:40:00Z",

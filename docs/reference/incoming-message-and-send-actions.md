@@ -1,4 +1,4 @@
-# The New Incoming Message trigger and the five send actions
+# The Whats360 Webhook trigger and the five send actions
 
 How the trigger's fields reach the send actions: which field is mapped where, how binding works,
 and what breaks. Arabic version: [incoming-message-and-send-actions-ar.md](incoming-message-and-send-actions-ar.md).
@@ -6,7 +6,7 @@ and what breaks. Arabic version: [incoming-message-and-send-actions-ar.md](incom
 **Where each thing lives.** [field-reference.md](field-reference.md) owns the per-field
 descriptions: every input of every action and trigger, its label, its key, whether it is required,
 and what it is for. The generated item pages own inputs and outputs
-([New Incoming Message](../triggers/new_incoming_message.md),
+([Whats360 Webhook](../triggers/new_incoming_message.md),
 [Send Text Message](../actions/send_text_message.md), [Send Image](../actions/send_image.md),
 [Send Video](../actions/send_video.md), [Send Audio](../actions/send_audio.md),
 [Send Document](../actions/send_document.md)). This page owns the flow level: the trigger's output
@@ -127,7 +127,7 @@ Keep customer-facing text number-only unless a name is guaranteed; the wording p
 
 ## 6) Worked example (as delivered)
 
-Flow: New Incoming Message → five send nodes, every recipient mapped from `body.message.chat_jid`.
+Flow: Whats360 Webhook → five send nodes, every recipient mapped from `body.message.chat_jid`.
 
 | Action | Result |
 |--------|--------|

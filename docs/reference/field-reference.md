@@ -83,7 +83,7 @@ Field names are the field label with its `key` in backticks; flows and code read
 | Stop Campaign | Campaign (`campaign_id`) | required | dropdown | Select the campaign this action works on. | 12 |
 | Delete Campaign | Device (`instance_id`) | required | dropdown | Select the Whats360 device this action works on. The list comes from your Whats360 account. | ab12cd34ef56 |
 | Delete Campaign | Campaign (`campaign_id`) | required | dropdown | Select the campaign this action works on. | 12 |
-| New Incoming Message | Setup guide note | optional | help | Webhook setup instructions shown in the step. Not an input; nothing to fill. | - |
+| Whats360 Webhook | Setup guide note | optional | help | Webhook setup instructions shown in the step. Not an input; nothing to fill. | - |
 | Create Device | Device ID (`device_id`) | required | string | Enter a short ID using letters, digits and dashes, e.g. store-2. Flows use it to refer to the device. | store-2 |
 | Create Device | Device Name (`device_name`) | optional | string | Enter a name to recognise the device, e.g. Cairo store. Leave empty to use the device ID. | Cairo store |
 | Connect Device | Device (`instance_id`) | required | dropdown | Select the Whats360 device this action works on. The list comes from your Whats360 account. | ab12cd34ef56 |
@@ -102,7 +102,7 @@ Field names are the field label with its `key` in backticks; flows and code read
 | Numbered Option Reply | Keyword map (one option per line) (`keyword_map`) | required | string | Enter one line per option as label \| keywords, e.g. 1) Shipping \| shipping, ship. Put longer keywords first. | 1) Shipping \| shipping, ship (line 1), 2) Shipment \| shipment, order (line 2) |
 | Numbered Option Reply | Matching mode / طريقة المطابقة (`match_mode`) | required | dropdown | Select how a reply matches: contains the keyword, a whole word, or the whole message. | contains |
 | Numbered Option Reply | Catch-all label / الرد على أي رسالة أخرى (`catch_all`) | optional | string | Optional. Label used when no keyword matches, e.g. Other. | Other |
-| Match Numbered Reply | Incoming message text / نص الرسالة الواردة (`message_text`) | required | string | Enter the incoming message text to match, e.g. body.message.content from New Incoming Message. | 1 |
+| Match Numbered Reply | Incoming message text / نص الرسالة الواردة (`message_text`) | required | string | Enter the incoming message text to match, e.g. body.message.content from Whats360 Webhook. | 1 |
 | Match Numbered Reply | Keyword map (one option per line) (`keyword_map`) | required | string | Enter one line per option as label \| keywords, e.g. 1) Shipping \| shipping, ship. Put longer keywords first. | 1) Shipping \| shipping, ship (line 1), 2) Shipment \| shipment, order (line 2) |
 | Match Numbered Reply | Matching mode / طريقة المطابقة (`match_mode`) | required | dropdown | Select how a reply matches: contains the keyword, a whole word, or the whole message. | contains |
 | Match Numbered Reply | Catch-all label / الرد على أي رسالة أخرى (`catch_all`) | optional | string | Optional. Label used when no keyword matches, e.g. Other. | Other |

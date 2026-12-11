@@ -30,7 +30,7 @@
 
 | # | الخطوة | النوع | بتعمل إيه |
 |---|--------|-------|-----------|
-| 1 | New Incoming Message | Trigger (Whats360) | تستقبل رسالة واتساب |
+| 1 | Whats360 Webhook | Trigger (Whats360) | تستقبل رسالة واتساب |
 | 2 | extract chat jid | JS Code | تطلع `chat_jid` من الرسالة؛ وهو مفتاح الذاكرة |
 | 3 | Find record | Memory (مدمج) | تقرأ سجلات المرسل: فلتر `ci_chat_jid` = `extract_chat_jid.chat_jid` |
 | 4 | **collect info** | JS Code | المحادثة: البداية، الأسئلة، فحص النوع، رسائل الخطأ، الطلب |

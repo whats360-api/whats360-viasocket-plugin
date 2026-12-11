@@ -16,8 +16,8 @@ Turns the store payload a webhook trigger received into the five values the send
 ## Setup, in four steps / الإعداد في أربع خطوات
 
 1. **Add a webhook trigger and copy its URL.** / ضيف تريجر ويب هوك وخد رابطه.
-   In the flow, add the webhook trigger (New Incoming Message or the generic webhook), then copy the URL it shows.
-   جوه الفلو، ضيف تريجر الويب هوك (New Incoming Message أو الويب هوك العام)، وبعدها انسخ الرابط اللي بيظهر.
+   In the flow, add the webhook trigger (Whats360 Webhook or the generic webhook), then copy the URL it shows.
+   جوه الفلو، ضيف تريجر الويب هوك (Whats360 Webhook أو الويب هوك العام)، وبعدها انسخ الرابط اللي بيظهر.
 
 2. **Give that URL to the store.** / ادّي الرابط للمتجر.
    In the store's webhook settings, create a webhook for the order-created event and paste the trigger URL. The store now posts each new order there.
