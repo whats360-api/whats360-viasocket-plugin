@@ -90,6 +90,17 @@ in worked examples are kept because they prove a run happened and they identify 
 
 ---
 
+## 6) One connection, one account
+
+One ViaSocket connection is tied to a single Whats360 account. That account may hold several devices
+and the sending device is chosen per send action; a flow runs on one account. With more than one
+account, each gets its own connection.
+
+Measured on a multi-device account: one flow run sent from two different devices in the same run,
+Send Text from one device and Send Image, Audio and Document from another, all to the same
+recipient, and the receiving inbox showed two separate threads, one per sending number. The send
+action's Device field is a required single-select that lists every device on the account.
+
 ## Sources
 
 - ViaSocket, Create and Share a Template of Your Workflow:
