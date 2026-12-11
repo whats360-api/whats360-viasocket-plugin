@@ -23,3 +23,19 @@ Deletes a campaign and its recipient list and returns {message, success}. Exampl
 |---|---|
 | `message` | str |
 | `success` | bool |
+
+## Limits / الحدود
+
+<!-- hand-added section, keep it if this page is regenerated -->
+
+**Deletion is permanent and takes the counters with it.** The campaign disappears from the dashboard and cannot be restored; its counters are lost. Messages already delivered are not affected.
+*How we know:* the published description states it.
+
+**الحذف نهائي وبياخد العدادات معاه.** الحملة بتختفي من لوحة التحكم وما ينفعش ترجع، وعداداتها بتضيع. والرسايل اللي اتسلّمت خلاص ما بتتأثرش.
+*إزاي عرفنا:* الوصف المنشور بيقول كده.
+
+**Stop a running campaign before deleting it.** Deleting a campaign that is still running leaves the send in an unknown state; Stop Campaign first, then delete.
+*How we know:* the published description says to stop first when the campaign is still running.
+
+**أوقف الحملة قبل ما تحذفها.** حذف حملة شغالة بيسيب الإرسال في حالة غير معروفة؛ أوقفها بـStop Campaign الأول وبعدها احذف.
+*إزاي عرفنا:* الوصف المنشور بيقول أوقفها الأول لو لسه شغالة.
