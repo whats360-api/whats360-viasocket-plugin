@@ -16,6 +16,8 @@ This repository is generated from that manifest, not written by hand.
 - `docs/audit/whats360-audit-report.md` — the six-check audit and its verdict.
 - `docs/audit/re-audit-2026-12-11.md` — the re-audit after the numbered options pair: security scan, documentation surfaces, cleanup state and the current unproven list.
 - `docs/reference/dashboard-sweep.md` — what else the dashboard and API surface can do, and the two candidate additions that were not built.
+- `docs/reference/plug-overview.md` — the front door: what the plug is, how a connection works (one connection, one account), how to get the trigger URL, the support block and the known limits (Arabic: `-ar.md`).
+- `docs/reference/node-map.md` — the seven nodes that make a flow, the order they run in, which one for which job, what each hands to the next, and the two things measured rather than described (Arabic: `-ar.md`).
 - `docs/reference/build-decisions.md` — the standing rules and build decisions for this plug and for every workflow-platform plug after it (Zapier, Make, n8n): what was settled, what was proven by test, what stays unproven and why.
 - `docs/reference/subscription-and-failure-signals.md` — the documented error codes, the in-band 403 reporting, and the no-polling decision.
 - `docs/actions/numbered-options.md` — the numbered options pair and what it actually does.
@@ -26,6 +28,11 @@ This repository is generated from that manifest, not written by hand.
 - `assets/whats360-icon-512.png` — the icon used in the listing.
 - `guide/whats360-guide.pdf` · [HTML](guide/whats360-guide.html) — the bilingual guide generated from the same manifest: the single-send warning, how sending works, the campaign defaults, every action and trigger with each field's help, and the known limits.
 - `guide/whats360-guide-final.pdf` · [HTML](guide/whats360-guide-final.html) — the same guide with the Arabic headings first.
+
+## Start here
+
+- [The plug at a glance](docs/reference/plug-overview.md) · [بالعربي](docs/reference/plug-overview-ar.md) — what the app is, the connection model, the trigger URL, support.
+- [The nodes and how they fit together](docs/reference/node-map.md) · [بالعربي](docs/reference/node-map-ar.md) — the seven nodes, the order they run in, and what each hands on.
 
 ## Flow nodes
 
@@ -65,7 +72,7 @@ marketplace items: you build them in a flow the same way the pages describe.
 - [Connect Device](docs/actions/connect_device.md)
 - [Disconnect Device](docs/actions/disconnect_device.md)
 - [Delete Device](docs/actions/delete_device.md)
-- Match Numbered Reply — action `match_numbered_reply`; its settings and the catch-all guard are documented in [the chat-bot node page](docs/nodes/chat-bot-shipping.md) (no per-item page generated yet)
+- [Match Numbered Reply](docs/actions/match_numbered_reply.md) — matches a reply against a keyword map inside a flow, sends nothing
 
 ## Triggers (5)
 
@@ -77,7 +84,7 @@ marketplace items: you build them in a flow the same way the pages describe.
 - [Outgoing Message Sent](docs/triggers/outgoing_message_sent.md)
 - [Message Send Failed](docs/triggers/message_send_failed.md)
 - [Subscription Ending](docs/triggers/subscription_ending.md)
-- Numbered Option Reply — trigger `numbered_option_reply` (no per-item page generated yet)
+- [Numbered Option Reply](docs/triggers/numbered_option_reply.md)
 
 ## Known limitations
 
