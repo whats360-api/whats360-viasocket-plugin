@@ -81,6 +81,12 @@ in worked examples are kept because they prove a run happened and they identify 
   a WhatsApp message arrives and the flow answers the same chat with text, image, video, audio and
   document. One trigger, five send nodes.
 - [from-sheet-to-sender.md](from-sheet-to-sender.md) · [بالعربي](from-sheet-to-sender-ar.md) — a webhook fires, the flow reads a Google Sheet and sends one message per row. One trigger, List Rows in Sheet, one send node per row.
+- A store order needs no blueprint of its own: the trigger receives the order and
+  [Whats360 Order Alert](../docs/actions/whats360_order_alert.md) turns it into the phone, name,
+  message, media_url and media_type the send actions take. Four steps: add the webhook trigger and
+  copy its URL, give that URL to the store for the order-created event, add the node and pick the
+  template, then map `phone` into Chat ID and `message` into the message field. The webhook URL
+  always comes from the trigger, never from the node.
 
 ---
 
