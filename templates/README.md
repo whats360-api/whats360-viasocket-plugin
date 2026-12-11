@@ -5,6 +5,11 @@ same flow in their own workspace. Arabic version: [README-ar.md](README-ar.md).
 
 A blueprint is a hand-written recipe, not an importable file. Section 3 explains why.
 
+> ⚠️ إرسال فردي: رقم واحد ورسالة واحدة. ممنوع تستخدمها لقايمة مستلمين، لأنها بتبعت ورا بعضها من غير فواصل. للإرسال الجماعي استخدم نود الحملات.
+>
+> ⚠️ Single send only: one recipient, one message. Do not use with a recipient list, sends fire back to back with no spacing. Use the campaign action for bulk sends.
+
+
 ---
 
 ## 1) What a ViaSocket template is
@@ -51,7 +56,7 @@ ViaSocket has no JSON export and no JSON import for workflows. There is no file 
 to upload, and nothing to paste into an import box. Anyone who expects a `.json` will not find one.
 
 So the blueprint is the artifact: a person follows it by hand, node by node. Written well, that is
-minutes, not hours — one trigger, five sends, twelve field mappings. Each blueprint states its node
+minutes, not hours — one trigger, five sends, thirteen field mappings. Each blueprint states its node
 count and its mappings so the effort is visible before anyone starts.
 
 ---
@@ -75,7 +80,7 @@ in worked examples are kept because they prove a run happened and they identify 
 - [from-trigger-to-sender.md](from-trigger-to-sender.md) · [بالعربي](from-trigger-to-sender-ar.md) —
   a WhatsApp message arrives and the flow answers the same chat with text, image, video, audio and
   document. One trigger, five send nodes.
-- *From Sheet to Sender* — coming.
+- [from-sheet-to-sender.md](from-sheet-to-sender.md) · [بالعربي](from-sheet-to-sender-ar.md) — a webhook fires, the flow reads a Google Sheet and sends one message per row. One trigger, List Rows in Sheet, one send node per row.
 
 ---
 
