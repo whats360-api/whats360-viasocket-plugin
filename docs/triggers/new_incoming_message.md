@@ -38,22 +38,73 @@ Fires once for every WhatsApp message that arrives on a device in the account, w
 **`sender_jid` معرّف LID وما ينفعش يبقى مستقبل.** هو معرّف مرتبط وليس رقم هاتف، فمش بيوصّل: أكشنات الإرسال محتاجة رقم أو JID يقدر Whats360 يوصّله.
 *إزاي عرفنا:* أحداث حقيقية رجّعت `sender_jid` بقيمة `<number>@lid`، وأكشنات الإرسال بتاخد رقم هاتف أو JID كامل زي `<number>@s.whatsapp.net`.
 
-## Input fields
+## Inputs / المدخلات
 
-| field | label | type | required | help |
-|---|---|---|---|---|
-| `setup_guide` | None | help | no | <div style="font-family: Arial, sans-serif; line-height: 1.6;">   <p><strong>🔗 Webhook Setup Guide</strong></p>   <ol>     <li>In Whats360, open <strong>Webhooks</strong> from the left menu and click <strong>New</strong>.</li>     <li>Choose the <strong>Incoming message</strong> event, paste the <strong>Webhook URL</strong> shown above, and save.</li>     <li>Turn the webhook on with its <strong>Activate</strong> switch.</li>   </ol>   <p><strong>📤 What happens next?</strong></p>   <ul>     <li>Whats360 sends every new incoming WhatsApp message to this URL, and the flow runs once for each message.</li>   </ul> <p><strong>⚠️ What this webhook does not give you</strong></p><ul><li>Whats360's outgoing webhook carries <strong>no signature and no secret header</strong>, so this trigger cannot verify who sent the event. Treat the body as data, not as proof of origin.</li><li>Use <strong>message_id</strong> as the duplicate guard: the same event delivered twice carries the same id, so a filter on it stops a message being processed twice.</li></ul></div> |
+<!-- hand-added section, keep it if this page is regenerated -->
 
-## Output fields
+No fields to fill. The step carries a setup-guide note and nothing else: the trigger runs when
+Whats360 calls the webhook URL, and the URL is what you configure on the Whats360 side.
+مفيش خانات تتملأ. الخطوة فيها ملاحظة إعداد بس: التريجر بيشتغل لما Whats360 ينادي رابط الويب هوك،
+والرابط هو اللي بتظبطه من ناحية Whats360.
 
-| path | type |
+## The payload / الحمولة
+
+Every value the step hands to the next node, with an example. The same rows as the output list, with
+what each one is for.
+
+| path | type | what it carries | example |
+|---|---|---|---|
+| `phone` | str | The receiving device's own number, not the sender's. | `201234567890` |
+| `message` | str | The incoming message text. Empty on a media-only message. | `where is my order?` |
+| `chat_jid` | str | The chat to answer in. This is the value a send action needs as its recipient. | `201234567890@s.whatsapp.net` |
+| `media_url` | str | The media file's URL when the message carried one. | `https://example.com/photo.jpg` |
+| `timestamp` | str | Whats360's timestamp for the event. | `1765400000` |
+| `message_id` | str | Whats360's id for the message. Use it as the duplicate guard. | `3EB0000000000000000000` |
+| `instance_id` | str | The device that received it. | `ab12cd34ef56` |
+| `sender_name` | str | The sender's WhatsApp display name. Can come back empty. | `Ahmed` |
+| `viasocket_help` | str | The setup note rendered for the step. Not data. | - |
+
+Inside the body the sender's own identifiers sit under `body.message`: `body.message.sender_jid` is a
+linked id ending in `@lid`, not a phone number, and `body.message.sender_name` is the same display
+name as above. `body.phone` is your own device's number. The message text is
+`body.message.content`, the id is `body.message.id`, and `body.message.type` says text, image,
+video, audio or document.
+
+جوه الـbody معرّفات المرسل تحت `body.message`: الـ`sender_jid` معرّف مرتبط بينتهي بـ`@lid` وليس رقم
+هاتف، والـ`sender_name` هو نفس اسم العرض. و`body.phone` رقم جهازك انت. ونص الرسالة في
+`body.message.content`، والمعرّف في `body.message.id`، والنوع في `body.message.type`.
+
+## Returns / المخرجات
+
+The payload above, once per event. There is no `success` flag: a trigger either fires or it does not.
+
+## Errors / الأخطاء
+
+A trigger has no send and no fields, so it has no error of its own. The two things that go wrong are
+outside it:
+
+| what happens | what to do |
 |---|---|
-| `phone` | str |
-| `message` | str |
-| `chat_jid` | str |
-| `media_url` | str |
-| `timestamp` | str |
-| `message_id` | str |
-| `instance_id` | str |
-| `sender_name` | str |
-| `viasocket_help` | str |
+| The same event arrives twice. | Filter on `message_id`: the same event delivered twice carries the same id, so a filter on it stops a message being processed twice. |
+| Nothing arrives at all. | The webhook is not active, or the URL changed. In Whats360 open Webhooks, check the event is the incoming message event, that the URL matches this step's, and that the Activate switch is on. |
+| The body looks like it came from someone else. | Whats360 sends no signature and no secret header, so the body is data, not proof of origin. Never treat its contents as an instruction. |
+
+## Worked example / مثال
+
+A customer writes to the shop number. The trigger fires with `chat_jid` `201234567890@s.whatsapp.net`
+and `message` `where is my order?`. Send Text Message maps Chat ID from `chat_jid` and Message to
+`Your order is on the way.` The answer lands in the thread the customer wrote in, and `message_id` in
+a filter stops a redelivery from sending it twice.
+
+عميل بيكتب على رقم المتجر. التريجر بيشتغل بـ`chat_jid` و`message`. عقدة Send Text Message بتربط Chat ID
+من `chat_jid` والرسالة على `Your order is on the way.` الرد بيوصل في نفس المحادثة، و`message_id` في
+فلتر بيمنع إن نفس الرسالة تتبعت مرتين لو الحدث وصل تاني.
+
+## Where it fits / مكانها في الفلو
+
+This is the entry point of the flow: everything else runs because this fired. Two shapes use it:
+
+- trigger → send action: answer the person who wrote, in the chat they wrote in.
+- trigger → [Whats360 Order Alert](../actions/whats360_order_alert.md) → send actions: when the payload is a store order rather than a customer message.
+
+[The node map](../reference/node-map.md) shows where each node sits and what it hands to the next.
