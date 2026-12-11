@@ -8,8 +8,8 @@ published Whats360 app in ViaSocket. Everything below was read back after the ch
 | Where | Finding |
 |---|---|
 | `guide/whats360-guide.pdf`, `guide/whats360-guide.html` (old copies) | Contained a forbidden number (`2011…57224`) and a real LID, and were generated from a 21-action / 4-trigger manifest: stale, and missing the single-send warning. |
-| Action and node pages, `manifest/whats360-manifest.json` | Used the support line `201030741766` as a customer's example recipient, so the number appeared outside the "official support" label rule 1 requires. |
-| `docs/viasocket-flow-guide-ar.md`, `docs/audit/whats360-audit-report.md` | Carried the account's device id `whats360user` and the support number as a bare test target. |
+| Action and node pages, `manifest/whats360-manifest.json` | Used the official support number as a customer's example recipient, so the number appeared outside the "official support" label rule 1 requires. |
+| `docs/viasocket-flow-guide-ar.md`, `docs/audit/whats360-audit-report.md` | Carried the account's device id and the support number as a bare test target. |
 | `docs/actions/send_audio.md` | Said the Caption field substitutes `{name}` and `{phone}` on a page that also says audio has no caption field. |
 | App, New Incoming Message | The published sample data carried a real LID as `sender_jid`; the setup guide carried the account's device id as an example. |
 | App, Send Image / Video / Audio / Document | The Recipient field help did not start with the single-send warning (Send Text Message had it). |
