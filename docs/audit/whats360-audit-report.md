@@ -26,7 +26,7 @@ Distribution file: none; the app definition is the deliverable and `whats360-man
 
 ## 2. Functional testing — every action and trigger
 
-All sends went to the fixed test recipient only (+201030741766, JID 211883739074807@lid).
+All sends went to the fixed test recipient only (+201030741766, JID <lid>@lid).
 
 | Item | Exercised | Mode | Provider result | Result |
 |---|---|---|---|---|
@@ -82,8 +82,8 @@ Not Applicable as written: there is no distribution file, installer, database or
 
 ## 6. End-to-end verification (inbox reconciliation)
 
-Source of truth: the Whats360 dashboard inbox, conversation with 201030741766 / 211883739074807@lid, read from the
-rendered thread (`/user/inbox?chat=211883739074807%40lid`). The dashboard shows minutes only, so ids are matched by
+Source of truth: the Whats360 dashboard inbox, conversation with 201030741766 / <lid>@lid, read from the
+rendered thread (`/user/inbox?chat=<lid>%40lid`). The dashboard shows minutes only, so ids are matched by
 the message text, which is unique per row.
 
 | Action response (id, time UTC) | Dashboard inbox row | Direction | Agrees |
