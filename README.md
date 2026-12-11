@@ -5,9 +5,9 @@ This repository is generated from that manifest, not written by hand.
 
 - Marketplace: https://viasocket.com/integrations/whats360
 - App id: `rowytqjdijwn` · slug `whats360` · org 20642
-- Status: published · audience Public · 24 actions · 5 triggers (23 of them in the manifest export of 2026-12-10; Whats360 Order Alert was published after that export)
+- Status: published · audience Public · 25 actions · 5 triggers (24 of them in the manifest export of 2026-12-11; Whats360 Order Alert was published after that export)
 - Connection: Basic (token + device id), preferred version `rowr6gf7jpc4`
-- Manifest generated: 2026-12-10T22:46:17.404333Z
+- Manifest generated: 2026-12-12T00:30:00Z
 
 ## Layout
 
@@ -21,6 +21,7 @@ This repository is generated from that manifest, not written by hand.
 - `docs/reference/build-decisions.md` — the standing rules and build decisions for this plug and for every workflow-platform plug after it (Zapier, Make, n8n): what was settled, what was proven by test, what stays unproven and why.
 - `docs/reference/subscription-and-failure-signals.md` — the documented error codes, the in-band 403 reporting, and the no-polling decision.
 - `docs/actions/numbered-options.md` — the numbered options pair and what it actually does.
+- `docs/actions/group-sender.md` · [بالعربي](docs/actions/group-sender-ar.md) — the Group Sender node: send into a group, keyword replies with the rule grammar and the matching behaviour, the per-rule reply types and their extensions, the media limits, the two-flow shape and the save-vs-publish trap.
 - `docs/reference/whats360-reply-to-patch.md` — reference patch for reply support, kept for the record; the Whats360 server code is closed, so it is not applied.
 - `docs/nodes/` — the two flow nodes, in Arabic and English: the collect-info node and the chat-bot node of the shipping flow.
 - `templates/` — workflow blueprints another person can follow by hand, with a README on what a ViaSocket template carries, the two supported routes and the no-secrets rule (Arabic: `README-ar.md`).
