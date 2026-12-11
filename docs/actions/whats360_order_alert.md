@@ -4,7 +4,8 @@
 
 - key: `whats360_order_alert`
 - type: action (CREATE / Add)
-- version: V1 published (action `rowgdsb0c1e3`, version `row7j9mpn2y3`)
+- version: V4 published (action `rowgdsb0c1e3`, version `rowrrpnminbu`, public, L1_VERIFIED)
+- history: V1 was the first published version. V2 made the three path fields accept either a JSONPath or an already-resolved value, because the builder turns a typed dotted path into a variable chip. V4 is the current version and adds the one-connection-one-account paragraph to the item's description.
 
 ## What it does
 
@@ -85,11 +86,13 @@ The error names the path that failed and the keys that exist, so a wrong path is
 
 ## Limits and traps
 
-**The Media path field does not keep a value in V1.** Whatever is typed there does not save, so `media_url` comes back empty and a media step has to take the URL from the trigger body instead. Text sending is unaffected: the five send actions all ran green from this node in one real run, with the Document step reading the URL from the trigger.
+**The three path fields take a path or the value itself.** A JSONPath like `$.customer.phone` works, and so does an already-resolved value like `201234567890`. That second form is the one to use when the builder will not keep a typed path: it converts any dotted text typed into a path field into a variable chip, so a typed path can arrive as `body.customer.phone` and find nothing.
+*How we know:* the field help on the published version says "or map the phone itself", and V2 was built for exactly that reason.
 
-**Custom is blocked in V1's builder.** A dotted path typed into a path field is converted into a variable chip, so the value that reaches the node is not the path you typed: typing `customer.phone` arrives as `body.customer.phone` and finds nothing. Use Shopify or WooCommerce in V1.
+**Media path needs the value, not a typed path.** Map the URL into Media path, or pass it as the value. In V1 the field did not keep a value at all, so `media_url` came back empty and a media step had to take the URL from the trigger body; that is what the value form fixes.
+*How we know:* the V1 run returned an empty `media_url` and the Document step used the trigger's URL instead.
 
-**V2 is in review and only changes how the three path fields accept a value.** The path form documented above (`$.customer.phone`) keeps working; V2 widens the fields so an already-resolved value can be passed as well. Nothing else in this page changes with it.
+**Custom works the same way as the other two templates.** Hand the path fields the values, or pick Shopify or WooCommerce so the store's own paths apply. The node refuses to run with the Custom template and an empty phone path, and says so.
 
 **One message per run, and the flow's time budget.** This node runs once per trigger event and produces one set of values. Sending to a list is not its job: the campaign actions own bulk, and a flow is aborted at 50 seconds.
 
@@ -114,8 +117,8 @@ With Template `shopify`, Source data `body`, and Message `Order {{order}} for {{
 | `phone` | `201234567890` |
 | `name` | `Ahmed` |
 | `message` | `Order 1042 for Ahmed is confirmed, total 540.00 EGP.` |
-| `media_url` | empty in V1 (the Media path field does not save) |
-| `media_type` | empty in V1 |
+| `media_url` | empty when Media path is empty (the payload's `invoice_url` is not read by the template); map the URL value into Media path on V4 |
+| `media_type` | empty when there is no media |
 
 ## Worked example: a WooCommerce order
 

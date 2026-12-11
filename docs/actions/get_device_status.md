@@ -28,3 +28,19 @@ Reads one device and returns connected, logged_in, status, phone, push_name and 
 | `connected` | bool |
 | `logged_in` | bool |
 | `push_name` | str |
+
+## Limits / الحدود
+
+<!-- hand-added section, keep it if this page is regenerated -->
+
+**Status is one of three values, and qr_pending means it cannot send yet.** disconnected, qr_pending or connected. A device that is logged in but not yet scanned answers qr_pending, so check `connected` rather than assuming any answer means ready.
+*How we know:* the published description states the three values.
+
+**الحالة واحدة من تلات، وqr_pending معناها إنه ما يقدرش يبعت لسه.** disconnected أو qr_pending أو connected. والجهاز اللي مسجل دخول بس ما اتعملهوش مسح بيرد qr_pending، فاتأكد من `connected` بدل ما تفترض إن أي رد معناه جاهز.
+*إزاي عرفنا:* الوصف المنشور بيقول التلات قيم.
+
+**It is a read, and it is the right guard before a send.** Nothing changes and nothing sends. Checking it first lets a flow stop with a clear reason instead of failing at the send node.
+*How we know:* the published description states it.
+
+**قراءة بس، وهي الحارس الصح قبل الإرسال.** ما بتغيّر وما بتبعتش حاجة. والتحقق منها الأول بيخلي الفلو يقف بسبب واضح بدل ما يفشل في نود الإرسال.
+*إزاي عرفنا:* الوصف المنشور بيقول كده.
