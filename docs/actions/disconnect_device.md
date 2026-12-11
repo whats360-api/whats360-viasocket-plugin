@@ -32,3 +32,9 @@ Disconnects a device from WhatsApp and returns {message, success}. Example: disc
 
 **الفصل بيسجّل خروج جلسة واتساب ويسيب الجهاز.** الجهاز وحملاته بيفضلوا في الحساب، وينفع يتوصل تاني بمسح QR جديد. وأي أكشن إرسال على الجهاز بيفشل وهو مفصول.
 *إزاي عرفنا:* الوصف المنشور بيقول الاتنين.
+
+**The connection field shows two chips when the connection has a title.** The value chip opens the list of connections; the title chip opens a rename box.
+*How we know:* seen in the builder: the title chip opened an inline rename box, and the value chip opened the connection list.
+
+**خانة الاتصال بتعرض شريطين لما يكون للاتصال عنوان.** شريط القيمة بيفتح لستة الاتصالات، وشريط العنوان بيفتح مربع إعادة تسمية.
+*إزاي عرفنا:* اتشاف في المحرر: شريط العنوان فتح مربع إعادة تسمية، وشريط القيمة فتح لستة الاتصالات.
