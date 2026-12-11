@@ -8,7 +8,7 @@
 - **status**: published
 - **audience**: Public
 - **first_published_at_utc**: 2026-12-10T22:42:00Z
-- **record_updated_at_utc**: 2026-12-11T16:26:00Z
+- **record_updated_at_utc**: 2026-12-11T17:15:00Z
 - **definition_updated_at**: the publish event that followed the last field-help patch (see the version table below; every item's live version is listed there)
 - **connection_type**: Basic (token + device id)
 - **preferred_auth_version**: `rowr6gf7jpc4`
@@ -40,6 +40,12 @@
 - `9a420d8` — the Whats360 Order Alert node page
 - `0ff673c` — index: Order Alert listed, action count to 24
 - `4868548` — templates: the store-order route points at the Order Alert node
+- `0acb375`, `640ad4a`, `219c417` — the one-connection-one-account boundary on the Order Alert page, both templates READMEs and this record
+- `00f2ccd` — `docs/reference/node-map.md` and `plug-overview.md`, each with an Arabic twin: the seven nodes in the order they run, which node for which job, what each hands on, the connection model, the trigger URL and the support block
+- `249e99c`, `623d916`, `66b00b8` — the five send actions and the Order Alert page get fields with an example each, returns with how the next node uses them, the error table with what to do, a worked example, and a "where it fits" line
+- `cdad38a` — New Incoming Message: the payload table with an example per field, what to do about a redelivery, a missing event and an untrusted body; plus a page for Numbered Option Reply
+- `b8a76fd` — pages for Send Numbered Options and Match Numbered Reply
+- `eeb4e8a` — index links for the new pages
 
 ## What was published, in order
 
@@ -57,6 +63,7 @@
 12. **Templates folder**: top-level `templates/` with `README.md` and `README-ar.md` (what a ViaSocket template carries and does not carry, the Share → Create Template route and the Duplicate route, the absence of any JSON export or import, and the no-secrets rule) plus the first blueprint, `from-trigger-to-sender.md` and its Arabic twin: one trigger and five send nodes, with the mapping table, the media-URL rule and the two traps.
 
 13. **Whats360 Order Alert documented** (commits `9a420d8`, `0ff673c`, `4868548`). The seventh item and the first that is a translator rather than a sender: it reads the store payload the webhook trigger received and returns `phone`, `name`, `message`, `media_url` and `media_type` for the five send actions. The page carries the four setup steps, the field table with what each template reads by default, the outputs, the six error messages verbatim, the phone normalisation rule, two worked examples (Shopify and WooCommerce), and four stated limits: the Media path field does not keep a value in V1, Custom is blocked in V1's builder, V2 changes only how the three path fields accept a value, and the webhook URL always comes from the trigger because `hookurl` records an address without forwarding events. Written by hand because the manifest export of 2026-12-10 predates the node; the next export carries it as a generated page. The page and both templates READMEs also carry the account boundary, in Arabic and English: one ViaSocket connection is tied to a single Whats360 account, the account may hold several devices, the sending device is chosen per send action, and a flow runs on one account. Backed by a multi-device run in which one flow sent from two devices and the recipient saw two separate threads, and by the send action's Device field being a required single-select over the account's devices.
+14. **Documentation freeze** (commits `00f2ccd` through `eeb4e8a`). Every node a flow is built from now has a page with the same shape: what it does in English and Arabic, its fields with an example each, what it returns and how the next node uses it, the errors with what to do about each, one worked example, and its limits. Two new pages tie the set together: `docs/reference/node-map.md` puts the seven nodes in the order they run, says which one to pick for which job and what each hands on, and states the two facts measured rather than described (one flow run sending from two devices of the same account while the recipient saw two separate threads; a node cannot receive, only a trigger receives). `docs/reference/plug-overview.md` is the front door: what the plug is, how a connection works, how to get the trigger URL, the support block and the known limits. Both have Arabic twins. The campaign and device administration actions keep their generated field-and-output pages and the shared error rules; they were not given per-node worked examples because their live behaviour beyond the documented fields was not measured for each one.
 
 ## Versions (live)
 
