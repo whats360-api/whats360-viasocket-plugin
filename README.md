@@ -16,7 +16,7 @@ This repository is generated from that manifest, not written by hand.
 - `docs/audit/whats360-audit-report.md` — the six-check audit and its verdict.
 - `docs/audit/re-audit-2026-12-11.md` — the re-audit after the numbered options pair: security scan, documentation surfaces, cleanup state and the current unproven list.
 - `docs/reference/dashboard-sweep.md` — what else the dashboard and API surface can do, and the two candidate additions that were not built.
-- `docs/reference/plug-overview.md` — the front door: what the plug is, how a connection works (one connection, one account, and a flow can use several), how to get the trigger URL, the support block and the known limits (Arabic: `-ar.md`).
+- `docs/reference/plug-overview.md` — the front door: what the plug is, how a connection works (one connection, one account, and a flow can use several), how to get the webhook URL, the support block and the known limits (Arabic: `-ar.md`).
 - `docs/reference/node-map.md` — the seven nodes that make a flow, the order they run in, which one for which job, what each hands to the next, and the two things measured rather than described (Arabic: `-ar.md`).
 - `docs/reference/build-decisions.md` — the standing rules and build decisions for this plug and for every workflow-platform plug after it (Zapier, Make, n8n): what was settled, what was proven by test, what stays unproven and why.
 - `docs/reference/subscription-and-failure-signals.md` — the documented error codes, the in-band 403 reporting, and the no-polling decision.
@@ -24,14 +24,14 @@ This repository is generated from that manifest, not written by hand.
 - `docs/reference/whats360-reply-to-patch.md` — reference patch for reply support, kept for the record; the Whats360 server code is closed, so it is not applied.
 - `docs/nodes/` — the two flow nodes, in Arabic and English: the collect-info node and the chat-bot node of the shipping flow.
 - `templates/` — workflow blueprints another person can follow by hand, with a README on what a ViaSocket template carries, the two supported routes and the no-secrets rule (Arabic: `README-ar.md`).
-- `docs/reference/incoming-message-and-send-actions.md` — the Whats360 Webhook trigger field by field, how a variable binds through the mapping icon, the per-action mapping for the five send actions, the media URL rule and the `{name}` trap (Arabic: `-ar.md`).
+- `docs/reference/incoming-message-and-send-actions.md` — the Whats360 Webhook node field by field, how a variable binds through the mapping icon, the per-action mapping for the five send actions, the media URL rule and the `{name}` trap (Arabic: `-ar.md`).
 - `assets/whats360-icon-512.png` — the icon used in the listing.
 - `guide/whats360-guide.pdf` · [HTML](guide/whats360-guide.html) — the bilingual guide generated from the same manifest: the single-send warning, how sending works, the campaign defaults, every action and trigger with each field's help, and the known limits.
 - `guide/whats360-guide-final.pdf` · [HTML](guide/whats360-guide-final.html) — the same guide with the Arabic headings first.
 
 ## Start here
 
-- [The plug at a glance](docs/reference/plug-overview.md) · [بالعربي](docs/reference/plug-overview-ar.md) — what the app is, the connection model, the trigger URL, support.
+- [The plug at a glance](docs/reference/plug-overview.md) · [بالعربي](docs/reference/plug-overview-ar.md) — what the app is, the connection model, the webhook URL, support.
 - [The nodes and how they fit together](docs/reference/node-map.md) · [بالعربي](docs/reference/node-map-ar.md) — the seven nodes, the order they run in, and what each hands on.
 
 ## Flow nodes
@@ -41,7 +41,7 @@ marketplace items: you build them in a flow the same way the pages describe.
 
 - [The collect-info node «جمع المعلومات»](docs/nodes/collect-info.md) · [بالعربي](docs/nodes/collect-info-ar.md) — a guided Arabic conversation (start keyword, ordered questions, a per-question error message, state in ViaSocket Memory, the finished order to one number).
 - [The chat-bot node of the شحن flow](docs/nodes/chat-bot-shipping.md) · [بالعربي](docs/nodes/chat-bot-shipping-ar.md) — keyword matching with a catch-all path that sends nothing on an unmatched message.
-- [Whats360 Order Alert](docs/actions/whats360_order_alert.md) — the seventh item and the only one that is a translator: a store posts an order at the trigger, this node turns the payload into phone, name, message, media_url and media_type, and the send actions take it from there. Published V1 in the app; documented here by hand until the next manifest export carries it.
+- [Whats360 Order Alert](docs/actions/whats360_order_alert.md) — the seventh item and the only one that is a translator: a store posts an order at Whats360 Webhook, this node turns the payload into phone, name, message, media_url and media_type, and the send actions take it from there. Published V1 in the app; documented here by hand until the next manifest export carries it.
 
 ## Actions (24)
 
@@ -90,6 +90,6 @@ marketplace items: you build them in a flow the same way the pages describe.
 
 - Reply to a specific message is not supported: the Whats360 send endpoint has no reply parameter and the server code is closed to changes.
 - Whats360's webhook dialog offers an optional Secret described as being for verifying the request
-  source, but how it is transmitted is not documented, so the trigger cannot check it. Use
+  source, but how it is transmitted is not documented, so Whats360 Webhook cannot check it. Use
   `body.message.id` as the duplicate guard.
 - An unknown `instance_id` does not error on the Whats360 API; it can fall back to another device on the same token.

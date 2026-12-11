@@ -12,7 +12,7 @@ A blueprint is a hand-written recipe, not an importable file. Section 3 explains
 
 ---
 
-## 0) First: the trigger's one manual step
+## 0) First: the Whats360 Webhook's one manual step
 
 **Whats360 Webhook** makes its own webhook URL. You then paste that URL into your Whats360 account.
 Nothing else connects the two, no API can create that row for you, so this step is required and it is
@@ -29,7 +29,7 @@ done by hand, in this order:
 6. **أنواع الأحداث - اختر متى يتم تفعيل الويب هوك**: tick **رسالة واردة** (incoming message). Leave the
    other events as they are.
 7. **Secret (اختياري - للتحقق من مصدر الطلبات)**: leave it empty. Whats360 does not document how it
-   sends this value, so the trigger cannot check it either way.
+   sends this value, so Whats360 Webhook cannot check it either way.
 8. Save the row. The new row appears at the top of the Webhooks list.
 9. Turn the row on with its activate switch. The row shows as active.
 10. Send a WhatsApp message to the device that belongs to that account. A new run appears in the flow's

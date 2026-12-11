@@ -87,14 +87,14 @@ What that proves, and why this blueprint exists:
 
 - The three sends fire back to back with no spacing, and a flow is aborted at 50 seconds. This
   demonstrates connections and devices; it is not a way to reach a list.
-- A node cannot receive. Only the trigger receives; all three send nodes read the trigger's payload.
+- A node cannot receive. Only Whats360 Webhook receives; all three send nodes read the Whats360 Webhook's payload.
 - If a recipient equals the sending device's own number, the message lands in that account's self chat.
 - If you send the same text from several numbers to one recipient, expect several threads and several
   notifications. That is the point here, and it is also why bulk belongs in a campaign.
-- **The trigger has no connection field of its own.** It appears bound to the plug's default
+- **Whats360 Webhook has no connection field of its own.** It appears bound to the plug's default
   connection, so several connections across the send nodes is proven, while "receive on one connection
   and send on another" is not. Do not build on that until it is tested.
-  *How we know:* the trigger's form carries no connection picker; the send nodes do.
+  *How we know:* the Whats360 Webhook's form carries no connection picker; the send nodes do.
 
 ---
 

@@ -55,7 +55,7 @@ fires.
 | 4 | The form, direction toggle | Leave it on **إرسال بيانات (عند الإرسال)** (send data, on send). Do not switch it to **استقبال بيانات (عند الاستقبال)**. | The blue side of the toggle is إرسال بيانات |
 | 5 | The form, field **URL** | Paste the URL copied in step 1. | The field holds the flow URL |
 | 6 | The form, **أنواع الأحداث — اختر متى يتم تفعيل الويب هوك** (event types) | Tick **رسالة واردة** (incoming message). Leave the other events as they are unless you want them. | رسالة واردة is highlighted |
-| 7 | The form, field **Secret (اختياري — للتحقق من مصدر الطلبات)** | Leave it empty. Whats360 does not document how it sends this value, so the trigger cannot check it either way. | The field is empty |
+| 7 | The form, field **Secret (اختياري — للتحقق من مصدر الطلبات)** | Leave it empty. Whats360 does not document how it sends this value, so Whats360 Webhook cannot check it either way. | The field is empty |
 | 8 | The form | Save the row. | The new row appears at the top of the Webhooks list |
 | 9 | The Webhooks list, the row's activate switch | Turn the row on. | The row shows as active |
 | 10 | The Webhooks list, the row's own confirm/send-data control | Optional: press it once. | A sample event reaches the flow and a run appears in the run log, so the wiring is proven before any real message |
@@ -99,11 +99,11 @@ The panel does read messages, but only through routes that need a logged-in brow
 account key a connection holds. Those are not a supported API and are not a route a trigger can use.
 
 واجهة Whats360 فيها **٢٢ endpoint** بس، في تلات مجموعات: الإرسال، الأجهزة، الحملات. **مفيش endpoint
-بيقرا الرسايل الواردة**، ومفيش واحد بيرجّع قايمة محادثات. فالتريجر اللي بيختار كونكشن ويسأل الـAPI كل
+بيقرا الرسايل الواردة**، ومفيش واحد بيرجّع قايمة محادثات. فWhats360 Webhook اللي بيختار كونكشن ويسأل الـAPI كل
 شوية عن رسايل جديدة مش ممكن يتعمل: مفيش حاجة يسألها. الويب هوك هو الطريق الوحيد للاستقبال عند Whats360.
 
 البانل بيقرا الرسايل، بس من مسارات محتاجة جلسة متصفح مسجّل دخول، مش مفتاح الحساب اللي في الكونكشن.
-دي مش API مدعومة ومش طريق ينفع التريجر يستخدمه.
+دي مش API مدعومة ومش طريق ينفع Whats360 Webhook يستخدمه.
 
 ## Inputs / المدخلات
 
@@ -145,7 +145,7 @@ number. The message text is `body.message.content`, the id is `body.message.id`,
 <!-- hand-added section, keep it if this page is regenerated -->
 
 **The payload carries `chat_jid`, and that is what a send action needs as its recipient.** Map it instead of typing a number: Actions → Whats360 Webhook → message → chat_jid.
-*How we know:* `chat_jid` is on this trigger's output list, and the send actions accept a number or a full JID in their recipient field.
+*How we know:* `chat_jid` is on the Whats360 Webhook's output list, and the send actions accept a number or a full JID in their recipient field.
 
 **`sender_name` can come back empty.** It is the sender's WhatsApp display name, and a contact who never set one sends nothing here.
 *How we know:* a live incoming event carried an empty `sender_name` for a sender with no saved name.
@@ -154,7 +154,7 @@ number. The message text is `body.message.content`, the id is `body.message.id`,
 *How we know:* live events carried `sender_jid` as a `<number>@lid` value, and the send actions take a phone number or a full JID such as `<number>@s.whatsapp.net`.
 
 **`chat_jid` في الـpayload هو اللي أكشن الإرسال محتاجه كمستقبل.** اربطه بدل ما تكتب رقم بإيدك: Actions → Whats360 Webhook → message → chat_jid.
-*إزاي عرفنا:* `chat_jid` موجود في حقول التريجر، وأكشنات الإرسال بتقبل رقم أو JID كامل في خانة المستقبل.
+*إزاي عرفنا:* `chat_jid` موجود في حقول Whats360 Webhook، وأكشنات الإرسال بتقبل رقم أو JID كامل في خانة المستقبل.
 
 **`sender_name` ممكن يرجع فاضي.** هو اسم المرسل على واتساب، واللي ماعملش اسم مش بيبعت حاجة هنا.
 *إزاي عرفنا:* حدث وارد حقيقي رجّع `sender_name` فاضي لمرسل ماعندهوش اسم محفوظ.
@@ -179,12 +179,12 @@ outside it:
 
 ## Worked example / مثال
 
-A customer writes to the shop number. The trigger fires with `chat_jid` `201234567890@s.whatsapp.net`
+A customer writes to the shop number. Whats360 Webhook fires with `chat_jid` `201234567890@s.whatsapp.net`
 and `message` `where is my order?`. Send Text Message maps Chat ID from `chat_jid` and Message to
 `Your order is on the way.` The answer lands in the thread the customer wrote in, and `message_id` in
 a filter stops a redelivery from sending it twice.
 
-عميل بيكتب على رقم المتجر. التريجر بيشتغل بـ`chat_jid` و`message`. عقدة Send Text Message بتربط Chat ID
+عميل بيكتب على رقم المتجر. Whats360 Webhook بيشتغل بـ`chat_jid` و`message`. عقدة Send Text Message بتربط Chat ID
 من `chat_jid` والرسالة على `Your order is on the way.` الرد بيوصل في نفس المحادثة، و`message_id` في
 فلتر بيمنع إن نفس الرسالة تتبعت مرتين لو الحدث وصل تاني.
 

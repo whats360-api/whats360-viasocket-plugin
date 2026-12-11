@@ -36,7 +36,7 @@
 - `2059044` — dashboard and API sweep
 - `c155d31` — webhook dialog screenshot; secret, retry and chat_jid corrections
 - `7f7dd92` — re-audit: security scan, documentation surfaces, cleanup state, unproven list
-- `945edd2` … `b99387a` — the 2026-12-11 doc-fix batch (11 commits): the single-send warning on the templates and the README, the From Sheet to Sender blueprint in both languages, a "Limits and traps" section on the five send actions and the Whats360 Webhook trigger, and every real LID, device number and personal number replaced with a placeholder
+- `945edd2` … `b99387a` — the 2026-12-11 doc-fix batch (11 commits): the single-send warning on the templates and the README, the From Sheet to Sender blueprint in both languages, a "Limits and traps" section on the five send actions and the Whats360 Webhook node, and every real LID, device number and personal number replaced with a placeholder
 - `9a420d8` — the Whats360 Order Alert node page
 - `0ff673c` — index: Order Alert listed, action count to 24
 - `4868548` — templates: the store-order route points at the Order Alert node

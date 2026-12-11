@@ -1,6 +1,6 @@
 # The Whats360 Webhook trigger and the five send actions
 
-How the trigger's fields reach the send actions: which field is mapped where, how binding works,
+How the Whats360 Webhook's fields reach the send actions: which field is mapped where, how binding works,
 and what breaks. Arabic version: [incoming-message-and-send-actions-ar.md](incoming-message-and-send-actions-ar.md).
 
 **Where each thing lives.** [field-reference.md](field-reference.md) owns the per-field
@@ -9,7 +9,7 @@ and what it is for. The generated item pages own inputs and outputs
 ([Whats360 Webhook](../triggers/new_incoming_message.md),
 [Send Text Message](../actions/send_text_message.md), [Send Image](../actions/send_image.md),
 [Send Video](../actions/send_video.md), [Send Audio](../actions/send_audio.md),
-[Send Document](../actions/send_document.md)). This page owns the flow level: the trigger's output
+[Send Document](../actions/send_document.md)). This page owns the flow level: the Whats360 Webhook's output
 fields as a mapping source, the mapping rule, the media-URL rule and the two traps.
 
 <!-- hand-added warning, keep it if this page is regenerated -->
@@ -19,9 +19,9 @@ fields as a mapping source, the mapping rule, the media-URL rule and the two tra
 
 ---
 
-## 1) The trigger's output fields, as mapping sources
+## 1) the Whats360 Webhook's output fields, as mapping sources
 
-The trigger adds nothing and renames nothing. It exposes the webhook POST from Whats360 as `body`,
+Whats360 Webhook adds nothing and renames nothing. It exposes the webhook POST from Whats360 as `body`,
 and the POST's HTTP headers as `headers`. The field reference covers action inputs, not these
 outputs, so they are listed here — only the ones a reply flow actually maps.
 
@@ -53,7 +53,7 @@ Recipient: {{body.message.chat_jid}}
 A variable binds only through the field's own **mapping icon**:
 
 1. Click the small icon at the bottom-right inside the field.
-2. Hover the trigger step name (`New_Incoming_Message`).
+2. Hover Whats360 Webhook step name (`New_Incoming_Message`).
 3. Hover `message`.
 4. Click the field you want (`chat_jid`, `sender_name`, …).
 

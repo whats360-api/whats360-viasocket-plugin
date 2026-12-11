@@ -26,11 +26,11 @@ Sends one audio file from a public URL to one chat as a voice note and returns W
 **مستقبل واحد ورسالة واحدة.** خانة المستقبل بتاخد رقم واحد أو chat_jid واحد، وكل تشغيل بيبعت رسالة واحدة. الإرسال بيبدأ فورًا وورا بعضه من غير أي فواصل.
 *إزاي عرفنا:* فلو حقيقي فيه خمس عقد إرسال وصّل خمس رسايل في أقل من تلات ثواني، واتنين منهم في نفس الثانية، من التوقيتات اللي Whats360 رجّعها في كل عقدة.
 
-**The normal way to fill the recipient is the map icon, not typing.** The trigger hands you `chat_jid`, and that is the value a send needs: Actions → Whats360 Webhook → message → chat_jid. A typed value works too, but a mapped one cannot drift from the event that caused the send.
-*How we know:* `chat_jid` is on the trigger's output list and the send field accepts a number or a full JID; a mapped path is what the published sheet flow uses.
+**The normal way to fill the recipient is the map icon, not typing.** Whats360 Webhook hands you `chat_jid`, and that is the value a send needs: Actions → Whats360 Webhook → message → chat_jid. A typed value works too, but a mapped one cannot drift from the event that caused the send.
+*How we know:* `chat_jid` is on the Whats360 Webhook's output list and the send field accepts a number or a full JID; a mapped path is what the published sheet flow uses.
 
-**الطريق الطبيعي لخانة المستقبل هو أيقونة الربط، مش الكتابة بإيدك.** التريجر بيطلع `chat_jid`، وده اللي الإرسال محتاجه: Actions → Whats360 Webhook → message → chat_jid. القيمة المكتوبة بإيدك بتنفع برضه، بس المربوطة ما ينفعش تختلف عن الحدث اللي عمل الإرسال.
-*إزاي عرفنا:* `chat_jid` موجود في حقول التريجر، وخانة الإرسال بتقبل رقم أو JID كامل، والفلو المنشور بيستخدم مسار مربوط.
+**الطريق الطبيعي لخانة المستقبل هو أيقونة الربط، مش الكتابة بإيدك.** Whats360 Webhook بيطلع `chat_jid`، وده اللي الإرسال محتاجه: Actions → Whats360 Webhook → message → chat_jid. القيمة المكتوبة بإيدك بتنفع برضه، بس المربوطة ما ينفعش تختلف عن الحدث اللي عمل الإرسال.
+*إزاي عرفنا:* `chat_jid` موجود في حقول Whats360 Webhook، وخانة الإرسال بتقبل رقم أو JID كامل، والفلو المنشور بيستخدم مسار مربوط.
 
 **Self-send goes to the account's own chat.** If the recipient is the sending device's own number, the send is accepted and returns a message id, but the message lands in that account's self chat, not as a normal incoming message to a customer.
 *How we know:* in a live run where the row's phone was the sending device's number, the response carried that same number as `chat_jid` with `is_from_me: true`.
@@ -109,9 +109,9 @@ error you see is the error Whats360 sent. Arabic: نفس السلوك — الر
 ## Worked example / مثال
 
 
-A support team answers with a voice note. Trigger: Whats360 Webhook. Map Chat ID from `chat_jid`, Audio URL to `https://example.com/note.mp3`. There is no caption field, so a text answer needs its own Send Text Message node.
+A support team answers with a voice note. Trigger node: Whats360 Webhook. Map Chat ID from `chat_jid`, Audio URL to `https://example.com/note.mp3`. There is no caption field, so a text answer needs its own Send Text Message node.
 
-فريق دعم بيرد برسالة صوتية. التريجر: Whats360 Webhook. اربط Chat ID من `chat_jid`، ورابط الصوت على `https://example.com/note.mp3`. مفيش خانة تعليق، فأي رد نصي محتاج عقدة Send Text Message لوحده.
+فريق دعم بيرد برسالة صوتية. Whats360 Webhook: Whats360 Webhook. اربط Chat ID من `chat_jid`، ورابط الصوت على `https://example.com/note.mp3`. مفيش خانة تعليق، فأي رد نصي محتاج عقدة Send Text Message لوحده.
 
 
 ## Where it fits / مكانها في الفلو

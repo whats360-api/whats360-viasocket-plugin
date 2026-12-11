@@ -29,15 +29,15 @@ Arabic: [node-map-ar.md](node-map-ar.md).
 
 Two shapes cover almost everything:
 
-- **Answer a person:** trigger → one or more send actions. The recipient is the trigger's `chat_jid`.
-- **Announce a store order:** webhook trigger → Order Alert → send actions. The recipient is the
+- **Answer a person:** Whats360 Webhook → one or more send actions. The recipient is the Whats360 Webhook's `chat_jid`.
+- **Announce a store order:** Whats360 Webhook → Order Alert → send actions. The recipient is the
   node's `phone`, the text is the node's `message`, and any media is the node's `media_url`.
 
 ## Which node for which job
 
 | the job | the node | why that one |
 |---|---|---|
-| Reply in the chat someone just wrote in | Whats360 Webhook → Send Text Message | the trigger already carries `chat_jid`, so the reply lands in the right thread |
+| Reply in the chat someone just wrote in | Whats360 Webhook → Send Text Message | Whats360 Webhook already carries `chat_jid`, so the reply lands in the right thread |
 | Send a picture, a clip, a voice note or a PDF | Send Image / Video / Audio / Document | one node per media type; each takes a public URL, not an upload |
 | Send several kinds at once to one person | the send actions, one per kind | they are separate nodes and each one sends once; the tested run sent text, image, video, audio and document to one recipient in under three seconds |
 | Turn a Shopify or WooCommerce order into a message | Whats360 Order Alert, then a send action | the node reads the store's own field names and normalises the phone |
@@ -55,7 +55,7 @@ Two shapes cover almost everything:
 
 Chaining rules that follow from those shapes:
 
-- A node cannot receive. Only the trigger receives, so every flow starts at a trigger; Order Alert
+- A node cannot receive. Only Whats360 Webhook receives, so every flow starts at Whats360 Webhook; Order Alert
   has no event of its own and must sit behind one.
 - A send action cannot hand anything to another send action that changes the recipient: each one
   sends to the recipient you give it, so the same `chat_jid` or `phone` is mapped into each.
@@ -70,9 +70,9 @@ another, all to the same recipient. The receiving inbox showed two separate thre
 number, and all six steps were green in that run. That is what "the sending device is chosen per send
 action" means in practice.
 
-**A node cannot receive.** Only the trigger receives. Order Alert has no event, no URL of its own and
+**A node cannot receive.** Only Whats360 Webhook receives. Order Alert has no event, no URL of its own and
 no way to be the first step; it reads what a webhook trigger already got. Whats360's `hookurl` only
-records an address and does not forward events, so the URL a store is given is always the trigger's.
+records an address and does not forward events, so the URL a store is given is always the Whats360 Webhook's.
 
 ## Not part of the seven
 
@@ -84,7 +84,7 @@ run a broadcast or to manage the account's devices; they are not the building bl
 
 ## See also
 
-- [plug-overview.md](plug-overview.md) — what the plug is, how a connection works, how to get the trigger URL.
+- [plug-overview.md](plug-overview.md) — what the plug is, how a connection works, how to get the webhook URL.
 - [field-reference.md](field-reference.md) — every field of every item with its description and an example.
-- [incoming-message-and-send-actions.md](incoming-message-and-send-actions.md) — the trigger and the five send actions field by field, with the mapping table.
+- [incoming-message-and-send-actions.md](incoming-message-and-send-actions.md) — Whats360 Webhook and the five send actions field by field, with the mapping table.
 - [../templates/README.md](../templates/README.md) — blueprints you can rebuild by hand.
