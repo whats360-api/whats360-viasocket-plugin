@@ -33,3 +33,13 @@ Reads one campaign and returns its progress: status, total, sent, failed, skippe
 | `campaign.created_at` | int |
 | `campaign.started_at` | int |
 | `campaign.completed_at` | int |
+
+## Limits and traps / الحدود والمصايد
+
+<!-- hand-added section, keep it if this page is regenerated -->
+
+**These are campaign-level counters, not per-message receipts.** total, sent, failed and skipped count the campaign; the action never returns which number got which message. For per-message ids use the Outgoing Message Sent webhook.
+*How we know:* the published response carries the counters and no message list, while the outgoing-message webhook carries one `message_id` per delivered message.
+
+**العدادات دي على مستوى الحملة، مش إيصال لكل رسالة.** total وsent وfailed وskipped بيعدّوا الحملة كلها؛ الأكشن ما بترجعش أي رقم خد أي رسالة. ولمعرّفات الرسايل استخدم ويب هوك Outgoing Message Sent.
+*إزاي عرفنا:* الرد المنشور فيه العدادات ومفيش فيه لستة رسايل، وويب هوك الرسائل الصادرة فيه `message_id` لكل رسالة وصلت.
