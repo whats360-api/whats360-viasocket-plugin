@@ -23,3 +23,19 @@ Returns the QR code of one device as {qr, status, success}. Example: a flow that
 | `qr` | null |
 | `status` | str |
 | `success` | bool |
+
+## Limits / الحدود
+
+<!-- hand-added section, keep it if this page is regenerated -->
+
+**A null qr is not an error.** It means the device is already connected, so there is nothing to scan. A flow that shows the code to an operator should branch on null instead of treating it as a failure.
+*How we know:* the published description states it.
+
+**الـqr الفاضي مش خطأ.** معناه إن الجهاز متصل بالفعل، فمفيش حاجة تتعملها مسح. والفلو اللي بيعرض الكود على مشغّل لازم يفرّع على الحالة دي بدل ما يعتبرها فشل.
+*إزاي عرفنا:* الوصف المنشور بيقول كده.
+
+**It is a read: it starts nothing and changes nothing.** The code comes from here or from the dashboard; Connect Device is what begins the connection.
+*How we know:* the published description states it.
+
+**قراءة: ما بتبدأش وما بتغيّرش حاجة.** الكود بييجي من هنا أو من لوحة التحكم؛ وConnect Device هي اللي بتبدأ التوصيل.
+*إزاي عرفنا:* الوصف المنشور بيقول كده.
