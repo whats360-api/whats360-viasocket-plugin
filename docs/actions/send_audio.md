@@ -1,5 +1,11 @@
 # Send Audio
 
+<!-- hand-added warning, keep it if this page is regenerated -->
+> ⚠️ إرسال فردي: رقم واحد ورسالة واحدة. ممنوع تستخدمها لقايمة مستلمين، لأنها بتبعت ورا بعضها من غير فواصل. للإرسال الجماعي استخدم نود الحملات.
+>
+> ⚠️ Single send only: one recipient, one message. Do not use with a recipient list, sends fire back to back with no spacing. Use the campaign action for bulk sends.
+
+
 - key: `send_audio`
 - type: action (CREATE / Send)
 - version: V1
