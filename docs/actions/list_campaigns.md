@@ -57,3 +57,19 @@ Lists the WhatsApp campaigns of one device and returns data.count plus data.camp
 | `data.campaigns[].rate_limit_global` | int |
 | `data.campaigns[].rate_limit_per_device` | int |
 | `message` | null |
+
+## Limits / الحدود
+
+<!-- hand-added section, keep it if this page is regenerated -->
+
+**It lists one device's campaigns, and reads only.** Campaigns belong to a device, so a campaign created on another device does not appear here. The action changes nothing and sends nothing.
+*How we know:* the published description states both.
+
+**بيسرد حملات جهاز واحد، وقراءة بس.** الحملات تابعة لجهاز، فحملة اتعملت على جهاز تاني ما بتظهرش هنا. والأكشن ما بتغيّر وما بتبعتش حاجة.
+*إزاي عرفنا:* الوصف المنشور بيقول الاتنين.
+
+**The counters are campaign-level, not per message.** total, sent, failed and skipped count the campaign; the list never says which number got which message. Per-message ids come from the Outgoing Message Sent webhook.
+*How we know:* the published response carries counters and no message list, while the outgoing webhook carries one message_id per message.
+
+**العدادات على مستوى الحملة، مش لكل رسالة.** total وsent وfailed وskipped بيعدّوا الحملة؛ اللستة ما بتقولش أي رقم خد أي رسالة. ومعرّفات الرسايل الفردية بتيجي من ويب هوك Outgoing Message Sent.
+*إزاي عرفنا:* الرد المنشور فيه عدادات ومفيش لستة رسايل، وويب هوك الرسائل الصادرة فيه `message_id` لكل رسالة.
