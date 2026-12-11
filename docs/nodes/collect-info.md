@@ -31,7 +31,7 @@ start keyword when no conversation is active.
 
 | # | Step | Type | What it does |
 |---|------|------|--------------|
-| 1 | New Incoming Message | Trigger (Whats360) | Receives the WhatsApp message |
+| 1 | Whats360 Webhook | Trigger (Whats360) | Receives the WhatsApp message |
 | 2 | extract chat jid | JS Code | Pulls `chat_jid` out of the message; it is the Memory key |
 | 3 | Find record | Memory (built-in) | Reads the sender's records: filter `ci_chat_jid` = `extract_chat_jid.chat_jid` |
 | 4 | **collect info** | JS Code | The conversation: start, questions, type checks, error messages, the order |

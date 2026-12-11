@@ -28,7 +28,7 @@
 
 | # | العقدة | النوع | بتعمل إيه | إعداداتها |
 |---|--------|-------|-----------|-----------|
-| 1 | New Incoming Message | Trigger — Whats360 | تستقبل رسالة واتساب داخلة | الجهاز المتصل بالحساب |
+| 1 | Whats360 Webhook | Trigger — Whats360 | تستقبل رسالة واتساب داخلة | مفيش اتصال ولا جهاز: الرابط بتاعها، والحساب بيتربط من صف الويب هوك في Whats360 |
 | 2 | extract chat jid | JS Code | تطلع `chat_jid` من الرسالة وتستخدمه مفتاح للذاكرة | Input: `body` ← `body` |
 | 3 | Find record | Memory (Built-in) | تقرأ سجلات نفس المُرسل من الذاكرة | Collection: Dictionary · فلتر `ci_chat_jid` = `extract_chat_jid.chat_jid` |
 | 4 | جمع المعلومات (collect_info) | JS Code | عقل الفلو: البداية، الأسئلة، التحقق من النوع، رسائل الخطأ، إرسال الطلب | Input Values (شرحها في القسم 3) |

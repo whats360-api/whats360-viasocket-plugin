@@ -24,7 +24,7 @@ This repository is generated from that manifest, not written by hand.
 - `docs/reference/whats360-reply-to-patch.md` — reference patch for reply support, kept for the record; the Whats360 server code is closed, so it is not applied.
 - `docs/nodes/` — the two flow nodes, in Arabic and English: the collect-info node and the chat-bot node of the shipping flow.
 - `templates/` — workflow blueprints another person can follow by hand, with a README on what a ViaSocket template carries, the two supported routes and the no-secrets rule (Arabic: `README-ar.md`).
-- `docs/reference/incoming-message-and-send-actions.md` — the New Incoming Message trigger field by field, how a variable binds through the mapping icon, the per-action mapping for the five send actions, the media URL rule and the `{name}` trap (Arabic: `-ar.md`).
+- `docs/reference/incoming-message-and-send-actions.md` — the Whats360 Webhook trigger field by field, how a variable binds through the mapping icon, the per-action mapping for the five send actions, the media URL rule and the `{name}` trap (Arabic: `-ar.md`).
 - `assets/whats360-icon-512.png` — the icon used in the listing.
 - `guide/whats360-guide.pdf` · [HTML](guide/whats360-guide.html) — the bilingual guide generated from the same manifest: the single-send warning, how sending works, the campaign defaults, every action and trigger with each field's help, and the known limits.
 - `guide/whats360-guide-final.pdf` · [HTML](guide/whats360-guide-final.html) — the same guide with the Arabic headings first.
@@ -80,7 +80,7 @@ marketplace items: you build them in a flow the same way the pages describe.
 >
 > ⚠️ Single send only: one recipient, one message. Do not use with a recipient list, sends fire back to back with no spacing. Use the campaign action for bulk sends.
 
-- [New Incoming Message](docs/triggers/new_incoming_message.md)
+- [Whats360 Webhook](docs/triggers/new_incoming_message.md)
 - [Outgoing Message Sent](docs/triggers/outgoing_message_sent.md)
 - [Message Send Failed](docs/triggers/message_send_failed.md)
 - [Subscription Ending](docs/triggers/subscription_ending.md)
@@ -89,5 +89,7 @@ marketplace items: you build them in a flow the same way the pages describe.
 ## Known limitations
 
 - Reply to a specific message is not supported: the Whats360 send endpoint has no reply parameter and the server code is closed to changes.
-- Whats360 webhooks carry no signature or secret header; use `body.message.id` as the duplicate guard.
+- Whats360's webhook dialog offers an optional Secret described as being for verifying the request
+  source, but how it is transmitted is not documented, so the trigger cannot check it. Use
+  `body.message.id` as the duplicate guard.
 - An unknown `instance_id` does not error on the Whats360 API; it can fall back to another device on the same token.

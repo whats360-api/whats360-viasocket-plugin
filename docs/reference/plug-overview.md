@@ -48,7 +48,11 @@ of the builder, not from a test.
 The URL a store or a server posts to is the trigger's own URL, and it is produced by the trigger, not
 by any action:
 
-1. Add the trigger to the flow (New Incoming Message, or a generic webhook trigger).
+1. Add the trigger to the flow (Whats360 Webhook, or a generic webhook trigger). The node makes its own
+   URL and holds no connection; the account is bound by the Whats360 webhook row you create, so the
+   [setup steps](../triggers/new_incoming_message.md) are required. The node makes its own
+   URL and holds no connection; the account is bound by the Whats360 webhook row you create, so the
+   [setup steps](../triggers/new_incoming_message.md) are required.
 2. Copy the Webhook URL the step shows.
 3. In Whats360, open **Webhooks** from the left menu, click **New**, choose the **Incoming message**
    event, paste the URL, save, and switch the webhook on with its **Activate** switch.
@@ -60,7 +64,7 @@ every webhook body as data rather than as proof of origin.
 
 ## What is in the app
 
-**The seven you build flows with** (see [node-map.md](node-map.md)): New Incoming Message, Whats360
+**The seven you build flows with** (see [node-map.md](node-map.md)): Whats360 Webhook, Whats360
 Order Alert, Send Text Message, Send Image, Send Video, Send Audio, Send Document.
 
 **Campaign actions:** Create Campaign, Add Campaign Recipients, Start Campaign, Pause Campaign,
@@ -91,7 +95,9 @@ there is no loop node. A recipient list belongs in a campaign.
 - Reply to a specific message is not supported: the Whats360 send endpoint has no reply parameter and
   the server code is closed to changes. The Quote Reference field quotes the incoming text above the
   reply, which is the closest the API allows.
-- Whats360 webhooks carry no signature or secret header; use `body.message.id` as the duplicate guard.
+- Whats360's webhook dialog offers an optional Secret described as being for verifying the request
+  source, but how it is transmitted is not documented, so the trigger cannot check it. Use
+  `body.message.id` as the duplicate guard.
 - An unknown `instance_id` does not error on the Whats360 API; it can fall back to another device on
   the same token.
 - 403 is documented only as "limit reached (messages or requests)"; the docs do not separate an

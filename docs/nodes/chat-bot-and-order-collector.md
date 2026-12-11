@@ -121,7 +121,7 @@
 `ok`, `handled`, `started`, `in_progress`, `order_complete`, `order_sent`, `need_store`, `cancelled`, `question`, `question_key`, `question_index`, `answer`, `order_text`, `send_ok`, `message_id`, وحقل لكل `key` في `QUESTIONS`.
 
 ### الربط مع شات بوت خطوة بخطوة
-1. في مسار Whats360، ابدأ بتريجر **New Incoming Message**.
+1. في مسار Whats360، ابدأ بتريجر **Whats360 Webhook**.
 2. أضف عقدة **شات بوت** وضع فيها الكلمات، وواحدة منها ب`collect: true`.
 3. أضف عقدة **جامع الطلبات** بعدها.
 4. في جامع الطلبات، اربط `activate_collector` من مخرجات شات بوت بالمتغير الذي تقرأه العقدة بنفس الاسم. نفس الشيء لـ`collector_keyword`.
@@ -132,7 +132,7 @@
 ## ملاحظتان مهمتان (من تجربة فعلية)
 
 ### 1) خطوة JS Code لا تستقبل أي بيانات إلا بعد ربط Input Values
-خطوة JS Code في ViaSocket لا تصلها بيانات الرسالة تلقائياً. لازم تضيف Input Value باسم `body` وتربطه بمخرج `body` من خطوة الـTrigger (New Incoming Message)، وأي متغير آخر يستخدمه الكود (مثل `activate_collector` و`collector_keyword`) لازم يُضاف بنفس الطريقة ويُربط بمخرج الخطوة السابقة.
+خطوة JS Code في ViaSocket لا تصلها بيانات الرسالة تلقائياً. لازم تضيف Input Value باسم `body` وتربطه بمخرج `body` من خطوة الـTrigger (Whats360 Webhook)، وأي متغير آخر يستخدمه الكود (مثل `activate_collector` و`collector_keyword`) لازم يُضاف بنفس الطريقة ويُربط بمخرج الخطوة السابقة.
 
 لو ما ربطتش، الخطوة تشتغل لكن بقيم فاضية: `chat_jid` فاضي، `instance_id` فاضي، و`handled: false`، ولا يتبعت أي رد. والدليل من سجل التشغيل: خطوة collector رجعت `{"ok": true, "handled": false, "chat_jid": "", "instance_id": ""}` رغم أن الكود نفسه سليم.
 

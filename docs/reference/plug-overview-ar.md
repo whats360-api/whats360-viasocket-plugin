@@ -44,7 +44,11 @@ Whats360 للفلو. البلاجن هو الكوبري.
 
 الرابط اللي المتجر أو السيرفر بيبعت عليه هو رابط التريجر نفسه، والتريجر هو اللي بيطلعه، مش أي أكشن:
 
-1. ضيف التريجر للفلو (New Incoming Message، أو تريجر ويب هوك عام).
+1. ضيف التريجر للفلو (Whats360 Webhook، أو تريجر ويب هوك عام). النود بتعمل رابطها بنفسها وفيها مفيش
+   كونكشن؛ الحساب بيتربط بصف الويب هوك اللي بتعمله في Whats360، فـ[خطوات الإعداد](../triggers/new_incoming_message.md)
+   إجبارية. النود بتعمل رابطها بنفسها وفيها مفيش
+   كونكشن؛ الحساب بيتربط بصف الويب هوك اللي بتعمله في Whats360، فـ[خطوات الإعداد](../triggers/new_incoming_message.md)
+   إجبارية.
 2. انسخ رابط الويب هوك اللي بتظهره الخطوة.
 3. في Whats360 افتح **Webhooks** من القائمة الشمال، اضغط **New**، اختار حدث **Incoming message**،
    الصق الرابط، احفظ، وشغّل الويب هوك من مفتاح **Activate**.
@@ -56,7 +60,7 @@ Whats360 للفلو. البلاجن هو الكوبري.
 
 ## اللي جوه التطبيق
 
-**السبع اللي بتبني بيهم الفلو** (شوف [node-map-ar.md](node-map-ar.md)): New Incoming Message،
+**السبع اللي بتبني بيهم الفلو** (شوف [node-map-ar.md](node-map-ar.md)): Whats360 Webhook،
 Whats360 Order Alert، Send Text Message، Send Image، Send Video، Send Audio، Send Document.
 
 **أكشنات الحملات:** Create Campaign، Add Campaign Recipients، Start Campaign، Pause Campaign،

@@ -30,9 +30,13 @@ and both are set per node.
 
 ---
 
-## Node 1 - the webhook trigger
+## Node 1 - the webhook trigger (Whats360 Webhook)
 
 * Copy the **Webhook URL** it shows. Post anything to it to start the flow.
+* It holds no connection and no account field. To start the flow from a real Whats360 message, create
+  the webhook row in Whats360 on **Webhooks**: direction **إرسال بيانات (عند الإرسال)**, paste the URL,
+  tick **رسالة واردة**, save, turn it on. Every label, in order:
+  [Whats360 Webhook](../docs/triggers/new_incoming_message.md).
 
 ---
 

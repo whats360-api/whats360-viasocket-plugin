@@ -11,7 +11,7 @@ published Whats360 app in ViaSocket. Everything below was read back after the ch
 | Action and node pages, `manifest/whats360-manifest.json` | Used the official support number as a customer's example recipient, so the number appeared outside the "official support" label rule 1 requires. |
 | `docs/viasocket-flow-guide-ar.md`, `docs/audit/whats360-audit-report.md` | Carried the account's device id and the support number as a bare test target. |
 | `docs/actions/send_audio.md` | Said the Caption field substitutes `{name}` and `{phone}` on a page that also says audio has no caption field. |
-| App, New Incoming Message | The published sample data carried a real LID as `sender_jid`; the setup guide carried the account's device id as an example. |
+| App, Whats360 Webhook | The published sample data carried a real LID as `sender_jid`; the setup guide carried the account's device id as an example. |
 | App, Send Image / Video / Audio / Document | The Recipient field help did not start with the single-send warning (Send Text Message had it). |
 | App, Send Text Message | The description carried the warning twice. |
 
@@ -25,7 +25,7 @@ published Whats360 app in ViaSocket. Everything below was read back after the ch
   substitution happens there.
 - `manifest/whats360-manifest.json` was refreshed from the live app for the six items this pass
   touched (Send Text Message V9, Send Image V10, Send Video V10, Send Audio V7, Send Document V10,
-  New Incoming Message V7): description, every input's label, help, placeholder and required flag.
+  Whats360 Webhook V7): description, every input's label, help, placeholder and required flag.
 - Both guides were regenerated from that manifest and re-rendered to PDF. They carry the warning at
   the top, how sending works, the campaign defaults, every action and trigger with each field's help,
   and the known limits. Neither contains a real number, LID, jid or device id.
@@ -38,8 +38,8 @@ published Whats360 app in ViaSocket. Everything below was read back after the ch
 | Send Video | V10 | same |
 | Send Audio | V7 | same |
 | Send Document | V10 | same |
-| New Incoming Message | V6 | sample data: the real LID replaced with `123456789012345@lid` |
-| New Incoming Message | V7 | setup guide: the example device id replaced with `ab12cd34ef56` |
+| Whats360 Webhook | V6 | sample data: the real LID replaced with `123456789012345@lid` |
+| Whats360 Webhook | V7 | setup guide: the example device id replaced with `ab12cd34ef56` |
 | Send Text Message | V9 (row only) | description: the duplicated warning removed |
 
 Publishes were made with the dry run skipped (a Basic connection), so the versions stay

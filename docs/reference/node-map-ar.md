@@ -10,7 +10,10 @@ English: [node-map.md](node-map.md).
 
 ## السبع، بترتيب التشغيل
 
-1. **New Incoming Message** (تريجر) — النود الوحيدة اللي بتستقبل. بتشتغل لما رسالة واتساب توصل على
+1. **Whats360 Webhook** (تريجر) — النود الوحيدة اللي بتستقبل. فيها مفيش كونكشن ولا جهاز ولا خانة
+   حساب: بتعمل رابط الويب هوك بتاعها لوحدها، والحساب بيتربط بصف الويب هوك في Whats360 اللي بيبعت على
+   الرابط ده ([خطوات الإعداد](../triggers/new_incoming_message.md#setup-the-required-manual-step--خطوات-الإعداد-إجباري)).
+   وبتشتغل لما رسالة واتساب توصل على
    جهاز، وبتسلّم الفلو `chat_jid` و`message` و`sender_name` و`message_id` ورابط الميديا.
 2. **Whats360 Order Alert** (مترجمة) — بتاخد الحمولة اللي تريجر الويب هوك استقبلها من المتجر
    و بتحوّلها لـ`phone` و`name` و`message` و`media_url` و`media_type`. بتقعد بعد تريجر ويب هوك،
@@ -31,7 +34,7 @@ English: [node-map.md](node-map.md).
 
 | الشغل | النود | ليه دي |
 |---|---|---|
-| ترد في المحادثة اللي حد كتب فيها | New Incoming Message ← Send Text Message | التريجر فيه `chat_jid` جاهز، فالرد بيروح لنفس المحادثة |
+| ترد في المحادثة اللي حد كتب فيها | Whats360 Webhook ← Send Text Message | التريجر فيه `chat_jid` جاهز، فالرد بيروح لنفس المحادثة |
 | تبعت صورة أو مقطع أو رسالة صوتية أو PDF | Send Image / Video / Audio / Document | نود لكل نوع ميديا، وكلها بتاخد رابط عام مش ملف مرفوع |
 | تبعت كذا نوع لنفس الشخص | أكشنات الإرسال، واحدة لكل نوع | كل نود بتعت مرة واحدة؛ والتشغيل اللي اتقاس بعت نص وصورة وفيديو وصوت ومستند لمستقبل واحد في أقل من تلات ثواني |
 | تحوّل طلب شوبيفاي أو ووكومرس لرسالة | Whats360 Order Alert، وبعدها أكشن إرسال | النود بتقرا أسماء حقول المتجر نفسه وبتظبط الرقم |
@@ -42,7 +45,7 @@ English: [node-map.md](node-map.md).
 
 | النود | بترجّع | النود اللي بعدها بتعمل إيه |
 |---|---|---|
-| New Incoming Message | `phone`, `message`, `chat_jid`, `media_url`, `timestamp`, `message_id`, `instance_id`, `sender_name` | `chat_jid` بيبقى مستقبل أكشن الإرسال، و`message` هو اللي اتسأل |
+| Whats360 Webhook | `phone`, `message`, `chat_jid`, `media_url`, `timestamp`, `message_id`, `instance_id`, `sender_name` | `chat_jid` بيبقى مستقبل أكشن الإرسال، و`message` هو اللي اتسأل |
 | Whats360 Order Alert | `phone`, `name`, `message`, `media_url`, `media_type` | `phone` بيبقى المستقبل، و`message` النص، و`media_url` الملف، و`media_type` بيقولك تستخدم أنهي أكشن إرسال |
 | Send Text Message | `message` و`success`، وفي رد الخطوة معرّف الرسالة و`chat_jid` | المعرّف بيثبت إن الإرسال وصل |
 | Send Image / Video / Audio / Document | نفس الشكل، وكمان `mime` الميديا في رد الخطوة | نفس الكلام |

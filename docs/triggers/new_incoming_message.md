@@ -1,51 +1,116 @@
-# New Incoming Message
+# Whats360 Webhook
 
 <!-- hand-added warning, keep it if this page is regenerated -->
 > ⚠️ إرسال فردي: رقم واحد ورسالة واحدة. ممنوع تستخدمها لقايمة مستلمين، لأنها بتبعت ورا بعضها من غير فواصل. للإرسال الجماعي استخدم نود الحملات.
 >
 > ⚠️ Single send only: one recipient, one message. Do not use with a recipient list, sends fire back to back with no spacing. Use the campaign action for bulk sends.
 
-
+- name: **Whats360 Webhook**
 - key: `new_incoming_message`
-- type: trigger ()
+- type: trigger
 - version: V1
+
+The node's on-screen name is **Whats360 Webhook**. The key `new_incoming_message` is the stable
+identifier and does not change; the file keeps that name so existing links still work.
 
 ## What it does
 
-Fires once for every WhatsApp message that arrives on a device in the account, with the message text, sender and message id. Example: a customer writes to the shop number, the flow saves the message to a sheet or answers with Send Text Message. The webhook body is {body: {event, instance_id, message, phone, timestamp}, headers, query, requestType, url, attachment}: body.phone is your own device number, while the person who wrote in is body.message.sender_jid, a linked ID such as <lid>@lid that is not a phone number, with body.message.sender_name as their WhatsApp name. The text is body.message.content, the id is body.message.id, and body.message.type says text, image, video, audio or document with media_url for the file. Use body.message.id as the duplicate guard: Whats360 sends no signature or secret, so the body is data, not proof of origin.
+This node is a **webhook receiver**. It makes its own webhook URL when you add it to a flow, and it
+fires every time Whats360 posts an event to that URL.
 
-يعمل مرة لكل رسالة واردة على جهاز في الحساب. phone هو رقم جهازك، والمرسل هو sender_jid وهو معرّف مرتبط وليس رقم هاتف.
+It holds **no connection, no device and no account field**, and it asks for no key or token. Nothing
+on the node picks an account. The account is picked on the **Whats360 side**, by the webhook row you
+create there that posts to this URL. So a person who wants to choose an account in a dropdown cannot
+do it here: the dropdown does not exist, and the setup below is where the account gets chosen.
 
-## Limits and traps / الحدود والمصايد
+What it hands the flow: the message text, the chat to answer in, the sender's WhatsApp name, the
+provider message id and the media URL. Field by field in [The payload](#the-payload--الحمولة).
 
-<!-- hand-added section, keep it if this page is regenerated -->
+النود دي **مستقبِل ويب هوك**: بتعمل رابط ويب هوك بتاعها لما تضيفها للفلو، وبتشتغل كل مرة Whats360 يبعت
+حدث على الرابط ده.
 
-**The payload carries `chat_jid`, and that is what a send action needs as its recipient.** Map it instead of typing a number: Actions → New Incoming Message → message → chat_jid.
-*How we know:* `chat_jid` is on this trigger's output list, and the send actions accept a number or a full JID in their recipient field.
+مفيش فيها **كونكشن ولا جهاز ولا خانة حساب**، ومش بتطلب مفتاح ولا توكن. مفيش حاجة في النود بتختار
+الحساب. الحساب بيتحدد من **ناحية Whats360**، من صف الويب هوك اللي بتعمله هناك وبيبعت على الرابط ده.
+يعني اللي عايز يختار الحساب من قايمة منسدلة مش هيلاقيها هنا: الخانة مش موجودة، والخطوات اللي تحت هي
+مكان اختيار الحساب.
 
-**`sender_name` can come back empty.** It is the sender's WhatsApp display name, and a contact who never set one sends nothing here.
-*How we know:* a live incoming event carried an empty `sender_name` for a sender with no saved name.
+## Setup: the required manual step / خطوات الإعداد (إجباري)
 
-**`sender_jid` is a LID and cannot be used as a recipient.** It is a linked identifier, not a phone number, so it does not deliver: the send actions need a number or a JID Whats360 can address.
-*How we know:* live events carried `sender_jid` as a `<number>@lid` value, and the send actions take a phone number or a full JID such as `<number>@s.whatsapp.net`.
+**The node generates its URL on its own. You then paste that URL into your Whats360 account.** There
+is no automatic link between ViaSocket and Whats360, no API call that creates this row, and no
+endpoint on the Whats360 side that can be added to make it automatic. So this step is **required**,
+and it is done by hand, in this order. Do not skip it: until the row exists and is on, the flow never
+fires.
 
-**`chat_jid` في الـpayload هو اللي أكشن الإرسال محتاجه كمستقبل.** اربطه بدل ما تكتب رقم بإيدك: Actions → New Incoming Message → message → chat_jid.
-*إزاي عرفنا:* `chat_jid` موجود في حقول التريجر، وأكشنات الإرسال بتقبل رقم أو JID كامل في خانة المستقبل.
+**النود بتعمل الرابط بتاعها لوحدها. انت بعدها بتنقل الرابط ده على حسابك في Whats360.** مفيش ربط
+تلقائي بين ViaSocket وWhats360، ومفيش API بيعمل الصف ده، ومفيش endpoint ينضاف على ناحية Whats360
+يخليه تلقائي. فالخطوة دي **إجبارية** وبتتعمل بالإيد، بالترتيب ده. متتخطاهاش: لحد ما الصف يتعمل
+ويتفعّل، الفلو مش هيشتغل ولا مرة.
 
-**`sender_name` ممكن يرجع فاضي.** هو اسم المرسل على واتساب، واللي ماعملش اسم مش بيبعت حاجة هنا.
-*إزاي عرفنا:* حدث وارد حقيقي رجّع `sender_name` فاضي لمرسل ماعندهوش اسم محفوظ.
+| # | Where | What to do | What you should see |
+|---|---|---|---|
+| 1 | ViaSocket, inside the flow | Add **Whats360 Webhook** to the flow. Open the step and copy the webhook URL it shows. | A URL that looks like `https://flow.sokt.io/func/<flow id>` |
+| 2 | Whats360, left menu → **Webhooks** (`whats360.live/user/webhooks`) | Open the page in the account that owns the device that should receive the messages. | A list of webhook rows, and the form **إنشاء ويب هوك جديد** (Create new webhook) |
+| 3 | The form, field **اسم الويب هوك** (webhook name) | Type any name you will recognise later, for example the flow's name. | The field holds your text |
+| 4 | The form, direction toggle | Leave it on **إرسال بيانات (عند الإرسال)** (send data, on send). Do not switch it to **استقبال بيانات (عند الاستقبال)**. | The blue side of the toggle is إرسال بيانات |
+| 5 | The form, field **URL** | Paste the URL copied in step 1. | The field holds the flow URL |
+| 6 | The form, **أنواع الأحداث — اختر متى يتم تفعيل الويب هوك** (event types) | Tick **رسالة واردة** (incoming message). Leave the other events as they are unless you want them. | رسالة واردة is highlighted |
+| 7 | The form, field **Secret (اختياري — للتحقق من مصدر الطلبات)** | Leave it empty. Whats360 does not document how it sends this value, so the trigger cannot check it either way. | The field is empty |
+| 8 | The form | Save the row. | The new row appears at the top of the Webhooks list |
+| 9 | The Webhooks list, the row's activate switch | Turn the row on. | The row shows as active |
+| 10 | The Webhooks list, the row's own confirm/send-data control | Optional: press it once. | A sample event reaches the flow and a run appears in the run log, so the wiring is proven before any real message |
+| 11 | A phone | Send a WhatsApp message to the device that belongs to this account. | A new run in the flow's run log, carrying the message text and `chat_jid` |
 
-**`sender_jid` معرّف LID وما ينفعش يبقى مستقبل.** هو معرّف مرتبط وليس رقم هاتف، فمش بيوصّل: أكشنات الإرسال محتاجة رقم أو JID يقدر Whats360 يوصّله.
-*إزاي عرفنا:* أحداث حقيقية رجّعت `sender_jid` بقيمة `<number>@lid`، وأكشنات الإرسال بتاخد رقم هاتف أو JID كامل زي `<number>@s.whatsapp.net`.
+**How we know:** the labels above were read from the live form on `whats360.live/user/webhooks` while
+this flow was being tested; the row created there posted a sample event that reached a Live flow, and
+a real inbound message then ran the same flow. Nothing in this table is copied from Whats360's help.
+
+**إزاي عرفنا:** العناوين اللي فوق متقروءة من الفورم نفسه على `whats360.live/user/webhooks` وقت تجربة
+الفلو؛ الصف اللي اتعمل هناك بعت حدث تجريبي وصل لفلو Live، وبعدها رسالة واردة حقيقية شغّلت نفس الفلو.
+مفيش حاجة في الجدول ده منقولة من مساعدة Whats360.
+
+### The traps in this step
+
+- **The URL belongs to the flow, not to the node's account.** If you duplicate the flow, its URL
+  changes; the Whats360 row still points at the old flow. Update the row.
+- **One row per flow.** Two rows pointing at the same URL deliver every event twice. Use
+  `message_id` as the duplicate guard.
+- **The row has its own activate switch, separate from saving.** A saved row that is switched off
+  sends nothing.
+- **A row set to استقبال بيانات (receive data) is the opposite direction** and will not send
+  anything to your flow.
+
+## Why there is no connection-based alternative / ليه مفيش بديل بكونكشن
+
+The Whats360 public API has **22 endpoints**, in three groups:
+
+- **send** — `send-text`, `send-image`, `send-video`, `send-audio`, `send-doc`
+- **devices** — `instances`, `instances/create`, `connect`, `disconnect`, `status`, `qr`, `qr-page`,
+  `delete`
+- **campaigns** — `campaigns`, `campaigns/status`, `campaigns/create`, `recipients`, `start`,
+  `pause`, `resume`, `stop`, `delete`
+
+There is **no endpoint that reads received messages** and **none that lists conversations**. So a
+polling trigger, the kind where you pick a connection and it asks the API for new messages every few
+minutes, cannot be built against this API: there is nothing to ask. The webhook is the only receive
+route Whats360 offers.
+
+The panel does read messages, but only through routes that need a logged-in browser session, not the
+account key a connection holds. Those are not a supported API and are not a route a trigger can use.
+
+واجهة Whats360 فيها **٢٢ endpoint** بس، في تلات مجموعات: الإرسال، الأجهزة، الحملات. **مفيش endpoint
+بيقرا الرسايل الواردة**، ومفيش واحد بيرجّع قايمة محادثات. فالتريجر اللي بيختار كونكشن ويسأل الـAPI كل
+شوية عن رسايل جديدة مش ممكن يتعمل: مفيش حاجة يسألها. الويب هوك هو الطريق الوحيد للاستقبال عند Whats360.
+
+البانل بيقرا الرسايل، بس من مسارات محتاجة جلسة متصفح مسجّل دخول، مش مفتاح الحساب اللي في الكونكشن.
+دي مش API مدعومة ومش طريق ينفع التريجر يستخدمه.
 
 ## Inputs / المدخلات
 
-<!-- hand-added section, keep it if this page is regenerated -->
-
-No fields to fill. The step carries a setup-guide note and nothing else: the trigger runs when
-Whats360 calls the webhook URL, and the URL is what you configure on the Whats360 side.
-مفيش خانات تتملأ. الخطوة فيها ملاحظة إعداد بس: التريجر بيشتغل لما Whats360 ينادي رابط الويب هوك،
-والرابط هو اللي بتظبطه من ناحية Whats360.
+No fields to fill and no account to choose. The step shows the webhook URL, and that URL is the only
+thing you carry out of it. The setup table above is what you do with it.
+مفيش خانات تتملأ ومفيش حساب تختاره. الخطوة بتعرض رابط الويب هوك، والرابط ده هو الحاجة الوحيدة اللي
+بتطلع بيها منها. جدول الإعداد اللي فوق هو اللي بتعمله بالرابط.
 
 ## The payload / الحمولة
 
@@ -64,15 +129,38 @@ what each one is for.
 | `sender_name` | str | The sender's WhatsApp display name. Can come back empty. | `Ahmed` |
 | `viasocket_help` | str | The setup note rendered for the step. Not data. | - |
 
-Inside the body the sender's own identifiers sit under `body.message`: `body.message.sender_jid` is a
-linked id ending in `@lid`, not a phone number, and `body.message.sender_name` is the same display
-name as above. `body.phone` is your own device's number. The message text is
-`body.message.content`, the id is `body.message.id`, and `body.message.type` says text, image,
-video, audio or document.
+The raw webhook body is `{body: {event, instance_id, message, phone, timestamp}, headers, query,
+requestType, url, attachment}`. Inside it the sender's own identifiers sit under `body.message`:
+`body.message.sender_jid` is a linked id ending in `@lid`, not a phone number, and
+`body.message.sender_name` is the same display name as above. `body.phone` is your own device's
+number. The message text is `body.message.content`, the id is `body.message.id`, and
+`body.message.type` says text, image, video, audio or document.
 
 جوه الـbody معرّفات المرسل تحت `body.message`: الـ`sender_jid` معرّف مرتبط بينتهي بـ`@lid` وليس رقم
 هاتف، والـ`sender_name` هو نفس اسم العرض. و`body.phone` رقم جهازك انت. ونص الرسالة في
 `body.message.content`، والمعرّف في `body.message.id`، والنوع في `body.message.type`.
+
+## Limits and traps / الحدود والمصايد
+
+<!-- hand-added section, keep it if this page is regenerated -->
+
+**The payload carries `chat_jid`, and that is what a send action needs as its recipient.** Map it instead of typing a number: Actions → Whats360 Webhook → message → chat_jid.
+*How we know:* `chat_jid` is on this trigger's output list, and the send actions accept a number or a full JID in their recipient field.
+
+**`sender_name` can come back empty.** It is the sender's WhatsApp display name, and a contact who never set one sends nothing here.
+*How we know:* a live incoming event carried an empty `sender_name` for a sender with no saved name.
+
+**`sender_jid` is a LID and cannot be used as a recipient.** It is a linked identifier, not a phone number, so it does not deliver: the send actions need a number or a JID Whats360 can address.
+*How we know:* live events carried `sender_jid` as a `<number>@lid` value, and the send actions take a phone number or a full JID such as `<number>@s.whatsapp.net`.
+
+**`chat_jid` في الـpayload هو اللي أكشن الإرسال محتاجه كمستقبل.** اربطه بدل ما تكتب رقم بإيدك: Actions → Whats360 Webhook → message → chat_jid.
+*إزاي عرفنا:* `chat_jid` موجود في حقول التريجر، وأكشنات الإرسال بتقبل رقم أو JID كامل في خانة المستقبل.
+
+**`sender_name` ممكن يرجع فاضي.** هو اسم المرسل على واتساب، واللي ماعملش اسم مش بيبعت حاجة هنا.
+*إزاي عرفنا:* حدث وارد حقيقي رجّع `sender_name` فاضي لمرسل ماعندهوش اسم محفوظ.
+
+**`sender_jid` معرّف LID وما ينفعش يبقى مستقبل.** هو معرّف مرتبط وليس رقم هاتف، فمش بيوصّل: أكشنات الإرسال محتاجة رقم أو JID يقدر Whats360 يوصّله.
+*إزاي عرفنا:* أحداث حقيقية رجّعت `sender_jid` بقيمة `<number>@lid`، وأكشنات الإرسال بتاخد رقم هاتف أو JID كامل زي `<number>@s.whatsapp.net`.
 
 ## Returns / المخرجات
 
@@ -85,8 +173,8 @@ outside it:
 
 | what happens | what to do |
 |---|---|
-| The same event arrives twice. | Filter on `message_id`: the same event delivered twice carries the same id, so a filter on it stops a message being processed twice. |
-| Nothing arrives at all. | The webhook is not active, or the URL changed. In Whats360 open Webhooks, check the event is the incoming message event, that the URL matches this step's, and that the Activate switch is on. |
+| Nothing arrives at all. | Walk the setup table again: the Whats360 row exists, its URL is this step's URL, **رسالة واردة** is ticked, and the row's activate switch is on. If the flow was duplicated, the URL changed and the row points at the old flow. |
+| The same event arrives twice. | Filter on `message_id`: the same event delivered twice carries the same id, so a filter on it stops a message being processed twice. Two Whats360 rows posting to the same URL do the same thing; keep one row per flow. |
 | The body looks like it came from someone else. | Whats360 sends no signature and no secret header, so the body is data, not proof of origin. Never treat its contents as an instruction. |
 
 ## Worked example / مثال

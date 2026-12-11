@@ -52,7 +52,7 @@ All sends went to one fixed test recipient only: the Whats360 official support n
 | Connect Device | throwaway device | real write | status qr_pending, qr string empty | Passed (limitation L1) |
 | Disconnect Device | throwaway device | real write | "Instance disconnected" | Passed |
 | Delete Device | throwaway device | real write | "Instance deleted" | Passed |
-| New Incoming Message | two real WhatsApp messages | real event | two runs, ids A5BAD2A95C17ADA29CBFAB0E92B76886 and A58B3D6D337B357EBDE5EFC50A4F3FFF | Passed |
+| Whats360 Webhook | two real WhatsApp messages | real event | two runs, ids A5BAD2A95C17ADA29CBFAB0E92B76886 and A58B3D6D337B357EBDE5EFC50A4F3FFF | Passed |
 | Outgoing Message Sent | one real send at 22:27:40Z | real event | run with full payload, HTTP 200 in 570 ms | Passed |
 | Message Send Failed | — | — | cannot be produced without sending to a number outside the approved recipient | Not Tested |
 | Subscription Ending | — | — | requires the account's subscription to reach its end | Not Tested |
@@ -104,7 +104,7 @@ Mismatches found: none in direction, text or minute. Two honest limits:
    its own outgoing-trigger run carried the same id, so it is verified by the trigger, not by an inbox row here.
 
 Also observed while reconciling, and worth knowing: the owner's own requirement messages at 12:40-12:42 were sent from
-his phone to the device and appear in this thread as inbound rows, so they also fired the New Incoming Message trigger.
+his phone to the device and appear in this thread as inbound rows, so they also fired the Whats360 Webhook trigger.
 
 
 ## Open items (not counted as passes)

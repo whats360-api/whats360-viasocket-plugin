@@ -1,11 +1,11 @@
-# تريجر New Incoming Message وأكشنات الإرسال الخمسة
+# تريجر Whats360 Webhook وأكشنات الإرسال الخمسة
 
 إزاي حقول التريجر توصل لأكشنات الإرسال: أي حقل يتحط فين، وإزاي الربط بيشتغل، وإيه اللي بيكسر.
 النسخة الإنجليزية: [incoming-message-and-send-actions.md](incoming-message-and-send-actions.md).
 
 **كل حاجة مكانها فين.** [field-reference.md](field-reference.md) هو المرجع لوصف الحقول: كل مدخل في
 كل أكشن وتريجر، باسمه الظاهر ومفتاحه وهل هو مطلوب ووظيفته. صفحات العناصر المولّدة هي مرجع المدخلات
-والمخرجات ([New Incoming Message](../triggers/new_incoming_message.md)،
+والمخرجات ([Whats360 Webhook](../triggers/new_incoming_message.md)،
 [Send Text Message](../actions/send_text_message.md)، [Send Image](../actions/send_image.md)،
 [Send Video](../actions/send_video.md)، [Send Audio](../actions/send_audio.md)،
 [Send Document](../actions/send_document.md)). والصفحة دي مسؤولة عن مستوى الفلو: حقول مخرجات
@@ -123,7 +123,7 @@ Contact name و Contact number حقول اختيارية: ضيفهم بالزر 
 
 ## 6) مثال عملي (زي ما اتسلّم)
 
-الفلو: New Incoming Message ← خمس عقد إرسال، كل المستقبلين مربوطين من `body.message.chat_jid`.
+الفلو: Whats360 Webhook ← خمس عقد إرسال، كل المستقبلين مربوطين من `body.message.chat_jid`.
 
 | الأكشن | النتيجة |
 |--------|---------|
