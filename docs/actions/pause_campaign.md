@@ -39,3 +39,9 @@ Pauses a running campaign and returns {message, success}. Example: pause a campa
 
 **إيقاف حملة مش شغالة بيفشل من غير ما يغيّر حاجة.** الأكشن بترجّع success false مع رسالة Whats360 نفسها لما الحملة ما تكونش في حالة تسمح بالإيقاف، فالفلو لازم يفرّع على success بدل ما يفترض إن الإيقاف حصل.
 *إزاي عرفنا:* الوصف المنشور بيقول كده.
+
+**The connection field shows two chips when the connection has a title.** The value chip opens the list of connections; the title chip opens a rename box.
+*How we know:* seen in the builder: the title chip opened an inline rename box, and the value chip opened the connection list.
+
+**خانة الاتصال بتعرض شريطين لما يكون للاتصال عنوان.** شريط القيمة بيفتح لستة الاتصالات، وشريط العنوان بيفتح مربع إعادة تسمية.
+*إزاي عرفنا:* اتشاف في المحرر: شريط العنوان فتح مربع إعادة تسمية، وشريط القيمة فتح لستة الاتصالات.
