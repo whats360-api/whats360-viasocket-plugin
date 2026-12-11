@@ -1,0 +1,254 @@
+{
+ "schema": "viasocket-flow-blueprint/1",
+ "name": "WhatsApp order alert with media replies",
+ "note": "ViaSocket flow: Whats360 Order Alert node feeding Send Text, Send Image, Send Video, Send Audio and Send Document. Structure plus field values, sanitised.",
+ "flow": {
+  "title": "WhatsApp order alert with media replies",
+  "identifier": "{{FLOW_ID}}",
+  "version": "4.1.0",
+  "trigger": {
+   "type": "published",
+   "userId": "{{ACCOUNT_USER_ID}}",
+   "triggerType": "webhook"
+  },
+  "order": {
+   "root": [
+    "Whats360_Order_Alert",
+    "Send_Text_Message",
+    "Send_Image",
+    "Send_Video",
+    "Send_Audio",
+    "Send_Document"
+   ]
+  },
+  "blocks": {
+   "response": {
+    "data": "",
+    "type": "response",
+    "status": "DRAFTED",
+    "identifier": "response",
+    "responseType": "default"
+   },
+   "Send_Audio": {
+    "type": "plugin",
+    "status": "ACTIVE",
+    "iconUrl": "https://affiegy.com/wp-content/uploads/2026/12/whats360-icon-512-b06d5966.png",
+    "service": {
+     "eventId": "rownlm37kog2",
+     "serviceId": "rowytqjdijwn",
+     "authVersionId": "{{WHATS360_CONNECTION_1_rowytqjdijwn}}",
+     "actionVersionId": "rowavc35018j"
+    },
+    "identifier": "{{NODE_FUNCTION_ID_3}}"
+   },
+   "Send_Image": {
+    "type": "plugin",
+    "status": "ACTIVE",
+    "iconUrl": "https://affiegy.com/wp-content/uploads/2026/12/whats360-icon-512-b06d5966.png",
+    "service": {
+     "eventId": "rowkemkvsw11",
+     "serviceId": "rowytqjdijwn",
+     "authVersionId": "{{WHATS360_CONNECTION_1_rowytqjdijwn}}",
+     "actionVersionId": "rowq1xdzw2zt"
+    },
+    "identifier": "{{NODE_FUNCTION_ID_4}}"
+   },
+   "Send_Video": {
+    "type": "plugin",
+    "status": "ACTIVE",
+    "iconUrl": "https://affiegy.com/wp-content/uploads/2026/12/whats360-icon-512-b06d5966.png",
+    "service": {
+     "eventId": "row7wnlj2hpg",
+     "serviceId": "rowytqjdijwn",
+     "authVersionId": "{{WHATS360_CONNECTION_1_rowytqjdijwn}}",
+     "actionVersionId": "rowsjj8750v0"
+    },
+    "identifier": "{{NODE_FUNCTION_ID_2}}"
+   },
+   "Send_Document": {
+    "type": "plugin",
+    "status": "ACTIVE",
+    "iconUrl": "https://affiegy.com/wp-content/uploads/2026/12/whats360-icon-512-b06d5966.png",
+    "service": {
+     "eventId": "rowa4hek7d73",
+     "serviceId": "rowytqjdijwn",
+     "authVersionId": "{{WHATS360_CONNECTION_1_rowytqjdijwn}}",
+     "actionVersionId": "rowdksz584r7"
+    },
+    "identifier": "{{NODE_FUNCTION_ID_1}}"
+   },
+   "Send_Text_Message": {
+    "type": "plugin",
+    "status": "ACTIVE",
+    "iconUrl": "https://affiegy.com/wp-content/uploads/2026/12/whats360-icon-512-b06d5966.png",
+    "service": {
+     "eventId": "row84wi1cooj",
+     "serviceId": "rowytqjdijwn",
+     "authVersionId": "{{WHATS360_CONNECTION_1_rowytqjdijwn}}",
+     "actionVersionId": "rowczekuea24"
+    },
+    "identifier": "{{NODE_FUNCTION_ID_5}}"
+   },
+   "Whats360_Order_Alert": {
+    "type": "plugin",
+    "status": "ACTIVE",
+    "iconUrl": "https://affiegy.com/wp-content/uploads/2026/12/whats360-icon-512-b06d5966.png",
+    "service": {
+     "eventId": "rowgdsb0c1e3",
+     "serviceId": "rowytqjdijwn",
+     "authVersionId": "{{WHATS360_CONNECTION_1_rowytqjdijwn}}",
+     "actionVersionId": "row7j9mpn2y3"
+    },
+    "identifier": "{{NODE_FUNCTION_ID_6}}"
+   }
+  }
+ },
+ "field_values": {
+  "Send_Audio": {
+   "jid": "${context.res.Whats360_Order_Alert?.[\"phone\"]}",
+   "_jid": "${context.res.Whats360_Order_Alert?.[\"phone\"]}",
+   "audiourl": "${context.req.body?.[\"audio_url\"]}",
+   "_audiourl": "${context.req.body?.[\"audio_url\"]}",
+   "_jid-Type": "string",
+   "instance_id": "{{DEVICE_ID_1}}",
+   "_instance_id": "{{DEVICE_ID_1}}",
+   "_audiourl-Type": "string",
+   "_instance_id-Type": "dropdown"
+  },
+  "Send_Image": {
+   "jid": "${context.res.Whats360_Order_Alert?.[\"phone\"]}",
+   "_jid": "${context.res.Whats360_Order_Alert?.[\"phone\"]}",
+   "caption": "من {{SENDER_LABEL_1}}",
+   "_caption": "من {{SENDER_LABEL_1}}",
+   "imageurl": "${context.req.body?.[\"image_url\"]}",
+   "_imageurl": "${context.req.body?.[\"image_url\"]}",
+   "_jid-Type": "string",
+   "instance_id": "{{DEVICE_ID_1}}",
+   "_instance_id": "{{DEVICE_ID_1}}",
+   "_caption-Type": "string",
+   "_imageurl-Type": "string",
+   "_instance_id-Type": "dropdown"
+  },
+  "Send_Video": {
+   "jid": "${context.res.Whats360_Order_Alert?.[\"phone\"]}",
+   "_jid": "${context.res.Whats360_Order_Alert?.[\"phone\"]}",
+   "caption": "من {{SENDER_LABEL_2}}",
+   "_caption": "من {{SENDER_LABEL_2}}",
+   "videourl": "${context.req.body?.[\"video_url\"]}",
+   "_jid-Type": "string",
+   "_videourl": "${context.req.body?.[\"video_url\"]}",
+   "instance_id": "{{DEVICE_ID_2}}",
+   "_instance_id": "{{DEVICE_ID_2}}",
+   "_caption-Type": "string",
+   "_videourl-Type": "string",
+   "_instance_id-Type": "dropdown"
+  },
+  "Send_Document": {
+   "jid": "${context.res.Whats360_Order_Alert?.[\"phone\"]}",
+   "_jid": "${context.res.Whats360_Order_Alert?.[\"phone\"]}",
+   "docurl": "${context.req.body?.[\"invoice_url\"]}",
+   "_docurl": "${context.req.body?.[\"invoice_url\"]}",
+   "caption": "من {{SENDER_LABEL_1}}",
+   "_caption": "من {{SENDER_LABEL_1}}",
+   "_jid-Type": "string",
+   "instance_id": "{{DEVICE_ID_1}}",
+   "_docurl-Type": "string",
+   "_instance_id": "{{DEVICE_ID_1}}",
+   "_caption-Type": "string",
+   "_instance_id-Type": "dropdown"
+  },
+  "Send_Text_Message": {
+   "jid": "${context.res.Whats360_Order_Alert?.[\"phone\"]}",
+   "msg": "${context.res.Whats360_Order_Alert?.[\"message\"]}",
+   "_jid": "${context.res.Whats360_Order_Alert?.[\"phone\"]}",
+   "_msg": "${context.res.Whats360_Order_Alert?.[\"message\"]}",
+   "_jid-Type": "string",
+   "_msg-Type": "string",
+   "instance_id": "{{DEVICE_ID_2}}",
+   "_instance_id": "{{DEVICE_ID_2}}",
+   "_instance_id-Type": "dropdown"
+  },
+  "Whats360_Order_Alert": {
+   "message": "طلب رقم {{order}} لـ {{name}} اتأكد، الإجمالي {{total}} جنيه. من {{SENDER_LABEL_2}}",
+   "_message": "طلب رقم {{order}} لـ {{name}} اتأكد، الإجمالي {{total}} جنيه. من {{SENDER_LABEL_2}}",
+   "template": "shopify",
+   "_template": "shopify",
+   "media_path": "",
+   "_media_path": "",
+   "source_data": "${context.req?.body}",
+   "_source_data": "${context.req?.body}",
+   "_message-Type": "string",
+   "_template-Type": "dropdown",
+   "_media_path-Type": "string",
+   "_source_data-Type": "string"
+  }
+ },
+ "metadata": {
+  "published": {
+   "AISchema": {
+    "required": [
+     "image_url",
+     "video_url",
+     "audio_url",
+     "invoice_url"
+    ],
+    "properties": {
+     "audio_url": {
+      "type": "string"
+     },
+     "image_url": {
+      "type": "string"
+     },
+     "video_url": {
+      "type": "string"
+     },
+     "invoice_url": {
+      "type": "string"
+     }
+    }
+   },
+   "allauthids": {
+    "{{NODE_FUNCTION_ID_1}}": "{{WHATS360_CONNECTION_1_rowytqjdijwn}}",
+    "{{NODE_FUNCTION_ID_2}}": "{{WHATS360_CONNECTION_1_rowytqjdijwn}}",
+    "{{NODE_FUNCTION_ID_3}}": "{{WHATS360_CONNECTION_1_rowytqjdijwn}}",
+    "{{NODE_FUNCTION_ID_4}}": "{{WHATS360_CONNECTION_1_rowytqjdijwn}}",
+    "{{NODE_FUNCTION_ID_5}}": "{{WHATS360_CONNECTION_1_rowytqjdijwn}}",
+    "{{NODE_FUNCTION_ID_6}}": "{{WHATS360_CONNECTION_1_rowytqjdijwn}}"
+   },
+   "staticVariables": {}
+  },
+  "drafted": {
+   "AISchema": {
+    "required": [
+     "image_url",
+     "video_url",
+     "audio_url",
+     "invoice_url"
+    ],
+    "properties": {
+     "audio_url": {
+      "type": "string"
+     },
+     "image_url": {
+      "type": "string"
+     },
+     "video_url": {
+      "type": "string"
+     },
+     "invoice_url": {
+      "type": "string"
+     }
+    }
+   },
+   "allauthids": {
+    "{{NODE_FUNCTION_ID_1}}": "{{WHATS360_CONNECTION_1_rowytqjdijwn}}",
+    "{{NODE_FUNCTION_ID_2}}": "{{WHATS360_CONNECTION_1_rowytqjdijwn}}",
+    "{{NODE_FUNCTION_ID_3}}": "{{WHATS360_CONNECTION_1_rowytqjdijwn}}",
+    "{{NODE_FUNCTION_ID_4}}": "{{WHATS360_CONNECTION_1_rowytqjdijwn}}",
+    "{{NODE_FUNCTION_ID_5}}": "{{WHATS360_CONNECTION_1_rowytqjdijwn}}",
+    "{{NODE_FUNCTION_ID_6}}": "{{WHATS360_CONNECTION_1_rowytqjdijwn}}"
+   },
+   "staticVariables": {}
+  }
+ }
+}

@@ -14,9 +14,14 @@ A blueprint is a hand-written recipe, not an importable file. Section 3 explains
 
 ## 1) What a ViaSocket template is
 
-A template is a published copy of a workflow's **structure** on the ViaSocket Templates page, with a
-URL you can share and unpublish later. It is created from a flow you have already built and
-published.
+ViaSocket's help describes a template as a published copy of a workflow's **structure** on the
+ViaSocket Templates page, with a URL you can share and unpublish later, created from a flow you have
+already built and published.
+
+**This account does not expose that control.** Checked today on the Flows page menu, the builder menu
+and the navigation, including while the flow was Live: there is no **Share** and no **Create
+Template**. The help documents the feature; the account does not show it. So a published template is
+not a route we can offer here, and this folder does not depend on one.
 
 A template carries:
 
@@ -35,29 +40,42 @@ the shape in one click, and the blueprint tells you what to type into each field
 
 ---
 
-## 2) The two supported routes
+## 2) The routes that exist
 
-**Route A — publish the flow as a template.** In the flow list, open the workflow's ⋮ menu, choose
-**Share**, then **Create Template**. The workflow is published on the ViaSocket Templates page and
-you get a URL to share. **Template** at the top-right of the workflow edits its details (up to three
-categories plus instructions). **Unpublish Template** removes it from the public listing.
+**Duplicate — the only copy path that carries connections and values.** The workflow's ⋮ menu has
+**Duplicate**, which copies the flow inside the same account. Connections that already exist there
+carry over with it; anything missing is picked again.
 
-**Route B — duplicate the flow.** The same ⋮ menu has **Duplicate**, which copies the flow into the
-same or another workspace. Connections that already exist in the destination workspace carry over;
-anything missing is picked again there.
+**No Share, no Create Template.** Measured today: the control ViaSocket's help documents is not in
+this account's Flows menu, builder menu or navigation, live flow or not. If it appears later, the
+route is the one the help describes.
 
-Both routes move structure, never credentials or field values.
+**No export, no import — in the UI or the API.** Measured today: there is no export action and no
+import action anywhere in the product surface this account has, and no endpoint that returns or
+accepts a workflow file. The `.json` files in this folder are our own capture of what the platform
+stores, not a ViaSocket export format, and nothing here can be fed back into ViaSocket.
+
+The routes that remain for another person are the two this folder is built on: follow a markdown
+blueprint by hand, or read the `.json` beside it for the exact stored structure while you rebuild.
+Both move structure, never credentials.
 
 ---
 
-## 3) There is no JSON export or import
+## 3) The `.json` files here are a reference, not an import format
 
-ViaSocket has no JSON export and no JSON import for workflows. There is no file to download, no file
-to upload, and nothing to paste into an import box. Anyone who expects a `.json` will not find one.
+Two flows in this folder are also stored as `.json`: `blueprint-three-nodes.json` and
+`blueprint-order-alert.json`. Each is the flow as ViaSocket holds it — the node order, the app and
+event each node uses, the auth and version references, and the field values — with the identifiers
+replaced by placeholders: `{{FLOW_ID}}`, `{{ACCOUNT_USER_ID}}`, `{{NODE_FUNCTION_ID_n}}` and
+`{{WHATS360_CONNECTION_n_rowytqjdijwn}}`.
 
-So the blueprint is the artifact: a person follows it by hand, node by node. Written well, that is
-minutes, not hours — one trigger, five sends, thirteen field mappings. Each blueprint states its node
-count and its mappings so the effort is visible before anyone starts.
+**ViaSocket has no import.** There is no file to upload and nothing to paste into an import box, so
+these files cannot be loaded into the platform. They are the exact structure a person builds from, and
+the reference to compare against while rebuilding: the node order, the field values, and which node
+reads which output. The nodes are recreated by hand in the builder.
+
+That is also why the markdown blueprint still comes first. The `.json` answers "what exactly was in
+that field"; the markdown answers "what do I do next", in order, with the traps named.
 
 ---
 
@@ -81,6 +99,12 @@ in worked examples are kept because they prove a run happened and they identify 
   a WhatsApp message arrives and the flow answers the same chat with text, image, video, audio and
   document. One trigger, five send nodes.
 - [from-sheet-to-sender.md](from-sheet-to-sender.md) · [بالعربي](from-sheet-to-sender-ar.md) — a webhook fires, the flow reads a Google Sheet and sends one message per row. One trigger, List Rows in Sheet, one send node per row.
+The two flows below also carry their stored structure as `.json`, beside the markdown:
+`blueprint-order-alert.json` (internal flow title "WhatsApp order alert with media replies") and
+`blueprint-three-nodes.json` (internal flow title "Blueprint - Three Nodes"). Neither file can be
+imported — see section 3 — and both are scrubbed: placeholders only, no phone numbers, no device ids,
+no connection ids, no tokens.
+
 - [from-order-alert-to-sender.md](from-order-alert-to-sender.md) · [بالعربي](from-order-alert-to-sender-ar.md)
   — the reference workflow that ran green on 2026-12-11 at 19:05: a webhook trigger, then Whats360
   Order Alert, then the five sends in this order, Send Text, Send Image, Send Video, Send Audio, Send
