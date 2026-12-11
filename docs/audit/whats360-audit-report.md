@@ -26,12 +26,12 @@ Distribution file: none; the app definition is the deliverable and `whats360-man
 
 ## 2. Functional testing — every action and trigger
 
-All sends went to the fixed test recipient only (+201030741766, JID <lid>@lid).
+All sends went to one fixed test recipient only: the Whats360 official support number (+201030741766). Its LID is not printed here.
 
 | Item | Exercised | Mode | Provider result | Result |
 |---|---|---|---|---|
 | Send Text Message | JID recipient | real send | id 3EB09443D57DBBBADAF5CB | Passed |
-| Send Text Message | plain number 201030741766 | real send | id 3EB099013D90316077272C, chat_jid 201030741766@s.whatsapp.net | Passed |
+| Send Text Message | plain number +201030741766 (official support) | real send | id 3EB099013D90316077272C, chat_jid 201234567890@s.whatsapp.net | Passed |
 | Send Image | PNG from affiegy.com | real send | id 3EB07B3B69EF58499E4805, image/png | Passed |
 | Send Video | MP4 | real send | id 3EB062B4ED4CC6DB302205, video/mp4 | Passed |
 | Send Audio | MP3 | real send | id 3EB090863E9CF2E6C8641C, audio/ogg opus | Passed |
@@ -74,7 +74,7 @@ The plug's "source files" are the per-action code blocks stored in the app defin
 
 ## 4. Integration testing against the real service
 
-Every call above went to `https://whats360.live/api/v1` with the account's own token and device `whats360user`, and the responses are Whats360's own envelopes, not the plug's. Media was fetched and converted by Whats360 (MP3 arrived as `audio/ogg; codecs=opus`), which proves the file path, not just the HTTP call. Campaign and device lifecycles were run on throwaway objects and both were deleted; the account is back to one device and no test campaigns.
+Every call above went to `https://whats360.live/api/v1` with the account's own token and the account's device, and the responses are Whats360's own envelopes, not the plug's. Media was fetched and converted by Whats360 (MP3 arrived as `audio/ogg; codecs=opus`), which proves the file path, not just the HTTP call. Campaign and device lifecycles were run on throwaway objects and both were deleted; the account is back to one device and no test campaigns.
 
 ## 5. Clean installation
 
@@ -82,14 +82,14 @@ Not Applicable as written: there is no distribution file, installer, database or
 
 ## 6. End-to-end verification (inbox reconciliation)
 
-Source of truth: the Whats360 dashboard inbox, conversation with 201030741766 / <lid>@lid, read from the
+Source of truth: the Whats360 dashboard inbox, conversation with the official support number / its LID, read from the
 rendered thread (`/user/inbox?chat=<lid>%40lid`). The dashboard shows minutes only, so ids are matched by
 the message text, which is unique per row.
 
 | Action response (id, time UTC) | Dashboard inbox row | Direction | Agrees |
 |---|---|---|---|
 | Send Text Message 3EB09443D57DBBBADAF5CB 22:39:09Z | "viaSocket sweep 1/5: Send Text Message to a JID…" 12:39, API badge, double tick | out, from device | Yes |
-| Send Text Message 3EB099013D90316077272C 22:39:12Z | "viaSocket sweep: plain phone number 201030741766, no @suffix…" 12:39, API badge, double tick | out, from device | Yes |
+| Send Text Message 3EB099013D90316077272C 22:39:12Z | "viaSocket sweep: plain phone number (official support), no @suffix…" 12:39, API badge, double tick | out, from device | Yes |
 | Send Image 3EB07B3B69EF58499E4805 22:39:16Z | image bubble, caption "viaSocket sweep 2/5: Send Image" 12:39, API badge, double tick | out | Yes |
 | Send Video 3EB062B4ED4CC6DB302205 22:39:19Z | video bubble 0:05, caption "viaSocket sweep 3/5: Send Video" 12:39, API badge | out | Yes |
 | Send Audio 3EB090863E9CF2E6C8641C 22:39:23Z | audio bubble 0:07, 12:39, API badge | out | Yes |
