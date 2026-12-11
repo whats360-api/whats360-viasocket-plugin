@@ -33,3 +33,25 @@ Creates a campaign on a device in draft state and returns the new campaign with 
 |---|---|
 | `message` | str |
 | `success` | bool |
+
+## Limits / الحدود
+
+<!-- hand-added section, keep it if this page is regenerated -->
+
+**Creating does not send anything.** A campaign is created in draft state and only sends after Start Campaign. Creating a campaign with the wrong message costs nothing; starting it does.
+*How we know:* the published description says the campaign is created in draft, and the tested campaign lifecycle only moved counters after Start Campaign.
+
+**الإنشاء ما بيبعتش حاجة.** الحملة بتتعمل مسودة وتبعت بعد Start Campaign بس. فلو الرسالة غلط، الإنشاء ما بيكلفش حاجة؛ التشغيل هو اللي بيكلف.
+*إزاي عرفنا:* الوصف المنشور بيقول إن الحملة بتتعمل مسودة، ودورة حياة الحملة اللي اتجرّبت ما حرّكتش العدادات غير بعد Start Campaign.
+
+**The pacing fields have defaults and ranges you should know before you trust them.** `min_delay_ms` defaults to 3000 and `max_delay_ms` to 7000, `batch_size` defaults to 20 and takes 1 to 50, `daily_limit` defaults to 500 and takes up to 1000, and allowed hours default to 08:00 until 22:00. The batch pause field exists as `batch_pause_min` and `batch_pause_max`, and Whats360 does not state its unit anywhere in its docs.
+*How we know:* the defaults and ranges are the ones stored in the live field help, and the batch pause help says the unit is not confirmed.
+
+**خانات التباعد ليها قيم افتراضية وحدود لازم تعرفها قبل ما تعتمد عليها.** `min_delay_ms` افتراضيًا 3000 و`max_delay_ms` 7000، و`batch_size` افتراضيًا 20 وبياخد من 1 لـ50، و`daily_limit` افتراضيًا 500 وحد أقصى 1000، وساعات الإرسال من 08:00 لـ22:00. وخانة وقفة الدفعات موجودة كـ`batch_pause_min` و`batch_pause_max`، وWhats360 ما بيذكرش وحدتها في أي مكان في التوثيق.
+*إزاي عرفنا:* القيم والحدود هي اللي محفوظة في مساعدة الحقول الحقيقية، ومساعدة وقفة الدفعات بتقول إن الوحدة مش مؤكدة.
+
+**There is no delay-before-first-message setting and no per-campaign timezone.** The first message goes out as soon as the campaign starts; the delays are between messages. Allowed hours are read in the account's timezone, not a timezone you set per campaign.
+*How we know:* the live field list has no such field, and the hour fields are plain hours with no timezone field beside them.
+
+**مفيش إعداد تأخير قبل أول رسالة، ومفيش توقيت زمني لكل حملة.** أول رسالة بتخرج بمجرد ما الحملة تبدأ؛ والتأخيرات بين الرسايل. وساعات الإرسال بتتقرا بتوقيت الحساب، مش بتوقيت بتظبطه لكل حملة.
+*إزاي عرفنا:* قايمة الحقول الحقيقية ما فيهاش خانة زي دي، وخانات الساعات ساعات عادية وما فيهاش خانة توقيت جنبها.
