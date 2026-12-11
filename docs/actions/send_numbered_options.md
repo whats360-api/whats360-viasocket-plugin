@@ -77,3 +77,9 @@ workaround for something the API does better; it is the only shape there is.
 The asking half of a pair: this action asks, and [Numbered Option Reply](../triggers/numbered_option_reply.md)
 matches the answer. [The node map](../reference/node-map.md) shows where the pair sits next to the
 seven core nodes.
+
+**The connection field shows two chips when the connection has a title.** The value chip opens the list of connections; the title chip opens a rename box.
+*How we know:* seen in the builder: the title chip opened an inline rename box, and the value chip opened the connection list.
+
+**خانة الاتصال بتعرض شريطين لما يكون للاتصال عنوان.** شريط القيمة بيفتح لستة الاتصالات، وشريط العنوان بيفتح مربع إعادة تسمية.
+*إزاي عرفنا:* اتشاف في المحرر: شريط العنوان فتح مربع إعادة تسمية، وشريط القيمة فتح لستة الاتصالات.
