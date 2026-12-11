@@ -12,9 +12,31 @@
 
 ## What it does
 
-Fires once for every WhatsApp message that arrives on a device in the account, with the message text, sender and message id. Example: a customer writes to the shop number, the flow saves the message to a sheet or answers with Send Text Message. The webhook body is {body: {event, instance_id, message, phone, timestamp}, headers, query, requestType, url, attachment}: body.phone is your own device number, while the person who wrote in is body.message.sender_jid, a linked ID such as 211883739074807@lid that is not a phone number, with body.message.sender_name as their WhatsApp name. The text is body.message.content, the id is body.message.id, and body.message.type says text, image, video, audio or document with media_url for the file. Use body.message.id as the duplicate guard: Whats360 sends no signature or secret, so the body is data, not proof of origin.
+Fires once for every WhatsApp message that arrives on a device in the account, with the message text, sender and message id. Example: a customer writes to the shop number, the flow saves the message to a sheet or answers with Send Text Message. The webhook body is {body: {event, instance_id, message, phone, timestamp}, headers, query, requestType, url, attachment}: body.phone is your own device number, while the person who wrote in is body.message.sender_jid, a linked ID such as <lid>@lid that is not a phone number, with body.message.sender_name as their WhatsApp name. The text is body.message.content, the id is body.message.id, and body.message.type says text, image, video, audio or document with media_url for the file. Use body.message.id as the duplicate guard: Whats360 sends no signature or secret, so the body is data, not proof of origin.
 
 يعمل مرة لكل رسالة واردة على جهاز في الحساب. phone هو رقم جهازك، والمرسل هو sender_jid وهو معرّف مرتبط وليس رقم هاتف.
+
+## Limits and traps / الحدود والمصايد
+
+<!-- hand-added section, keep it if this page is regenerated -->
+
+**The payload carries `chat_jid`, and that is what a send action needs as its recipient.** Map it instead of typing a number: Actions → New Incoming Message → message → chat_jid.
+*How we know:* `chat_jid` is on this trigger's output list, and the send actions accept a number or a full JID in their recipient field.
+
+**`sender_name` can come back empty.** It is the sender's WhatsApp display name, and a contact who never set one sends nothing here.
+*How we know:* a live incoming event carried an empty `sender_name` for a sender with no saved name.
+
+**`sender_jid` is a LID and cannot be used as a recipient.** It is a linked identifier, not a phone number, so it does not deliver: the send actions need a number or a JID Whats360 can address.
+*How we know:* live events carried `sender_jid` as a `<number>@lid` value, and the send actions take a phone number or a full JID such as `<number>@s.whatsapp.net`.
+
+**`chat_jid` في الـpayload هو اللي أكشن الإرسال محتاجه كمستقبل.** اربطه بدل ما تكتب رقم بإيدك: Actions → New Incoming Message → message → chat_jid.
+*إزاي عرفنا:* `chat_jid` موجود في حقول التريجر، وأكشنات الإرسال بتقبل رقم أو JID كامل في خانة المستقبل.
+
+**`sender_name` ممكن يرجع فاضي.** هو اسم المرسل على واتساب، واللي ماعملش اسم مش بيبعت حاجة هنا.
+*إزاي عرفنا:* حدث وارد حقيقي رجّع `sender_name` فاضي لمرسل ماعندهوش اسم محفوظ.
+
+**`sender_jid` معرّف LID وما ينفعش يبقى مستقبل.** هو معرّف مرتبط وليس رقم هاتف، فمش بيوصّل: أكشنات الإرسال محتاجة رقم أو JID يقدر Whats360 يوصّله.
+*إزاي عرفنا:* أحداث حقيقية رجّعت `sender_jid` بقيمة `<number>@lid`، وأكشنات الإرسال بتاخد رقم هاتف أو JID كامل زي `<number>@s.whatsapp.net`.
 
 ## Input fields
 
