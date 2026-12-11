@@ -36,6 +36,10 @@ marketplace items: you build them in a flow the same way the pages describe.
 
 ## Actions (23)
 
+> ⚠️ إرسال فردي: رقم واحد ورسالة واحدة. ممنوع تستخدمها لقايمة مستلمين، لأنها بتبعت ورا بعضها من غير فواصل. للإرسال الجماعي استخدم نود الحملات.
+>
+> ⚠️ Single send only: one recipient, one message. Do not use with a recipient list, sends fire back to back with no spacing. Use the campaign action for bulk sends.
+
 - [Send Text Message](docs/actions/send_text_message.md)
 - [Send Image](docs/actions/send_image.md)
 - [Send Video](docs/actions/send_video.md)
@@ -61,6 +65,10 @@ marketplace items: you build them in a flow the same way the pages describe.
 - Match Numbered Reply — action `match_numbered_reply`; its settings and the catch-all guard are documented in [the chat-bot node page](docs/nodes/chat-bot-shipping.md) (no per-item page generated yet)
 
 ## Triggers (5)
+
+> ⚠️ إرسال فردي: رقم واحد ورسالة واحدة. ممنوع تستخدمها لقايمة مستلمين، لأنها بتبعت ورا بعضها من غير فواصل. للإرسال الجماعي استخدم نود الحملات.
+>
+> ⚠️ Single send only: one recipient, one message. Do not use with a recipient list, sends fire back to back with no spacing. Use the campaign action for bulk sends.
 
 - [New Incoming Message](docs/triggers/new_incoming_message.md)
 - [Outgoing Message Sent](docs/triggers/outgoing_message_sent.md)
