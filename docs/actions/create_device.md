@@ -23,3 +23,19 @@ Creates a new Whats360 device and returns {instance: {id, name, status}, success
 |---|---|
 | `message` | str |
 | `success` | bool |
+
+## Limits / الحدود
+
+<!-- hand-added section, keep it if this page is regenerated -->
+
+**The device id is yours to choose, and it is permanent.** Letters, digits and dashes; it cannot be changed after creation, and after deletion it can only be reused as a brand-new device. Name it for the thing it does, not for the phone it will hold.
+*How we know:* the published field help and description state both.
+
+**معرّف الجهاز انت اللي تختاره، وما بيتغيرش.** حروف وأرقام وشُرَط؛ ما بيتغيرش بعد الإنشاء، وبعد الحذف ينفع تعيد استخدامه كجهاز جديد بس. سمّيه على شغله، مش على الرقم اللي هيشيله.
+*إزاي عرفنا:* مساعدة الحقول والوصف المنشور بيقولوا الاتنين.
+
+**A new device cannot send until it is connected by QR scan.** It starts disconnected, so a flow that creates a device must connect it and wait for status connected before any send node runs. Creating a device uses a slot on the Whats360 subscription.
+*How we know:* the published description states both.
+
+**الجهاز الجديد ما بيبعتش قبل ما يتوصل بمسح QR.** بيبدأ غير متصل، فأي فلو بيعمل جهاز لازم يوصّله ويستنى الحالة connected قبل أي نود إرسال. وإنشاء جهاز بياخد سلوت من اشتراك Whats360.
+*إزاي عرفنا:* الوصف المنشور بيقول الاتنين.

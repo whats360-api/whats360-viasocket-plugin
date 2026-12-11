@@ -22,3 +22,19 @@ Deletes a device and returns {message, success}. Example: remove a test device a
 |---|---|
 | `message` | str |
 | `success` | bool |
+
+## Limits / الحدود
+
+<!-- hand-added section, keep it if this page is regenerated -->
+
+**Deletion is permanent and takes the campaigns with it.** The device disappears from the dashboard, its WhatsApp session ends, and its campaigns and chats are no longer reachable through the API. The id can only come back as a fresh, disconnected device.
+*How we know:* the published description states it.
+
+**الحذف نهائي وبياخد الحملات معاه.** الجهاز بيختفي من لوحة التحكم، وجلسته بتنتهي، وحملاته ومحادثاته ما بقاش ينفع توصلها من الـAPI. والمعرّف ما يرجعش غير كجهاز جديد غير متصل.
+*إزاي عرفنا:* الوصف المنشور بيقول كده.
+
+**Disconnect first when you only want to stop sending.** Deleting to stop sends throws away the device's campaigns as well; Disconnect Device stops the sending and keeps everything.
+*How we know:* the published descriptions of Delete and Disconnect state the difference.
+
+**افصل الأول لو عايز توقف الإرسال بس.** الحذف علشان توقف الإرسال بيرمي حملات الجهاز كمان؛ أما Disconnect Device بيوقف الإرسال ويسيب كل حاجة.
+*إزاي عرفنا:* أوصاف Delete وDisconnect المنشورة بتوضح الفرق.
