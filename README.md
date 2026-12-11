@@ -21,6 +21,7 @@ This repository is generated from that manifest, not written by hand.
 - `docs/actions/numbered-options.md` — the numbered options pair and what it actually does.
 - `docs/reference/whats360-reply-to-patch.md` — reference patch for reply support, kept for the record; the Whats360 server code is closed, so it is not applied.
 - `docs/nodes/` — the two flow nodes, in Arabic and English: the collect-info node and the chat-bot node of the shipping flow.
+- `docs/reference/incoming-message-and-send-actions.md` — the New Incoming Message trigger field by field, how a variable binds through the mapping icon, the per-action mapping for the five send actions, the media URL rule and the `{name}` trap (Arabic: `-ar.md`).
 - `assets/whats360-icon-512.png` — the icon used in the listing.
 - `guide/` — the bilingual PDF guide generated from the same manifest.
 
