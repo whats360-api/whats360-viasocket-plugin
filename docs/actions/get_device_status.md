@@ -45,8 +45,6 @@ Reads one device and returns connected, logged_in, status, phone, push_name and 
 **قراءة بس، وهي الحارس الصح قبل الإرسال.** ما بتغيّر وما بتبعتش حاجة. والتحقق منها الأول بيخلي الفلو يقف بسبب واضح بدل ما يفشل في نود الإرسال.
 *إزاي عرفنا:* الوصف المنشور بيقول كده.
 
-**The connection field shows two chips when the connection has a title.** The value chip opens the list of connections; the title chip opens a rename box.
-*How we know:* seen in the builder: the title chip opened an inline rename box, and the value chip opened the connection list.
+**In the Connection field, click the connection itself, the one showing the key or the email.** That opens the list of every connection on this plug; pick one and save, and it is stored on that node only. The chip next to it opens a rename box for the connection, not the choice of connection.
 
-**خانة الاتصال بتعرض شريطين لما يكون للاتصال عنوان.** شريط القيمة بيفتح لستة الاتصالات، وشريط العنوان بيفتح مربع إعادة تسمية.
-*إزاي عرفنا:* اتشاف في المحرر: شريط العنوان فتح مربع إعادة تسمية، وشريط القيمة فتح لستة الاتصالات.
+«لاختيار الاتصال: في خانة الاتصال، دوس على الاتصال نفسه، اللي مكتوب فيه المفتاح أو الإيميل. ده بيفتح قائمة كل الاتصالات المسجلة على البلاجن، تختار واحد وتحفظ، والاتصال بيتثبت على النود دي لوحدها. والشريحة اللي جنبه بتفتح إعادة تسمية الاتصال، مش اختياره.»
