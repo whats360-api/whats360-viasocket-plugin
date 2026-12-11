@@ -35,10 +35,12 @@ Turns the store payload a webhook trigger received into the five values the send
 
 **رابط الويب هوك جاي من التريجر، مش من النود دي.** النود ما فيهاش خانة رابط وما تقدرش تعمل واحد: `hookurl` في Whats360 بيسجّل العنوان بس وما بيمررش الأحداث، فرابط whats360.live ما ينفعش يبقى بديل للتريجر. العنوان اللي المتجر بياخده هو رابط التريجر.
 
-**One connection, one account / اتصال واحد لحساب واحد.** One ViaSocket connection is tied to a single Whats360 account. That account may hold several devices and the sending device is chosen per send action; a flow runs on one account. With more than one account, each gets its own connection.
+**One connection, one account / اتصال واحد لحساب واحد.** One ViaSocket connection is tied to a single Whats360 account. That account may hold several devices, and the sending device is chosen per send action. A flow can use more than one connection, one per node, so a flow can send from two different Whats360 accounts. Each node stores the connection you pick for it.
+*How we know:* two Google Sheets nodes on two different Google accounts in one flow ran green in a single run and each returned its own account's data, and two Whats360 nodes in one flow each saved a different connection reference. The earlier claim that a flow runs on one account came from a misread of the builder, not from a test.
 *How we know:* one flow run on a multi-device account sent from two different devices in the same run, Send Text from one device and Send Image, Audio and Document from another, all to the same recipient, and the receiving inbox showed two separate threads, one per sending number. All six steps were green in that run. The send action's Device field is a required single-select that lists every device on the account.
 
-الاتصال الواحد في باي سوكيت بيتبط بحساب وتس 360 واحد. الحساب ده ممكن يكون فيه أكتر من جهاز، وبيتحدد الجهاز المرسل في كل أكشن على حدة، والفلو بيشتغل على حساب واحد. لو عندك أكتر من حساب، كل حساب له اتصال مستقل.
+الاتصال الواحد في باي سوكيت بيتبط بحساب وتس 360 واحد. الحساب ده ممكن يكون فيه أكتر من جهاز، وبيتحدد الجهاز المرسل في كل أكشن على حدة. والفلو ممكن يستخدم أكتر من اتصال، واحد لكل نود، فالفلو الواحد يقدر يبعت من حسابين وتس 360 مختلفين. وكل نود بتحفظ الاتصال اللي بتختاره ليها.
+*إزاي عرفنا:* نودين Google Sheets على حسابين جوجل مختلفين في فلو واحد اشتغلوا خضر في تشغيل واحد وكل واحدة رجّعت بيانات حسابها، ونودين Whats360 في فلو واحد كل واحدة حفظت مرجع اتصال مختلف. والكلام القديم إن الفلو بيشتغل على حساب واحد كان قراءة غلط في المحرر، مش نتيجة اختبار.
 *إزاي عرفنا:* تشغيل واحد على حساب فيه أكتر من جهاز بعت من جهازين مختلفين في نفس التشغيل، Send Text من جهاز وSend Image وAudio وDocument من جهاز تاني، وكلهم لنفس المستقبل، وصندوق الوارد عند المستقبل عرض محادثتين منفصلتين، واحدة لكل رقم مُرسل. وكل الست خطوات كانت خضراء في التشغيل ده. وخانة Device في أكشن الإرسال إلزامية واختيار واحد وبتعرض كل أجهزة الحساب.
 
 ## Fields / الحقول
