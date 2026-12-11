@@ -121,7 +121,8 @@ what each one is for.
 |---|---|---|---|
 | `phone` | str | The receiving device's own number, not the sender's. | `201234567890` |
 | `message` | str | The incoming message text. Empty on a media-only message. | `where is my order?` |
-| `chat_jid` | str | The chat to answer in. This is the value a send action needs as its recipient. | `201234567890@s.whatsapp.net` |
+| `chat_jid` | str | The chat to answer in. This is the value a send action needs as its recipient. For a group message it is the group's id and ends in `@g.us`. | `201234567890@s.whatsapp.net` |
+| `is_group` | bool | Whether the message came from a WhatsApp group (`true`) or a direct chat (`false`). | `false` |
 | `media_url` | str | The media file's URL when the message carried one. | `https://example.com/photo.jpg` |
 | `timestamp` | str | Whats360's timestamp for the event. | `1765400000` |
 | `message_id` | str | Whats360's id for the message. Use it as the duplicate guard. | `3EB0000000000000000000` |
@@ -139,6 +140,46 @@ number. The message text is `body.message.content`, the id is `body.message.id`,
 جوه الـbody معرّفات المرسل تحت `body.message`: الـ`sender_jid` معرّف مرتبط بينتهي بـ`@lid` وليس رقم
 هاتف، والـ`sender_name` هو نفس اسم العرض. و`body.phone` رقم جهازك انت. ونص الرسالة في
 `body.message.content`، والمعرّف في `body.message.id`، والنوع في `body.message.type`.
+
+## Group messages / رسائل الجروبات
+
+**The trigger fires for a WhatsApp group message exactly as for a direct one.** There is no separate event and nothing to switch on for groups: the same **رسالة واردة** tick delivers both, and `is_group` says which one arrived.
+
+| what the payload carries in a group | value |
+|---|---|
+| `is_group` | `true` (a direct chat sends `false`) |
+| `chat_jid` | the group's own id, ending in `@g.us` — the conversation a reply has to go to |
+| `sender_jid` | a linked id ending in `@lid` |
+| `sender_name` | the sender's WhatsApp display name, and it can be empty |
+| `message`, `message_id`, `type`, `timestamp`, `media_url` | the same as in a direct chat |
+
+**No phone number for the sender arrives with a group message.** A flow that has to look the sender up by number, or store that number, cannot be built from the payload alone.
+
+**What is not proven**
+
+- **Sending into a group is not verified.** The send actions' recipient field says it takes "a group ending in `@g.us`", but the Whats360 API documentation does not describe group sends. That is our own field description, not a tested path: try it in a draft flow before relying on it.
+- **Mentions are not supported.** No send action has a mention field and the API has no mention parameter, so a reply cannot @-mention anyone.
+
+**How we know:** one real group message reached a Live flow on 2026-12-11 at 21:09:41 — event `message_incoming`, `is_group` true, `chat_jid` ending `@g.us`, `sender_jid` ending `@lid`, `sender_name` a display name. That is one message, not a test matrix: it does not cover every group, every kind of group message, or a send into a group.
+
+**التريجر بيشتغل على رسالة الجروب زي الفردية بالظبط.** مفيش حدث منفصل ومفيش حاجة تتفعّل للجروبات: نفس علامة **رسالة واردة** بتوصّل الاتنين، و`is_group` بيقول إيه اللي وصل.
+
+| اللي الحمولة بتحمله في الجروب | القيمة |
+|---|---|
+| `is_group` | `true` (والمحادثة الفردية بتبعت `false`) |
+| `chat_jid` | معرّف الجروب نفسه، بينتهي بـ`@g.us` — المحادثة اللي الرد لازم يروح لها |
+| `sender_jid` | معرّف مرتبط بينتهي بـ`@lid` |
+| `sender_name` | اسم المرسل الظاهر، وممكن يكون فاضي |
+| `message` و`message_id` و`type` و`timestamp` و`media_url` | زي المحادثة الفردية بالظبط |
+
+**مفيش رقم هاتف للمرسل بييجي مع رسالة الجروب.** الفلو اللي محتاج يدوّر على المرسل برقمه أو يخزّن الرقم ده مش هيتعرف يتبني من الحمولة لوحدها.
+
+**اللي ما اتثبتش**
+
+- **الإرسال جوه الجروب مش متأكد منه.** خانة المستقبل في أكشنات الإرسال مكتوب إنها بتاخد «جروب بينتهي بـ`@g.us`»، لكن توثيق API Whats360 مبيوصفش إرسال للجروبات. ده وصف خانتنا إحنا، مش مسار متجرّب: جرّبه في فلو مسودة قبل ما تعتمد عليه.
+- **المنشن مش مدعوم.** مفيش خانة منشن في أي أكشن إرسال، ومفيش باراميتر منشن في الـAPI، فالرد مش يقدر يعمل @منشن لحد.
+
+**إزاي عرفنا:** رسالة جروب حقيقية واحدة وصلت لفلو Live يوم 2026-12-11 الساعة 21:09:41 — الحدث `message_incoming`، و`is_group` بـtrue، و`chat_jid` بينتهي بـ`@g.us`، و`sender_jid` بينتهي بـ`@lid`، و`sender_name` اسم عرض. دي رسالة واحدة، مش مصفوفة اختبارات: مش بتغطي كل جروب ولا كل نوع رسالة جروب ولا الإرسال جوه جروب.
 
 ## Limits and traps / الحدود والمصايد
 
@@ -183,6 +224,8 @@ A customer writes to the shop number. Whats360 Webhook fires with `chat_jid` `20
 and `message` `where is my order?`. Send Text Message maps Chat ID from `chat_jid` and Message to
 `Your order is on the way.` The answer lands in the thread the customer wrote in, and `message_id` in
 a filter stops a redelivery from sending it twice.
+
+In a group the same mapping lands the answer in the group, because `chat_jid` is the group id.
 
 عميل بيكتب على رقم المتجر. Whats360 Webhook بيشتغل بـ`chat_jid` و`message`. عقدة Send Text Message بتربط Chat ID
 من `chat_jid` والرسالة على `Your order is on the way.` الرد بيوصل في نفس المحادثة، و`message_id` في

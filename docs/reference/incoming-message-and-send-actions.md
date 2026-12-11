@@ -27,7 +27,8 @@ outputs, so they are listed here — only the ones a reply flow actually maps.
 
 | Field | Example from a real inbound | Use when mapping |
 |-------|-----------------------------|------------------|
-| `body.message.chat_jid` | `201234567890@s.whatsapp.net` | The reply target: in a 1:1 chat this is the sender |
+| `body.message.chat_jid` | `201234567890@s.whatsapp.net` | The reply target: in a 1:1 chat this is the sender; in a group it is the group id, ending `@g.us` |
+| `body.message.is_group` | `false` | `true` for a group message, `false` for a direct chat |
 | `body.message.sender_name` | `Whats360.live` | The sender's own WhatsApp name; may be an empty string (section 5) |
 | `body.message.content` | `هللل` | The incoming text |
 | `body.message.type` | `text` | `text`, `image`, `video`, `audio`, `document` — for branching |
@@ -38,6 +39,12 @@ outputs, so they are listed here — only the ones a reply flow actually maps.
 
 Two consequences decide most flows: the reply goes to `chat_jid`, and `sender_jid` cannot be used as
 a recipient.
+
+A group message has the same shape. `body.message.is_group` is `true`, `body.message.chat_jid` is the
+group id ending in `@g.us`, and `body.message.sender_jid` is a `@lid` with `sender_name` beside it: **no
+phone number for the sender arrives with a group message.** Mentions are not supported by the send
+actions (no field, no API parameter), and a send into a group has not been verified against the API.
+The trigger page carries the evidence: [../triggers/new_incoming_message.md](../triggers/new_incoming_message.md#group-messages--رسائل-الجروبات).
 
 ---
 
