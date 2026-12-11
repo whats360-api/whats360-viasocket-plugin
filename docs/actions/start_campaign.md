@@ -40,8 +40,6 @@ Starts a campaign and returns {message, success}. Example: after the campaign ha
 **Start Campaign بيرجع رسالة ونجاح بس، من غير معرّفات رسايل.** معرّفات الرسايل الفردية موجودة في ويب هوك الرسائل الصادرة بس، فأي فلو محتاج يعرف أي رسالة وصلت لأي رقم يقراها من هناك، مش من الأكشن دي.
 *إزاي عرفنا:* الرد المنشور فيه `message` و`success` بس، وويب هوك الرسائل الصادرة فيه `message_id` لكل رسالة.
 
-**The connection field shows two chips when the connection has a title.** The value chip opens the list of connections; the title chip opens a rename box.
-*How we know:* seen in the builder: the title chip opened an inline rename box, and the value chip opened the connection list.
+**In the Connection field, click the connection itself, the one showing the key or the email.** That opens the list of every connection on this plug; pick one and save, and it is stored on that node only. The chip next to it opens a rename box for the connection, not the choice of connection.
 
-**خانة الاتصال بتعرض شريطين لما يكون للاتصال عنوان.** شريط القيمة بيفتح لستة الاتصالات، وشريط العنوان بيفتح مربع إعادة تسمية.
-*إزاي عرفنا:* اتشاف في المحرر: شريط العنوان فتح مربع إعادة تسمية، وشريط القيمة فتح لستة الاتصالات.
+«لاختيار الاتصال: في خانة الاتصال، دوس على الاتصال نفسه، اللي مكتوب فيه المفتاح أو الإيميل. ده بيفتح قائمة كل الاتصالات المسجلة على البلاجن، تختار واحد وتحفظ، والاتصال بيتثبت على النود دي لوحدها. والشريحة اللي جنبه بتفتح إعادة تسمية الاتصال، مش اختياره.»
