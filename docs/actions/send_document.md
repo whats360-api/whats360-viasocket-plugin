@@ -12,7 +12,7 @@
 
 ## What it does
 
-Sends one document from a public URL to one chat and returns Whats360's envelope with the message id, media_url, media_mime and timestamp. Example: send https://example.com/invoice.pdf with the caption "Invoice 1234" to 201030741766@s.whatsapp.net. Document URL must be publicly downloadable; the file name shown in WhatsApp comes from that URL, so end it with the real name and extension. Caption is the text shown with the file. Recipient takes a phone number or a full JID, and a plain number is converted to <number>@s.whatsapp.net.
+Sends one document from a public URL to one chat and returns Whats360's envelope with the message id, media_url, media_mime and timestamp. Example: send https://example.com/invoice.pdf with the caption "Invoice 1234" to 201234567890@s.whatsapp.net. Document URL must be publicly downloadable; the file name shown in WhatsApp comes from that URL, so end it with the real name and extension. Caption is the text shown with the file. Recipient takes a phone number or a full JID, and a plain number is converted to <number>@s.whatsapp.net.
 
 يرسل مستندًا واحدًا من رابط عام إلى محادثة واحدة ويعيد معرّف الرسالة ونوع الملف.
 

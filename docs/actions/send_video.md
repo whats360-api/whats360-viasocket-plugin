@@ -12,7 +12,7 @@
 
 ## What it does
 
-Sends one video from a public URL to one chat and returns Whats360's envelope with the message id, media_url, media_mime and timestamp. Example: send https://example.com/demo.mp4 with the caption "Product demo" to 201030741766@s.whatsapp.net. Video URL must be publicly reachable by Whats360; the link is fetched server side, so a private or expiring link fails. Caption is the text shown with the video, leave it empty for a bare video. Recipient takes a phone number or a full JID, and a plain number is converted to <number>@s.whatsapp.net.
+Sends one video from a public URL to one chat and returns Whats360's envelope with the message id, media_url, media_mime and timestamp. Example: send https://example.com/demo.mp4 with the caption "Product demo" to 201234567890@s.whatsapp.net. Video URL must be publicly reachable by Whats360; the link is fetched server side, so a private or expiring link fails. Caption is the text shown with the video, leave it empty for a bare video. Recipient takes a phone number or a full JID, and a plain number is converted to <number>@s.whatsapp.net.
 
 يرسل فيديو واحد من رابط عام إلى محادثة واحدة ويعيد معرّف الرسالة ونوع الملف.
 
