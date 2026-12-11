@@ -3,7 +3,8 @@
 الحساب: `whats360user` · الجهاز: الجهاز المتصل بالحساب
 
 - لينك الفلو (وضع التعديل): https://flow.viasocket.com/projects/20642/proj20642/workflow/scri9E80j7gy/draft
-- لينك الويب هوك: https://flow.sokt.io/func/scri9E80j7gy
+- لينك الويب هوك: `<webhook-url>`
+- ملاحظة: لينك الويب هوك الحقيقي موجود جوه ViaSocket بس، وممنوع نشره في أي مكان عام.
 - الحالة: Live (منشور)
 
 ---
@@ -136,7 +137,7 @@
 ابعت POST على الويب هوك:
 
 ```bash
-curl -X POST 'https://flow.sokt.io/func/scri9E80j7gy' \
+curl -X POST '<webhook-url>' \
   -H 'Content-Type: application/json' \
   -d '{"event":"message","instance_id":"whats360user","message":{"sender_jid":"201030741766@s.whatsapp.net","sender_name":"Test","content":"ابدأ","id":"TEST-1","type":"text"},"phone":"<رقم الجهاز>","timestamp":"2026-12-11T10:20:00.000Z"}'
 ```
