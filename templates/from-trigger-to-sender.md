@@ -2,6 +2,10 @@
 
 Blueprint for ViaSocket · Arabic version: [from-trigger-to-sender-ar.md](from-trigger-to-sender-ar.md) · How templates and blueprints work here: [README.md](README.md)
 
+> ⚠️ إرسال فردي: رقم واحد ورسالة واحدة. ممنوع تستخدمها لقايمة مستلمين، لأنها بتبعت ورا بعضها من غير فواصل. للإرسال الجماعي استخدم نود الحملات.
+>
+> ⚠️ Single send only: one recipient, one message. Do not use with a recipient list, sends fire back to back with no spacing. Use the campaign action for bulk sends.
+
 A reference workflow: a WhatsApp message arrives, and the flow answers the same chat with
 text plus image, video, audio and document.
 

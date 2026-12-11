@@ -3,6 +3,10 @@
 مخطط لـViaSocket · النسخة الإنجليزية: [from-trigger-to-sender.md](from-trigger-to-sender.md) ·
 شرح القوالب والمخططات هنا: [README-ar.md](README-ar.md)
 
+> ⚠️ إرسال فردي: رقم واحد ورسالة واحدة. ممنوع تستخدمها لقايمة مستلمين، لأنها بتبعت ورا بعضها من غير فواصل. للإرسال الجماعي استخدم نود الحملات.
+>
+> ⚠️ Single send only: one recipient, one message. Do not use with a recipient list, sends fire back to back with no spacing. Use the campaign action for bulk sends.
+
 فلو مرجعي: رسالة واتساب توصل، والفلو يرد على نفس المحادثة بنص وصورة وفيديو وصوت ومستند.
 
 المخطط ده ما فيهوش مفاتيح API ولا معرّفات اتصال ولا معرّفات أجهزة ولا أرقام تليفون حقيقية. وأي مكان
