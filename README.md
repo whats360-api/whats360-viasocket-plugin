@@ -5,7 +5,7 @@ This repository is generated from that manifest, not written by hand.
 
 - Marketplace: https://viasocket.com/integrations/whats360
 - App id: `rowytqjdijwn` · slug `whats360` · org 20642
-- Status: published · audience Public · 22 actions · 5 triggers
+- Status: published · audience Public · 23 actions · 5 triggers
 - Connection: Basic (token + device id), preferred version `rowr6gf7jpc4`
 - Manifest generated: 2026-12-10T22:46:17.404333Z
 
@@ -20,10 +20,19 @@ This repository is generated from that manifest, not written by hand.
 - `docs/reference/subscription-and-failure-signals.md` — the documented error codes, the in-band 403 reporting, and the no-polling decision.
 - `docs/actions/numbered-options.md` — the numbered options pair and what it actually does.
 - `docs/reference/whats360-reply-to-patch.md` — reference patch for reply support, kept for the record; the Whats360 server code is closed, so it is not applied.
+- `docs/nodes/` — the two flow nodes, in Arabic and English: the collect-info node and the chat-bot node of the shipping flow.
 - `assets/whats360-icon-512.png` — the icon used in the listing.
 - `guide/` — the bilingual PDF guide generated from the same manifest.
 
-## Actions (21)
+## Flow nodes
+
+Two nodes built on this app, documented end to end in both languages. They are flow nodes, not
+marketplace items: you build them in a flow the same way the pages describe.
+
+- [The collect-info node «جمع المعلومات»](docs/nodes/collect-info.md) · [بالعربي](docs/nodes/collect-info-ar.md) — a guided Arabic conversation (start keyword, ordered questions, a per-question error message, state in ViaSocket Memory, the finished order to one number).
+- [The chat-bot node of the شحن flow](docs/nodes/chat-bot-shipping.md) · [بالعربي](docs/nodes/chat-bot-shipping-ar.md) — keyword matching with a catch-all path that sends nothing on an unmatched message.
+
+## Actions (23)
 
 - [Send Text Message](docs/actions/send_text_message.md)
 - [Send Image](docs/actions/send_image.md)
@@ -47,13 +56,15 @@ This repository is generated from that manifest, not written by hand.
 - [Connect Device](docs/actions/connect_device.md)
 - [Disconnect Device](docs/actions/disconnect_device.md)
 - [Delete Device](docs/actions/delete_device.md)
+- Match Numbered Reply — action `match_numbered_reply`; its settings and the catch-all guard are documented in [the chat-bot node page](docs/nodes/chat-bot-shipping.md) (no per-item page generated yet)
 
-## Triggers (4)
+## Triggers (5)
 
 - [New Incoming Message](docs/triggers/new_incoming_message.md)
 - [Outgoing Message Sent](docs/triggers/outgoing_message_sent.md)
 - [Message Send Failed](docs/triggers/message_send_failed.md)
 - [Subscription Ending](docs/triggers/subscription_ending.md)
+- Numbered Option Reply — trigger `numbered_option_reply` (no per-item page generated yet)
 
 ## Known limitations
 
