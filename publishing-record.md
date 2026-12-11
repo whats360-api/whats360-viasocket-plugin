@@ -45,7 +45,7 @@
 4. **Field help ordering line.** The keyword map help now says to put longer, more specific keywords above shorter ones.
 5. **Setup guides.** All five triggers show the New Webhook dialog screenshot from the raw GitHub URL, state that the Secret field exists but its transmission is undocumented, and explain the retry settings behind the duplicate guard.
 6. **Support links.** Every one of the 27 item descriptions now ends with the tickets URL.
-7. **Forbidden number removed.** `outgoing_message_sent` carried `201154257224` in its sample payload, its performlist code and its row description; replaced with a placeholder and republished.
+7. **Forbidden number removed.** `outgoing_message_sent` carried `2011…57224` in its sample payload, its performlist code and its row description; replaced with a placeholder and republished.
 8. **App description.** Updated to 22 actions and 5 triggers, names the numbered options pair, and carries the support link.
 9. **App description, second pass (2026-12-11).** Corrected to 23 actions (Match Numbered Reply now exists) and a "Flow nodes" section added in English and Arabic describing the collect-info node and the chat-bot node of the شحن flow, with the docs link https://github.com/whats360-api/whats360-viasocket-plugin/tree/main/docs/nodes. Saved in App Details at 11:54Z and read back identical on a fresh page load. The public marketplace card still served the older text (Actions (21), Triggers (4)) when checked at 11:58Z.
 10. **Manifest regenerated from the live plug** (same run): 28 items, 23 actions and 5 triggers, every item carrying its live inputs, outputs and version ids. `generated_at` and `app.updated_at` come from that export.
