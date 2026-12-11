@@ -92,9 +92,15 @@ in worked examples are kept because they prove a run happened and they identify 
 
 ## 6) One connection, one account
 
-One ViaSocket connection is tied to a single Whats360 account. That account may hold several devices
-and the sending device is chosen per send action; a flow runs on one account. With more than one
-account, each gets its own connection.
+One ViaSocket connection is tied to a single Whats360 account. That account may hold several
+devices, and the sending device is chosen per send action. A flow can use more than one connection,
+one per node, so a flow can send from two different Whats360 accounts. Each node stores the
+connection you pick for it.
+
+*How we know:* two Google Sheets nodes on two different Google accounts in one flow ran green in a
+single run and each returned its own account's data, and two Whats360 nodes in one flow each saved a
+different connection reference. The earlier claim that a flow runs on one account came from a misread
+of the builder, not from a test.
 
 Measured on a multi-device account: one flow run sent from two different devices in the same run,
 Send Text from one device and Send Image, Audio and Document from another, all to the same
