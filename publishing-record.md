@@ -8,11 +8,11 @@
 - **status**: published
 - **audience**: Public
 - **first_published_at_utc**: 2026-12-10T22:42:00Z
-- **record_updated_at_utc**: 2026-12-11T11:58:00Z
+- **record_updated_at_utc**: 2026-12-11T16:26:00Z
 - **definition_updated_at**: the publish event that followed the last field-help patch (see the version table below; every item's live version is listed there)
 - **connection_type**: Basic (token + device id)
 - **preferred_auth_version**: `rowr6gf7jpc4`
-- **actions_count**: 23
+- **actions_count**: 24 (23 in the manifest export; Whats360 Order Alert was published after it)
 - **triggers_count**: 5
 - **categories**: Communication / Marketing / Notifications / Commerce
 - **tags_count**: 33
@@ -36,6 +36,10 @@
 - `2059044` — dashboard and API sweep
 - `c155d31` — webhook dialog screenshot; secret, retry and chat_jid corrections
 - `7f7dd92` — re-audit: security scan, documentation surfaces, cleanup state, unproven list
+- `945edd2` … `b99387a` — the 2026-12-11 doc-fix batch (11 commits): the single-send warning on the templates and the README, the From Sheet to Sender blueprint in both languages, a "Limits and traps" section on the five send actions and the New Incoming Message trigger, and every real LID, device number and personal number replaced with a placeholder
+- `9a420d8` — the Whats360 Order Alert node page
+- `0ff673c` — index: Order Alert listed, action count to 24
+- `4868548` — templates: the store-order route points at the Order Alert node
 
 ## What was published, in order
 
@@ -52,12 +56,14 @@
 11. **Trigger and send-action reference** (commit `bd53caf`): `docs/reference/incoming-message-and-send-actions.md` and `-ar.md` — the New Incoming Message fields and what each is for, the mapping-icon rule (a typed `{{body.message.chat_jid}}` is sent literally and the API answers invalid JID), the per-action mapping table for the five send actions, the media-URL rule (Whats360 downloads the URL itself, so a host that refuses a non-browser fetcher fails the node with 403), and the `{name}` trap (an empty `sender_name` delivers the literal placeholder, so the proven wording is number-only).
 12. **Templates folder**: top-level `templates/` with `README.md` and `README-ar.md` (what a ViaSocket template carries and does not carry, the Share → Create Template route and the Duplicate route, the absence of any JSON export or import, and the no-secrets rule) plus the first blueprint, `from-trigger-to-sender.md` and its Arabic twin: one trigger and five send nodes, with the mapping table, the media-URL rule and the two traps.
 
+13. **Whats360 Order Alert documented** (commits `9a420d8`, `0ff673c`, `4868548`). The seventh item and the first that is a translator rather than a sender: it reads the store payload the webhook trigger received and returns `phone`, `name`, `message`, `media_url` and `media_type` for the five send actions. The page carries the four setup steps, the field table with what each template reads by default, the outputs, the six error messages verbatim, the phone normalisation rule, two worked examples (Shopify and WooCommerce), and four stated limits: the Media path field does not keep a value in V1, Custom is blocked in V1's builder, V2 changes only how the three path fields accept a value, and the webhook URL always comes from the trigger because `hookurl` records an address without forwarding events. Written by hand because the manifest export of 2026-12-10 predates the node; the next export carries it as a generated page.
 
 ## Versions (live)
 
 | Item | Type | Row id | Latest published version | Versions |
 |---|---|---|---|---|
 | add_campaign_recipients | action | `rowmea9nf1p4` | `rowthuze2nu9` | 2 |
+| whats360_order_alert | action | `rowgdsb0c1e3` | `row7j9mpn2y3` | 1 |
 | connect_device | action | `rowwl8aptwxe` | `row8tbn96t12` | 1 |
 | create_campaign | action | `row1lfr8bq7x` | `row5c7kw3lw6` | 1 |
 | create_device | action | `rownwcu6wlva` | `row6bv5wr3ke` | 1 |
