@@ -6,7 +6,7 @@
 
 ## What it does
 
-Adds recipients to an existing campaign and returns {added, success}. Example: create the campaign, then add [{"phone":"201030741766","name":"Ahmed"}] before starting it. Recipients accepts a JSON array of objects with a phone field, or a plain list of numbers separated by commas, spaces or new lines; every phone needs the country code without +. Campaign is the campaign id, not its name, and the campaign must belong to the same device. Adding recipients does not send; Start Campaign sends. Adding to a campaign that already ran adds more people to the same campaign.
+Adds recipients to an existing campaign and returns {added, success}. Example: create the campaign, then add [{"phone":"201234567890","name":"Ahmed"}] before starting it. Recipients accepts a JSON array of objects with a phone field, or a plain list of numbers separated by commas, spaces or new lines; every phone needs the country code without +. Campaign is the campaign id, not its name, and the campaign must belong to the same device. Adding recipients does not send; Start Campaign sends. Adding to a campaign that already ran adds more people to the same campaign.
 
 يضيف مستقبلين إلى حملة قائمة ويعيد عدد من أُضيف. الإضافة لا ترسل شيئًا، الإرسال يبدأ بـ Start Campaign.
 

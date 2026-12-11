@@ -12,7 +12,7 @@
 
 ## What it does
 
-Sends one WhatsApp text message from a Whats360 device to one chat and returns Whats360's envelope: message, success, and response with id, chat_jid, timestamp, type and sent_by_staff. Example: a WooCommerce order is paid, then send "Order #1234 is confirmed" to 201030741766@s.whatsapp.net. Recipient takes a phone number (201030741766) or a full JID (201030741766@s.whatsapp.net, a linked ID ending in @lid, or a group ending in @g.us); a plain number is converted to <number>@s.whatsapp.net. Message is the text body itself, not a template name or an ID. Device is the Whats360 device that sends, not the recipient. Fails with Whats360's own error when the device is not connected or WhatsApp rejects the send (HTTP 463).
+Sends one WhatsApp text message from a Whats360 device to one chat and returns Whats360's envelope: message, success, and response with id, chat_jid, timestamp, type and sent_by_staff. Example: a WooCommerce order is paid, then send "Order #1234 is confirmed" to 201234567890@s.whatsapp.net. Recipient takes a phone number (201234567890) or a full JID (201234567890@s.whatsapp.net, a linked ID ending in @lid, or a group ending in @g.us); a plain number is converted to <number>@s.whatsapp.net. Message is the text body itself, not a template name or an ID. Device is the Whats360 device that sends, not the recipient. Fails with Whats360's own error when the device is not connected or WhatsApp rejects the send (HTTP 463).
 
 يرسل رسالة واتساب نصية واحدة من جهاز Whats360 إلى محادثة واحدة ويعيد معرّف الرسالة وحالة الإرسال. المستقبل يقبل رقم هاتف أو معرّف JID كامل، والنص هو جسم الرسالة نفسه.
 

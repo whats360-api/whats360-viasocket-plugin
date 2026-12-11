@@ -12,7 +12,7 @@
 
 ## What it does
 
-Sends one audio file from a public URL to one chat as a voice note and returns Whats360's envelope with the message id, media_url, media_mime and timestamp. Example: send https://example.com/greeting.mp3 to 201030741766@s.whatsapp.net. Audio URL must be public and directly downloadable; Whats360 converts it, and the response reports the converted type, for example audio/ogg with the opus codec. There is no caption field for audio: use Send Text Message for text that should accompany the file. Recipient takes a phone number or a full JID.
+Sends one audio file from a public URL to one chat as a voice note and returns Whats360's envelope with the message id, media_url, media_mime and timestamp. Example: send https://example.com/greeting.mp3 to 201234567890@s.whatsapp.net. Audio URL must be public and directly downloadable; Whats360 converts it, and the response reports the converted type, for example audio/ogg with the opus codec. There is no caption field for audio: use Send Text Message for text that should accompany the file. Recipient takes a phone number or a full JID.
 
 يرسل ملف صوتي واحد من رابط عام كرسالة صوتية ويعيد معرّف الرسالة ونوع الملف بعد التحويل.
 
@@ -56,11 +56,11 @@ Sends one audio file from a public URL to one chat as a voice note and returns W
 **مفيش نود لوب، فكل صف في الشيت محتاج عقدة إرسال لوحده.** كل عقدة بتربط صفها: Actions → List Rows in Sheet → data → data[n] → العمود، وn هو ترتيب الصف من 0.
 *إزاي عرفنا:* المحرر ما فيهوش نود لوب، والفلو المنشور فيه عقدة إرسال لكل صف، `data[0]` في الأولى و`data[1]` في التانية.
 
-**The Caption field substitutes only {name} and {phone}.** Those two come from the contact name and contact number fields. Any other value, a row from a sheet or a name from another app, has to arrive inside the text itself.
-*How we know:* the two placeholders are documented on the contact fields and filled from them; anything else is sent as literal text.
+**Audio has no message or caption field, so there is no `{name}` or `{phone}` substitution here.** The form carries the device, the recipient and the audio URL only. Text that should go with the file needs its own Send Text Message node, and any name or number in that text follows the Message rule on that page.
+*How we know:* the published Send Audio form has three inputs, and its description says there is no caption field for audio.
 
-**خانة التعليق بتستبدل `{name}` و`{phone}` بس.** الاتنين جايين من خانات اسم جهة الاتصال ورقمها. وأي قيمة تانية، صف من شيت أو اسم من تطبيق تاني، لازم توصل جوه النص نفسه.
-*إزاي عرفنا:* البلاسهولدرز الاتنين متوثقين على خانات جهة الاتصال وبيتملوا منهم؛ وأي حاجة تانية بتتبعت كنص زي ما هي.
+**الصوت مالوش خانة رسالة ولا تعليق، فمفيش استبدال لـ`{name}` أو `{phone}` هنا.** الفورم فيه الجهاز والمستقبل ورابط الصوت بس. أي نص عايز يتبعت مع الملف محتاج عقدة Send Text Message لوحده، وأي اسم أو رقم جوه النص بيتبع قاعدة خانة الرسالة في الصفحة دي.
+*إزاي عرفنا:* فورم Send Audio المنشور فيه تلات خانات، ووصفه مكتوب فيه إن مفيش خانة تعليق للصوت.
 
 ## Input fields
 
