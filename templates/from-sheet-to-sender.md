@@ -89,9 +89,10 @@ you trust a sheet, make sure no row's number is the sending device's own.
   outgoing messages 3 to 7 seconds apart. The send nodes do not respect it: five sends in one run
   landed inside three seconds, two of them in the same second, taken from the timestamps Whats360
   returned in each node's own response.
-- **The flow's timeout is 58 seconds.** The flow record carries `timeout: 58000` ms. A run that has
-  not finished by then is cut off, so a long sheet walked one send node at a time cannot finish in a
-  single run. Plan the row count against that budget.
+- **A flow is aborted at 50 seconds.** The platform cuts a run off at 50 seconds, and one flow record
+  from our tests carried `timeout: 58000` ms, so plan for 50 and treat that as the outer bound. A long
+  sheet walked one send node at a time cannot finish in a single run: plan the row count against that
+  budget.
 - **Bulk does not belong here.** For a recipient list use the campaign actions: Create Campaign, Add
   Campaign Recipients (it takes a list in one call), Start Campaign. One campaign node beats twenty
   send nodes, and it is the path the single-send warning above points to.
