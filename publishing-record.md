@@ -8,15 +8,15 @@
 - **status**: published
 - **audience**: Public
 - **first_published_at_utc**: 2026-12-10T22:42:00Z
-- **record_updated_at_utc**: 2026-12-11T01:40:00Z
+- **record_updated_at_utc**: 2026-12-11T11:58:00Z
 - **definition_updated_at**: the publish event that followed the last field-help patch (see the version table below; every item's live version is listed there)
 - **connection_type**: Basic (token + device id)
 - **preferred_auth_version**: `rowr6gf7jpc4`
-- **actions_count**: 22
+- **actions_count**: 23
 - **triggers_count**: 5
 - **categories**: Communication / Marketing / Notifications / Commerce
 - **tags_count**: 33
-- **description_chars**: 1639 (read on a fresh page load of App Details)
+- **description_chars**: 2879 (read on a fresh page load of App Details, 2026-12-11T11:54Z)
 - **icon_url**: https://affiegy.com/wp-content/uploads/2026/12/whats360-icon-512-b06d5966.png
 - **brand_color**: #25D366
 - **domain**: whats360.live
@@ -24,7 +24,7 @@
 - **support_whatsapp**: +201030741766 (Whats360 official support)
 - **audit_verdict**: APPROVED WITH LIMITATIONS (re-audit, 2026-12-11)
 - **repository**: https://github.com/whats360-api/whats360-viasocket-plugin
-- **main_head_at_record**: `7f7dd92`
+- **main_head_at_record**: `9191f35` (docs commits 5f8858d, 61cb987, f5a7ccc; manifest and record update follow)
 
 ## Commits on main
 
@@ -47,6 +47,8 @@
 6. **Support links.** Every one of the 27 item descriptions now ends with the tickets URL.
 7. **Forbidden number removed.** `outgoing_message_sent` carried `201154257224` in its sample payload, its performlist code and its row description; replaced with a placeholder and republished.
 8. **App description.** Updated to 22 actions and 5 triggers, names the numbered options pair, and carries the support link.
+9. **App description, second pass (2026-12-11).** Corrected to 23 actions (Match Numbered Reply now exists) and a "Flow nodes" section added in English and Arabic describing the collect-info node and the chat-bot node of the شحن flow, with the docs link https://github.com/whats360-api/whats360-viasocket-plugin/tree/main/docs/nodes. Saved in App Details at 11:54Z and read back identical on a fresh page load. The public marketplace card still served the older text (Actions (21), Triggers (4)) when checked at 11:58Z.
+10. **Manifest regenerated from the live plug** (same run): 28 items, 23 actions and 5 triggers, every item carrying its live inputs, outputs and version ids. `generated_at` and `app.updated_at` come from that export.
 
 ## Versions (live)
 
