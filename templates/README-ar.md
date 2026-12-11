@@ -79,11 +79,15 @@ ViaSocket ما فيهاش تصدير JSON ولا استيراد JSON للفلو�
   رسالة واتساب توصل، والفلو يرد على نفس المحادثة بنص وصورة وفيديو وصوت ومستند. تريجر واحد وخمس
   عقود إرسال.
 - [from-sheet-to-sender-ar.md](from-sheet-to-sender-ar.md) · [English](from-sheet-to-sender.md) — ويب هوك يشتغل، والفلو يقرأ شيت جوجل ويبعت رسالة لكل صف. تريجر واحد، وList Rows in Sheet، وعقدة إرسال لكل صف.
-- طلب المتجر مش محتاج مخطط لوحده: التريجر بيستقبل الطلب، ونود
-  [Whats360 Order Alert](../docs/actions/whats360_order_alert.md) بتحوّله لـphone وname وmessage
-  وmedia_url وmedia_type اللي أكشنات الإرسال بتاخدهم. أربع خطوات: ضيف تريجر الويب هوك وانسخ رابطه،
-  ادّي الرابط للمتجر على حدث إنشاء الطلب، ضيف النود واختار القالب، وبعدها اربط `phone` في خانة Chat ID
-  و`message` في خانة الرسالة. ورابط الويب هوك دايمًا جاي من التريجر، مش من النود.
+- [from-order-alert-to-sender-ar.md](from-order-alert-to-sender-ar.md) · [English](from-order-alert-to-sender.md)
+  — الفلو المرجعي اللي اشتغل أخضر يوم 2026-12-11 الساعة 19:05: تريجر ويب هوك، وبعده Whats360 Order
+  Alert، وبعده الخمس عقود بالترتيب: Send Text وSend Image وSend Video وSend Audio وSend Document،
+  كلهم لنفس المستقبل. والجهاز بيتحدد في كل عقدة إرسال لوحدها، مش مرة واحدة للفلو، وعقود الميديا
+  بتاخد رابطها من `media_url` بتاع نود Order Alert. التشغيل ده بعت من جهازين على حساب واحد
+  والمستقبل شاف محادثتين منفصلتين.
+- [blueprint-three-nodes-ar.md](blueprint-three-nodes-ar.md) · [English](blueprint-three-nodes.md)
+  — «Blueprint - Three Nodes»: تريجر ويب هوك وتلات عقود إرسال على اتصالين وتلات أجهزة، واتنين من
+  الأجهزة جوه نفس الاتصال. بيوضّح إن الاتصال والجهاز اختيارين منفصلين، وكل واحد بيتحدد في كل نود.
 
 ---
 
