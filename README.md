@@ -24,7 +24,8 @@ This repository is generated from that manifest, not written by hand.
 - `templates/` — workflow blueprints another person can follow by hand, with a README on what a ViaSocket template carries, the two supported routes and the no-secrets rule (Arabic: `README-ar.md`).
 - `docs/reference/incoming-message-and-send-actions.md` — the New Incoming Message trigger field by field, how a variable binds through the mapping icon, the per-action mapping for the five send actions, the media URL rule and the `{name}` trap (Arabic: `-ar.md`).
 - `assets/whats360-icon-512.png` — the icon used in the listing.
-- `guide/` — the bilingual PDF guide generated from the same manifest.
+- `guide/whats360-guide.pdf` · [HTML](guide/whats360-guide.html) — the bilingual guide generated from the same manifest: the single-send warning, how sending works, the campaign defaults, every action and trigger with each field's help, and the known limits.
+- `guide/whats360-guide-final.pdf` · [HTML](guide/whats360-guide-final.html) — the same guide with the Arabic headings first.
 
 ## Flow nodes
 
