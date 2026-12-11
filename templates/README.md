@@ -1,0 +1,87 @@
+# Templates
+
+Blueprints for the workflows built on the Whats360 app, written so another person can rebuild the
+same flow in their own workspace. Arabic version: [README-ar.md](README-ar.md).
+
+A blueprint is a hand-written recipe, not an importable file. Section 3 explains why.
+
+---
+
+## 1) What a ViaSocket template is
+
+A template is a published copy of a workflow's **structure** on the ViaSocket Templates page, with a
+URL you can share and unpublish later. It is created from a flow you have already built and
+published.
+
+A template carries:
+
+- the workflow's steps, in order
+- the apps and events each step uses
+- the configuration structure of the steps
+
+A template does **not** carry:
+
+- connected accounts (each person connects their own)
+- workflow history or workflow data
+- the values typed into fields — the person who opens the template fills those in themselves
+
+That last point is why a blueprint still matters even when a template exists: the template gets you
+the shape in one click, and the blueprint tells you what to type into each field.
+
+---
+
+## 2) The two supported routes
+
+**Route A — publish the flow as a template.** In the flow list, open the workflow's ⋮ menu, choose
+**Share**, then **Create Template**. The workflow is published on the ViaSocket Templates page and
+you get a URL to share. **Template** at the top-right of the workflow edits its details (up to three
+categories plus instructions). **Unpublish Template** removes it from the public listing.
+
+**Route B — duplicate the flow.** The same ⋮ menu has **Duplicate**, which copies the flow into the
+same or another workspace. Connections that already exist in the destination workspace carry over;
+anything missing is picked again there.
+
+Both routes move structure, never credentials or field values.
+
+---
+
+## 3) There is no JSON export or import
+
+ViaSocket has no JSON export and no JSON import for workflows. There is no file to download, no file
+to upload, and nothing to paste into an import box. Anyone who expects a `.json` will not find one.
+
+So the blueprint is the artifact: a person follows it by hand, node by node. Written well, that is
+minutes, not hours — one trigger, five sends, twelve field mappings. Each blueprint states its node
+count and its mappings so the effort is visible before anyone starts.
+
+---
+
+## 4) The no-secrets rule
+
+No blueprint in this folder contains, and none may contain:
+
+- API keys or tokens
+- connection ids or connection names tied to an account
+- device ids or device names tied to an account
+- real phone numbers, real chat ids or real message content from a customer
+
+Where a connection, a device or a number is needed, the blueprint says **pick your own**. Message ids
+in worked examples are kept because they prove a run happened and they identify nothing personal.
+
+---
+
+## 5) The blueprints
+
+- [from-trigger-to-sender.md](from-trigger-to-sender.md) · [بالعربي](from-trigger-to-sender-ar.md) —
+  a WhatsApp message arrives and the flow answers the same chat with text, image, video, audio and
+  document. One trigger, five send nodes.
+- *From Sheet to Sender* — coming.
+
+---
+
+## Sources
+
+- ViaSocket, Create and Share a Template of Your Workflow:
+  https://viasocket.com/help/workflow/managing-workflows-1/create-and-share-a-template
+- ViaSocket, Duplicate your workflow:
+  https://viasocket.com/help/workflow/managing-workflows-1/duplicate-your-workflow
