@@ -62,17 +62,61 @@ Sends one audio file from a public URL to one chat as a voice note and returns W
 **الصوت مالوش خانة رسالة ولا تعليق، فمفيش استبدال لـ`{name}` أو `{phone}` هنا.** الفورم فيه الجهاز والمستقبل ورابط الصوت بس. أي نص عايز يتبعت مع الملف محتاج عقدة Send Text Message لوحده، وأي اسم أو رقم جوه النص بيتبع قاعدة خانة الرسالة في الصفحة دي.
 *إزاي عرفنا:* فورم Send Audio المنشور فيه تلات خانات، ووصفه مكتوب فيه إن مفيش خانة تعليق للصوت.
 
-## Input fields
+## Fields / الحقول
 
-| field | label | type | required | help |
+<!-- hand-added section, keep it if this page is regenerated -->
+
+One device and one recipient per node. The Device field is a required single-select over every device
+on the account, so a flow on a multi-device account can send from a different device on each node.
+The rows below are the same rows as `docs/reference/field-reference.md`, kept here per node with an
+example for each field.
+
+
+| field | label | required | what it is | example |
 |---|---|---|---|---|
-| `instance_id` | Device | dropdown | yes | Select the WhatsApp device that sends the message. |
-| `jid` | Chat ID | string | yes | Enter the recipient's WhatsApp ID: country code and number, then @s.whatsapp.net (201234567890@s.whatsapp.net), or a group ID ending in @g.us. |
-| `audiourl` | Audio URL | string | yes | Enter a public link to the audio file (https://example.com/note.mp3). WhatsApp must be able to open it. |
+| `instance_id` | Device | required | Select the Whats360 device this action works on. The list comes from your Whats360 account. | ab12cd34ef56 |
+| `jid` | Recipient (phone number or WhatsApp JID) | required | Enter the recipient's phone with country code (201234567890) or full JID (201234567890@s.whatsapp.net). | 201234567890@s.whatsapp.net |
+| `audiourl` | Audio URL | required | Enter a public link to the audio file, e.g. https://example.com/note.mp3. | https://example.com/note.mp3 |
 
-## Output fields
+## Returns / المخرجات
 
-| path | type |
-|---|---|
-| `message` | str |
-| `success` | bool |
+| path | type | what it is |
+|---|---|---|
+| `message` | str | The text Whats360 answered, for example `Message sent successfully!`. On failure it carries the HTTP status and the server's own text, verbatim. |
+| `success` | bool | `true` when Whats360 accepted the send. |
+
+
+The step's response in a real run carries the message `id`, the `chat_jid` and the converted media `mime` (audio/ogg with opus in the tested run); the message id is the proof the note landed.
+
+
+## Errors / الأخطاء
+
+The five send actions all report failures in band: the action fails and the message carries the HTTP
+status Whats360 returned plus the server's own text, unchanged. Nothing is mapped or guessed, so the
+error you see is the error Whats360 sent. Arabic: نفس السلوك — الرسالة بتحمل كود HTTP ونص السيرفر زي
+ما هو، من غير أي ترجمة أو تخمين.
+
+
+| error | what you see | what to do |
+|---|---|---|
+| `400` | The server's own message, passed through unchanged. | A field Whats360 could not accept. Read the server text; it names the value it refused. |
+| `401` | The server's own message. | The connection's token is not valid for this account. Reconnect the Whats360 account on the node. |
+| `403` | The server's message plus one sentence: the documentation gives 403 only as "limit reached (messages or requests)" and does not say whether it is an expired subscription, an exhausted package or another limit. | Check the account's plan and remaining quota in Whats360. The plug cannot tell the three apart because Whats360 does not. |
+| `404` | The server's own message. | Usually a wrong `instance_id` or a device that no longer exists. Re-pick the device. |
+| `463` | The server's own message. | WhatsApp refused the send itself: the recipient is not on WhatsApp, the JID is malformed, or the account is restricted. Check the recipient first. |
+| `500` | The server's own message. | Whats360's side failed. Retry once; if it repeats, the message did not go out and the flow's error path is where to handle it. |
+
+## Worked example / مثال
+
+
+A support team answers with a voice note. Trigger: New Incoming Message. Map Chat ID from `chat_jid`, Audio URL to `https://example.com/note.mp3`. There is no caption field, so a text answer needs its own Send Text Message node.
+
+فريق دعم بيرد برسالة صوتية. التريجر: New Incoming Message. اربط Chat ID من `chat_jid`، ورابط الصوت على `https://example.com/note.mp3`. مفيش خانة تعليق، فأي رد نصي محتاج عقدة Send Text Message لوحده.
+
+
+## Where it fits / مكانها في الفلو
+
+One of the five send actions. Pick it by the thing you are sending, not by the situation: text,
+image, video, audio, document. Every one of them takes the same recipient and the same device rules,
+and every one of them is single-recipient. [The node map](../reference/node-map.md) shows the order
+the nodes are used in and what each one hands to the next.
