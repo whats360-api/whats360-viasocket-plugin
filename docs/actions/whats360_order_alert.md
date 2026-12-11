@@ -40,17 +40,17 @@ Turns the store payload a webhook trigger received into the five values the send
 الاتصال الواحد في باي سوكيت بيتبط بحساب وتس 360 واحد. الحساب ده ممكن يكون فيه أكتر من جهاز، وبيتحدد الجهاز المرسل في كل أكشن على حدة، والفلو بيشتغل على حساب واحد. لو عندك أكتر من حساب، كل حساب له اتصال مستقل.
 *إزاي عرفنا:* تشغيل واحد على حساب فيه أكتر من جهاز بعت من جهازين مختلفين في نفس التشغيل، Send Text من جهاز وSend Image وAudio وDocument من جهاز تاني، وكلهم لنفس المستقبل، وصندوق الوارد عند المستقبل عرض محادثتين منفصلتين، واحدة لكل رقم مُرسل. وكل الست خطوات كانت خضراء في التشغيل ده. وخانة Device في أكشن الإرسال إلزامية واختيار واحد وبتعرض كل أجهزة الحساب.
 
-## Input fields
+## Fields / الحقول
 
-| field | label | type | required | notes |
-|---|---|---|---|---|
-| `template` | Template | dropdown | yes | `shopify`, `woocommerce` or `custom`. It supplies the default paths for the three path fields. |
-| `source_data` | Source data | string | yes | The trigger request body. Map it here; the node reads everything else out of it. |
-| `phone_path` | Phone path | string | no | A path into Source data, e.g. `$.customer.phone`. Empty means use the template's path. |
-| `name_path` | Name path | string | no | A path into Source data, e.g. `$.customer.first_name`. Empty means use the template's path. |
-| `message` | Message | string | yes | The text to send, with `{{name}}`, `{{order}}` and `{{total}}`. Values come from the payload. |
-| `media_path` | Media path | string | no | A path to a media URL, e.g. `$.invoice_url`. Leave empty for text only. |
-| `country_code` | Country code | string | no | Added to a number that starts with 0. Defaults to `20`. |
+| field | label | type | required | what it is | example |
+|---|---|---|---|---|---|
+| `template` | Template | dropdown | yes | The store the payload comes from. It supplies the default paths when a path field is empty. | `shopify` |
+| `source_data` | Source data | string | yes | The trigger request body. Map it here; the node reads everything else out of it. | `body` |
+| `phone_path` | Phone path | string | no | A path into Source data that leads to the phone. Empty means the template's path. | `$.customer.phone` |
+| `name_path` | Name path | string | no | A path into Source data that leads to the customer name. Empty means the template's path. | `$.customer.first_name` |
+| `message` | Message | string | yes | The text to send, with `{{name}}`, `{{order}}` and `{{total}}`. Values come from the payload. | `Order {{order}} for {{name}} is confirmed, total {{total}} EGP.` |
+| `media_path` | Media path | string | no | A path to a media URL, an invoice or a shipping label. Leave empty for text only. | `$.invoice_url` |
+| `country_code` | Country code | string | no | Added to a number that starts with 0. Defaults to `20`. | `20` |
 
 What each template reads when its path fields are empty:
 
@@ -60,34 +60,26 @@ What each template reads when its path fields are empty:
 | `woocommerce` | `billing.phone` | `billing.first_name` | `number` | `total` |
 | `custom` | you set it | you set it | `order` | `total` |
 
-## Outputs
+## Returns / المخرجات
 
-| path | type | what it carries |
-|---|---|---|
-| `phone` | str | The phone after normalisation: `+`, spaces and dashes removed, and a leading `0` replaced by the country code. `+20 123 456 7890` becomes `201234567890`. |
-| `name` | str | The customer name, or empty when the payload has none. |
-| `message` | str | Your message with `{{name}}`, `{{order}}` and `{{total}}` filled in. A placeholder with no value is left as written. |
-| `media_url` | str | The media URL the payload pointed at, or empty. |
-| `media_type` | str | `image`, `video`, `audio` or `document`, read from the file extension; empty when there is no media. |
-
-Mapping into the send actions:
-
-| send action field | from |
-|---|---|
-| Chat ID (`jid`) | `phone` |
-| Message (`msg`) or Caption (`caption`) | `message` |
-| Image URL, Video URL, Audio URL, Document URL | `media_url` |
+| path | type | what it carries | how the next node uses it |
+|---|---|---|---|
+| `phone` | str | The phone after normalisation: `+`, spaces and dashes removed, and a leading `0` replaced by the country code. `+20 123 456 7890` becomes `201234567890`. | the send action's Chat ID |
+| `name` | str | The customer name, or empty when the payload has none. | fills `{{name}}`; also usable in a text node |
+| `message` | str | Your message with `{{name}}`, `{{order}}` and `{{total}}` filled in. A placeholder with no value is left as written. | the send action's Message or Caption |
+| `media_url` | str | The media URL the payload pointed at, or empty. | the Image, Video, Audio or Document URL field |
+| `media_type` | str | `image`, `video`, `audio` or `document`, read from the file extension; empty when there is no media. | picks which send action the branch runs |
 
 ## Error messages, verbatim
 
-| message | when it appears |
-|---|---|
-| `Source data is required.` | Source data is empty. |
-| `Message is required.` | Message is empty. |
-| `Source data is not a JSON object. Map the trigger request body here.` | Source data is not an object and does not parse into one. |
-| `Phone path is required with the Custom template. Enter the path to the phone, e.g. $.customer.phone.` | Custom template with an empty Phone path. |
-| `<Label> path "<path>" found nothing in the payload. Available top-level keys: <keys>.` | A path resolves to nothing. `<Label>` is `Phone`, `Name` or `Media`, and `<keys>` lists the payload's top-level keys so you can see what you have to choose from. |
-| `Phone path "<path>" has no digits in it. The value was "<value>".` | The phone path resolved, but the value carries no digits. |
+| message | when it appears | what to do |
+|---|---|---|
+| `Source data is required.` | Source data is empty. | Map the trigger request body into Source data; the node reads nothing else without it. |
+| `Message is required.` | Message is empty. | Write the text, with `{{name}}`, `{{order}}` and `{{total}}` where you want payload values. |
+| `Source data is not a JSON object. Map the trigger request body here.` | Source data is not an object and does not parse into one. | Map the body itself, not a text field inside it; the store posts an object and the node needs the object. |
+| `Phone path is required with the Custom template. Enter the path to the phone, e.g. $.customer.phone.` | Custom template with an empty Phone path. | Set Phone path, or switch to the template that matches the store. |
+| `<Label> path "<path>" found nothing in the payload. Available top-level keys: <keys>.` | A path resolves to nothing. `<Label>` is `Phone`, `Name` or `Media`, and `<keys>` lists the payload's top-level keys. | Read the key list in the message and point the path at one of them; that list is the payload you actually got. |
+| `Phone path "<path>" has no digits in it. The value was "<value>".` | The phone path resolved, but the value carries no digits. | The path landed on the wrong field. Point it at the field that holds the number. |
 
 The error names the path that failed and the keys that exist, so a wrong path is a one-line fix rather than a hunt through the payload.
 
@@ -151,3 +143,11 @@ With Template `woocommerce` and the same message:
 - It does not send: map its outputs into Send Text Message, Send Image, Send Video, Send Audio or Send Document.
 - It does not talk to the store's API: no order is fetched, no order is updated, and no key is needed.
 - It cannot stand in for a webhook URL: `hookurl` records an address, it does not forward events.
+
+## Where it fits / مكانها في الفلو
+
+The only translator on the plug and the only node that is not a send and not a trigger. It sits
+between a webhook trigger and the send actions: trigger receives the store event, this node turns it
+into the five values, the send actions deliver them. It cannot be the first step, because it has no
+event of its own. [The node map](../reference/node-map.md) shows the order and what each node hands
+on.
