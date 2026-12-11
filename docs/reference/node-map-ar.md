@@ -35,6 +35,7 @@ English: [node-map.md](node-map.md).
 | الشغل | النود | ليه دي |
 |---|---|---|
 | ترد في المحادثة اللي حد كتب فيها | Whats360 Webhook ← Send Text Message | Whats360 Webhook فيه `chat_jid` جاهز، فالرد بيروح لنفس المحادثة |
+| ترد في جروب حد كتب فيه | Whats360 Webhook ← Send Text Message | في الجروب `chat_jid` معرّف الجروب بينتهي بـ`@g.us`، فالرد بيروح جوه الجروب؛ والإرسال جوه جروب لسه ما اتأكدش على الـAPI |
 | تبعت صورة أو مقطع أو رسالة صوتية أو PDF | Send Image / Video / Audio / Document | نود لكل نوع ميديا، وكلها بتاخد رابط عام مش ملف مرفوع |
 | تبعت كذا نوع لنفس الشخص | أكشنات الإرسال، واحدة لكل نوع | كل نود بتعت مرة واحدة؛ والتشغيل اللي اتقاس بعت نص وصورة وفيديو وصوت ومستند لمستقبل واحد في أقل من تلات ثواني |
 | تحوّل طلب شوبيفاي أو ووكومرس لرسالة | Whats360 Order Alert، وبعدها أكشن إرسال | النود بتقرا أسماء حقول المتجر نفسه وبتظبط الرقم |
@@ -45,7 +46,7 @@ English: [node-map.md](node-map.md).
 
 | النود | بترجّع | النود اللي بعدها بتعمل إيه |
 |---|---|---|
-| Whats360 Webhook | `phone`, `message`, `chat_jid`, `media_url`, `timestamp`, `message_id`, `instance_id`, `sender_name` | `chat_jid` بيبقى مستقبل أكشن الإرسال، و`message` هو اللي اتسأل |
+| Whats360 Webhook | `phone`, `message`, `chat_jid`, `is_group`, `media_url`, `timestamp`, `message_id`, `instance_id`, `sender_name` | `chat_jid` بيبقى مستقبل أكشن الإرسال، و`message` هو اللي اتسأل، و`is_group` بتقول إذا كانت من جروب، وساعتها `chat_jid` بينتهي بـ`@g.us` |
 | Whats360 Order Alert | `phone`, `name`, `message`, `media_url`, `media_type` | `phone` بيبقى المستقبل، و`message` النص، و`media_url` الملف، و`media_type` بيقولك تستخدم أنهي أكشن إرسال |
 | Send Text Message | `message` و`success`، وفي رد الخطوة معرّف الرسالة و`chat_jid` | المعرّف بيثبت إن الإرسال وصل |
 | Send Image / Video / Audio / Document | نفس الشكل، وكمان `mime` الميديا في رد الخطوة | نفس الكلام |

@@ -65,6 +65,13 @@ Fields you will use downstream:
 
 ---
 
+**Group messages.** The same trigger delivers them: `body.message.is_group` is `true` and
+`body.message.chat_jid` is the group id ending in `@g.us`, so the five replies land in the group. The
+sender arrives as a `@lid` id with a display name and no phone number. Mentions are not supported, and a
+send into a group has not been verified against the API.
+
+---
+
 ## Nodes 2 to 6 - the five send actions
 
 Common to all five:

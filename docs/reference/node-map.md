@@ -38,6 +38,7 @@ Two shapes cover almost everything:
 | the job | the node | why that one |
 |---|---|---|
 | Reply in the chat someone just wrote in | Whats360 Webhook → Send Text Message | Whats360 Webhook already carries `chat_jid`, so the reply lands in the right thread |
+| Reply in a group someone wrote in | Whats360 Webhook → Send Text Message | in a group `chat_jid` is the group id ending in `@g.us`, so the reply lands in the group; sending into a group is not yet verified against the API |
 | Send a picture, a clip, a voice note or a PDF | Send Image / Video / Audio / Document | one node per media type; each takes a public URL, not an upload |
 | Send several kinds at once to one person | the send actions, one per kind | they are separate nodes and each one sends once; the tested run sent text, image, video, audio and document to one recipient in under three seconds |
 | Turn a Shopify or WooCommerce order into a message | Whats360 Order Alert, then a send action | the node reads the store's own field names and normalises the phone |
@@ -48,7 +49,7 @@ Two shapes cover almost everything:
 
 | node | returns | what the next node does with it |
 |---|---|---|
-| Whats360 Webhook | `phone`, `message`, `chat_jid`, `media_url`, `timestamp`, `message_id`, `instance_id`, `sender_name` | `chat_jid` becomes a send action's recipient; `message` is what was asked |
+| Whats360 Webhook | `phone`, `message`, `chat_jid`, `is_group`, `media_url`, `timestamp`, `message_id`, `instance_id`, `sender_name` | `chat_jid` becomes a send action's recipient; `message` is what was asked; `is_group` says whether it came from a group, where `chat_jid` ends in `@g.us` |
 | Whats360 Order Alert | `phone`, `name`, `message`, `media_url`, `media_type` | `phone` becomes the recipient, `message` the text, `media_url` the file, `media_type` tells you which send action to use |
 | Send Text Message | `message`, `success`, and the message id and `chat_jid` in the step's response | the id proves the send landed |
 | Send Image / Video / Audio / Document | the same shape, plus the media `mime` in the step's response | the same |

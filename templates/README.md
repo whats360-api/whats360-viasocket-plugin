@@ -35,6 +35,11 @@ done by hand, in this order:
 10. Send a WhatsApp message to the device that belongs to that account. A new run appears in the flow's
     run log, carrying the message text and `chat_jid`.
 
+**Group messages arrive on the same row.** `is_group` is `true`, `chat_jid` is the group's id ending in
+`@g.us`, and the sender comes as a `@lid` id with a display name and no phone number. Mentions are not
+supported by the send actions, and a send into a group has not been verified against the API. Section,
+with the evidence: [docs/triggers/new_incoming_message.md](../docs/triggers/new_incoming_message.md#group-messages--رسائل-الجروبات).
+
 The node holds **no connection, no device and no account field**, and asks for no key. The account is
 whichever Whats360 account owns the webhook row that posts to this URL, so there is no dropdown on the
 node where an account can be picked. Full page, with the payload and the traps:
@@ -107,6 +112,10 @@ replaced by placeholders: `{{FLOW_ID}}`, `{{ACCOUNT_USER_ID}}`, `{{NODE_FUNCTION
 these files cannot be loaded into the platform. They are the exact structure a person builds from, and
 the reference to compare against while rebuilding: the node order, the field values, and which node
 reads which output. The nodes are recreated by hand in the builder.
+
+Neither `.json` carries the trigger node: the entry point is recorded only as `flow.trigger` with
+`triggerType` webhook, so what the trigger receives, group messages included, is documented in the
+markdown blueprint and on the trigger page, not in the JSON.
 
 That is also why the markdown blueprint still comes first. The `.json` answers "what exactly was in
 that field"; the markdown answers "what do I do next", in order, with the traps named.
