@@ -22,3 +22,13 @@ Starts the connection of a device and returns {qr, phone, status, success}. Exam
 |---|---|
 | `message` | str |
 | `success` | bool |
+
+## Limits / الحدود
+
+<!-- hand-added section, keep it if this page is regenerated -->
+
+**It usually answers qr_pending with an empty qr.** The QR itself comes from Get Device QR Code or the dashboard, so a flow reads the code there and polls Get Device Status until status is connected. A device that is already connected answers without a QR, and connecting sends no message.
+*How we know:* the published description states it.
+
+**عادة بيرد qr_pending مع qr فاضي.** رمز QR نفسه بييجي من Get Device QR Code أو من لوحة التحكم، فالفلو بيقرا الكود من هناك ويعمل poll على Get Device Status لحد ما الحالة تبقى connected. والجهاز المتصل بالفعل بيرد من غير QR، والتوصيل ما بيبعتش أي رسالة.
+*إزاي عرفنا:* الوصف المنشور بيقول كده.

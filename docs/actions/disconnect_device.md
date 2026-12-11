@@ -22,3 +22,13 @@ Disconnects a device from WhatsApp and returns {message, success}. Example: disc
 |---|---|
 | `message` | str |
 | `success` | bool |
+
+## Limits / الحدود
+
+<!-- hand-added section, keep it if this page is regenerated -->
+
+**Disconnecting logs the WhatsApp session out but keeps the device.** The device and its campaigns stay in the account, and it can be connected again with a new QR scan. Every send action on that device fails while it is disconnected.
+*How we know:* the published description states both.
+
+**الفصل بيسجّل خروج جلسة واتساب ويسيب الجهاز.** الجهاز وحملاته بيفضلوا في الحساب، وينفع يتوصل تاني بمسح QR جديد. وأي أكشن إرسال على الجهاز بيفشل وهو مفصول.
+*إزاي عرفنا:* الوصف المنشور بيقول الاتنين.
