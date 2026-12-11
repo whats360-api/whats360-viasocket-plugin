@@ -34,6 +34,12 @@ Turns the store payload a webhook trigger received into the five values the send
 
 **رابط الويب هوك جاي من التريجر، مش من النود دي.** النود ما فيهاش خانة رابط وما تقدرش تعمل واحد: `hookurl` في Whats360 بيسجّل العنوان بس وما بيمررش الأحداث، فرابط whats360.live ما ينفعش يبقى بديل للتريجر. العنوان اللي المتجر بياخده هو رابط التريجر.
 
+**One connection, one account / اتصال واحد لحساب واحد.** One ViaSocket connection is tied to a single Whats360 account. That account may hold several devices and the sending device is chosen per send action; a flow runs on one account. With more than one account, each gets its own connection.
+*How we know:* one flow run on a multi-device account sent from two different devices in the same run, Send Text from one device and Send Image, Audio and Document from another, all to the same recipient, and the receiving inbox showed two separate threads, one per sending number. All six steps were green in that run. The send action's Device field is a required single-select that lists every device on the account.
+
+الاتصال الواحد في باي سوكيت بيتبط بحساب وتس 360 واحد. الحساب ده ممكن يكون فيه أكتر من جهاز، وبيتحدد الجهاز المرسل في كل أكشن على حدة، والفلو بيشتغل على حساب واحد. لو عندك أكتر من حساب، كل حساب له اتصال مستقل.
+*إزاي عرفنا:* تشغيل واحد على حساب فيه أكتر من جهاز بعت من جهازين مختلفين في نفس التشغيل، Send Text من جهاز وSend Image وAudio وDocument من جهاز تاني، وكلهم لنفس المستقبل، وصندوق الوارد عند المستقبل عرض محادثتين منفصلتين، واحدة لكل رقم مُرسل. وكل الست خطوات كانت خضراء في التشغيل ده. وخانة Device في أكشن الإرسال إلزامية واختيار واحد وبتعرض كل أجهزة الحساب.
+
 ## Input fields
 
 | field | label | type | required | notes |
