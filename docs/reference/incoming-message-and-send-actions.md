@@ -33,7 +33,7 @@ outputs, so they are listed here — only the ones a reply flow actually maps.
 | `body.message.type` | `text` | `text`, `image`, `video`, `audio`, `document` — for branching |
 | `body.message.id` | `A5807E29D9FF29CDF82E369038FCF3E5` | The provider message id, for logs and the duplicate guard |
 | `body.message.media_url`, `body.message.media_mime` | `""` or a URL / `image/jpeg` | Media on the incoming message |
-| `body.message.sender_jid` | `211883739074807@lid` | **Not a reply address** — a LID, not a phone number |
+| `body.message.sender_jid` | `<lid>@lid` | **Not a reply address** — a LID, not a phone number |
 | `body.phone` | `201234567890` | **The receiving device's own number**, not the sender's |
 
 Two consequences decide most flows: the reply goes to `chat_jid`, and `sender_jid` cannot be used as

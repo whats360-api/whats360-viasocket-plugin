@@ -32,7 +32,7 @@
 | `body.message.type` | `text` | `text` أو `image` أو `video` أو `audio` أو `document` — للتفريع |
 | `body.message.id` | `A5807E29D9FF29CDF82E369038FCF3E5` | معرّف الرسالة، للتسجيل ومنع التكرار |
 | `body.message.media_url` و`body.message.media_mime` | `""` أو رابط / `image/jpeg` | ميديا الرسالة الواردة |
-| `body.message.sender_jid` | `211883739074807@lid` | **مش عنوان رد** — معرّف LID مش رقم تليفون |
+| `body.message.sender_jid` | `<lid>@lid` | **مش عنوان رد** — معرّف LID مش رقم تليفون |
 | `body.phone` | `201234567890` | **رقم الجهاز المستلم**، مش رقم المرسل |
 
 نتيجتين بيحددوا أغلب الفلوهات: الرد بيروح على `chat_jid`، و`sender_jid` مينفعش يكون مستقبل.
