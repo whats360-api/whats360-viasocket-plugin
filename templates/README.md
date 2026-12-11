@@ -81,12 +81,16 @@ in worked examples are kept because they prove a run happened and they identify 
   a WhatsApp message arrives and the flow answers the same chat with text, image, video, audio and
   document. One trigger, five send nodes.
 - [from-sheet-to-sender.md](from-sheet-to-sender.md) · [بالعربي](from-sheet-to-sender-ar.md) — a webhook fires, the flow reads a Google Sheet and sends one message per row. One trigger, List Rows in Sheet, one send node per row.
-- A store order needs no blueprint of its own: the trigger receives the order and
-  [Whats360 Order Alert](../docs/actions/whats360_order_alert.md) turns it into the phone, name,
-  message, media_url and media_type the send actions take. Four steps: add the webhook trigger and
-  copy its URL, give that URL to the store for the order-created event, add the node and pick the
-  template, then map `phone` into Chat ID and `message` into the message field. The webhook URL
-  always comes from the trigger, never from the node.
+- [from-order-alert-to-sender.md](from-order-alert-to-sender.md) · [بالعربي](from-order-alert-to-sender-ar.md)
+  — the reference workflow that ran green on 2026-12-11 at 19:05: a webhook trigger, then Whats360
+  Order Alert, then the five sends in this order, Send Text, Send Image, Send Video, Send Audio, Send
+  Document, all to the same recipient. The device is picked on each send node, not once for the flow,
+  and the media nodes take their URL from the Order Alert node's `media_url`. That run sent from two
+  devices of one account and the recipient saw two separate threads.
+- [blueprint-three-nodes.md](blueprint-three-nodes.md) · [بالعربي](blueprint-three-nodes-ar.md) —
+  "Blueprint - Three Nodes": a webhook trigger and three send nodes on two connections and three
+  devices, two of those devices inside the same connection. It shows the connection and the device as
+  two separate choices, each made per node.
 
 ---
 
