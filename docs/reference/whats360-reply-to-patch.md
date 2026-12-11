@@ -83,7 +83,7 @@ The only structural change is the `$quoted` block plus the `$options` argument. 
 
 ## What happens on the plug side once it ships
 
-1. Add an optional field `reply_to` to Send Text Message, Send Image, Send Video, Send Audio and Send Document: label `Reply to Message ID`, help "Takes the message id from the Whats360 Webhook trigger (body.message.id). Leave empty to send a normal new message." Not required.
+1. Add an optional field `reply_to` to Send Text Message, Send Image, Send Video, Send Audio and Send Document: label `Reply to Message ID`, help "Takes the message id from the Whats360 Webhook node (body.message.id). Leave empty to send a normal new message." Not required.
 2. Pass it through in `params` only when non-empty.
 3. Dry run, publish, then one real send to the fixed test recipient quoting A5BAD2A95C17ADA29CBFAB0E92B76886 and a visual check that the quote renders in the dashboard and on the phone.
 4. Until step 3 passes, no field is published and no description claims reply support.

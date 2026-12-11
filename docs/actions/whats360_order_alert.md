@@ -9,9 +9,9 @@
 
 ## What it does
 
-Turns the store payload a webhook trigger received into the five values the send actions need: phone, name, message, media_url and media_type. Example: Shopify posts a new order at the trigger, this node reads the customer's phone and name and fills the order number and total into your message, then Send Text Message sends it and Send Document sends the invoice. It receives nothing itself: the trigger receives the store event and this node only translates it. It does not send, it does not write anything back to the store, and it holds no device and no connection.
+Turns the store payload a webhook trigger received into the five values the send actions need: phone, name, message, media_url and media_type. Example: Shopify posts a new order at Whats360 Webhook, this node reads the customer's phone and name and fills the order number and total into your message, then Send Text Message sends it and Send Document sends the invoice. It receives nothing itself: Whats360 Webhook receives the store event and this node only translates it. It does not send, it does not write anything back to the store, and it holds no device and no connection.
 
-يحوّل بيانات المتجر اللي وصلت على الويب هوك لخمس قيم جاهزة للإرسال: phone وname وmessage وmedia_url وmedia_type. هو ما بيستقبلش حاجة بنفسه — التريجر هو اللي بيستقبل، والنود دي بتترجم بس، وما بتبعتش وما بتكتبش حاجة في المتجر.
+يحوّل بيانات المتجر اللي وصلت على الويب هوك لخمس قيم جاهزة للإرسال: phone وname وmessage وmedia_url وmedia_type. هو ما بيستقبلش حاجة بنفسه — Whats360 Webhook هو اللي بيستقبل، والنود دي بتترجم بس، وما بتبعتش وما بتكتبش حاجة في المتجر.
 
 ## Setup, in four steps / الإعداد في أربع خطوات
 
@@ -20,20 +20,20 @@ Turns the store payload a webhook trigger received into the five values the send
    جوه الفلو، ضيف تريجر الويب هوك (Whats360 Webhook أو الويب هوك العام)، وبعدها انسخ الرابط اللي بيظهر.
 
 2. **Give that URL to the store.** / ادّي الرابط للمتجر.
-   In the store's webhook settings, create a webhook for the order-created event and paste the trigger URL. The store now posts each new order there.
-   في إعدادات الويب هوك بتاعة المتجر، اعمل ويب هوك على حدث إنشاء الطلب والصق رابط التريجر. المتجر بيبعت كل طلب جديد هناك.
+   In the store's webhook settings, create a webhook for the order-created event and paste the webhook URL. The store now posts each new order there.
+   في إعدادات الويب هوك بتاعة المتجر، اعمل ويب هوك على حدث إنشاء الطلب والصق رابط Whats360 Webhook. المتجر بيبعت كل طلب جديد هناك.
 
 3. **Add Whats360 Order Alert and pick the template.** / ضيف نود Whats360 Order Alert واختار القالب.
-   Map **Source data** to the trigger body. Pick Shopify, WooCommerce or Custom, and fill the three path fields only if you need different ones.
-   اربط **Source data** بجسم الطلب اللي جاي من التريجر. اختار Shopify أو WooCommerce أو Custom، واملأ خانات المسارات التلاتة بس لو محتاج مسارات مختلفة.
+   Map **Source data** to Whats360 Webhook body. Pick Shopify, WooCommerce or Custom, and fill the three path fields only if you need different ones.
+   اربط **Source data** بجسم الطلب اللي جاي من Whats360 Webhook. اختار Shopify أو WooCommerce أو Custom، واملأ خانات المسارات التلاتة بس لو محتاج مسارات مختلفة.
 
 4. **Add the send action and map the outputs.** / ضيف أكشن الإرسال واربط المخرجات.
    Chat ID from `phone`, Message from `message`, and for media the URL field from `media_url`. One send action per output you need.
    خانة Chat ID من `phone`، وخانة الرسالة من `message`، ولو فيه ميديا خانة الرابط من `media_url`. أكشن إرسال لكل مخرج محتاجه.
 
-**The webhook URL comes from the trigger, never from this node.** The node has no URL field and cannot make one: Whats360's `hookurl` only records an address, it does not forward events, so a whats360.live URL cannot stand in for the trigger. The address the store is given is the trigger's URL.
+**The webhook URL comes from Whats360 Webhook, never from this node.** The node has no URL field and cannot make one: Whats360's `hookurl` only records an address, it does not forward events, so a whats360.live URL cannot stand in for Whats360 Webhook. The address the store is given is the Whats360 Webhook's URL.
 
-**رابط الويب هوك جاي من التريجر، مش من النود دي.** النود ما فيهاش خانة رابط وما تقدرش تعمل واحد: `hookurl` في Whats360 بيسجّل العنوان بس وما بيمررش الأحداث، فرابط whats360.live ما ينفعش يبقى بديل للتريجر. العنوان اللي المتجر بياخده هو رابط التريجر.
+**رابط الويب هوك جاي من Whats360 Webhook، مش من النود دي.** النود ما فيهاش خانة رابط وما تقدرش تعمل واحد: `hookurl` في Whats360 بيسجّل العنوان بس وما بيمررش الأحداث، فرابط whats360.live ما ينفعش يبقى بديل للتريجر. العنوان اللي المتجر بياخده هو رابط Whats360 Webhook.
 
 **One connection, one account / اتصال واحد لحساب واحد.** One ViaSocket connection is tied to a single Whats360 account. That account may hold several devices, and the sending device is chosen per send action. A flow can use more than one connection, one per node, so a flow can send from two different Whats360 accounts. Each node stores the connection you pick for it.
 *How we know:* two Google Sheets nodes on two different Google accounts in one flow ran green in a single run and each returned its own account's data, and two Whats360 nodes in one flow each saved a different connection reference. The earlier claim that a flow runs on one account came from a misread of the builder, not from a test.
@@ -48,7 +48,7 @@ Turns the store payload a webhook trigger received into the five values the send
 | field | label | type | required | what it is | example |
 |---|---|---|---|---|---|
 | `template` | Template | dropdown | yes | The store the payload comes from. It supplies the default paths when a path field is empty. | `shopify` |
-| `source_data` | Source data | string | yes | The trigger request body. Map it here; the node reads everything else out of it. | `body` |
+| `source_data` | Source data | string | yes | Whats360 Webhook request body. Map it here; the node reads everything else out of it. | `body` |
 | `phone_path` | Phone path | string | no | A path into Source data that leads to the phone. Empty means the template's path. | `$.customer.phone` |
 | `name_path` | Name path | string | no | A path into Source data that leads to the customer name. Empty means the template's path. | `$.customer.first_name` |
 | `message` | Message | string | yes | The text to send, with `{{name}}`, `{{order}}` and `{{total}}`. Values come from the payload. | `Order {{order}} for {{name}} is confirmed, total {{total}} EGP.` |
@@ -77,9 +77,9 @@ What each template reads when its path fields are empty:
 
 | message | when it appears | what to do |
 |---|---|---|
-| `Source data is required.` | Source data is empty. | Map the trigger request body into Source data; the node reads nothing else without it. |
+| `Source data is required.` | Source data is empty. | Map Whats360 Webhook request body into Source data; the node reads nothing else without it. |
 | `Message is required.` | Message is empty. | Write the text, with `{{name}}`, `{{order}}` and `{{total}}` where you want payload values. |
-| `Source data is not a JSON object. Map the trigger request body here.` | Source data is not an object and does not parse into one. | Map the body itself, not a text field inside it; the store posts an object and the node needs the object. |
+| `Source data is not a JSON object. Map Whats360 Webhook request body here.` | Source data is not an object and does not parse into one. | Map the body itself, not a text field inside it; the store posts an object and the node needs the object. |
 | `Phone path is required with the Custom template. Enter the path to the phone, e.g. $.customer.phone.` | Custom template with an empty Phone path. | Set Phone path, or switch to the template that matches the store. |
 | `<Label> path "<path>" found nothing in the payload. Available top-level keys: <keys>.` | A path resolves to nothing. `<Label>` is `Phone`, `Name` or `Media`, and `<keys>` lists the payload's top-level keys. | Read the key list in the message and point the path at one of them; that list is the payload you actually got. |
 | `Phone path "<path>" has no digits in it. The value was "<value>".` | The phone path resolved, but the value carries no digits. | The path landed on the wrong field. Point it at the field that holds the number. |
@@ -91,8 +91,8 @@ The error names the path that failed and the keys that exist, so a wrong path is
 **The three path fields take a path or the value itself.** A JSONPath like `$.customer.phone` works, and so does an already-resolved value like `201234567890`. That second form is the one to use when the builder will not keep a typed path: it converts any dotted text typed into a path field into a variable chip, so a typed path can arrive as `body.customer.phone` and find nothing.
 *How we know:* the field help on the published version says "or map the phone itself", and V2 was built for exactly that reason.
 
-**Media path needs the value, not a typed path.** Map the URL into Media path, or pass it as the value. In V1 the field did not keep a value at all, so `media_url` came back empty and a media step had to take the URL from the trigger body; that is what the value form fixes.
-*How we know:* the V1 run returned an empty `media_url` and the Document step used the trigger's URL instead.
+**Media path needs the value, not a typed path.** Map the URL into Media path, or pass it as the value. In V1 the field did not keep a value at all, so `media_url` came back empty and a media step had to take the URL from Whats360 Webhook body; that is what the value form fixes.
+*How we know:* the V1 run returned an empty `media_url` and the Document step used the Whats360 Webhook's URL instead.
 
 **Custom works the same way as the other two templates.** Hand the path fields the values, or pick Shopify or WooCommerce so the store's own paths apply. The node refuses to run with the Custom template and an empty phone path, and says so.
 
@@ -100,7 +100,7 @@ The error names the path that failed and the keys that exist, so a wrong path is
 
 ## Worked example: a Shopify order
 
-The store posts this at the trigger URL:
+The store posts this at the webhook URL:
 
 ```json
 {
@@ -144,7 +144,7 @@ With Template `woocommerce` and the same message:
 
 ## What it does not do
 
-- It does not receive: the trigger receives, this node reads what the trigger got.
+- It does not receive: Whats360 Webhook receives, this node reads what Whats360 Webhook got.
 - It does not send: map its outputs into Send Text Message, Send Image, Send Video, Send Audio or Send Document.
 - It does not talk to the store's API: no order is fetched, no order is updated, and no key is needed.
 - It cannot stand in for a webhook URL: `hookurl` records an address, it does not forward events.

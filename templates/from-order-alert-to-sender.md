@@ -36,15 +36,15 @@ every one of them takes the same recipient.
 
 ## Node 1 - the webhook trigger
 
-* Connection: **none.** The trigger holds no connection, no device and no account field.
-* Copy the **Webhook URL** the trigger shows. In Whats360, on **Webhooks**, create the row with
+* Connection: **none.** Whats360 Webhook holds no connection, no device and no account field.
+* Copy the **Webhook URL** Whats360 Webhook shows. In Whats360, on **Webhooks**, create the row with
   direction **إرسال بيانات (عند الإرسال)**, paste that URL, tick **رسالة واردة**, save it, then turn the
   row on. That row is what binds the account; the node cannot choose one. Every label, in order:
   [Whats360 Webhook](../docs/triggers/new_incoming_message.md).
 * For a store's order-created event, give the same URL to the store instead of creating the row.
 
-The trigger receives; the Order Alert node does not. Whats360's `hookurl` only records an address and
-does not forward events, so the URL the store is given is always this trigger's.
+Whats360 Webhook receives; the Order Alert node does not. Whats360's `hookurl` only records an address and
+does not forward events, so the URL the store is given is always this node's.
 
 ---
 
@@ -52,7 +52,7 @@ does not forward events, so the URL the store is given is always this trigger's.
 
 * Connection: **pick your own Whats360 connection**
 * Template: `shopify` or `woocommerce`, or `custom` if the store's payload uses its own names
-* Source data: map the trigger body here
+* Source data: map Whats360 Webhook body here
 * Message: `Order {{order}} for {{name}} is confirmed, total {{total}} EGP.`
 * Media path: the payload field that holds the invoice or label URL, for example `$.invoice_url`
 

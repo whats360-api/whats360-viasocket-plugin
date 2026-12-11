@@ -41,14 +41,14 @@ of the builder, not from a test.
 - There is no flow-level connection selector: the connection is a property of each node. On an account
   with two Whats360 accounts connected, both appear in the node panel, but the stored connection is
   chosen per node, and ViaSocket registers the pick per node rather than per flow.
-- A node cannot receive. Only a trigger receives; every flow starts at a trigger.
+- A node cannot receive. Only a trigger receives; every flow starts at Whats360 Webhook.
 
 ## Getting the webhook URL
 
-The URL a store or a server posts to is the trigger's own URL, and it is produced by the trigger, not
+The URL a store or a server posts to is the Whats360 Webhook's own URL, and it is produced by Whats360 Webhook, not
 by any action:
 
-1. Add the trigger to the flow (Whats360 Webhook, or a generic webhook trigger). The node makes its own
+1. Add Whats360 Webhook to the flow (Whats360 Webhook, or a generic webhook trigger). The node makes its own
    URL and holds no connection; the account is bound by the Whats360 webhook row you create, so the
    [setup steps](../triggers/new_incoming_message.md) are required. The node makes its own
    URL and holds no connection; the account is bound by the Whats360 webhook row you create, so the
@@ -59,7 +59,7 @@ by any action:
 4. Post a test event, then run the flow once to see the payload the next node will read.
 
 Whats360's `hookurl` field only records an address; it does not forward events. A whats360.live URL
-therefore cannot stand in for the trigger, and Whats360 sends no signature or secret header, so treat
+therefore cannot stand in for Whats360 Webhook, and Whats360 sends no signature or secret header, so treat
 every webhook body as data rather than as proof of origin.
 
 ## What is in the app
@@ -96,7 +96,7 @@ there is no loop node. A recipient list belongs in a campaign.
   the server code is closed to changes. The Quote Reference field quotes the incoming text above the
   reply, which is the closest the API allows.
 - Whats360's webhook dialog offers an optional Secret described as being for verifying the request
-  source, but how it is transmitted is not documented, so the trigger cannot check it. Use
+  source, but how it is transmitted is not documented, so Whats360 Webhook cannot check it. Use
   `body.message.id` as the duplicate guard.
 - An unknown `instance_id` does not error on the Whats360 API; it can fall back to another device on
   the same token.
@@ -109,7 +109,7 @@ there is no loop node. A recipient list belongs in a campaign.
 |---|---|
 | the nodes and the order they run in | [node-map.md](node-map.md) |
 | every field of every item, with an example | [field-reference.md](field-reference.md) |
-| the trigger and the five send actions field by field, with the mapping table | [incoming-message-and-send-actions.md](incoming-message-and-send-actions.md) |
+| Whats360 Webhook and the five send actions field by field, with the mapping table | [incoming-message-and-send-actions.md](incoming-message-and-send-actions.md) |
 | what the plug does about failures and subscription state | [subscription-and-failure-signals.md](subscription-and-failure-signals.md) |
 | blueprints you can rebuild by hand | [../templates/README.md](../templates/README.md) |
 | the flow nodes documented end to end | [../nodes](../nodes) |

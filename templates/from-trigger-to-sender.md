@@ -25,7 +25,7 @@ Order of nodes:
 5. Send Audio (Whats360)
 6. Send Document (Whats360)
 
-All five send nodes hang off the trigger in a single chain. No JS step, no parsing step.
+All five send nodes hang off Whats360 Webhook in a single chain. No JS step, no parsing step.
 
 ---
 
@@ -107,7 +107,7 @@ Hosts that fail with `download failed with status 403`: `upload.wikimedia.org`,
 ## How to map a field (the part people get wrong)
 
 1. Click the small icon at the bottom-right inside the field.
-2. Hover the trigger step name.
+2. Hover Whats360 Webhook step name.
 3. Hover `message`.
 4. Click the field you want.
 

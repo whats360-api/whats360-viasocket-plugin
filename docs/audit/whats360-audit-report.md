@@ -104,7 +104,7 @@ Mismatches found: none in direction, text or minute. Two honest limits:
    its own outgoing-trigger run carried the same id, so it is verified by the trigger, not by an inbox row here.
 
 Also observed while reconciling, and worth knowing: the owner's own requirement messages at 12:40-12:42 were sent from
-his phone to the device and appear in this thread as inbound rows, so they also fired the Whats360 Webhook trigger.
+his phone to the device and appear in this thread as inbound rows, so they also fired the Whats360 Webhook node.
 
 
 ## Open items (not counted as passes)

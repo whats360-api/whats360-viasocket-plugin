@@ -21,7 +21,7 @@ run against a set of replies rather than inspected.
 
 | field | label | required | what it is | example |
 |---|---|---|---|---|
-| `message_text` | Incoming message text | required | The text to match, usually mapped from the trigger. | `body.message.content` |
+| `message_text` | Incoming message text | required | The text to match, usually mapped from Whats360 Webhook. | `body.message.content` |
 | `keyword_map` | Keyword map (one per line) | required | One line per option, as label followed by its keywords. Longer keywords first. | line 1 `1) Shipping \| shipping, ship` |
 | `match_mode` | Matching mode | required | `contains` (default), whole word, or the whole message. | `contains` |
 | `catch_all` | Catch-all label | optional | The label used when nothing matches. | `Other` |
@@ -37,7 +37,7 @@ catch-all label, so the flow can answer it instead of dropping it.
 |---|---|
 | Empty map. | Nothing matches, by design. Fill the map before relying on the branch. |
 | Wrong option matched. | Put the longer keyword above the shorter one, or switch mode to whole word. |
-| Text arrives empty. | Map the trigger's `message` field, not the whole body, into the message text field. |
+| Text arrives empty. | Map the Whats360 Webhook's `message` field, not the whole body, into the message text field. |
 
 ## Worked example / مثال
 
