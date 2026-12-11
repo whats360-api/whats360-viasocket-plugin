@@ -12,6 +12,11 @@ and what it is for. The generated item pages own inputs and outputs
 [Send Document](../actions/send_document.md)). This page owns the flow level: the trigger's output
 fields as a mapping source, the mapping rule, the media-URL rule and the two traps.
 
+<!-- hand-added warning, keep it if this page is regenerated -->
+> ⚠️ إرسال فردي: رقم واحد ورسالة واحدة. ممنوع تستخدمها لقايمة مستلمين، لأنها بتبعت ورا بعضها من غير فواصل. للإرسال الجماعي استخدم نود الحملات.
+>
+> ⚠️ Single send only: one recipient, one message. Do not use with a recipient list, sends fire back to back with no spacing. Use the campaign action for bulk sends.
+
 ---
 
 ## 1) The trigger's output fields, as mapping sources
