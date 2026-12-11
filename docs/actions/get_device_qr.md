@@ -39,3 +39,9 @@ Returns the QR code of one device as {qr, status, success}. Example: a flow that
 
 **قراءة: ما بتبدأش وما بتغيّرش حاجة.** الكود بييجي من هنا أو من لوحة التحكم؛ وConnect Device هي اللي بتبدأ التوصيل.
 *إزاي عرفنا:* الوصف المنشور بيقول كده.
+
+**The connection field shows two chips when the connection has a title.** The value chip opens the list of connections; the title chip opens a rename box.
+*How we know:* seen in the builder: the title chip opened an inline rename box, and the value chip opened the connection list.
+
+**خانة الاتصال بتعرض شريطين لما يكون للاتصال عنوان.** شريط القيمة بيفتح لستة الاتصالات، وشريط العنوان بيفتح مربع إعادة تسمية.
+*إزاي عرفنا:* اتشاف في المحرر: شريط العنوان فتح مربع إعادة تسمية، وشريط القيمة فتح لستة الاتصالات.

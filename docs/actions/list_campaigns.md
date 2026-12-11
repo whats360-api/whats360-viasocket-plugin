@@ -73,3 +73,9 @@ Lists the WhatsApp campaigns of one device and returns data.count plus data.camp
 
 **العدادات على مستوى الحملة، مش لكل رسالة.** total وsent وfailed وskipped بيعدّوا الحملة؛ اللستة ما بتقولش أي رقم خد أي رسالة. ومعرّفات الرسايل الفردية بتيجي من ويب هوك Outgoing Message Sent.
 *إزاي عرفنا:* الرد المنشور فيه عدادات ومفيش لستة رسايل، وويب هوك الرسائل الصادرة فيه `message_id` لكل رسالة.
+
+**The connection field shows two chips when the connection has a title.** The value chip opens the list of connections; the title chip opens a rename box.
+*How we know:* seen in the builder: the title chip opened an inline rename box, and the value chip opened the connection list.
+
+**خانة الاتصال بتعرض شريطين لما يكون للاتصال عنوان.** شريط القيمة بيفتح لستة الاتصالات، وشريط العنوان بيفتح مربع إعادة تسمية.
+*إزاي عرفنا:* اتشاف في المحرر: شريط العنوان فتح مربع إعادة تسمية، وشريط القيمة فتح لستة الاتصالات.
