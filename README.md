@@ -16,7 +16,7 @@ This repository is generated from that manifest, not written by hand.
 - `docs/audit/whats360-audit-report.md` — the six-check audit and its verdict.
 - `docs/audit/re-audit-2026-12-11.md` — the re-audit after the numbered options pair: security scan, documentation surfaces, cleanup state and the current unproven list.
 - `docs/reference/dashboard-sweep.md` — what else the dashboard and API surface can do, and the two candidate additions that were not built.
-- `docs/reference/plug-overview.md` — the front door: what the plug is, how a connection works (one connection, one account), how to get the trigger URL, the support block and the known limits (Arabic: `-ar.md`).
+- `docs/reference/plug-overview.md` — the front door: what the plug is, how a connection works (one connection, one account, and a flow can use several), how to get the trigger URL, the support block and the known limits (Arabic: `-ar.md`).
 - `docs/reference/node-map.md` — the seven nodes that make a flow, the order they run in, which one for which job, what each hands to the next, and the two things measured rather than described (Arabic: `-ar.md`).
 - `docs/reference/build-decisions.md` — the standing rules and build decisions for this plug and for every workflow-platform plug after it (Zapier, Make, n8n): what was settled, what was proven by test, what stays unproven and why.
 - `docs/reference/subscription-and-failure-signals.md` — the documented error codes, the in-band 403 reporting, and the no-polling decision.
