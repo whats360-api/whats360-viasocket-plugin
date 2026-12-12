@@ -1,0 +1,294 @@
+{
+  "_note": "Sanitised export of a live Whats360 flow. Phone numbers, JIDs, device ids and auth/connection ids are placeholders. Block metaData is pruned to the chosen action, its version and its selected values; the plug definition it caches (source code, input schema, help) is not part of the flow.",
+  "source": {
+    "flow_id": "scripp5DAWI7",
+    "read_at": "2026-12-12T16:11:46.117Z",
+    "api": "flow-api.viasocket.com/projects/proj20642/scripts/scripp5DAWI7?type=flow"
+  },
+  "flow": {
+    "title": "From Trigger to Sender",
+    "description": "Sends audio, image, video, document, or text to a given chat JID",
+    "trigger": {
+      "name": "trigger",
+      "type": "published",
+      "userId": 25277,
+      "iconUrl": "https://affiegy.com/wp-content/uploads/2026/12/whats360-icon-512-b06d5966.png",
+      "perform": null,
+      "authType": null,
+      "inputJson": {
+        "steps": {
+          "root": [
+            "setup_guide"
+          ]
+        },
+        "blocks": {
+          "setup_guide": {
+            "key": "setup_guide",
+            "help": "<div style=\"font-family: Arial, sans-serif; line-height: 1.6;\">\n  <p><strong>🔗 Webhook Setup Guide / دليل ربط الويب هوك</strong></p>\n  <p><img src=\"https://raw.githubusercontent.com/whats360-api/whats360-viasocket-plugin/main/assets/screenshots/whats360-new-webhook.png\" alt=\"Whats360 New Webhook dialog: name, direction, URL, optional Secret, the four event types, and retry settings\" style=\"max-width:100%;border:1px solid #d0d7de;border-radius:6px;\"></p>\n  <ol>\n    <li>In Whats360, open <strong>Webhooks</strong> and click <strong>New</strong>. / في Whats360 افتح <strong>Webhooks</strong> ثم <strong>جديد</strong>.</li>\n    <li>Choose the direction <strong>إرسال بيانات (عند الإرسال)</strong>, the direction where Whats360 posts to your URL. / اختر الاتجاه <strong>إرسال بيانات (عند الإرسال)</strong>.</li>\n    <li>Paste the <strong>Webhook URL</strong> shown above, tick the <strong>Incoming message</strong> event, and save. / الصق رابط الويب هوك أعلاه، واختر حدث <strong>رسالة واردة</strong>، ثم احفظ.</li>\n    <li>Turn the webhook on with its <strong>Activate</strong> switch. / شغّل الويب هوك من مفتاح التفعيل.</li>\n  </ol>\n  <p><strong>⚠️ The Secret field and what it does not prove / حقل السر وما لا يثبته</strong></p>\n  <ul><li>Whats360 offers an optional <strong>Secret</strong> on the webhook, described in its own dialog as being for verifying the request source. How Whats360 transmits that secret is <strong>not documented</strong>, so this trigger cannot check it. Fill the Secret if you want it on the Whats360 side, but the flow must still treat the body as data, not as proof of origin. / يوفّر Whats360 حقل <strong>Secret</strong> اختياريًا للتحقق من مصدر الطلب، لكن طريقة إرساله <strong>غير موثّقة</strong>، فلا يمكن للمحفّز التحقق منه.</li></ul>\n  <p><strong>🔁 Retries and duplicates / الإعادة والتكرار</strong></p>\n  <ul><li>The same dialog sets retries: 1 to 5 attempts with a delay between them (3 attempts and 30 seconds by default). A retried delivery can therefore arrive more than once. Use the <strong>message id</strong> as the duplicate guard. / نفس النافذة تضبط الإعادة: من 1 إلى 5 محاولات بفاصل زمني (3 محاولات و 30 ثانية افتراضيًا)، فقد يصل الحدث أكثر من مرة. استخدم <strong>معرّف الرسالة</strong> لمنع التكرار.</li></ul>\n</div>",
+            "type": "help",
+            "dependsOn": []
+          }
+        }
+      },
+      "serviceId": "rowytqjdijwn",
+      "actionName": "New_Incoming_Message",
+      "brandcolor": "#25D366",
+      "sampleData": {
+        "url": "https://flow.sokt.io/func/xxxxxxxx",
+        "body": {
+          "event": "message_incoming",
+          "phone": "<NUMBER>",
+          "message": {
+            "id": "3EB0C767D097B7C7C030",
+            "type": "text",
+            "source": "",
+            "content": "Hello, is my order ready?",
+            "chat_jid": "<PHONE>@s.whatsapp.net",
+            "is_group": false,
+            "media_url": "",
+            "timestamp": "2026-12-10T22:32:07Z",
+            "is_from_me": false,
+            "media_mime": "",
+            "sender_jid": "<NUMBER>@lid",
+            "sender_name": "Ahmed"
+          },
+          "timestamp": "<TIMESTAMP>",
+          "instance_id": "ab12cd34ef56"
+        },
+        "query": {},
+        "headers": {
+          "content-type": "application/json"
+        },
+        "attachment": {},
+        "requestType": "POST",
+        "viasocket_help": "Real shape of the webhook body. body.phone is your device number; the sender is body.message.sender_jid."
+      },
+      "canpaginate": false,
+      "description": "Fires once for every WhatsApp message that arrives on a device in the account, with the message text, sender and message id. Example: a customer writes to the shop number, the flow saves the message to a sheet or answers with Send Text Message. The webhook body is {body: {event, instance_id, message, phone, timestamp}, headers, query, requestType, url, attachment}: body.phone is your own device number, while the person who wrote in is body.message.sender_jid, a linked ID such as <NUMBER>@lid that is not a phone number, with body.message.sender_name as their WhatsApp name. The text is body.message.content, the id is body.message.id, and body.message.type says text, image, video, audio or document with media_url for the file. Use body.message.id as the duplicate guard: Whats360 sends no signature or secret, so the body is data, not proof of origin.\n\nيعمل مرة لكل رسالة واردة على جهاز في الحساب. phone هو رقم جهازك، والمرسل هو sender_jid وهو معرّف مرتبط وليس رقم هاتف.\n\nSupport / الدعم: https://whats360.live/user/tickets — for help with the plug or with your Whats360 account. / للمساعدة في الـplug أو في حساب Whats360.",
+      "inputFields": [
+        {
+          "key": "setup_guide",
+          "help": "<div style=\"font-family: Arial, sans-serif; line-height: 1.6;\">\n  <p><strong>🔗 Webhook Setup Guide / دليل ربط الويب هوك</strong></p>\n  <p><img src=\"https://raw.githubusercontent.com/whats360-api/whats360-viasocket-plugin/main/assets/screenshots/whats360-new-webhook.png\" alt=\"Whats360 New Webhook dialog: name, direction, URL, optional Secret, the four event types, and retry settings\" style=\"max-width:100%;border:1px solid #d0d7de;border-radius:6px;\"></p>\n  <ol>\n    <li>In Whats360, open <strong>Webhooks</strong> and click <strong>New</strong>. / في Whats360 افتح <strong>Webhooks</strong> ثم <strong>جديد</strong>.</li>\n    <li>Choose the direction <strong>إرسال بيانات (عند الإرسال)</strong>, the direction where Whats360 posts to your URL. / اختر الاتجاه <strong>إرسال بيانات (عند الإرسال)</strong>.</li>\n    <li>Paste the <strong>Webhook URL</strong> shown above, tick the <strong>Incoming message</strong> event, and save. / الصق رابط الويب هوك أعلاه، واختر حدث <strong>رسالة واردة</strong>، ثم احفظ.</li>\n    <li>Turn the webhook on with its <strong>Activate</strong> switch. / شغّل الويب هوك من مفتاح التفعيل.</li>\n  </ol>\n  <p><strong>⚠️ The Secret field and what it does not prove / حقل السر وما لا يثبته</strong></p>\n  <ul><li>Whats360 offers an optional <strong>Secret</strong> on the webhook, described in its own dialog as being for verifying the request source. How Whats360 transmits that secret is <strong>not documented</strong>, so this trigger cannot check it. Fill the Secret if you want it on the Whats360 side, but the flow must still treat the body as data, not as proof of origin. / يوفّر Whats360 حقل <strong>Secret</strong> اختياريًا للتحقق من مصدر الطلب، لكن طريقة إرساله <strong>غير موثّقة</strong>، فلا يمكن للمحفّز التحقق منه.</li></ul>\n  <p><strong>🔁 Retries and duplicates / الإعادة والتكرار</strong></p>\n  <ul><li>The same dialog sets retries: 1 to 5 attempts with a delay between them (3 attempts and 30 seconds by default). A retried delivery can therefore arrive more than once. Use the <strong>message id</strong> as the duplicate guard. / نفس النافذة تضبط الإعادة: من 1 إلى 5 محاولات بفاصل زمني (3 محاولات و 30 ثانية افتراضيًا)، فقد يصل الحدث أكثر من مرة. استخدم <strong>معرّف الرسالة</strong> لمنع التكرار.</li></ul>\n</div>",
+          "type": "help"
+        }
+      ],
+      "performList": "const help = \"This is the exact shape Whats360 posts to your webhook URL. body.phone is YOUR device number, not the sender. The person who wrote in is body.message.sender_jid, a linked ID like <NUMBER>@lid, and it is NOT a phone number; body.message.sender_name is their WhatsApp name. The text is body.message.content, the message id is body.message.id - use it as the duplicate guard - and body.message.type tells you whether it is text, image, video, audio or document.\";\nreturn {\n  body: {\n    event: \"message_incoming\",\n    instance_id: \"ab12cd34ef56\",\n    message: {\n      chat_jid: \"<PHONE>@s.whatsapp.net\",\n      content: \"Hello, is my order ready?\",\n      id: \"3EB0C767D097B7C7C030\",\n      is_from_me: false,\n      is_group: false,\n      media_mime: \"\",\n      media_url: \"\",\n      sender_jid: \"<NUMBER>@lid\",\n      sender_name: \"Ahmed\",\n      source: \"\",\n      timestamp: \"2026-12-10T22:32:07Z\",\n      type: \"text\"\n    },\n    phone: \"<NUMBER>\",\n    timestamp: <NUMBER>\n  },\n  headers: { \"content-type\": \"application/json\" },\n  query: {},\n  requestType: \"POST\",\n  url: \"https://flow.sokt.io/func/xxxxxxxx\",\n  attachment: {},\n  viasocket_help: help\n};\n",
+      "serviceName": "Whats360 — WhatsApp API",
+      "triggerType": "manual_webhook",
+      "authIdLookup": "<AUTH_ID>",
+      "hasToPublish": false,
+      "selectedCreate": "rowb8fw7rd79",
+      "selectedValues": {
+        "authData": {},
+        "inputData": {
+          "hookUrl": "https://flow.sokt.io/func/scripp5DAWI7"
+        }
+      },
+      "transferOption": null,
+      "actionVersionId": "row6diun8dz5",
+      "performSubscribe": null,
+      "modifyTriggerData": null,
+      "performUnsubscribe": null
+    },
+    "blocks": {
+      "extract": {
+        "type": "function",
+        "status": "ACTIVE",
+        "identifier": "funcCvSFwiBj",
+        "metaData": {}
+      },
+      "Send_Audio": {
+        "type": "plugin",
+        "status": "ACTIVE",
+        "iconUrl": "https://affiegy.com/wp-content/uploads/2026/12/whats360-icon-512-b06d5966.png",
+        "service": {
+          "eventId": "rownlm37kog2",
+          "serviceId": "rowytqjdijwn",
+          "authVersionId": "<AUTH_ID>",
+          "actionVersionId": "rowyqb9be99j"
+        },
+        "identifier": "functdRiWetw",
+        "metaData": {}
+      },
+      "Send_Image": {
+        "type": "plugin",
+        "status": "ACTIVE",
+        "iconUrl": "https://affiegy.com/wp-content/uploads/2026/12/whats360-icon-512-b06d5966.png",
+        "service": {
+          "eventId": "rowkemkvsw11",
+          "serviceId": "rowytqjdijwn",
+          "authVersionId": "<AUTH_ID>",
+          "actionVersionId": "row3xzcz3h5v"
+        },
+        "identifier": "func4aowarQf",
+        "metaData": {}
+      },
+      "Send_Video": {
+        "type": "plugin",
+        "status": "ACTIVE",
+        "iconUrl": "https://affiegy.com/wp-content/uploads/2026/12/whats360-icon-512-b06d5966.png",
+        "service": {
+          "eventId": "row7wnlj2hpg",
+          "serviceId": "rowytqjdijwn",
+          "authVersionId": "<AUTH_ID>",
+          "actionVersionId": "rowd9xkweh0m"
+        },
+        "identifier": "funcNoefCWIf",
+        "metaData": {}
+      },
+      "Send_Document": {
+        "type": "plugin",
+        "status": "ACTIVE",
+        "iconUrl": "https://affiegy.com/wp-content/uploads/2026/12/whats360-icon-512-b06d5966.png",
+        "service": {
+          "eventId": "rowa4hek7d73",
+          "serviceId": "rowytqjdijwn",
+          "authVersionId": "<AUTH_ID>",
+          "actionVersionId": "rowv0xtvwiqu"
+        },
+        "identifier": "func5lpdisJo",
+        "metaData": {}
+      },
+      "Send_Text_Message": {
+        "type": "plugin",
+        "status": "ACTIVE",
+        "iconUrl": "https://affiegy.com/wp-content/uploads/2026/12/whats360-icon-512-b06d5966.png",
+        "service": {
+          "eventId": "row84wi1cooj",
+          "serviceId": "rowytqjdijwn",
+          "authVersionId": "<AUTH_ID>",
+          "actionVersionId": "rowzeja1mb9e"
+        },
+        "identifier": "func5E5jKZTb",
+        "metaData": {}
+      }
+    },
+    "order": {
+      "root": [
+        "extract",
+        "Send_Text_Message",
+        "Send_Image",
+        "Send_Video",
+        "Send_Audio",
+        "Send_Document"
+      ]
+    }
+  },
+  "used_variables": {
+    "plugin": {
+      "Send_Audio": {
+        "jid": "${context.req.body?.[\"message\"]?.[\"chat_jid\"]}",
+        "_jid": "${context.req.body?.[\"message\"]?.[\"chat_jid\"]}",
+        "audiourl": "https://download.samplelib.com/mp3/sample-3s.mp3",
+        "_audiourl": "https://download.samplelib.com/mp3/sample-3s.mp3",
+        "_jid-Type": "string",
+        "instance_id": "whats360user",
+        "_instance_id": "whats360user",
+        "_audiourl-Type": "string",
+        "_instance_id-Type": "dropdown"
+      },
+      "Send_Image": {
+        "jid": "${context.req.body?.[\"message\"]?.[\"chat_jid\"]}",
+        "_jid": "${context.req.body?.[\"message\"]?.[\"chat_jid\"]}",
+        "imageurl": "https://raw.githubusercontent.com/github/explore/main/topics/python/python.png",
+        "_imageurl": "https://raw.githubusercontent.com/github/explore/main/topics/python/python.png",
+        "_jid-Type": "string",
+        "instance_id": "whats360user",
+        "_instance_id": "whats360user",
+        "_imageurl-Type": "string",
+        "_instance_id-Type": "dropdown"
+      },
+      "Send_Video": {
+        "jid": "${context.req.body?.[\"message\"]?.[\"chat_jid\"]}",
+        "_jid": "${context.req.body?.[\"message\"]?.[\"chat_jid\"]}",
+        "videourl": "https://test-videos.co.uk/vids/bigbuckbunny/mp4/h264/360/Big_Buck_Bunny_360_10s_1MB.mp4",
+        "_jid-Type": "string",
+        "_videourl": "https://test-videos.co.uk/vids/bigbuckbunny/mp4/h264/360/Big_Buck_Bunny_360_10s_1MB.mp4",
+        "instance_id": "whats360user",
+        "_instance_id": "whats360user",
+        "_videourl-Type": "string",
+        "_instance_id-Type": "dropdown"
+      },
+      "Send_Document": {
+        "jid": "${context.req.body?.[\"message\"]?.[\"chat_jid\"]}",
+        "_jid": "${context.req.body?.[\"message\"]?.[\"chat_jid\"]}",
+        "docurl": "https://www.w3.org/WAI/ER/tests/xhtml/testfiles/resources/pdf/dummy.pdf",
+        "_docurl": "https://www.w3.org/WAI/ER/tests/xhtml/testfiles/resources/pdf/dummy.pdf",
+        "_jid-Type": "string",
+        "instance_id": "whats360user",
+        "_docurl-Type": "string",
+        "_instance_id": "whats360user",
+        "_instance_id-Type": "dropdown"
+      },
+      "Send_Text_Message": {
+        "jid": "${context.req.body?.[\"message\"]?.[\"chat_jid\"]}",
+        "msg": "أهلاً بك، تم استلام رسالتك من الرقم {phone}",
+        "_jid": "${context.req.body?.[\"message\"]?.[\"chat_jid\"]}",
+        "_msg": "أهلاً بك، تم استلام رسالتك من الرقم {phone}",
+        "_jid-Type": "string",
+        "_msg-Type": "string",
+        "quote_ref": "",
+        "_quote_ref": "",
+        "instance_id": "whats360user",
+        "_instance_id": "whats360user",
+        "contact_name": "${context.req.body?.[\"message\"]?.[\"sender_name\"]}",
+        "_contact_name": "${context.req.body?.[\"message\"]?.[\"sender_name\"]}",
+        "contact_phone": "${context.req.body?.[\"message\"]?.[\"chat_jid\"]}",
+        "_contact_phone": "${context.req.body?.[\"message\"]?.[\"chat_jid\"]}",
+        "_quote_ref-Type": "string",
+        "_instance_id-Type": "dropdown",
+        "_contact_name-Type": "string",
+        "_contact_phone-Type": "string"
+      }
+    },
+    "functions": {
+      "extract": [],
+      "Send_Audio": [
+        "context.req.body[\"message\"][\"chat_jid\"]"
+      ],
+      "Send_Image": [
+        "context.req.body[\"message\"][\"chat_jid\"]"
+      ],
+      "Send_Video": [
+        "context.req.body[\"message\"][\"chat_jid\"]"
+      ],
+      "Send_Document": [
+        "context.req.body[\"message\"][\"chat_jid\"]"
+      ],
+      "Send_Text_Message": [
+        "context.req.body[\"message\"][\"chat_jid\"]",
+        "context.req.body[\"message\"][\"sender_name\"]"
+      ]
+    },
+    "variables": {
+      "context.req.body[\"message\"][\"chat_jid\"]": {
+        "type": "string",
+        "usedInFunctions": [
+          "Send_Image",
+          "Send_Video",
+          "Send_Audio",
+          "Send_Document",
+          "Send_Text_Message"
+        ]
+      },
+      "context.req.body[\"message\"][\"sender_name\"]": {
+        "type": "string",
+        "usedInFunctions": [
+          "Send_Text_Message"
+        ]
+      }
+    },
+    "payloadData": {
+      "context": {
+        "req": {
+          "body": {
+            "message": {
+              "chat_jid": "your_value_here",
+              "sender_name": "your_value_here"
+            }
+          }
+        }
+      }
+    }
+  }
+}

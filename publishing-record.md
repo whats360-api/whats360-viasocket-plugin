@@ -72,34 +72,38 @@
 
 | Item | Type | Row id | Latest published version | Versions |
 |---|---|---|---|---|
-| add_campaign_recipients | action | `rowmea9nf1p4` | `rowthuze2nu9` | 2 |
-| whats360_order_alert | action | `rowgdsb0c1e3` | `row7j9mpn2y3` | 1 |
-| connect_device | action | `rowwl8aptwxe` | `row8tbn96t12` | 1 |
-| create_campaign | action | `row1lfr8bq7x` | `row5c7kw3lw6` | 1 |
-| create_device | action | `rownwcu6wlva` | `row6bv5wr3ke` | 1 |
-| delete_campaign | action | `row0rnm1zxq3` | `row0yhgcdjzz` | 1 |
-| delete_device | action | `row6lkbncy14` | `rowei8lqgxgu` | 1 |
-| disconnect_device | action | `row3zp4es4cl` | `rowo6af8poal` | 1 |
-| get_campaign_status | action | `rowponj79kde` | `rowajqbbjc3k` | 1 |
-| get_device_qr | action | `rowpyhj4f5eg` | `rowg9beihzpk` | 1 |
-| get_device_status | action | `rowk6wvxiqf8` | `rowfq5we8zkk` | 1 |
-| list_campaigns | action | `rowoiwvozaik` | `rowwuc0gfenm` | 1 |
-| list_devices | action | `row5pgxjwlca` | `row1om2f795o` | 1 |
-| pause_campaign | action | `row88xdps4ns` | `rowuvqy63sw0` | 1 |
-| resume_campaign | action | `row8yky0vtcq` | `row711ur9snp` | 1 |
-| send_audio | action | `rownlm37kog2` | `rowyqb9be99j` | 4 |
-| send_document | action | `rowa4hek7d73` | `row7a4tloz3u` | 5 |
-| send_image | action | `rowkemkvsw11` | `rowd2vvi3fd7` | 5 |
+| add_campaign_recipients | action | `rowmea9nf1p4` | `rowd7w6pmhvr` | 9 |
+| connect_device | action | `rowwl8aptwxe` | `rowfscdcfx0y` | 6 |
+| create_campaign | action | `row1lfr8bq7x` | `rowd7xm2tl9n` | 8 |
+| create_device | action | `rownwcu6wlva` | `rows2tiro6kl` | 6 |
+| delete_campaign | action | `row0rnm1zxq3` | `row62ezfddla` | 6 |
+| delete_device | action | `row6lkbncy14` | `rowo4k6e3q90` | 6 |
+| disconnect_device | action | `row3zp4es4cl` | `rowjw1d5a3c7` | 6 |
+| get_campaign_status | action | `rowponj79kde` | `rowqcsbstk8i` | 6 |
+| get_device_qr | action | `rowpyhj4f5eg` | `row37ykzib02` | 6 |
+| get_device_status | action | `rowk6wvxiqf8` | `row3x4kp5wty` | 6 |
+| list_campaigns | action | `rowoiwvozaik` | `rowbj9ooz3bf` | 6 |
+| list_devices | action | `row5pgxjwlca` | `rowu4m8uyvtq` | 6 |
+| match_numbered_reply | action | `row41he6p0oy` | `rowgwqhgyihw` | 19 |
+| pause_campaign | action | `row88xdps4ns` | `row6nml3fpna` | 6 |
+| resume_campaign | action | `row8yky0vtcq` | `rowfhjy5nz0j` | 6 |
+| send_audio | action | `rownlm37kog2` | `rowz32pprrve` | 12 |
+| send_document | action | `rowa4hek7d73` | `row6q5rvrmni` | 15 |
+| send_image | action | `rowkemkvsw11` | `rowtqqi0y7b0` | 15 |
 | send_numbered_options | action | `rowjft0iu8w0` | `rowc4fhg714m` | 6 |
-| send_text_message | action | `row84wi1cooj` | `rownphyzmhb8` | 5 |
-| send_video | action | `row7wnlj2hpg` | `rowt2c201amh` | 5 |
-| start_campaign | action | `rowh01dq8r20` | `row9xf7v22ni` | 1 |
-| stop_campaign | action | `row5mrme68xm` | `rowmthnus438` | 1 |
-| message_send_failed | trigger | `rowsp2pnfd1r` | `rowfznzk8zpj` | 3 |
-| new_incoming_message | trigger | `rowb8fw7rd79` | `row6diun8dz5` | 3 |
+| send_text_message | action | `row84wi1cooj` | `rowm08i3ax3f` | 14 |
+| send_video | action | `row7wnlj2hpg` | `rowije58i9mv` | 15 |
+| start_campaign | action | `rowh01dq8r20` | `rowpe74k8ebg` | 6 |
+| stop_campaign | action | `row5mrme68xm` | `row12gteqr9p` | 6 |
+| whats360_group_sender | action | `rowq7a4i4y6x` | `rowobox2wocl` | 24 |
+| whats360_order_alert | action | `rowgdsb0c1e3` | `row99jw70p8x` | 10 |
+| message_send_failed | trigger | `rowsp2pnfd1r` | `rowvt3k5bk7j` | 7 |
+| new_incoming_message | trigger | `rowb8fw7rd79` | `row5h0fpmbot` | 14 |
 | numbered_option_reply | trigger | `rowimgvzknr4` | `rowe6h3q4hz0` | 9 |
-| outgoing_message_sent | trigger | `row0m2zep2t8` | `row976bbznpm` | 4 |
-| subscription_ending | trigger | `rowoht7manm3` | `row74y7cffqh` | 3 |
+| outgoing_message_sent | trigger | `row0m2zep2t8` | `rowfrhb3qclc` | 8 |
+| subscription_ending | trigger | `rowoht7manm3` | `roww5f6j4yce` | 7 |
+
+Read live on 2026-12-12T18:12 EET from the hub API; the Versions column is the version number of the live published record.
 
 ## How it was tested
 
