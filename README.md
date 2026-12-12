@@ -21,7 +21,7 @@ This repository is generated from that manifest, not written by hand.
 - `docs/reference/build-decisions.md` — the standing rules and build decisions for this plug and for every workflow-platform plug after it (Zapier, Make, n8n): what was settled, what was proven by test, what stays unproven and why.
 - `docs/reference/subscription-and-failure-signals.md` — the documented error codes, the in-band 403 reporting, and the no-polling decision.
 - `docs/actions/numbered-options.md` — the numbered options pair and what it actually does.
-- `docs/actions/group-sender.md` · [بالعربي](docs/actions/group-sender-ar.md) — the Group Sender node: send into a group, keyword replies with the rule grammar and the matching behaviour, the per-rule reply types and their extensions, the media limits, the two-flow shape and the save-vs-publish trap.
+- `docs/actions/group-sender.md` · [بالعربي](docs/actions/group-sender-ar.md) — the Group Sender node: send into a group, keyword replies with the rule grammar and the matching behaviour, the per-rule reply types and their extensions, the media limits, the two-flow shape and the save-vs-publish trap. The webhook device and the reply device can differ (the reply goes out from the device chosen on the node, which must be in the group), and «بيتجاهل رسايله»: a message that comes from the replying device is left unanswered.
 - `docs/reference/whats360-reply-to-patch.md` — reference patch for reply support, kept for the record; the Whats360 server code is closed, so it is not applied.
 - `docs/nodes/` — the two flow nodes, in Arabic and English: the collect-info node and the chat-bot node of the shipping flow.
 - `templates/` — workflow blueprints another person can follow by hand, with a README on what a ViaSocket template carries, the two supported routes and the no-secrets rule (Arabic: `README-ar.md`).
@@ -51,7 +51,7 @@ marketplace items: you build them in a flow the same way the pages describe.
 > ⚠️ Single send only: one recipient, one message. Do not use with a recipient list, sends fire back to back with no spacing. Use the campaign action for bulk sends.
 
 - [Whats360 Order Alert](docs/actions/whats360_order_alert.md) · [بالعربي](docs/actions/whats360_order_alert-ar.md) — turns a store order payload into the five values the send actions use
-- [Group Sender](docs/actions/group-sender.md) · [بالعربي](docs/actions/group-sender-ar.md) — sends into a group, with keyword replies and the rule grammar
+- [Group Sender](docs/actions/group-sender.md) · [بالعربي](docs/actions/group-sender-ar.md) — sends into a group, with keyword replies and the rule grammar; the reply can go out from a different device than the webhook row, and «بيتجاهل رسايله»
 - [Send Text Message](docs/actions/send_text_message.md)
 - [Send Image](docs/actions/send_image.md)
 - [Send Video](docs/actions/send_video.md)
