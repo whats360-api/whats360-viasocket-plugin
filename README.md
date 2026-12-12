@@ -74,7 +74,7 @@ marketplace items: you build them in a flow the same way the pages describe.
 - [Connect Device](docs/actions/connect_device.md)
 - [Disconnect Device](docs/actions/disconnect_device.md)
 - [Delete Device](docs/actions/delete_device.md)
-- [Match Numbered Reply](docs/actions/match_numbered_reply.md) — matches a reply against a keyword map inside a flow, sends nothing
+- [Chatbot](docs/actions/chatbot.md) — answers a direct message from keyword rules, text or media, optional quote (technical key `match_numbered_reply`; that page is a short pointer to this one)
 
 ## Triggers (5)
 

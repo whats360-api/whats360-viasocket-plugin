@@ -27,6 +27,49 @@ of being dropped.
 | `match_mode` | Matching mode | required | `contains` (default), whole word, or the whole message. | `contains` |
 | `catch_all` | Catch-all label | optional | The label used when no keyword matches. | `Other` |
 
+## Proven success path / طريقة النجاح المثبتة
+
+This section is about matching, not sending: the trigger never sends anything.
+
+**Exact setup**
+1. Keyword map on the trigger itself, one line per option: the label, then a pipe, then the keywords.
+   Example: `1) Shipping | shipping, ship`.
+2. Matching mode: contains (the default), whole word, or the whole message.
+3. Catch-all label: the label used when nothing matches.
+4. No device and no recipient on this node: the flow's send action does the sending.
+
+**Values that worked**
+- Map lines with the longer, more specific keyword above the shorter one.
+- Mode `contains` for free text; whole word when a short keyword keeps stealing a longer one.
+- A catch-all label that the flow can branch on.
+
+**Fields that break it**
+- A line without the pipe: the whole line is read as a label with no keywords, so it never matches.
+- A shorter keyword above a longer one in `contains` mode: the shorter wins by list order.
+- Numbers written only in one script in the map: the leading number of each line matches in Latin and
+  Arabic-Indic digits anyway, so write the map for words, not for digits.
+- Expecting storage: the trigger keeps nothing, so it matches the map on the trigger, not a question
+  sent in an earlier run.
+
+**Behaviour worth knowing**
+- The trigger fires even when nothing matches: the event carries `matched` false and the catch-all
+  label, so no reply is dropped silently.
+- One open question per flow. Several open questions at once need external storage.
+
+**Evidence**: the matching code was run against a set of replies (Latin and Arabic-Indic digits,
+keywords, and text that matches nothing) and each answer landed on the expected option, in the
+2026-12-12 tests. The docs state it as measured, not inspected.
+
+**الإعداد الصح**: خريطة الكلمات على التريجر نفسه، سطر لكل خيار: اللابل ثم علامة | ثم الكلمات (مثلاً `1) Shipping | shipping, ship`). ووضع المطابقة: تحتوي على الكلمة (الافتراضي)، كلمة كاملة، أو الرسالة كلها. ولبل الـcatch-all للحالة اللي مفيش فيها تطابق. مفيش جهاز ولا مستقبل على التريجر: الإرسال شغل أكشن الإرسال في الفلو.
+
+**القيم اللي اشتغلت**: الكلمة الأطول والأخص فوق الأقصر، ووضع contains للنص الحر، وكلمة كاملة لما كلمة قصيرة تسرق الأطول، ولبل catch-all الفلو يقدر يفرّع عليه.
+
+**حقول بتكسرها**: سطر من غير | (بيتقرا لابل من غير كلمات فمش بيطابق)؛ كلمة أقصر فوق أطول في وضع contains (الأقصر بيكسب بترتيب السطور)؛ توقّع تخزين (التريجر مابيخزّنش، فبيطابق على خريطته هو مش على سؤال اتبعت في تشغيل قديم).
+
+**سلوك مهم**: التريجر بيقوم حتى لو مفيش تطابق، والحدث بيحمل matched=false ولبل الـcatch-all، فمفيش رد بيتسقط بصمت. وسؤال واحد مفتوح لكل فلو؛ أكتر من سؤال مفتوح محتاج تخزين خارجي.
+
+**الدليل**: كود المطابقة اتشغّل على مجموعة ردود (أرقام عربي وإنجليزي، وكلمات، ونص ما بيطابقش) وكل رد وقع على الخيار المتوقع، في تجارب 2026-12-12. ومكتوب في التوثيق كحاجة مقاسة مش بالنظر.
+
 ## Returns / المخرجات
 
 The matched option label, its index, whether it matched, and the raw reply text. A reply that matches
