@@ -21,7 +21,7 @@ the same rules, one keyword per line.
 | Question (numbered options) | Optional. Fill it with Options and the node sends one numbered text message instead of the text or caption. |
 | Options (one per line) | Optional. Numbered in the order written. |
 | Media URL | A direct public link. Accepted endings: image jpg, png, webp; file pdf; audio mp3; video mp4. |
-| Mention (phone number) | A real phone number only, e.g. 201030741766. A LID does not resolve and @all is plain text. |
+| Mention (phone number) | A real phone number only, e.g. 201234567890. A LID does not resolve and @all is plain text. |
 | Quote (earlier message text) | Folded in as a `>` line then a blank line. It looks quoted but it is not a real WhatsApp reply. |
 | Keyword replies | One rule per line, see the grammar below. |
 | Append keyword list | no or yes. With yes, the keyword list appears under the welcome message, one keyword per line, and the full reply is sent when the customer types the keyword. |

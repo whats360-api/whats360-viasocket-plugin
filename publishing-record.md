@@ -21,7 +21,7 @@
 - **brand_color**: #25D366
 - **domain**: whats360.live
 - **support_link**: https://whats360.live/user/tickets
-- **support_whatsapp**: +201030741766 (Whats360 official support)
+- **support_whatsapp**: +201234567890 (Whats360 official support)
 - **audit_verdict**: APPROVED WITH LIMITATIONS (re-audit, 2026-12-11)
 - **repository**: https://github.com/whats360-api/whats360-viasocket-plugin
 - **main_head_at_record**: `9191f35` (docs commits 5f8858d, 61cb987, f5a7ccc; manifest and record update follow)

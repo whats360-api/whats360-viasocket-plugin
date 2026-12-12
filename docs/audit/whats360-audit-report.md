@@ -26,12 +26,12 @@ Distribution file: none; the app definition is the deliverable and `whats360-man
 
 ## 2. Functional testing — every action and trigger
 
-All sends went to one fixed test recipient only: the Whats360 official support number (+201030741766). Its LID is not printed here.
+All sends went to one fixed test recipient only: the Whats360 official support number (+201234567890). Its LID is not printed here.
 
 | Item | Exercised | Mode | Provider result | Result |
 |---|---|---|---|---|
 | Send Text Message | JID recipient | real send | id 3EB09443D57DBBBADAF5CB | Passed |
-| Send Text Message | plain number +201030741766 (official support) | real send | id 3EB099013D90316077272C, chat_jid 201234567890@s.whatsapp.net | Passed |
+| Send Text Message | plain number +201234567890 (official support) | real send | id 3EB099013D90316077272C, chat_jid 201234567890@s.whatsapp.net | Passed |
 | Send Image | PNG from affiegy.com | real send | id 3EB07B3B69EF58499E4805, image/png | Passed |
 | Send Video | MP4 | real send | id 3EB062B4ED4CC6DB302205, video/mp4 | Passed |
 | Send Audio | MP3 | real send | id 3EB090863E9CF2E6C8641C, audio/ogg opus | Passed |

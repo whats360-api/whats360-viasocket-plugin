@@ -16,7 +16,7 @@ inside a flow, and react to the messages that arrive on it.
 - App id `rowytqjdijwn` · slug `whats360` · org 20642 · audience Public
 - 24 actions and 5 triggers, in Communication / Marketing / Notifications / Commerce
 - Site: https://whats360.live
-- Support: https://whats360.live/user/tickets · support WhatsApp +201030741766
+- Support: https://whats360.live/user/tickets · support WhatsApp +201234567890
 
 Nothing is hosted by us: the message goes out from your own Whats360 account and device, and the
 webhook events come from Whats360 to the flow. The plug is the bridge.
