@@ -1,0 +1,124 @@
+<!doctype html><html lang='ar' dir='rtl'><head><meta charset='utf-8'>
+<title>دليل نودز Whats360 على ViaSocket</title><style>
+@page { size: A4; margin: 16mm 14mm 18mm 14mm; }
+* { box-sizing: border-box; }
+body { font-family: "Noto Sans","Noto Naskh Arabic","DejaVu Sans",sans-serif;
+       direction: rtl; text-align: right; color:#1c2b29; font-size: 11.2pt;
+       line-height: 1.85; margin:0; }
+h1 { font-size: 26pt; color:#0b6b60; margin:0 0 6mm 0; line-height:1.35; }
+h2 { font-size: 16pt; color:#0b6b60; margin: 9mm 0 3mm 0; padding-bottom:2mm;
+     border-bottom: 2px solid #d7e8e4; page-break-after: avoid; }
+h3 { font-size: 12.6pt; color:#128C7E; margin: 6mm 0 2mm 0; page-break-after: avoid; }
+h4 { font-size: 11.6pt; color:#0b6b60; margin: 4mm 0 1.5mm 0; page-break-after: avoid; }
+p { margin: 0 0 2.6mm 0; }
+ul, ol { margin: 0 0 3mm 0; padding-inline-start: 7mm; }
+li { margin-bottom: 1.4mm; }
+code { font-family: "DejaVu Sans Mono", monospace; font-size: 9.6pt;
+       background:#f2f6f5; padding:0.4mm 1.4mm; border-radius:2px;
+       direction: ltr; unicode-bidi: embed; }
+table { width:100%; border-collapse: collapse; margin: 2mm 0 4mm 0; font-size: 10pt;
+        page-break-inside: avoid; }
+th { background:#f2f6f5; color:#0b6b60; text-align:right; font-weight:600;
+     border:1px solid #d7e8e4; padding:2mm 2.4mm; }
+td { border:1px solid #e2ecea; padding:1.8mm 2.4mm; vertical-align: top; }
+.warn { background:#fff8e1; border-inline-start:4px solid #e0a800; padding:3mm 3.4mm;
+        margin:0 0 4mm 0; page-break-inside: avoid; border-radius:3px; }
+.note { background:#eef6f4; border-inline-start:4px solid #128C7E; padding:3mm 3.4mm;
+        margin:0 0 4mm 0; page-break-inside: avoid; border-radius:3px; }
+.shot { margin: 3mm 0 5mm 0; page-break-inside: avoid; }
+.shot img { width:100%; border:1px solid #cfe0dc; border-radius:3px; }
+.shot .cap { font-size:9.4pt; color:#4b5f5b; margin-top:1.6mm; text-align:center; }
+.pending { background:#fdecea; border-inline-start:4px solid #c0392b; padding:2.4mm 3mm;
+           margin:0 0 4mm 0; font-size:10pt; border-radius:3px; }
+.cover { page-break-after: always; padding-top: 55mm; text-align:center; }
+.cover .sub { font-size:14pt; color:#4b5f5b; margin-bottom:10mm; }
+.cover .meta { font-size:10pt; color:#6b7f7b; line-height:2; }
+.cover .rule { width:60mm; height:4px; background:#128C7E; margin:8mm auto; }
+.toc { page-break-after: always; }
+.toc ol { padding-inline-start: 6mm; }
+.toc li { margin-bottom:1.2mm; font-size:11pt; }
+.toc .lvl2 { font-size:10pt; color:#4b5f5b; margin-inline-start:5mm; }
+.node { page-break-before: always; }
+.pagebreak { page-break-after: always; }
+.field { page-break-inside: avoid; }
+.small { font-size:9.6pt; color:#4b5f5b; }
+</style></head><body>
+<div class="cover"><h1>دليل نودز Whats360 على ViaSocket</h1><div class="rule"></div><div class="sub">شرح كامل من الألف إلى الياء: كل نود، وكل حقل، وكل خطأ شائع</div><div class="meta">إصدار 1.0 — ديسمبر 2026<br/>مبني على manifest الإضافة (29 نود) + لقطات حقيقية من محرر ViaSocket<br/>المستندات المرجعية: whats360-viasocket-plugin</div></div>
+<div class="toc"><h2>الفهرس</h2><ol>
+<li>القواعد الأساسية قبل أي نود</li>
+<div class="lvl2">مستلم واحد لكل إرسال</div>
+<div class="lvl2">الجهاز والمرسل</div>
+<div class="lvl2">jid المحادثة مقابل jid المستلم</div>
+<div class="lvl2">حماية الإرسال لنفسك</div>
+<div class="lvl2">الاقتباس</div>
+<div class="lvl2">حد الـ 50 ثانية</div>
+<div class="lvl2">التأخير بين الويب هوك والنود</div>
+<li>نودز الإرسال</li>
+<li>نود Send Text Message</li>
+<div class="lvl2">Device</div>
+<div class="lvl2">Recipient (phone number or WhatsApp JID)</div>
+<div class="lvl2">Message</div>
+<div class="lvl2">Contact name ({name})</div>
+<div class="lvl2">Contact number ({phone})</div>
+<div class="lvl2">Quote Reference (original message text)</div>
+</ol></div>
+<section>
+<h2>القواعد الأساسية قبل أي نود</h2>
+<p>الفصول اللي جاية بتشرح كل نود لوحده، لكن فيه سبع قواعد بتتكرر في كل نود إرسال. لو القواعد دي مش راسخة، كل الحقول هتتظبط وهي لسه بتغلط. اقرأ الفصل ده الأول.</p>
+<h2>مستلم واحد لكل إرسال</h2>
+<p>كل نود إرسال في الإضافة بيبعت لجهة واحدة بس. حقل Recipient بياخد رقما واحدا أو jid واحدا، مش ليستة ومش أرقام مفصولة بفواصل. لو حطيت أكتر من رقم، Whats360 بترفض الرسالة أو بتبعت للأول والباقي بيضيع من غير رسالة خطأ واضحة.</p>
+<div class="warn">لو محتاج تبعت لعشرة عملاء، ده مش نود واحد بعشرة أرقام. ده إما Loop على ليستة، أو نودز الحملة (Create Campaign / Add Campaign Recipients / Start Campaign).</div>
+<h2>الجهاز والمرسل</h2>
+<p>حقل Device هو الجهاز اللي الرسالة هتطلع منه، وكل جهاز مربوط بحساب Whats360 واحد. الرقم اللي العميل هيشوفه هو رقم الجهاز ده، مش رقم أي حد تاني. لو عندك أكتر من جهاز على نفس الحساب، اختيار الجهاز الغلط معناه إن الرسالة تطلع من رقم مختلف عن اللي العميل متعوده.</p>
+<div class="note">الحقل بيقبل قيمة متغيرة كمان، مش اختيار ثابت. يعني تقدر تخلي الجهاز ييجي من الويب هوك أو من صف في شيت، وتستخدم نفس الفلو لأكتر من جهاز.</div>
+<h2>jid المحادثة مقابل jid المستلم</h2>
+<p>فيه فرق بين اتنين مش متشابهين:</p>
+<ul><li>jid المستلم (في نودز الإرسال): بيتحول تلقائي من رقم عادي إلى 201234567890@s.whatsapp.net. لو كتبت الرقم لوحده، الإضافة بتضيف اللاحقة بنفسها.</li><li>jid المحادثة (في نود الويب هوك وChatbot): هو العنوان الكامل اللي جاي من واتساب، وممكن يكون @s.whatsapp.net لمحادثة فردية أو @g.us لجروب.</li><li>jid الجهاز/المرسل: ده مش مستلم أبدا. لو حطيته في حقل المستلم، الرسالة بترجع بخطأ أو بتضيع، لأنه بيشيل جزء الجهاز (device part) اللي مش جزء من عنوان المستلم.</li></ul>
+<div class="warn">القاعدة اللي بتوفر ساعات: متحطش jid الجهاز في حقل Recipient. الجهاز بيتحدد في حقل Device، والمستلم بيتحدد في حقل Recipient، ومينفعش نفس القيمة تروح للاتنين.</div>
+<h2>حماية الإرسال لنفسك</h2>
+<p>أي فلو بياخد الرسالة الواردة ويبعتها تاني لنفس المحادثة، لازم يكون فيه شرط يمنع إن النود يرد على رسالة هو نفسه بعتها. من غير الشرط ده، الفلو بيرد على رده، ويدخل لوب لا نهائي يستهلك من حسابك ومن رسايل Whats360.</p>
+<p>التريجر بيبعت مع كل رسالة واردة حقل اتجاه (is_from_me / From me). الفلتر الصح: لو الاتجاه مني، متكملش. وده بيتطبق في Chatbot وGroup Sender قبل أي رد.</p>
+<h2>الاقتباس</h2>
+<p>حقل الاقتباس بيخلي الرد يظهر في واتساب كرد على رسالة معينة، وده بيوفر على العميل إنه يفتكر هو سأل إيه. القيمة لازم تكون نص الرسالة الأصلية اللي جاية من التريجر، والنص الطويل بيتقص عند 300 حرف.</p>
+<h2>حد الـ 50 ثانية</h2>
+<p>تنفيذ الفلو بيقف بعد 50 ثانية من بدايته. لو النودز اللي بعده محتاجة وقت أطول (انتظار، طلب لموقع بطيء، Loop كبير)، الفلو بيتقطع والنودز اللي مجاتش مبتنفذش، من غير ما يبان لك إن حاجة ناقصة.</p>
+<div class="warn">أي انتظار مقصود اعمله في نود Wait، ومتحاولش تعمل التأخير بسلسلة نودز فاضية. ولو محتاج تأخير أطول من 50 ثانية، اقسم الفلو أو استخدم جدولة بدل الانتظار.</div>
+<h2>التأخير بين الويب هوك والنود</h2>
+<p>الرسالة بتوصل للويب هوك في لحظة، لكن نود الإرسال بعدها بيفتح جلسة مع Whats360 ويبعت. التأخير المعتاد ثانية إلى ثلاث ثواني، وبيزيد لو الجهاز مش متصل أو الرسالة فيها ميديا كبيرة. متستخدمش التوقيت ده كمرجع لدقة الثواني، ولو محتاج تسجيل وقت الوصول استخدم وقت التريجر مش وقت الرد.</p>
+</section>
+<section>
+<h2>نودز الإرسال</h2>
+<p>الخمس نودز دي هي أساس أي فلو: نص، صورة، فيديو، صوت، مستند. الفرق بينهم في الحقول قليل، وده مقصود، فلو فهمت واحد هتعرف الباقي بسرعة. بس كل واحد فيه تفصيلة بتفرق: الصوت مش بياخد تعليق، المستند اسمه بييجي من الرابط، والفيديو والصور ليهم حدود حجم.</p>
+</section>
+<section class="node">
+<h2>نود Send Text Message</h2>
+<p>بيبعت رسالة نصية واحدة من جهاز Whats360 لرقم واحد أو jid واحد، وبيرجع ظرف Whats360 فيه message id والوقت. ده النود اللي هتستخدمه في 80% من الردود.</p>
+<div class="shot"><img src="shots/send-text-message-fields.png"/><div class="cap">لقطة حقيقية: نود Send Text Message مفتوح في المحرر بكل حقوله</div></div>
+<h3>Device / الجهاز  (مطلوب)</h3>
+<p>ما معناه: الجهاز اللي الرسالة هتطلع منه، وكل جهاز مربوط بحساب Whats360 واحد. الجهاز هو اللي بيحدد الرقم اللي العميل هيشوفه.</p>
+<p>ماذا تضع فيه: اختار الجهاز من القايمة، أو اربط الحقل بمتغير لو الفلو بيخدم أكتر من جهاز.</p>
+<p>لو كان خطأ أو فاضي: لو فاضي، النود مش هيشتغل. لو غلط، الرسالة تطلع من رقم تاني وده أسوأ من إنها متطلعش، لأن العميل هيتلخبط وممكن يبلوك الرقم الغلط.</p>
+<h3>Recipient (phone number or WhatsApp JID) / المستلم  (مطلوب)</h3>
+<p>ما معناه: عنوان المستلم: يا إما رقم واتساب عادي، يا إما jid كامل لو جاي من الويب هوك.</p>
+<p>ماذا تضع فيه: رقم بصيغة دولية بدون + وبدون مسافات: 201234567890. أو اربط الحقل بمسار من التريجر زي مسار رقم المرسل في الرسالة الواردة.</p>
+<p>لو كان خطأ أو فاضي: رقم محلي بدون كود الدولة بيرجع خطأ أو يروح لرقم غلط. ولو حطيت jid الجهاز نفسه، الرسالة بترجع مرفوضة لأنه بيشيل جزء الجهاز.</p>
+<h3>Message / نص الرسالة  (مطلوب)</h3>
+<p>ما معناه: نص الرسالة زي ما العميل هيقراها. بيقبل متغيرات من التريجر وبيتحول قبل الإرسال.</p>
+<p>ماذا تضع فيه: اكتب النص، وحط المتغيرات بين أقواس زي {{name}}. سيب سطر فاضي بين الفقرات لو الرسالة طويلة.</p>
+<p>لو كان خطأ أو فاضي: لو فاضي، النود بيرجع خطأ قبل ما يبعت. ولو فيه متغير مش موجود في التريجر، بيتبعت فاضي أو بالنص الخام، فالعميل بيقرا {{name}} زي ما هي.</p>
+<h3>Contact name ({name}) / اسم جهة الاتصال  (اختياري)</h3>
+<p>ما معناه: اسم بتحطه الإضافة في سجل العميل عند Whats360، مش جزء من نص الرسالة. بيظهر في تقارير Whats360 ولوحة المحادثات.</p>
+<p>ماذا تضع فيه: اربطه باسم العميل من التريجر، أو سيبه فاضي لو مش مهتم بالتقارير.</p>
+<p>لو كان خطأ أو فاضي: لو غلط، مش هيأثر على وصول الرسالة، لكن سجل العميل هيبقى باسم غلط وده بيلخبط لما ترجع تدور على المحادثة بعدين.</p>
+<h3>Contact number ({phone}) / رقم جهة الاتصال  (اختياري)</h3>
+<p>ما معناه: رقم العميل في سجله عند Whats360. منفصل عن حقل المستلم: المستلم هو مين بيستقبل، وده اللي بيتسجل في دفتر العناوين.</p>
+<p>ماذا تضع فيه: اربطه برقم المرسل من التريجر، بنفس صيغة الدولية.</p>
+<p>لو كان خطأ أو فاضي: لو حطيت فيه رقم تاني غير المستلم، السجل هيبقى متناقض مع المحادثة.</p>
+<h3>Quote Reference (original message text) / الاقتباس  (اختياري)</h3>
+<p>ما معناه: بيخلي الرد يظهر كرد على رسالة معينة بدل رسالة جديدة في المحادثة.</p>
+<p>ماذا تضع فيه: اربطه بنص الرسالة الواردة من التريجر. الطويل بيتقص عند 300 حرف.</p>
+<p>لو كان خطأ أو فاضي: لو النص مش مطابق للرسالة الأصلية، واتساب بيسيب الاقتباس وميبعتش الرد، أو الرد يوصل من غير اقتباس. مش خطأ ظاهر، بس الشكل بيبقى غلط.</p>
+<h2>أخطاء شائعة في هذا النود</h2>
+<ul><li>بعتنا لعشرة عملاء في نود واحد: الرسالة راحت لواحد بس والباقي ضاع من غير خطأ. الحل: Loop أو نودز الحملة.</li><li>حطينا jid الجهاز في حقل المستلم: كل الرسايل رجعت مرفوضة. الحل: الجهاز في Device، والمستلم في Recipient.</li><li>نسينا الشرط اللي يمنع الرد على نفسنا، فالفلو رد على رده ولف في لوب لحد ما استهلك الحد اليومي.</li><li>رقم محلي بدون كود الدولة (01234567890 بدل 201234567890): الرسالة رجعت بخطأ أو راحت لرقم غريب.</li><li>ربطنا {{name}} في النص ومفيش name في التريجر، فالعميل قرا {{name}} زي ما هي.</li></ul>
+</section>
+</body></html>
