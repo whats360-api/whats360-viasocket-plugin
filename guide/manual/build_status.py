@@ -23,6 +23,10 @@ TESTED = {
     "new_incoming_message": "اتجرب ضمن تجربة الشات بوت: الرد كان بيبدأ من رسالة واردة فعلا",
 }
 
+SPECIAL = {
+    "subscription_ending": ("متوفرة", "مبني ومنشور وموثق من الـ manifest واللوحة"),
+}
+
 PARTIAL = {
     "whats360_order_alert": "بقى في المانيفست (hand_added) وله صفحة عربي وإنجليزي. النسخة V10 والـrowid متقريين من صاحب المنتج مش من الهب، والفرق ده بيتحسم بقراءة حية",
 }
@@ -72,6 +76,8 @@ def rows():
         name = NAMES.get(k) or k.replace("_", " ").title()
         if k in TESTED:
             state, ev = "Tested", TESTED[k]
+        elif k in SPECIAL:
+            state, ev = SPECIAL[k]
         elif k in PARTIAL:
             state, ev = "Tested جزئيا", PARTIAL[k]
         else:
