@@ -1750,8 +1750,8 @@
    "sub_category": "Send",
    "description": "بيبعت رسالة جوه جروب واتساب من جهاز Whats360: نص أو صورة أو فيديو أو صوت أو مستند، مع منشن اختياري واقتباس اختياري، وردود بكلمات مفتاحية على الرسالة الواردة. القواعد: كلمة أو أكتر مفصولة بفاصلة | الوضع | نص الرد | النوع | رابط الملف. الأوضاع: جزء (الافتراضي، مطابقة ثنائية الاتجاه بعد تطبيع عربي مع تجاهل كلمات الوقف وحد أدنى 3 حروف)، كلمة، يساوي. النوع لكل قاعدة: نص أو صورة أو مستند أو صوت أو فيديو، بيتعرف من امتداد الرابط (jpg/png/webp صورة، pdf مستند، mp3 صوت، mp4 فيديو) وينفع تغيّره بالجزء الرابع. المتغيرات في الرد: {name} {phone} {group} {message}. الوسائط رابط مباشر، والخطة المجانية على filetourl.org 3 رفعات يومياً والرابط بيموت بعد 30 يوم، فالأفضل استضافة المحل. الردود على الرسائل محتاجة فلو بتريجر Whats360 Webhook، والإرسال الدوري محتاجة فلو تاني بتريجر Schedule، لأن الفلو الواحد بيشيل تريجر واحد. نوع الرد ورابط الملف بيتحددوا لكل قاعدة في سطرها، مش من البانل. / Sends into a WhatsApp group from a Whats360 device: text, image, video, audio or document, with an optional mention and quote, and keyword replies to an incoming message. Rules: keyword(s) separated by commas | mode | reply | type | URL. Modes: contains (default, bidirectional after Arabic normalisation, stop words ignored, 3-character minimum), word, equals. Type per rule: text, image, document, audio or video, inferred from the URL extension (jpg/png/webp image, pdf document, mp3 audio, mp4 video) and overridable in part 4. Reply variables: {name} {phone} {group} {message}. Media must be a direct link; filetourl.org free tier is 3 uploads a day with 30-day links, so a shop's own hosting is better. Replies need a flow with the Whats360 Webhook trigger; the periodic send needs a second flow with a Schedule trigger, one trigger per flow. Reply type and file URL are set per rule line, not from the panel.\n\nSupport / الدعم: https://whats360.live/user/tickets — for help with the plug or with your Whats360 account. / للمساعدة في الـplug أو في حساب Whats360.",
    "status": "published",
-   "version": "V17",
-   "version_rowid": "rowk41w2ryl6",
+   "version": "V24",
+   "version_rowid": "rowobox2wocl",
    "inputs": [
     {
      "key": "instance_id",
@@ -2214,7 +2214,7 @@
    ],
    "version_note": "Live published version is V11 (rowcqej8nq1v), which carries the node guide and the plug description. The test flow scriACRahzgb still has its Chatbot node pinned to V10 (rownzsglhwq1), so the node panel shows the older guide until someone presses Update on that node; the action itself is V11."
   },
-{
+  {
    "key": "whats360_order_alert",
    "name": "Whats360 Order Alert",
    "type": "action",
@@ -2223,9 +2223,9 @@
    "description": "Turns the store payload a webhook trigger received into the five values the send actions need: phone, name, message, media_url and media_type. It receives nothing itself: Whats360 Webhook receives the store event and this node only translates it. It does not send and writes nothing back to the store, and it holds no device and no connection. Pick the template (Shopify, WooCommerce or Custom) and it reads the phone, name, order and total from that store's payload; fill Phone path, Name path and Media path only when the defaults do not fit. The message takes {{name}}, {{order}} and {{total}}. The phone comes back normalised: +, spaces and dashes removed, and a leading 0 replaced by the country code.\n\nيحوّل بيانات المتجر اللي وصلت على الويب هوك لخمس قيم جاهزة للإرسال: phone وname وmessage وmedia_url وmedia_type. هو ما بيستقبلش حاجة بنفسه، وWhats360 Webhook هو اللي بيستقبل، والنود دي بتترجم بس: ما بتبعتش وما بتكتبش حاجة في المتجر، وما فيهاش جهاز ولا اتصال. اختار القالب (Shopify أو WooCommerce أو Custom) وهو بيقرا الرقم والاسم والطلب والإجمالي من حمولة المتجر؛ واملأ Phone path وName path وMedia path بس لو المسارات الافتراضية مش مناسبة. الرسالة بتاخد {{name}} و{{order}} و{{total}}. والرقم بيرجع مطبَّع: علامة + والمسافات والشرطات بتتشال، والصفر اللي في الأول بيتحول لكود الدولة.\n\nSupport / الدعم: https://whats360.live/user/tickets — for help with the plug or with your Whats360 account. / للمساعدة في الـplug أو في حساب Whats360.",
    "status": "published",
    "version": "V10",
-   "version_rowid": null,
+   "version_rowid": "row99jw70p8x",
    "hand_added": true,
-   "provenance": "Added by hand on 2026-12-12 from docs/actions/whats360_order_alert.md. The action row id rowgdsb0c1e3 and the published version V10 come from the owner's read of the live row; the version rowid and the live field help were not re-read because app.viasocket.com returned Cloudflare 520 from 14:01 UTC. Replace this entry with the next real export.",
+   "provenance": "Added by hand on 2026-12-12, then confirmed against the live row: row rowgdsb0c1e3, version record row99jw70p8x, status published. The V10 label is the owner's read; this endpoint returns the version record id, not the label.",
    "inputs": [
     {
      "key": "template",
@@ -2339,5 +2339,86 @@
    "subscription ending event name"
   ],
   "security": "Whats360 sends no signature and no secret header; use body.message.id as the duplicate guard."
+ },
+ "live_check": {
+  "read_at": "2026-12-12T17:22Z",
+  "source": "GET flow-api.viasocket.com/developers/20642/get/actions?identifier=rowytqjdijwn&filter=getAllActions&includeFields=true",
+  "rows": 31,
+  "published_actions": 25,
+  "published_triggers": 5,
+  "unpublished": [
+   {
+    "key": "chatbot",
+    "rowid": "row0xtxb2kcb",
+    "status": "unpublished"
+   }
+  ],
+  "version_record_ids": {
+   "send_text_message": "rowm08i3ax3f",
+   "send_image": "rowtqqi0y7b0",
+   "send_video": "rowije58i9mv",
+   "send_audio": "rowz32pprrve",
+   "send_document": "row6q5rvrmni",
+   "list_devices": "rowu4m8uyvtq",
+   "get_device_status": "row3x4kp5wty",
+   "get_device_qr": "row37ykzib02",
+   "list_campaigns": "rowbj9ooz3bf",
+   "get_campaign_status": "rowqcsbstk8i",
+   "create_campaign": "rowd7xm2tl9n",
+   "add_campaign_recipients": "rowd7w6pmhvr",
+   "start_campaign": "rowpe74k8ebg",
+   "pause_campaign": "row6nml3fpna",
+   "resume_campaign": "rowfhjy5nz0j",
+   "stop_campaign": "row12gteqr9p",
+   "delete_campaign": "row62ezfddla",
+   "new_incoming_message": "row5h0fpmbot",
+   "create_device": "rows2tiro6kl",
+   "connect_device": "rowfscdcfx0y",
+   "disconnect_device": "rowjw1d5a3c7",
+   "delete_device": "rowo4k6e3q90",
+   "outgoing_message_sent": "rowfrhb3qclc",
+   "message_send_failed": "rowvt3k5bk7j",
+   "subscription_ending": "roww5f6j4yce",
+   "send_numbered_options": "rowc4fhg714m",
+   "numbered_option_reply": "rowe6h3q4hz0",
+   "match_numbered_reply": "rowgwqhgyihw",
+   "whats360_order_alert": "row99jw70p8x",
+   "whats360_group_sender": "rowobox2wocl",
+   "chatbot": null
+  },
+  "row_ids": {
+   "send_text_message": "row84wi1cooj",
+   "send_image": "rowkemkvsw11",
+   "send_video": "row7wnlj2hpg",
+   "send_audio": "rownlm37kog2",
+   "send_document": "rowa4hek7d73",
+   "list_devices": "row5pgxjwlca",
+   "get_device_status": "rowk6wvxiqf8",
+   "get_device_qr": "rowpyhj4f5eg",
+   "list_campaigns": "rowoiwvozaik",
+   "get_campaign_status": "rowponj79kde",
+   "create_campaign": "row1lfr8bq7x",
+   "add_campaign_recipients": "rowmea9nf1p4",
+   "start_campaign": "rowh01dq8r20",
+   "pause_campaign": "row88xdps4ns",
+   "resume_campaign": "row8yky0vtcq",
+   "stop_campaign": "row5mrme68xm",
+   "delete_campaign": "row0rnm1zxq3",
+   "new_incoming_message": "rowb8fw7rd79",
+   "create_device": "rownwcu6wlva",
+   "connect_device": "rowwl8aptwxe",
+   "disconnect_device": "row3zp4es4cl",
+   "delete_device": "row6lkbncy14",
+   "outgoing_message_sent": "row0m2zep2t8",
+   "message_send_failed": "rowsp2pnfd1r",
+   "subscription_ending": "rowoht7manm3",
+   "send_numbered_options": "rowjft0iu8w0",
+   "numbered_option_reply": "rowimgvzknr4",
+   "match_numbered_reply": "row41he6p0oy",
+   "whats360_order_alert": "rowgdsb0c1e3",
+   "whats360_group_sender": "rowq7a4i4y6x",
+   "chatbot": "row0xtxb2kcb"
+  },
+  "note": "Authoritative row id and current version record id per key, read live. The V labels on the items are the documented ones; where a label is known to match its live id it is written here: group_sender V24 rowobox2wocl, order_alert V10 row99jw70p8x. Other labels need the hub UI to match label to id."
  }
-  }
+}
