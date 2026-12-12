@@ -23,6 +23,10 @@ TESTED = {
     "new_incoming_message": "اتجرب ضمن تجربة الشات بوت: الرد كان بيبدأ من رسالة واردة فعلا",
 }
 
+PARTIAL = {
+    "whats360_order_alert": "بقى في المانيفست (hand_added) وله صفحة عربي وإنجليزي. النسخة V10 والـrowid متقريين من صاحب المنتج مش من الهب، والفرق ده بيتحسم بقراءة حية",
+}
+
 SHOTS = {
     "list_devices": "guide/shots/panel-list-devices.png",
     "get_device_status": "guide/shots/panel-get-device-status.png",
@@ -64,22 +68,18 @@ def rows():
     out = []
     for n in m["items"]:
         k = n["key"]
-        kind = n.get("kind", "")
+        kind = n.get("type", "")
         name = NAMES.get(k) or k.replace("_", " ").title()
         if k in TESTED:
             state, ev = "Tested", TESTED[k]
+        elif k in PARTIAL:
+            state, ev = "Tested جزئيا", PARTIAL[k]
         else:
             state = "Documented only"
             ev = "مبني ومنشور وموثق من الـ manifest واللوحة، ومجرّبناهوش بنفسنا"
         out.append({"node_key": k, "node_name": name, "type": kind,
                     "version": n.get("version", ""), "inputs": len(n.get("inputs") or []),
                     "state": state, "evidence": ev, "screenshot": SHOTS.get(k, "")})
-    # a node that exists in the builder but not in the manifest
-    out.append({"node_key": "whats360_order_alert", "node_name": "Whats360 Order Alert",
-                "type": "action", "version": "", "inputs": "", "state": "Missing",
-                "evidence": "موجود في المحرر وموثق في الدليل، لكنه مش موجود في الـ manifest ولا ليه صفحة في الريبو. "
-                            "اتجرب جزئيا بس (تنبيه واحد)",
-                "screenshot": "guide/shots/order-alert-fields.png"})
     return out
 
 

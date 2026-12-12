@@ -1,12 +1,12 @@
 node_key,node_name,field_key,field_type,label,required,in_pdf_guide,in_guide_explained,in_repo_pages,in_plug_page,gap_class,repo_files
-send_text_message,Send Text Message,single_send_warning,help,Note,False,False,False,True,True,help-note,docs/reference/plug-page-copy-ar.md
+send_text_message,Send Text Message,single_send_warning,help,Note,False,True,False,True,True,help-note,docs/reference/plug-page-copy-ar.md
 send_text_message,Send Text Message,instance_id,dropdown,Device,True,True,True,True,True,ok,"README.md,docs/actions/add_campaign_recipients.md,docs/actions/chatbot-ar.md,docs/actions/chatbot.md,docs/actions/connec"
 send_text_message,Send Text Message,jid,string,Recipient (phone number or WhatsApp JID),True,True,True,True,True,ok,"docs/actions/chatbot-ar.md,docs/actions/chatbot.md,docs/actions/group-sender.md,docs/actions/numbered-options.md,docs/ac"
 send_text_message,Send Text Message,msg,string,Message,True,True,True,True,True,ok,"README.md,docs/actions/add_campaign_recipients.md,docs/actions/chatbot-ar.md,docs/actions/chatbot.md,docs/actions/connec"
 send_text_message,Send Text Message,contact_name,string,Contact name ({name}) / اسم جهة الاتصال,False,True,True,True,True,ok,"docs/actions/send_document.md,docs/actions/send_image.md,docs/actions/send_text_message.md,docs/actions/send_video.md,do"
 send_text_message,Send Text Message,contact_phone,string,Contact number ({phone}) / رقم جهة الاتصال,False,True,True,True,True,ok,"docs/actions/send_document.md,docs/actions/send_image.md,docs/actions/send_text_message.md,docs/actions/send_video.md,do"
 send_text_message,Send Text Message,quote_ref,string,Quote Reference (original message text),False,True,True,True,True,ok,"docs/actions/send_document.md,docs/actions/send_image.md,docs/actions/send_text_message.md,docs/actions/send_video.md,do"
-send_image,Send Image,single_send_warning,help,Note,False,False,False,True,True,help-note,docs/reference/plug-page-copy-ar.md
+send_image,Send Image,single_send_warning,help,Note,False,True,False,True,True,help-note,docs/reference/plug-page-copy-ar.md
 send_image,Send Image,instance_id,dropdown,Device,True,True,True,True,True,ok,"README.md,docs/actions/add_campaign_recipients.md,docs/actions/chatbot-ar.md,docs/actions/chatbot.md,docs/actions/connec"
 send_image,Send Image,jid,string,Recipient (phone number or WhatsApp JID),True,True,True,True,True,ok,"docs/actions/chatbot-ar.md,docs/actions/chatbot.md,docs/actions/group-sender.md,docs/actions/numbered-options.md,docs/ac"
 send_image,Send Image,imageurl,string,Image URL,True,True,True,True,True,ok,"docs/actions/send_image.md,docs/audit/whats360-audit-report.md,docs/reference/field-reference.md,docs/reference/incoming"
@@ -14,7 +14,7 @@ send_image,Send Image,caption,string,Caption,False,True,True,True,True,ok,"docs/
 send_image,Send Image,contact_name,string,Contact name ({name}) / اسم جهة الاتصال,False,True,True,True,True,ok,"docs/actions/send_document.md,docs/actions/send_image.md,docs/actions/send_text_message.md,docs/actions/send_video.md,do"
 send_image,Send Image,contact_phone,string,Contact number ({phone}) / رقم جهة الاتصال,False,True,True,True,True,ok,"docs/actions/send_document.md,docs/actions/send_image.md,docs/actions/send_text_message.md,docs/actions/send_video.md,do"
 send_image,Send Image,quote_ref,string,Quote Reference (original message text),False,True,True,True,True,ok,"docs/actions/send_document.md,docs/actions/send_image.md,docs/actions/send_text_message.md,docs/actions/send_video.md,do"
-send_video,Send Video,single_send_warning,help,Note,False,False,False,True,True,help-note,docs/reference/plug-page-copy-ar.md
+send_video,Send Video,single_send_warning,help,Note,False,True,False,True,True,help-note,docs/reference/plug-page-copy-ar.md
 send_video,Send Video,instance_id,dropdown,Device,True,True,True,True,True,ok,"README.md,docs/actions/add_campaign_recipients.md,docs/actions/chatbot-ar.md,docs/actions/chatbot.md,docs/actions/connec"
 send_video,Send Video,jid,string,Recipient (phone number or WhatsApp JID),True,True,True,True,True,ok,"docs/actions/chatbot-ar.md,docs/actions/chatbot.md,docs/actions/group-sender.md,docs/actions/numbered-options.md,docs/ac"
 send_video,Send Video,videourl,string,Video URL,True,True,True,True,True,ok,"docs/actions/send_video.md,docs/reference/field-reference.md,docs/reference/incoming-message-and-send-actions-ar.md,docs"
@@ -22,11 +22,11 @@ send_video,Send Video,caption,string,Caption,False,True,True,True,True,ok,"docs/
 send_video,Send Video,contact_name,string,Contact name ({name}) / اسم جهة الاتصال,False,True,True,True,True,ok,"docs/actions/send_document.md,docs/actions/send_image.md,docs/actions/send_text_message.md,docs/actions/send_video.md,do"
 send_video,Send Video,contact_phone,string,Contact number ({phone}) / رقم جهة الاتصال,False,True,True,True,True,ok,"docs/actions/send_document.md,docs/actions/send_image.md,docs/actions/send_text_message.md,docs/actions/send_video.md,do"
 send_video,Send Video,quote_ref,string,Quote Reference (original message text),False,True,True,True,True,ok,"docs/actions/send_document.md,docs/actions/send_image.md,docs/actions/send_text_message.md,docs/actions/send_video.md,do"
-send_audio,Send Audio,single_send_warning,help,Note,False,False,False,True,True,help-note,docs/reference/plug-page-copy-ar.md
+send_audio,Send Audio,single_send_warning,help,Note,False,True,False,True,True,help-note,docs/reference/plug-page-copy-ar.md
 send_audio,Send Audio,instance_id,dropdown,Device,True,True,True,True,True,ok,"README.md,docs/actions/add_campaign_recipients.md,docs/actions/chatbot-ar.md,docs/actions/chatbot.md,docs/actions/connec"
 send_audio,Send Audio,jid,string,Recipient (phone number or WhatsApp JID),True,True,True,True,True,ok,"docs/actions/chatbot-ar.md,docs/actions/chatbot.md,docs/actions/group-sender.md,docs/actions/numbered-options.md,docs/ac"
 send_audio,Send Audio,audiourl,string,Audio URL,True,True,True,True,True,ok,"docs/actions/send_audio.md,docs/reference/field-reference.md,docs/reference/incoming-message-and-send-actions-ar.md,docs"
-send_document,Send Document,single_send_warning,help,Note,False,False,False,True,True,help-note,docs/reference/plug-page-copy-ar.md
+send_document,Send Document,single_send_warning,help,Note,False,True,False,True,True,help-note,docs/reference/plug-page-copy-ar.md
 send_document,Send Document,instance_id,dropdown,Device,True,True,True,True,True,ok,"README.md,docs/actions/add_campaign_recipients.md,docs/actions/chatbot-ar.md,docs/actions/chatbot.md,docs/actions/connec"
 send_document,Send Document,jid,string,Recipient (phone number or WhatsApp JID),True,True,True,True,True,ok,"docs/actions/chatbot-ar.md,docs/actions/chatbot.md,docs/actions/group-sender.md,docs/actions/numbered-options.md,docs/ac"
 send_document,Send Document,docurl,string,Document URL,True,True,True,True,True,ok,"docs/actions/send_document.md,docs/actions/whats360_order_alert.md,docs/reference/field-reference.md,docs/reference/inco"
@@ -46,12 +46,12 @@ create_campaign,Create Campaign,name,string,Campaign Name,True,True,True,True,Tr
 create_campaign,Create Campaign,message_content,string,Message,True,True,True,True,True,ok,"README.md,docs/actions/add_campaign_recipients.md,docs/actions/chatbot-ar.md,docs/actions/chatbot.md,docs/actions/connec"
 create_campaign,Create Campaign,campaign_type,dropdown,Campaign Type,False,True,True,True,True,ok,"docs/actions/create_campaign.md,docs/actions/list_campaigns.md,docs/reference/field-reference.md,docs/reference/plug-pag"
 create_campaign,Create Campaign,daily_limit,number,Daily Limit,False,True,True,True,True,ok,"docs/actions/create_campaign.md,docs/actions/list_campaigns.md,docs/reference/field-reference.md,docs/reference/plug-pag"
-create_campaign,Create Campaign,min_delay_ms,number,Minimum Delay (ms),False,True,False,True,True,ok,"docs/actions/create_campaign.md,docs/actions/list_campaigns.md,docs/reference/field-reference.md,docs/reference/plug-pag"
+create_campaign,Create Campaign,min_delay_ms,number,Minimum Delay (ms),False,True,True,True,True,ok,"docs/actions/create_campaign.md,docs/actions/list_campaigns.md,docs/reference/field-reference.md,docs/reference/plug-pag"
 create_campaign,Create Campaign,max_delay_ms,number,Maximum Delay (ms),False,True,True,True,True,ok,"docs/actions/create_campaign.md,docs/actions/list_campaigns.md,docs/reference/field-reference.md,docs/reference/plug-pag"
 create_campaign,Create Campaign,batch_size,number,Batch Size,False,True,True,True,True,ok,"docs/actions/create_campaign.md,docs/actions/list_campaigns.md,docs/reference/field-reference.md,docs/reference/plug-pag"
 create_campaign,Create Campaign,batch_pause_min,number,Batch Pause,False,True,True,True,True,ok,"docs/actions/create_campaign.md,docs/actions/list_campaigns.md,docs/reference/field-reference.md,docs/reference/plug-pag"
-create_campaign,Create Campaign,send_hour_start,dropdown,Send From Hour,False,True,False,True,True,ok,"docs/actions/create_campaign.md,docs/actions/list_campaigns.md,docs/reference/field-reference.md,docs/reference/plug-pag"
-create_campaign,Create Campaign,send_hour_end,dropdown,Send Until Hour,False,True,False,True,True,ok,"docs/actions/create_campaign.md,docs/actions/list_campaigns.md,docs/reference/field-reference.md,docs/reference/plug-pag"
+create_campaign,Create Campaign,send_hour_start,dropdown,Send From Hour,False,True,True,True,True,ok,"docs/actions/create_campaign.md,docs/actions/list_campaigns.md,docs/reference/field-reference.md,docs/reference/plug-pag"
+create_campaign,Create Campaign,send_hour_end,dropdown,Send Until Hour,False,True,True,True,True,ok,"docs/actions/create_campaign.md,docs/actions/list_campaigns.md,docs/reference/field-reference.md,docs/reference/plug-pag"
 add_campaign_recipients,Add Campaign Recipients,instance_id,dropdown,Device,True,True,True,True,True,ok,"README.md,docs/actions/add_campaign_recipients.md,docs/actions/chatbot-ar.md,docs/actions/chatbot.md,docs/actions/connec"
 add_campaign_recipients,Add Campaign Recipients,campaign_id,dropdown,Campaign,True,True,True,True,True,ok,"README.md,docs/actions/add_campaign_recipients.md,docs/actions/create_campaign.md,docs/actions/delete_campaign.md,docs/a"
 add_campaign_recipients,Add Campaign Recipients,recipients,string,Recipients,True,True,True,True,True,ok,"README.md,docs/actions/add_campaign_recipients.md,docs/actions/create_campaign.md,docs/actions/pause_campaign.md,docs/ac"
@@ -65,8 +65,8 @@ stop_campaign,Stop Campaign,instance_id,dropdown,Device,True,True,True,True,True
 stop_campaign,Stop Campaign,campaign_id,dropdown,Campaign,True,True,True,True,True,ok,"README.md,docs/actions/add_campaign_recipients.md,docs/actions/create_campaign.md,docs/actions/delete_campaign.md,docs/a"
 delete_campaign,Delete Campaign,instance_id,dropdown,Device,True,True,True,True,True,ok,"README.md,docs/actions/add_campaign_recipients.md,docs/actions/chatbot-ar.md,docs/actions/chatbot.md,docs/actions/connec"
 delete_campaign,Delete Campaign,campaign_id,dropdown,Campaign,True,True,True,True,True,ok,"README.md,docs/actions/add_campaign_recipients.md,docs/actions/create_campaign.md,docs/actions/delete_campaign.md,docs/a"
-new_incoming_message,Whats360 Webhook,single_send_warning,help,Note,False,False,False,True,True,help-note,docs/reference/plug-page-copy-ar.md
-new_incoming_message,Whats360 Webhook,setup_guide,help,Note,False,False,False,True,True,help-note,"docs/audit/whats360-audit-report.md,docs/reference/plug-page-copy-ar.md,docs/triggers/message_send_failed.md,docs/trigge"
+new_incoming_message,Whats360 Webhook,single_send_warning,help,Note,False,True,False,True,True,help-note,docs/reference/plug-page-copy-ar.md
+new_incoming_message,Whats360 Webhook,setup_guide,help,Note,False,True,False,True,True,help-note,"docs/audit/whats360-audit-report.md,docs/reference/plug-page-copy-ar.md,docs/triggers/message_send_failed.md,docs/trigge"
 create_device,Create Device,device_id,string,Device ID,True,True,True,True,True,ok,"README.md,docs/actions/chatbot.md,docs/actions/connect_device.md,docs/actions/create_device.md,docs/actions/delete_devic"
 create_device,Create Device,device_name,string,Device Name,False,True,True,True,True,ok,"docs/actions/create_device.md,docs/reference/field-reference.md,docs/reference/plug-page-copy-ar.md"
 connect_device,Connect Device,instance_id,dropdown,Device,True,True,True,True,True,ok,"README.md,docs/actions/add_campaign_recipients.md,docs/actions/chatbot-ar.md,docs/actions/chatbot.md,docs/actions/connec"
@@ -117,3 +117,10 @@ match_numbered_reply,Chatbot,contact_phone,string,رقم العميل / Contact 
 match_numbered_reply,Chatbot,quote,string,الاقتباس / Quote,False,True,True,True,True,ok,"docs/actions/chatbot-ar.md,docs/actions/chatbot.md,docs/actions/group-sender-ar.md,docs/actions/group-sender.md,docs/act"
 match_numbered_reply,Chatbot,node_guide,string,الدليل / Node guide,False,True,True,True,True,ok,"docs/actions/chatbot.md,docs/nodes/chat-bot-and-order-collector.md,docs/reference/build-decisions.md,docs/reference/inco"
 match_numbered_reply,Chatbot,is_from_me,string,is_from_me / From me,False,True,True,True,True,ok,"docs/actions/chatbot-ar.md,docs/actions/chatbot.md,docs/actions/send_audio.md,docs/actions/send_document.md,docs/actions"
+whats360_order_alert,Whats360 Order Alert,template,dropdown,Template,True,True,True,True,True,ok,"README.md,docs/actions/send_text_message.md,docs/actions/whats360_order_alert-ar.md,docs/actions/whats360_order_alert.md"
+whats360_order_alert,Whats360 Order Alert,source_data,string,Source data,True,True,True,True,True,ok,"docs/actions/whats360_order_alert-ar.md,docs/actions/whats360_order_alert.md,docs/reference/panel-captures/README.md,doc"
+whats360_order_alert,Whats360 Order Alert,phone_path,string,Phone path,False,True,True,True,True,ok,"docs/actions/whats360_order_alert-ar.md,docs/actions/whats360_order_alert.md,docs/reference/panel-captures/README.md,doc"
+whats360_order_alert,Whats360 Order Alert,name_path,string,Name path,False,True,True,True,True,ok,"docs/actions/whats360_order_alert-ar.md,docs/actions/whats360_order_alert.md,docs/reference/panel-captures/README.md,doc"
+whats360_order_alert,Whats360 Order Alert,message,string,Message,True,True,True,True,True,ok,"README.md,docs/actions/add_campaign_recipients.md,docs/actions/chatbot-ar.md,docs/actions/chatbot.md,docs/actions/connec"
+whats360_order_alert,Whats360 Order Alert,media_path,string,Media path,False,True,True,True,True,ok,"docs/actions/whats360_order_alert-ar.md,docs/actions/whats360_order_alert.md,docs/reference/panel-captures/README.md,doc"
+whats360_order_alert,Whats360 Order Alert,country_code,string,Country code,False,True,True,True,True,ok,"docs/actions/add_campaign_recipients.md,docs/actions/numbered-options.md,docs/actions/send_audio.md,docs/actions/send_do"

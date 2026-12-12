@@ -9,12 +9,18 @@ Every field entry is a dict:
 Sources for each entry: manifest/whats360-manifest.json (field list), the live
 builder panel text in docs/reference/panel-captures/, and the repo action pages.
 """
+import json
+import os
 
 TITLE = "دليل نودز Whats360 على ViaSocket"
 SUBTITLE = "شرح كامل من الألف إلى الياء: كل نود، وكل حقل، وكل خطأ شائع"
+_NODE_COUNT = len(json.load(open(os.path.join(
+    os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))),
+    "manifest/whats360-manifest.json")))["items"])
+
 COVER_META = [
     "إصدار 1.0 — ديسمبر 2026",
-    "مبني على manifest الإضافة (29 نود) + لقطات حقيقية من محرر ViaSocket",
+    "مبني على manifest الإضافة (%d نود) + لقطات حقيقية من محرر ViaSocket" % _NODE_COUNT,
     "المستندات المرجعية: whats360-viasocket-plugin",
 ]
 
@@ -946,7 +952,7 @@ CH_CREATE_CAMPAIGN = node_chapter(
          "what": "أقصى عدد رسايل في اليوم. افتراضي Whats360 500، وأقصى قيمة 1000.",
          "put": "سيبه على الافتراضي في أول حملة. لو رقمك جديد، ابدأ أقل من كده بكتير.",
          "breaks": "رقم أكبر من 1000 = رفض. ورقم كبير على رقم جديد = حظر أو رسايل مش بتوصل."},
-        {"key": "min_delay_ms", "name": "Min delay (ms) / أقصر فاصل", "req": False,
+        {"key": "min_delay_ms", "name": "Minimum delay (ms) / أقصر فاصل", "req": False,
          "what": "أقصر وقت بين رسالتين بالمللي ثانية. الافتراضي 3000.",
          "put": "3000 أو أكتر. 1000 معناها رسالة كل ثانية، وده أسرع من إن رقم عادي يستحمل.",
          "breaks": "فاصل صغير = رسايل بتتحظر أو بتفشل. ولو الحد الأدنى أكبر من الأقصى، الحملة مش هتبعت."},
@@ -963,11 +969,11 @@ CH_CREATE_CAMPAIGN = node_chapter(
                  "إن الوحدة مش مؤكدة. اعتبرها غير مؤكدة وتعامل على أساس إنها الأصغر.",
          "put": "سيبه فاضي في أول حملة. لو محتاج تبطّأ، جرّب على حملة صغيرة الأول وقيس الوقت الفعلي.",
          "breaks": "لو افترضت إنها دقايق وهي ثواني، الحملة هتبعت أسرع بكتير من اللي حسبته."},
-        {"key": "send_hour_start", "name": "Send hour start / ساعة بدء الإرسال", "req": False,
+        {"key": "send_hour_start", "name": "Send from hour / ساعة بدء الإرسال", "req": False,
          "what": "الساعة اللي الإرسال يبدأ فيها، من 0 لـ 23. الافتراضي 08:00.",
          "put": "حسب توقيت جمهورك، مش توقيتك. لو جمهورك في السعودية وإنت في مصر، فرق ساعة.",
          "breaks": "بداية في نص الليل = رسايل في وقت مش مناسب، وناس بتحظر الرقم."},
-        {"key": "send_hour_end", "name": "Send hour end / ساعة إيقاف الإرسال", "req": False,
+        {"key": "send_hour_end", "name": "Send until hour / ساعة إيقاف الإرسال", "req": False,
          "what": "الساعة اللي الإرسال يقف فيها، من 0 لـ 23. الافتراضي 22:00.",
          "put": "22 أو أقل. خليها أكبر من ساعة البداية.",
          "breaks": "أصغر من ساعة البداية = نافذة إرسال مقلوبة، والحملة مش هتبعت."},
@@ -1145,22 +1151,25 @@ def _status_rows():
                       "docs/reference/node-status.csv")
     if not _os.path.exists(p):
         return []
-    return list(_csv.DictReader(open(p, encoding="utf-8")))
+    lines = [ln for ln in open(p, encoding="utf-8").read().splitlines() if not ln.startswith("#")]
+    return list(_csv.DictReader(lines))
 
 
 def build_status_chapter():
     rows = _status_rows()
-    manifest_rows = [r for r in rows if r["node_key"] != "whats360_order_alert"]
     blocks = [
         ("p", "الفصل ده بيقول الحقيقة عن كل نود: هل جربناه بإيدينا، ولا هو مبني وموثق بس، ولا ناقص. "
               "الفرق مهم لأن النود اللي اتجرب إحنا شايفينه بيشتغل على حساب حقيقي، والنود اللي موثق بس "
               "وصفه مبني على الـ manifest واللوحة، وممكن يطلع فيه سلوك مش مكتوب."),
-        ("note", "الأرقام: %d نود في الـ manifest (24 action و5 triggers)، منهم %d اتجرب، و%d موثق بس. "
-                 "وفيه نود واحد موجود في المحرر ومش في الـ manifest. نفس الجدول في الريبو في "
+        ("note", "الأرقام: %d نود في الـ manifest (%d action و%d triggers)، منهم %d اتجربوا فعليا، "
+                 "و%d موثقين بس، و%d اتجرب جزئيا. نفس الجدول في الريبو في "
                  "docs/reference/node-status.csv." % (
-                     len(manifest_rows),
+                     len(rows),
+                     sum(1 for r in rows if r.get("type") == "action"),
+                     sum(1 for r in rows if r.get("type") == "trigger"),
                      sum(1 for r in rows if r["state"] == "Tested"),
-                     sum(1 for r in rows if r["state"] == "Documented only"))),
+                     sum(1 for r in rows if r["state"] == "Documented only"),
+                     sum(1 for r in rows if r["state"] not in ("Tested", "Documented only")))),
         ("h2", "الجدول"),
     ]
     tbl = [["النود", "النوع", "الإصدار", "الحالة", "الدليل"]]
@@ -1172,11 +1181,12 @@ def build_status_chapter():
     blocks.append(("p", "يعني النود موجود في الإضافة، وليه صفحة في الريبو، وكل حقوله موثقة في الدليل ده من "
                         "الـ manifest ومن اللوحة اللي صورناها. اللي مش موجود هو إننا شغلناه على حساب حقيقي "
                         "وشوفنا نتيجته. لو هتعتمد عليه في شغل جدي، جربه على حملة أو جهاز تجريبي الأول."))
-    blocks.append(("h2", "اللي ناقص"))
-    blocks.append(("p", "Whats360 Order Alert موجود في المحرر وموثق في الدليل، لكنه مش موجود في الـ manifest "
-                        "ومش ليه صفحة في الريبو. اتجرب جزئيا (تنبيه واحد)، والدليل بيوصفه من اللي شفناه في المحرر."))
+    blocks.append(("h2", "اللي اتجرب جزئيا"))
+    blocks.append(("p", "Whats360 Order Alert: بقى في الـ manifest وله صفحة في الريبو بالعربي والإنجليزي، "
+                        "واتجرب جزئيا، تنبيه واحد وصل. اللي لسه مش متأكدين منه (النسخة والـ rowid) مكتوب "
+                        "في فصله، والفرق بيتحسم بقراءة حية من الهب مش من الورق."))
     return {"title": "حالة كل نود: متجرب ولا موثق ولا ناقص", "blocks": blocks, "newpage": True,
-            "toc": ["الجدول", "اللي موثق بس", "اللي ناقص"]}
+            "toc": ["الجدول", "اللي موثق بس", "اللي اتجرب جزئيا"]}
 
 
 CH_STATUS = build_status_chapter()
