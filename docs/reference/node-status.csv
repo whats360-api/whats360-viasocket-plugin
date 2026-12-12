@@ -29,9 +29,7 @@ whats360_group_sender,Whats360 Group Sender,,V17,16,Tested,Group Sender (V24 ف�
 numbered_option_reply,Numbered Option Reply,,V4,3,Documented only,مبني ومنشور وموثق من الـ manifest واللوحة، ومجرّبناهوش بنفسنا,
 match_numbered_reply,Match Numbered Reply,,V11,17,Tested,الشات بوت (V19 في المحرر) اتجرب برد على رسالة واردة، والرد رجع صح,
 whats360_order_alert,Whats360 Order Alert,action,V10,7,Tested جزئيا,بقى في المانيفست (hand_added) وله صفحة عربي وإنجليزي. النسخة V10 والـrowid متقريين من صاحب المنتج مش من الهب، والفرق ده بيتحسم بقراءة حية,guide/shots/order-alert-fields.png
-# ملاحظة على العدد: 24 ولا 25 أكشن
-# المانيفست بقى فيه 25 أكشن و5 تريجر (30 عنصر) بعد ضم Whats360 Order Alert.
-# أقوى دليل في الريبو: تصدير المانيفست بتاريخ 2026-12-11T22:30Z كان 24 أكشن و5 تريجر، وفيه whats360_group_sender كأكشن منشور V17 (version_rowid rowk41w2ryl6) ومن غير Whats360 Order Alert.
-# يعني الـ24 القديمة كانت بتحسب Group Sender ومش بتحسب Order Alert، وضم الاتنين معناه 25.
-# اللي بيحسم الفرق نهائي: قراءة حية من الهب لصف الأكشنات في التطبيق rowytqjdijwn بعد ما app.viasocket.com يرجع، وتتأكد قبل ما نص صفحة البلاجن يطلع.
-# مفيش حذف على الحساب: الاتنين منشورين، والعدد اللي هيظهر للناس لازم يطابق اللي على المنصة.
+# العدد محسوم من قراءة حية بتاريخ 2026-12-12T17:22Z (GET developers/20642/get/actions?identifier=rowytqjdijwn&filter=getAllActions):
+# 31 صف في التطبيق: 25 أكشن منشور + 5 تريجر منشور = 30 عنصر، وصف واحد زيادة اسمه chatbot (row0xtxb2kcb) غير منشور فمش محسوب.
+# يعني 25 صح، والمانيفست مطابق للقراءة الحية. Group Sender هو rowq7a4i4y6x والنسخة الحية rowobox2wocl (V24).
+# Whats360 Order Alert هو rowgdsb0c1e3 والنسخة الحية row99jw70p8x (V10 بحسب قراءة صاحب المنتج).
