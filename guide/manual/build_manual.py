@@ -38,6 +38,7 @@ code { font-family: "DejaVu Sans Mono", monospace; font-size: 9.6pt;
        direction: ltr; unicode-bidi: embed; }
 table { width:100%; border-collapse: collapse; margin: 2mm 0 4mm 0; font-size: 10pt;
         page-break-inside: avoid; }
+table.big { page-break-inside: auto; }
 th { background:#f2f6f5; color:#0b6b60; text-align:right; font-weight:600;
      border:1px solid #d7e8e4; padding:2mm 2.4mm; }
 td { border:1px solid #e2ecea; padding:1.8mm 2.4mm; vertical-align: top; }
@@ -97,7 +98,65 @@ def render_block(b, root):
         head, rows = b[1], b[2]
         h = "".join("<th>%s</th>" % esc(c) for c in head)
         body = "".join("<tr>%s</tr>" % "".join("<td>%s</td>" % esc(c) for c in r) for r in rows)
-        return "<table><thead><tr>%s</tr></thead><tbody>%s</tbody></table>" % (h, body)
+        cls = ' class="big"' if len(rows) > 12 else ""
+        return "<table%s><thead><tr>%s</tr></thead><tbody>%s</tbody></table>" % (cls, h, body)
+    if kind == "fieldref":
+        import json as _json
+        man = _json.load(open(os.path.join(ROOT, "manifest/whats360-manifest.json"),
+                              encoding="utf-8"))
+        parts = []
+        for item in man["items"]:
+            ins = [i for i in item.get("inputs", []) if i.get("type") != "help"]
+            if not ins:
+                continue
+            parts.append("<h3>%s (%s) — V%s</h3>" % (
+                esc(item.get("name") or item["key"]), esc(item["key"]),
+                esc(item.get("version", "?"))))
+            rows = [[i.get("label") or "", i["key"],
+                     "مطلوب" if i.get("required") else "اختياري",
+                     i.get("type", "")] for i in ins]
+            h = "".join("<th>%s</th>" % esc(c) for c in
+                        ["الحقل كما يظهر في المحرر", "المفتاح", "إلزامي؟", "النوع"])
+            b = "".join("<tr>%s</tr>" % "".join("<td>%s</td>" % esc(c) for c in r)
+                        for r in rows)
+            parts.append("<table><thead><tr>%s</tr></thead><tbody>%s</tbody></table>" % (h, b))
+        return "\n".join(parts)
+    if kind == "matrix":
+        import csv as _csv
+        rows = list(_csv.DictReader(open(os.path.join(ROOT, "docs/reference/coverage-matrix.csv"),
+                                         encoding="utf-8")))
+        order, agg = [], {}
+        for r in rows:
+            k = r["node_key"]
+            if k not in agg:
+                agg[k] = {"name": r["node_name"], "fields": 0, "guide": 0, "repo": 0,
+                          "plug": 0, "notes": 0, "explained": 0}
+                order.append(k)
+            a = agg[k]
+            if r["gap_class"] == "help-note":
+                a["notes"] += 1
+                continue
+            a["fields"] += 1
+            a["guide"] += r["in_pdf_guide"] == "True"
+            a["explained"] += r.get("in_guide_explained") == "True"
+            a["repo"] += r["in_repo_pages"] == "True"
+            a["plug"] += r["in_plug_page"] == "True"
+        body = []
+        tot = {"fields": 0, "guide": 0, "repo": 0, "plug": 0, "notes": 0, "explained": 0}
+        for k in order:
+            a = agg[k]
+            for key in tot:
+                tot[key] += a[key]
+            body.append([a["name"] or k, str(a["fields"]), str(a["explained"]),
+                         str(a["guide"]), str(a["repo"]), str(a["plug"])])
+        body.append(["الإجمالي", str(tot["fields"]), str(tot["explained"]),
+                     str(tot["guide"]), str(tot["repo"]), str(tot["plug"])])
+        head = ["النود", "حقول إدخال", "شرح حقل بحقل", "مذكور في الدليل",
+                "في صفحات المستودع", "في نص صفحة الإضافة"]
+        h = "".join("<th>%s</th>" % esc(c) for c in head)
+        b = "".join("<tr>%s</tr>" % "".join("<td>%s</td>" % esc(c) for c in r) for r in body)
+        return ("<table><thead><tr>%s</tr></thead><tbody>%s</tbody></table>"
+                % (h, b))
     if kind == "shot":
         path, cap = b[1], b[2]
         full = os.path.join(ROOT, path)
@@ -131,6 +190,23 @@ def build():
             out.append(render_block(b, ROOT))
         out.append("</section>")
     out.append("</body></html>")
+    # plain-text digest of the chapters that explain fields, used by build_matrix.py
+    # so that the appendix listings cannot count as field-by-field documentation.
+    digest = []
+    for ch in C.CHAPTERS:
+        if ch.get("appendix"):
+            continue
+        digest.append(ch["title"])
+        for b in ch["blocks"]:
+            if b[0] in ("h2", "h3", "h4", "p", "warn", "note"):
+                digest.append(str(b[1]))
+            elif b[0] in ("ul", "ol"):
+                digest.extend(str(x) for x in b[1])
+            elif b[0] == "table":
+                for row in b[2]:
+                    digest.append(" | ".join(str(c) for c in row))
+    with open(os.path.join(HERE, "guide-body-text.txt"), "w", encoding="utf-8") as f:
+        f.write("\n".join(digest))
     html_out = "\n".join(out)
     path = os.path.join(ROOT, "guide", "whats360-manual-ar.html")
     with open(path, "w", encoding="utf-8") as f:

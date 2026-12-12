@@ -18,6 +18,7 @@ code { font-family: "DejaVu Sans Mono", monospace; font-size: 9.6pt;
        direction: ltr; unicode-bidi: embed; }
 table { width:100%; border-collapse: collapse; margin: 2mm 0 4mm 0; font-size: 10pt;
         page-break-inside: avoid; }
+table.big { page-break-inside: auto; }
 th { background:#f2f6f5; color:#0b6b60; text-align:right; font-weight:600;
      border:1px solid #d7e8e4; padding:2mm 2.4mm; }
 td { border:1px solid #e2ecea; padding:1.8mm 2.4mm; vertical-align: top; }
@@ -150,6 +151,25 @@ td { border:1px solid #e2ecea; padding:1.8mm 2.4mm; vertical-align: top; }
 <div class="lvl2">Message</div>
 <div class="lvl2">Media path</div>
 <div class="lvl2">Country code</div>
+<li>نودز الأجهزة والحملات</li>
+<div class="lvl2">إدارة الأجهزة</div>
+<div class="lvl2">الحملات</div>
+<div class="lvl2">مصايد الحملات</div>
+<li>الحدود والمصايد</li>
+<div class="lvl2">أكواد الأخطاء من Whats360</div>
+<div class="lvl2">أشهر ست مشاكل في المحرر نفسه</div>
+<div class="lvl2">حدود الميديا</div>
+<div class="lvl2">حدود مش موثقة</div>
+<li>أمثلة فلوات كاملة</li>
+<div class="lvl2">رد تلقائي بكلمة مفتاحية</div>
+<div class="lvl2">تنبيه أوردر على واتساب</div>
+<div class="lvl2">سؤال بخيارات وربط الرد</div>
+<li>ملحق: مصفوفة تغطية الحقول</li>
+<div class="lvl2">ملخص لكل نود</div>
+<div class="lvl2">الحقول اللي هي صناديق شرح مش حقول إدخال</div>
+<div class="lvl2">اللي محتاج يتغير في تعريف الإضافة</div>
+<li>ملحق: المرجع الكامل لكل حقل في الإضافة</li>
+<div class="lvl2">كل نود وكل حقل كما هو في manifest الإضافة</div>
 </ol></div>
 <section>
 <h2>القواعد الأساسية قبل أي نود</h2>
@@ -614,5 +634,115 @@ td { border:1px solid #e2ecea; padding:1.8mm 2.4mm; vertical-align: top; }
 <p>لو كان خطأ أو فاضي: كود غلط = التنبيهات تروح لأرقام في دولة تانية أو تفشل.</p>
 <h2>أخطاء شائعة في هذا النود</h2>
 <ul><li>ربطنا حقل واحد في Source data بدل جسم التريجر، فكل المسارات رجعت فاضية.</li><li>نسينا كود الدولة، فالرسالة رجعت مرفوضة لأن الرقم محلي.</li><li>استخدمنا متغير {{order}} ومفيش حقل بالاسم ده في بيانات المتجر، فالعميل قرا {{order}}.</li><li>مسار الميديا كان صفحة فاتورة محمية بتسجيل دخول، فالمرفق فشل.</li></ul>
+</section>
+<section>
+<h2>نودز الأجهزة والحملات</h2>
+<p>دي نودز إدارة مش إرسال: بتتعامل مع أجهزة Whats360 والحملات المرسلة منها. مفيش فيها رسالة بتوصل لعميل، لكن الغلط فيها بيأثر على كل الفلوات اللي بتستخدم نفس الجهاز.</p>
+<h2>إدارة الأجهزة</h2>
+<table><thead><tr><th>النود</th><th>بيعمل إيه</th><th>الحقول</th><th>لو غلطت</th></tr></thead><tbody><tr><td>Create Device</td><td>بيعمل جهاز جديد في الحساب</td><td>Device ID (حروف وأرقام وشرطات)، Device Name</td><td>Device ID مكرر أو فيه رموز = فشل. الاسم مجرد اسم للعرض، مش بيأثر على الإرسال.</td></tr><tr><td>Connect Device</td><td>بيوصل الجهاز ويبدأ جلسة واتساب</td><td>Device</td><td>لو الجهاز مش في الحساب، الفشل فوري.</td></tr><tr><td>Disconnect Device</td><td>بيفصل الجهاز ويسيبه في الحساب</td><td>Device</td><td>الفصل بيوقف كل الفلوات اللي بتبعت منه.</td></tr><tr><td>Delete Device</td><td>بيشيل الجهاز من الحساب نهائي</td><td>Device</td><td>مفيش رجوع. أي نود فيه الجهاز ده هيبدأ يفشل.</td></tr><tr><td>Get Device Status</td><td>بيرجع حالة الاتصال (status، connected، logged_in، push_name)</td><td>Device</td><td>نود للقراءة بس، مش بيغير حاجة.</td></tr><tr><td>Get Device QR</td><td>بيرجع كود QR للربط</td><td>Device</td><td>الكود مؤقت، فاستخدمه في نفس التشغيل.</td></tr><tr><td>List Devices</td><td>بيرجع كل الأجهزة في الحساب</td><td>Response Fields (اختياري)</td><td>سيبه فاضي ترجع كل الأعمدة؛ تحديده بيقلل الحجم.</td></tr></tbody></table>
+<h2>الحملات</h2>
+<p>الحملة هي الطريقة الوحيدة لإرسال جماعي في Whats360. الإرسال من نود واحد بيفضل لمستلم واحد، فأي ليستة لازم تعدي على حملة.</p>
+<table><thead><tr><th>النود</th><th>بيعمل إيه</th><th>الحقول المهمة</th></tr></thead><tbody><tr><td>Create Campaign</td><td>بيعمل حملة جديدة على جهاز</td><td>Device، Campaign Name، Message (بيقبل {{name}})، وبعدين التباعد: Daily Limit، Minimum/Maximum Delay (ms)، Batch Size، Batch Pause، Send From/Until Hour</td></tr><tr><td>Add Campaign Recipients</td><td>بيضيف مستقبلين للحملة</td><td>Campaign + ليستة الأرقام</td></tr><tr><td>Start Campaign</td><td>بيبدأ الإرسال</td><td>Campaign</td></tr><tr><td>Pause / Resume Campaign</td><td>بيوقف ويستأنف</td><td>Campaign</td></tr><tr><td>Stop Campaign</td><td>بيوقف نهائي</td><td>Campaign</td></tr><tr><td>Delete Campaign</td><td>بيشيل الحملة</td><td>Campaign</td></tr><tr><td>Get Campaign Status</td><td>بيرجع العدد الكلي والمرسل والفاشل والمتخطى</td><td>Campaign</td></tr><tr><td>List Campaigns</td><td>بيرجع حملات جهاز معين</td><td>Device، Response Fields (اختياري)</td></tr></tbody></table>
+<h2>مصايد الحملات</h2>
+<ul><li>التباعد له قيم افتراضية لازم تعرفها: Daily Limit افتراضي 500 وحد أقصى 1000، Delay من 3000 لـ7000 مللي ثانية، Batch Size افتراضي 20 وياخد من 1 لـ50، وساعات الإرسال من 08:00 لـ22:00.</li><li>Batch Pause موجود كـ batch_pause_min و batch_pause_max، وWhats360 مش بتذكر وحدة القياس في أي مكان. اختبره قبل ما تعتمد عليه.</li><li>الحملة من غير مستقبلين بتبدأ وتخلص من غير ما تبعت حاجة.</li><li>Campaign في النودز دي معناه معرّف الحملة اللي رجع من Create Campaign، مش اسم الحملة.</li></ul>
+</section>
+<section>
+<h2>الحدود والمصايد</h2>
+<p>الفصل ده مش نظري. كل بند فيه حصل فعلا أثناء بناء الإضافة، ومكتوب معاه الشكل اللي بتشوفه والسبب والإصلاح.</p>
+<h2>أكواد الأخطاء من Whats360</h2>
+<table><thead><tr><th>الكود</th><th>معناه</th><th>اللي تعمله</th></tr></thead><tbody><tr><td>400</td><td>باراميتر ناقص أو غير صالح</td><td>راجع الحقول المطلوبة، وروابط الميديا، وصيغة الرقم.</td></tr><tr><td>401</td><td>الجهاز مش متصل</td><td>افتح Whats360 وتأكد إن الجهاز online، وشوف QR لو محتاج.</td></tr><tr><td>403</td><td>وصلت للحد (رسائل أو طلبات)</td><td>استنى أو راجع الباقة. التوثيق مش بيفرق بين اشتراك منتهي وباقة خلصت.</td></tr><tr><td>404</td><td>الجهاز مش موجود</td><td>الجهاز اتشال أو الـ id غلط. اختار الجهاز من القايمة من جديد.</td></tr><tr><td>463</td><td>رفض متعلق بالمستلم</td><td>الرقم مش على واتساب، أو المحادثة مقفولة، أو الجروب مش موجود.</td></tr><tr><td>500</td><td>خطأ في سيرفر Whats360</td><td>أعد المحاولة بعد شوية، ولو متكرر ابلغ Whats360.</td></tr></tbody></table>
+<h2>أشهر ست مشاكل في المحرر نفسه</h2>
+<h3>النود بيرجع 400 ورسالة "Keyword rules could not be read"</h3>
+<p>السبب مش في الكلمات، السبب في السطور. لو كتبت القواعد سطر سطر في خانة المحرر، كل Enter بيتسجل أحيانا كالحرفين backslash وn، فكل القواعد بتلزق في سطر واحد والـ parser يرفض المجموعة كلها.</p>
+<p>الإصلاح: امسح الخانة واكتب سطر واحد في المرة بزرار Enter الحقيقي، أو الصق النص بسطور حقيقية. قبل الحفظ اتأكد إن عدد الأسطر صح وإن مفيش أي backslash-n ظاهر، وبعدين اعمل blur للخانة واستنى علامة التغيير وبعدها Save.</p>
+<h3>الإعدادات مش بتتحفظ، أو زرار Save مبيعملش حاجة</h3>
+<p>لوحة النود بتعتبر الفورم متغير لما الحقل يفقد التركيز (blur). لو كتبت ودوست Save على طول، الزرار بيكون لسه مقفول والتعديل مش متسجل أصلا، وبعد الريفريش القيمة القديمة ترجع.</p>
+<p>في نود Group Sender خانة المنشن widget مش بتاخد تركيز غير لما تدوس جواها بالماوس. الحل: دوس جوه الخانة بالماوس، اختار الكل واستبدل، وبعدين دوس في أي مكان تاني واستنى علامة Unsaved Changes.</p>
+<h3>الإعدادات بترجع فاضية بعد تحديث الإصدار</h3>
+<p>لما الأكشن بيتحدث لإصدار جديد، النود القديم ممكن يفضل مثبت على الإصدار القديم أو يفقد قيم حقول مابقاش لها مقابل. راجع النود بعد أي تحديث، واتأكد إن الإصدار اللي في النود هو اللي إنت متوقعه.</p>
+<h3>الفلوان بيردوا على بعض في لوب</h3>
+<p>كل رسالة صادرة من فلو بتوصل للفلو التاني كرسالة واردة، ومفيش حاجة بتوقف السلسلة. الإصلاح تلات حاجات مع بعض: اتجاه الويب هوك "رسائل واردة بس"، وحماية is_from_me جوه النودز، واقتباس مفعل عشان الرد يبان رد.</p>
+<h3>الميديا بتوصل BIN</h3>
+<p>لو الملف مستضاف على سيرفر بيرد Content-Type من نوع application/octet-stream، واتساب بيستلمه كمستند اسمه BIN. الإصلاح: استضف الملف على سيرفر بيرد النوع الصح، أو استخدم jsDelivr لنفس المسار، لأنه بيرد pdf كـ application/pdf وjpg كـ image/jpeg وmp3 كـ audio/mpeg وmp4 كـ video/mp4.</p>
+<h3>الويب هوك بيشاور على فلو تاني</h3>
+<p>لو فلوين بنفس الاسم، الصف ممكن يتوجه للفلو الغلط، أو فلوين يردوا على نفس الرسالة. افتح صف الويب هوك واقرا الـ flow id اللي فيه، وقارنه بالـ id اللي في رابط الفلو نفسه، مش بالاسم.</p>
+<h2>حدود الميديا</h2>
+<ul><li>الرابط لازم يكون متاح للعامة، وWhats360 هي اللي بتنزّل الملف.</li><li>اسم الملف اللي العميل هيشوفه بييجي من آخر جزء في الرابط، ولو مفيش امتداد بيوصل من غير اسم مفهوم.</li><li>النص المقتبس بيتقص عند 300 حرف.</li><li>الصوت في واتساب مالوش تعليق في الـ API، فالنص بيتبعت كرسالة تانية.</li></ul>
+<h2>حدود مش موثقة</h2>
+<p>حدود المعدل (rate limits) والكوتة الشهرية مش موثقة من Whats360 في أي مكان. يعني متعتمدش على رقم معين في التخطيط، وراقب 403 عمليا. ووقفة الدفعات في نودز الحملة موجودة كـ batch_pause_min و batch_pause_max، والوحدة نفسها مش موثقة.</p>
+<div class="warn">كل الأرقام دي اتقاست أو اتقرات من لوحة Whats360 نفسها في يوم العمل ده. لو Whats360 غيرت حد من الحدود، المصدر اللي تثق فيه هو اللوحة، مش الدليل ده.</div>
+</section>
+<section>
+<h2>أمثلة فلوات كاملة</h2>
+<p>تلات فلوات كاملة، كل واحد مبني من النودز اللي اتشرحت فوق. الخطوات مرتبة بالشكل اللي تبنيه في المحرر.</p>
+<h2>1) رد تلقائي بكلمة مفتاحية</h2>
+<ol><li>تريجر Whats360 Webhook، والاتجاه رسائل واردة بس.</li><li>نود شرط: لو is_from_me صحيح، وقف الفلو. ده اللي يمنع الرد على نفسك.</li><li>نود Chatbot: الجهاز من التريجر، jid المحادثة من التريجر، الرسالة الواردة من التريجر، والكلمات المفتاحية زي «سعر» و«شحن» و«مواعيد».</li><li>الرد الافتراضي نص قصير يقول للعميل يكتب «قائمة» عشان يشوف الخيارات، مع append_keywords = yes.</li></ol>
+<div class="note">جرّبه من رقم تاني غير رقم الجهاز. لو جربت من نفس الرقم هتطلع رسالة صادرة والتريجر مش هيفتح.</div>
+<h2>2) تنبيه أوردر على واتساب</h2>
+<ol><li>تريجر ويب هوك المتجر (Shopify أو غيره)، والرسالة بتوصل مع بيانات الأوردر.</li><li>نود Whats360 Order Alert: Template، و Source data مربوط بجسم التريجر كامل، و Phone path زي $.customer.phone، و Name path زي $.customer.first_name، ونص الرسالة فيه {{order}} و{{name}}، و Media path لو فيه فاتورة.</li><li>لو رقم العميل مش بصيغة دولية، حدد Country code.</li><li>اختبر بأوردر تجريبي وشوف الرسالة والمرفق.</li></ol>
+<h2>3) سؤال بخيارات وربط الرد</h2>
+<ol><li>نود Send Numbered Options: السؤال، وبعده الاختيارات كل واحد في سطر، وتأخير من 0 لـ5 ثواني.</li><li>التريجر Numbered Option Reply (أو Chatbot في الفلوات الجديدة) بيقرا الرد ويطابقه.</li><li>خريطة الكلمات بنفس ترتيب الاختيارات، و match_mode = both عشان العميل يقدر يرد برقم أو بكلمة.</li><li>catch_all = unknown، وبعده شرط يرد على العميل برسالة توضيح لو الرد مش مفهوم.</li></ol>
+<div class="warn">النود ده مش بيحفظ حالة: سؤال واحد مفتوح في المرة. لو محتاج تسأل عن حاجتين، خزن الإجابة بره الفلو.</div>
+</section>
+<section>
+<h2>ملحق: مصفوفة تغطية الحقول</h2>
+<p>المصفوفة دي بتتولد أوتوماتيك من manifest الإضافة ومن نص الدليل وصفحات المستودع ونص صفحة الإضافة. الملف الخام موجود في المستودع تحت docs/reference/coverage-matrix.csv، وكل سطر فيه حقل واحد.</p>
+<table><thead><tr><th>النود</th><th>حقول إدخال</th><th>شرح حقل بحقل</th><th>مذكور في الدليل</th><th>في صفحات المستودع</th><th>في نص صفحة الإضافة</th></tr></thead><tbody><tr><td>Send Text Message</td><td>6</td><td>6</td><td>6</td><td>6</td><td>6</td></tr><tr><td>Send Image</td><td>7</td><td>7</td><td>7</td><td>7</td><td>7</td></tr><tr><td>Send Video</td><td>7</td><td>7</td><td>7</td><td>7</td><td>7</td></tr><tr><td>Send Audio</td><td>3</td><td>3</td><td>3</td><td>3</td><td>3</td></tr><tr><td>Send Document</td><td>7</td><td>7</td><td>7</td><td>7</td><td>7</td></tr><tr><td>List Devices</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td></tr><tr><td>Get Device Status</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td></tr><tr><td>Get Device QR Code</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td></tr><tr><td>List Campaigns</td><td>2</td><td>2</td><td>2</td><td>2</td><td>2</td></tr><tr><td>Get Campaign Status</td><td>2</td><td>2</td><td>2</td><td>2</td><td>2</td></tr><tr><td>Create Campaign</td><td>11</td><td>7</td><td>11</td><td>11</td><td>11</td></tr><tr><td>Add Campaign Recipients</td><td>3</td><td>3</td><td>3</td><td>3</td><td>3</td></tr><tr><td>Start Campaign</td><td>2</td><td>2</td><td>2</td><td>2</td><td>2</td></tr><tr><td>Pause Campaign</td><td>2</td><td>2</td><td>2</td><td>2</td><td>2</td></tr><tr><td>Resume Campaign</td><td>2</td><td>2</td><td>2</td><td>2</td><td>2</td></tr><tr><td>Stop Campaign</td><td>2</td><td>2</td><td>2</td><td>2</td><td>2</td></tr><tr><td>Delete Campaign</td><td>2</td><td>2</td><td>2</td><td>2</td><td>2</td></tr><tr><td>Whats360 Webhook</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td></tr><tr><td>Create Device</td><td>2</td><td>2</td><td>2</td><td>2</td><td>2</td></tr><tr><td>Connect Device</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td></tr><tr><td>Disconnect Device</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td></tr><tr><td>Delete Device</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td></tr><tr><td>Send Numbered Options</td><td>6</td><td>6</td><td>6</td><td>6</td><td>6</td></tr><tr><td>Group Sender</td><td>16</td><td>16</td><td>16</td><td>16</td><td>16</td></tr><tr><td>Numbered Option Reply</td><td>3</td><td>3</td><td>3</td><td>3</td><td>3</td></tr><tr><td>Chatbot</td><td>17</td><td>17</td><td>17</td><td>17</td><td>17</td></tr><tr><td>الإجمالي</td><td>108</td><td>104</td><td>108</td><td>108</td><td>108</td></tr></tbody></table>
+<h2>اللي محتاج يتغير في تعريف الإضافة</h2>
+<ol><li>whats360_group_sender: الـ manifest فيه 16 حقل والواجهة بتعرض 19. الناقص: incoming_jid، is_from_me، source.</li><li>match_numbered_reply (Chatbot): 16 حقل في التعريف، و3 حقول إدخال بس في الواجهة. الباقي بيطبع كنص.</li><li>send_numbered_options: صفحات المستودع كانت بتذكر 5 حقول والـ manifest فيه 7. اتصلح.</li></ol>
+</section>
+<section>
+<h2>ملحق: المرجع الكامل لكل حقل في الإضافة</h2>
+<p>الجدول ده متولد أوتوماتيك من manifest/whats360-manifest.json، وبيقارن باللي في الدليل. صناديق الشرح (Note / Setup guide) مستبعدة لأنه مش حقول إدخال.</p>
+<h3>Send Text Message (send_text_message) — VV9</h3>
+<table><thead><tr><th>الحقل كما يظهر في المحرر</th><th>المفتاح</th><th>إلزامي؟</th><th>النوع</th></tr></thead><tbody><tr><td>Device</td><td>instance_id</td><td>مطلوب</td><td>dropdown</td></tr><tr><td>Recipient (phone number or WhatsApp JID)</td><td>jid</td><td>مطلوب</td><td>string</td></tr><tr><td>Message</td><td>msg</td><td>مطلوب</td><td>string</td></tr><tr><td>Contact name ({name}) / اسم جهة الاتصال</td><td>contact_name</td><td>اختياري</td><td>string</td></tr><tr><td>Contact number ({phone}) / رقم جهة الاتصال</td><td>contact_phone</td><td>اختياري</td><td>string</td></tr><tr><td>Quote Reference (original message text)</td><td>quote_ref</td><td>اختياري</td><td>string</td></tr></tbody></table>
+<h3>Send Image (send_image) — VV10</h3>
+<table><thead><tr><th>الحقل كما يظهر في المحرر</th><th>المفتاح</th><th>إلزامي؟</th><th>النوع</th></tr></thead><tbody><tr><td>Device</td><td>instance_id</td><td>مطلوب</td><td>dropdown</td></tr><tr><td>Recipient (phone number or WhatsApp JID)</td><td>jid</td><td>مطلوب</td><td>string</td></tr><tr><td>Image URL</td><td>imageurl</td><td>مطلوب</td><td>string</td></tr><tr><td>Caption</td><td>caption</td><td>اختياري</td><td>string</td></tr><tr><td>Contact name ({name}) / اسم جهة الاتصال</td><td>contact_name</td><td>اختياري</td><td>string</td></tr><tr><td>Contact number ({phone}) / رقم جهة الاتصال</td><td>contact_phone</td><td>اختياري</td><td>string</td></tr><tr><td>Quote Reference (original message text)</td><td>quote_ref</td><td>اختياري</td><td>string</td></tr></tbody></table>
+<h3>Send Video (send_video) — VV10</h3>
+<table><thead><tr><th>الحقل كما يظهر في المحرر</th><th>المفتاح</th><th>إلزامي؟</th><th>النوع</th></tr></thead><tbody><tr><td>Device</td><td>instance_id</td><td>مطلوب</td><td>dropdown</td></tr><tr><td>Recipient (phone number or WhatsApp JID)</td><td>jid</td><td>مطلوب</td><td>string</td></tr><tr><td>Video URL</td><td>videourl</td><td>مطلوب</td><td>string</td></tr><tr><td>Caption</td><td>caption</td><td>اختياري</td><td>string</td></tr><tr><td>Contact name ({name}) / اسم جهة الاتصال</td><td>contact_name</td><td>اختياري</td><td>string</td></tr><tr><td>Contact number ({phone}) / رقم جهة الاتصال</td><td>contact_phone</td><td>اختياري</td><td>string</td></tr><tr><td>Quote Reference (original message text)</td><td>quote_ref</td><td>اختياري</td><td>string</td></tr></tbody></table>
+<h3>Send Audio (send_audio) — VV7</h3>
+<table><thead><tr><th>الحقل كما يظهر في المحرر</th><th>المفتاح</th><th>إلزامي؟</th><th>النوع</th></tr></thead><tbody><tr><td>Device</td><td>instance_id</td><td>مطلوب</td><td>dropdown</td></tr><tr><td>Recipient (phone number or WhatsApp JID)</td><td>jid</td><td>مطلوب</td><td>string</td></tr><tr><td>Audio URL</td><td>audiourl</td><td>مطلوب</td><td>string</td></tr></tbody></table>
+<h3>Send Document (send_document) — VV10</h3>
+<table><thead><tr><th>الحقل كما يظهر في المحرر</th><th>المفتاح</th><th>إلزامي؟</th><th>النوع</th></tr></thead><tbody><tr><td>Device</td><td>instance_id</td><td>مطلوب</td><td>dropdown</td></tr><tr><td>Recipient (phone number or WhatsApp JID)</td><td>jid</td><td>مطلوب</td><td>string</td></tr><tr><td>Document URL</td><td>docurl</td><td>مطلوب</td><td>string</td></tr><tr><td>Caption</td><td>caption</td><td>اختياري</td><td>string</td></tr><tr><td>Contact name ({name}) / اسم جهة الاتصال</td><td>contact_name</td><td>اختياري</td><td>string</td></tr><tr><td>Contact number ({phone}) / رقم جهة الاتصال</td><td>contact_phone</td><td>اختياري</td><td>string</td></tr><tr><td>Quote Reference (original message text)</td><td>quote_ref</td><td>اختياري</td><td>string</td></tr></tbody></table>
+<h3>List Devices (list_devices) — VV1</h3>
+<table><thead><tr><th>الحقل كما يظهر في المحرر</th><th>المفتاح</th><th>إلزامي؟</th><th>النوع</th></tr></thead><tbody><tr><td>Response Fields</td><td>response_fields</td><td>اختياري</td><td>multiselect</td></tr></tbody></table>
+<h3>Get Device Status (get_device_status) — VV1</h3>
+<table><thead><tr><th>الحقل كما يظهر في المحرر</th><th>المفتاح</th><th>إلزامي؟</th><th>النوع</th></tr></thead><tbody><tr><td>Device</td><td>instance_id</td><td>مطلوب</td><td>dropdown</td></tr></tbody></table>
+<h3>Get Device QR Code (get_device_qr) — VV1</h3>
+<table><thead><tr><th>الحقل كما يظهر في المحرر</th><th>المفتاح</th><th>إلزامي؟</th><th>النوع</th></tr></thead><tbody><tr><td>Device</td><td>instance_id</td><td>مطلوب</td><td>dropdown</td></tr></tbody></table>
+<h3>List Campaigns (list_campaigns) — VV1</h3>
+<table><thead><tr><th>الحقل كما يظهر في المحرر</th><th>المفتاح</th><th>إلزامي؟</th><th>النوع</th></tr></thead><tbody><tr><td>Device</td><td>instance_id</td><td>مطلوب</td><td>dropdown</td></tr><tr><td>Response Fields</td><td>response_fields</td><td>اختياري</td><td>multiselect</td></tr></tbody></table>
+<h3>Get Campaign Status (get_campaign_status) — VV1</h3>
+<table><thead><tr><th>الحقل كما يظهر في المحرر</th><th>المفتاح</th><th>إلزامي؟</th><th>النوع</th></tr></thead><tbody><tr><td>Device</td><td>instance_id</td><td>مطلوب</td><td>dropdown</td></tr><tr><td>Campaign</td><td>campaign_id</td><td>مطلوب</td><td>dropdown</td></tr></tbody></table>
+<h3>Create Campaign (create_campaign) — VV3</h3>
+<table><thead><tr><th>الحقل كما يظهر في المحرر</th><th>المفتاح</th><th>إلزامي؟</th><th>النوع</th></tr></thead><tbody><tr><td>Device</td><td>instance_id</td><td>مطلوب</td><td>dropdown</td></tr><tr><td>Campaign Name</td><td>name</td><td>مطلوب</td><td>string</td></tr><tr><td>Message</td><td>message_content</td><td>مطلوب</td><td>string</td></tr><tr><td>Campaign Type</td><td>campaign_type</td><td>اختياري</td><td>dropdown</td></tr><tr><td>Daily Limit</td><td>daily_limit</td><td>اختياري</td><td>number</td></tr><tr><td>Minimum Delay (ms)</td><td>min_delay_ms</td><td>اختياري</td><td>number</td></tr><tr><td>Maximum Delay (ms)</td><td>max_delay_ms</td><td>اختياري</td><td>number</td></tr><tr><td>Batch Size</td><td>batch_size</td><td>اختياري</td><td>number</td></tr><tr><td>Batch Pause</td><td>batch_pause_min</td><td>اختياري</td><td>number</td></tr><tr><td>Send From Hour</td><td>send_hour_start</td><td>اختياري</td><td>dropdown</td></tr><tr><td>Send Until Hour</td><td>send_hour_end</td><td>اختياري</td><td>dropdown</td></tr></tbody></table>
+<h3>Add Campaign Recipients (add_campaign_recipients) — VV4</h3>
+<table><thead><tr><th>الحقل كما يظهر في المحرر</th><th>المفتاح</th><th>إلزامي؟</th><th>النوع</th></tr></thead><tbody><tr><td>Device</td><td>instance_id</td><td>مطلوب</td><td>dropdown</td></tr><tr><td>Campaign</td><td>campaign_id</td><td>مطلوب</td><td>dropdown</td></tr><tr><td>Recipients</td><td>recipients</td><td>مطلوب</td><td>string</td></tr></tbody></table>
+<h3>Start Campaign (start_campaign) — VV1</h3>
+<table><thead><tr><th>الحقل كما يظهر في المحرر</th><th>المفتاح</th><th>إلزامي؟</th><th>النوع</th></tr></thead><tbody><tr><td>Device</td><td>instance_id</td><td>مطلوب</td><td>dropdown</td></tr><tr><td>Campaign</td><td>campaign_id</td><td>مطلوب</td><td>dropdown</td></tr></tbody></table>
+<h3>Pause Campaign (pause_campaign) — VV1</h3>
+<table><thead><tr><th>الحقل كما يظهر في المحرر</th><th>المفتاح</th><th>إلزامي؟</th><th>النوع</th></tr></thead><tbody><tr><td>Device</td><td>instance_id</td><td>مطلوب</td><td>dropdown</td></tr><tr><td>Campaign</td><td>campaign_id</td><td>مطلوب</td><td>dropdown</td></tr></tbody></table>
+<h3>Resume Campaign (resume_campaign) — VV1</h3>
+<table><thead><tr><th>الحقل كما يظهر في المحرر</th><th>المفتاح</th><th>إلزامي؟</th><th>النوع</th></tr></thead><tbody><tr><td>Device</td><td>instance_id</td><td>مطلوب</td><td>dropdown</td></tr><tr><td>Campaign</td><td>campaign_id</td><td>مطلوب</td><td>dropdown</td></tr></tbody></table>
+<h3>Stop Campaign (stop_campaign) — VV1</h3>
+<table><thead><tr><th>الحقل كما يظهر في المحرر</th><th>المفتاح</th><th>إلزامي؟</th><th>النوع</th></tr></thead><tbody><tr><td>Device</td><td>instance_id</td><td>مطلوب</td><td>dropdown</td></tr><tr><td>Campaign</td><td>campaign_id</td><td>مطلوب</td><td>dropdown</td></tr></tbody></table>
+<h3>Delete Campaign (delete_campaign) — VV1</h3>
+<table><thead><tr><th>الحقل كما يظهر في المحرر</th><th>المفتاح</th><th>إلزامي؟</th><th>النوع</th></tr></thead><tbody><tr><td>Device</td><td>instance_id</td><td>مطلوب</td><td>dropdown</td></tr><tr><td>Campaign</td><td>campaign_id</td><td>مطلوب</td><td>dropdown</td></tr></tbody></table>
+<h3>Create Device (create_device) — VV1</h3>
+<table><thead><tr><th>الحقل كما يظهر في المحرر</th><th>المفتاح</th><th>إلزامي؟</th><th>النوع</th></tr></thead><tbody><tr><td>Device ID</td><td>device_id</td><td>مطلوب</td><td>string</td></tr><tr><td>Device Name</td><td>device_name</td><td>اختياري</td><td>string</td></tr></tbody></table>
+<h3>Connect Device (connect_device) — VV1</h3>
+<table><thead><tr><th>الحقل كما يظهر في المحرر</th><th>المفتاح</th><th>إلزامي؟</th><th>النوع</th></tr></thead><tbody><tr><td>Device</td><td>instance_id</td><td>مطلوب</td><td>dropdown</td></tr></tbody></table>
+<h3>Disconnect Device (disconnect_device) — VV1</h3>
+<table><thead><tr><th>الحقل كما يظهر في المحرر</th><th>المفتاح</th><th>إلزامي؟</th><th>النوع</th></tr></thead><tbody><tr><td>Device</td><td>instance_id</td><td>مطلوب</td><td>dropdown</td></tr></tbody></table>
+<h3>Delete Device (delete_device) — VV1</h3>
+<table><thead><tr><th>الحقل كما يظهر في المحرر</th><th>المفتاح</th><th>إلزامي؟</th><th>النوع</th></tr></thead><tbody><tr><td>Device</td><td>instance_id</td><td>مطلوب</td><td>dropdown</td></tr></tbody></table>
+<h3>Send Numbered Options (send_numbered_options) — VV1</h3>
+<table><thead><tr><th>الحقل كما يظهر في المحرر</th><th>المفتاح</th><th>إلزامي؟</th><th>النوع</th></tr></thead><tbody><tr><td>Device</td><td>instance_id</td><td>مطلوب</td><td>dropdown</td></tr><tr><td>Recipient (phone number or WhatsApp JID)</td><td>jid</td><td>مطلوب</td><td>string</td></tr><tr><td>Question</td><td>question</td><td>مطلوب</td><td>string</td></tr><tr><td>Options (one per line)</td><td>options</td><td>مطلوب</td><td>string</td></tr><tr><td>Minimum delay (seconds)</td><td>min_delay_seconds</td><td>اختياري</td><td>number</td></tr><tr><td>Maximum delay (seconds)</td><td>max_delay_seconds</td><td>اختياري</td><td>number</td></tr></tbody></table>
+<h3>Group Sender (whats360_group_sender) — VV17</h3>
+<table><thead><tr><th>الحقل كما يظهر في المحرر</th><th>المفتاح</th><th>إلزامي؟</th><th>النوع</th></tr></thead><tbody><tr><td>Device</td><td>instance_id</td><td>مطلوب</td><td>dropdown</td></tr><tr><td>Group ID (WhatsApp group JID)</td><td>jid</td><td>مطلوب</td><td>string</td></tr><tr><td>Message type</td><td>message_type</td><td>مطلوب</td><td>dropdown</td></tr><tr><td>Text or caption</td><td>message</td><td>اختياري</td><td>string</td></tr><tr><td>Question (numbered options)</td><td>options_question</td><td>اختياري</td><td>string</td></tr><tr><td>Options (one per line)</td><td>options</td><td>اختياري</td><td>string</td></tr><tr><td>Media URL</td><td>media_url</td><td>اختياري</td><td>string</td></tr><tr><td>Mention (phone number)</td><td>mention</td><td>اختياري</td><td>string</td></tr><tr><td>Quote (earlier message text)</td><td>quote</td><td>اختياري</td><td>string</td></tr><tr><td>Keyword replies (optional)</td><td>keyword_replies</td><td>اختياري</td><td>string</td></tr><tr><td>Append keyword list</td><td>append_keywords</td><td>اختياري</td><td>dropdown</td></tr><tr><td>نوع الرد / Reply type</td><td>reply_type</td><td>اختياري</td><td>dropdown</td></tr><tr><td>رابط الملف / Reply file URL</td><td>reply_media_url</td><td>اختياري</td><td>string</td></tr><tr><td>Contact name ({name})</td><td>contact_name</td><td>اختياري</td><td>string</td></tr><tr><td>Contact phone ({phone})</td><td>contact_phone</td><td>اختياري</td><td>string</td></tr><tr><td>Incoming message ({message})</td><td>incoming_message</td><td>اختياري</td><td>string</td></tr></tbody></table>
+<h3>Numbered Option Reply (numbered_option_reply) — VV4</h3>
+<table><thead><tr><th>الحقل كما يظهر في المحرر</th><th>المفتاح</th><th>إلزامي؟</th><th>النوع</th></tr></thead><tbody><tr><td>Keyword map (one option per line)</td><td>keyword_map</td><td>مطلوب</td><td>string</td></tr><tr><td>Matching mode / طريقة المطابقة</td><td>match_mode</td><td>مطلوب</td><td>dropdown</td></tr><tr><td>Catch-all label / الرد على أي رسالة أخرى</td><td>catch_all</td><td>اختياري</td><td>string</td></tr></tbody></table>
+<h3>Chatbot (match_numbered_reply) — VV11</h3>
+<table><thead><tr><th>الحقل كما يظهر في المحرر</th><th>المفتاح</th><th>إلزامي؟</th><th>النوع</th></tr></thead><tbody><tr><td>الجهاز (Instance ID) / Device</td><td>instance_id</td><td>مطلوب</td><td>string</td></tr><tr><td>jid المحادثة / Chat jid</td><td>jid</td><td>مطلوب</td><td>string</td></tr><tr><td>الرسالة الواردة / Incoming message</td><td>incoming_message</td><td>مطلوب</td><td>string</td></tr><tr><td>الردود بالكلمات المفتاحية / Keyword replies</td><td>keyword_replies</td><td>اختياري</td><td>string</td></tr><tr><td>نوع الرد الافتراضي / Default reply type</td><td>reply_type</td><td>اختياري</td><td>dropdown</td></tr><tr><td>رابط ملف الرد الافتراضي / Default reply file URL</td><td>reply_media_url</td><td>اختياري</td><td>string</td></tr><tr><td>النص أو التعليق / Text or caption</td><td>message</td><td>اختياري</td><td>string</td></tr><tr><td>نوع الرسالة / Message type</td><td>message_type</td><td>اختياري</td><td>dropdown</td></tr><tr><td>رابط الملف / Media URL</td><td>media_url</td><td>اختياري</td><td>string</td></tr><tr><td>سؤال القايمة / Question above the list</td><td>options_question</td><td>اختياري</td><td>string</td></tr><tr><td>خيارات القايمة / Options</td><td>options</td><td>اختياري</td><td>string</td></tr><tr><td>قايمة الكلمات تحت الرسالة / Append keyword list</td><td>append_keywords</td><td>اختياري</td><td>dropdown</td></tr><tr><td>اسم العميل / Contact name</td><td>contact_name</td><td>اختياري</td><td>string</td></tr><tr><td>رقم العميل / Contact phone</td><td>contact_phone</td><td>اختياري</td><td>string</td></tr><tr><td>الاقتباس / Quote</td><td>quote</td><td>اختياري</td><td>string</td></tr><tr><td>الدليل / Node guide</td><td>node_guide</td><td>اختياري</td><td>string</td></tr><tr><td>is_from_me / From me</td><td>is_from_me</td><td>اختياري</td><td>string</td></tr></tbody></table>
 </section>
 </body></html>
