@@ -69,6 +69,35 @@ Schedule. الفلو الواحد بيشيل تريجر واحد.
 
 أول رد بعد ما الفلو يشتغل ممكن ياخد لحد حوالي 30 ثانية، والردود اللي بعده أسرع.
 
+## Proven success path / طريقة النجاح المثبتة
+
+**Exact setup**
+1. Trigger: Whats360 Webhook on the device that is inside the group.
+2. Chat jid: map `body.message.chat_jid` (the group's `...@g.us`) into the node's jid field.
+3. Device: the same device that received the message.
+4. A keyword rule with its reply, and the mention number when the reply has to name someone.
+
+**Values that worked**
+- jid = `{{body.message.chat_jid}}` (a group jid)
+- device = the device that received the message
+- mention = the number to name, taken from the event, not typed
+
+**Fields that break it**
+- A typed number in the jid field, or a `...@s.whatsapp.net` jid for a group: `invalid jid`.
+- `sender_jid` used as the mention or the recipient: it is a LID, not a phone number.
+- A device that is not in the group: the send fails.
+- A rule line without a mode keyword when the mode is not the default: the line is read as text.
+
+**Evidence**: the same reply rule as the Chatbot node, confirmed in the 2026-12-12 test: the reply goes back to the conversation the message came from, from the device that received it.
+
+**الإعداد الصح**: التريجر Whats360 Webhook على الجهاز اللي جوه الجروب، وخانة jid بتاخد `body.message.chat_jid` بتاع الجروب، والجهاز نفسه اللي استقبل، وقاعدة كلمة مفتاحية مع الرد والمنشن لو الرد بينادي حد.
+
+**القيم اللي اشتغلت**: jid = `{{body.message.chat_jid}}` (جروب)، والجهاز هو المستقبل، والمنشن من الحدث مش مكتوب بإيد.
+
+**حقول بتكسر النود**: رقم بإيد في خانة jid أو jid من نوع `...@s.whatsapp.net` لجروب (`invalid jid`)؛ `sender_jid` كمنشن أو كمستقبل (ده LID)؛ جهاز مش موجود في الجروب (الإرسال بيفشل).
+
+**الدليل**: نفس قاعدة الرد بتاعة نود Chatbot، مؤكدة في تجربة 2026-12-12: الرد بيرجع على نفس المحادثة اللي جاية منها الرسالة، من نفس الجهاز اللي استقبلها.
+
 ## اللي النود مابتعملهوش
 
 مفيش قايمة جروبات ولا إدارة جروبات. مفيش رد واتساب حقيقي على رسالة معينة؛ الاقتباس نص فقط. مفيش منشن

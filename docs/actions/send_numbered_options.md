@@ -30,6 +30,35 @@ keyword map.
 | `min_delay_seconds` | Minimum delay (seconds) | optional | The shortest random wait before sending, 0 to 10. | `0` |
 | `max_delay_seconds` | Maximum delay (seconds) | optional | The longest random wait before sending, up to 10. | `5` |
 
+## Proven success path / طريقة النجاح المثبتة
+
+**Exact setup**
+1. Device: the Whats360 device that sends, chosen from the connection.
+2. Recipient: one number with its country code, or a full jid. One recipient per node.
+3. Question: the text above the list, in the customer's language.
+4. Options: **one option per line.** The action numbers them in this order.
+5. Delays: leave 0 to 10, or leave them alone.
+
+**Values that worked**
+- Options typed as separate lines, for example `Shipping` on one line and `Shipment` on the next: the customer sees a numbered list, 1 and 2.
+- Question text of your own, any language.
+
+**Fields that break it**
+- **Commas between options**: the whole thing becomes one numbered option, `1) Shipping, Shipment`, with the labels glued together. This is the trap that was measured today.
+- A recipient without a country code, or a name instead of a number: `invalid jid`.
+- A maximum delay above 10: the field is capped and the node rejects the value.
+- A device from another connection: `instance not found`.
+
+**Evidence**: 2026-12-12 test. Options written with commas came out as a single numbered option with the text glued; the same options written one per line came out as a numbered list. The reply side then matches the number the customer sends.
+
+**الإعداد الصح**: الجهاز اللي بيبعت، ومستقبل واحد برقمه الدولي أو jid كامل، وسؤال بلغة العميل، والخيارات **سطر لكل خيار**، والتأخير بين 0 و10.
+
+**القيم اللي اشتغلت**: خيار في كل سطر (مثلاً `Shipping` في سطر و`Shipment` في اللي بعده) فالعميل بيشوف قايمة مرقمة 1 و2، والسؤال بنصك وبأي لغة.
+
+**حقول بتكسر النود**: **الفاصلة بين الخيارات**: بتطلع خيار واحد مرقّم والنص متلزق (`1) Shipping, Shipment`) — وده اللي اتقاس النهاردة؛ رقم من غير كود دولة أو اسم بدل رقم (`invalid jid`)؛ تأخير أقصى أكبر من 10 (النود بترفض القيمة)؛ جهاز من اتصال تاني (`instance not found`).
+
+**الدليل**: تجربة 2026-12-12: الخيارات المكتوبة بفواصل طلعت خيار واحد مرقّم والنص متلزق، ونفس الخيارات مكتوبة سطر لكل خيار طلعت قايمة مرقمة، والطرف التاني بيطابق الرقم اللي العميل بيبعته.
+
 ## Returns / المخرجات
 
 Not confirmed. No real send has been made from this action, so its response shape is unproven and is
