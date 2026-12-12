@@ -1,0 +1,287 @@
+{
+  "_note": "Sanitised export of a live Whats360 flow. Phone numbers, JIDs, device ids and auth/connection ids are placeholders. Block metaData is pruned to the chosen action, its version and its selected values; the plug definition it caches (source code, input schema, help) is not part of the flow.",
+  "source": {
+    "flow_id": "scriAYa7mFhm",
+    "read_at": "2026-12-12T16:11:42.358Z",
+    "api": "flow-api.viasocket.com/projects/proj20642/scripts/scriAYa7mFhm?type=flow"
+  },
+  "flow": {
+    "title": "WhatsApp order alert with media replies",
+    "description": "Sends WhatsApp order alert and optional media to customer",
+    "trigger": {
+      "type": "published",
+      "userId": 25277,
+      "triggerType": "webhook"
+    },
+    "blocks": {
+      "response": {
+        "type": "response",
+        "status": "DRAFTED",
+        "identifier": "response",
+        "metaData": {}
+      },
+      "Send_Audio": {
+        "type": "plugin",
+        "status": "ACTIVE",
+        "iconUrl": "https://affiegy.com/wp-content/uploads/2026/12/whats360-icon-512-b06d5966.png",
+        "service": {
+          "eventId": "rownlm37kog2",
+          "serviceId": "rowytqjdijwn",
+          "authVersionId": "<AUTH_ID>",
+          "actionVersionId": "rowavc35018j"
+        },
+        "identifier": "funcPkZAaW5z",
+        "metaData": {}
+      },
+      "Send_Image": {
+        "type": "plugin",
+        "status": "ACTIVE",
+        "iconUrl": "https://affiegy.com/wp-content/uploads/2026/12/whats360-icon-512-b06d5966.png",
+        "service": {
+          "eventId": "rowkemkvsw11",
+          "serviceId": "rowytqjdijwn",
+          "authVersionId": "<AUTH_ID>",
+          "actionVersionId": "rowq1xdzw2zt"
+        },
+        "identifier": "funcXJDV5i6F",
+        "metaData": {}
+      },
+      "Send_Video": {
+        "type": "plugin",
+        "status": "ACTIVE",
+        "iconUrl": "https://affiegy.com/wp-content/uploads/2026/12/whats360-icon-512-b06d5966.png",
+        "service": {
+          "eventId": "row7wnlj2hpg",
+          "serviceId": "rowytqjdijwn",
+          "authVersionId": "<AUTH_ID>",
+          "actionVersionId": "rowsjj8750v0"
+        },
+        "identifier": "funcADGVrE8k",
+        "metaData": {}
+      },
+      "Send_Document": {
+        "type": "plugin",
+        "status": "ACTIVE",
+        "iconUrl": "https://affiegy.com/wp-content/uploads/2026/12/whats360-icon-512-b06d5966.png",
+        "service": {
+          "eventId": "rowa4hek7d73",
+          "serviceId": "rowytqjdijwn",
+          "authVersionId": "<AUTH_ID>",
+          "actionVersionId": "rowdksz584r7"
+        },
+        "identifier": "func7RmEEfd2",
+        "metaData": {}
+      },
+      "Send_Text_Message": {
+        "type": "plugin",
+        "status": "ACTIVE",
+        "iconUrl": "https://affiegy.com/wp-content/uploads/2026/12/whats360-icon-512-b06d5966.png",
+        "service": {
+          "eventId": "row84wi1cooj",
+          "serviceId": "rowytqjdijwn",
+          "authVersionId": "<AUTH_ID>",
+          "actionVersionId": "rowczekuea24"
+        },
+        "identifier": "funcpY1zsoRs",
+        "metaData": {}
+      },
+      "Whats360_Order_Alert": {
+        "type": "plugin",
+        "status": "ACTIVE",
+        "iconUrl": "https://affiegy.com/wp-content/uploads/2026/12/whats360-icon-512-b06d5966.png",
+        "service": {
+          "eventId": "rowgdsb0c1e3",
+          "serviceId": "rowytqjdijwn",
+          "authVersionId": "<AUTH_ID>",
+          "actionVersionId": "row7j9mpn2y3"
+        },
+        "identifier": "funcyLdnnWUI",
+        "metaData": {}
+      }
+    },
+    "order": {
+      "root": [
+        "Whats360_Order_Alert",
+        "Send_Text_Message",
+        "Send_Image",
+        "Send_Video",
+        "Send_Audio",
+        "Send_Document"
+      ]
+    }
+  },
+  "used_variables": {
+    "plugin": {
+      "Send_Audio": {
+        "jid": "${context.res.Whats360_Order_Alert?.[\"phone\"]}",
+        "_jid": "${context.res.Whats360_Order_Alert?.[\"phone\"]}",
+        "audiourl": "${context.req.body?.[\"audio_url\"]}",
+        "_audiourl": "${context.req.body?.[\"audio_url\"]}",
+        "_jid-Type": "string",
+        "instance_id": "device_mvwo1frf",
+        "_instance_id": "device_mvwo1frf",
+        "_audiourl-Type": "string",
+        "_instance_id-Type": "dropdown"
+      },
+      "Send_Image": {
+        "jid": "${context.res.Whats360_Order_Alert?.[\"phone\"]}",
+        "_jid": "${context.res.Whats360_Order_Alert?.[\"phone\"]}",
+        "caption": "من 66",
+        "_caption": "من 66",
+        "imageurl": "${context.req.body?.[\"image_url\"]}",
+        "_imageurl": "${context.req.body?.[\"image_url\"]}",
+        "_jid-Type": "string",
+        "instance_id": "device_mvwo1frf",
+        "_instance_id": "device_mvwo1frf",
+        "_caption-Type": "string",
+        "_imageurl-Type": "string",
+        "_instance_id-Type": "dropdown"
+      },
+      "Send_Video": {
+        "jid": "${context.res.Whats360_Order_Alert?.[\"phone\"]}",
+        "_jid": "${context.res.Whats360_Order_Alert?.[\"phone\"]}",
+        "caption": "من 362",
+        "_caption": "من 362",
+        "videourl": "${context.req.body?.[\"video_url\"]}",
+        "_jid-Type": "string",
+        "_videourl": "${context.req.body?.[\"video_url\"]}",
+        "instance_id": "device_mvwo1uth",
+        "_instance_id": "device_mvwo1uth",
+        "_caption-Type": "string",
+        "_videourl-Type": "string",
+        "_instance_id-Type": "dropdown"
+      },
+      "Send_Document": {
+        "jid": "${context.res.Whats360_Order_Alert?.[\"phone\"]}",
+        "_jid": "${context.res.Whats360_Order_Alert?.[\"phone\"]}",
+        "docurl": "${context.req.body?.[\"invoice_url\"]}",
+        "_docurl": "${context.req.body?.[\"invoice_url\"]}",
+        "caption": "من 66",
+        "_caption": "من 66",
+        "_jid-Type": "string",
+        "instance_id": "device_mvwo1frf",
+        "_docurl-Type": "string",
+        "_instance_id": "device_mvwo1frf",
+        "_caption-Type": "string",
+        "_instance_id-Type": "dropdown"
+      },
+      "Send_Text_Message": {
+        "jid": "${context.res.Whats360_Order_Alert?.[\"phone\"]}",
+        "msg": "${context.res.Whats360_Order_Alert?.[\"message\"]}",
+        "_jid": "${context.res.Whats360_Order_Alert?.[\"phone\"]}",
+        "_msg": "${context.res.Whats360_Order_Alert?.[\"message\"]}",
+        "_jid-Type": "string",
+        "_msg-Type": "string",
+        "instance_id": "device_mvwo1uth",
+        "_instance_id": "device_mvwo1uth",
+        "_instance_id-Type": "dropdown"
+      },
+      "Whats360_Order_Alert": {
+        "message": "طلب رقم {{order}} لـ {{name}} اتأكد، الإجمالي {{total}} جنيه. من 362",
+        "_message": "طلب رقم {{order}} لـ {{name}} اتأكد، الإجمالي {{total}} جنيه. من 362",
+        "template": "shopify",
+        "_template": "shopify",
+        "media_path": "",
+        "_media_path": "",
+        "source_data": "${context.req?.body}",
+        "_source_data": "${context.req?.body}",
+        "_message-Type": "string",
+        "_template-Type": "dropdown",
+        "_media_path-Type": "string",
+        "_source_data-Type": "string"
+      }
+    },
+    "functions": {
+      "response": [],
+      "Send_Audio": [
+        "context.res.Whats360_Order_Alert[\"phone\"]",
+        "context.req.body[\"audio_url\"]"
+      ],
+      "Send_Image": [
+        "context.res.Whats360_Order_Alert[\"phone\"]",
+        "context.req.body[\"image_url\"]"
+      ],
+      "Send_Video": [
+        "context.res.Whats360_Order_Alert[\"phone\"]",
+        "context.req.body[\"video_url\"]"
+      ],
+      "Send_Document": [
+        "context.res.Whats360_Order_Alert[\"phone\"]",
+        "context.req.body[\"invoice_url\"]"
+      ],
+      "Send_Text_Message": [
+        "context.res.Whats360_Order_Alert[\"phone\"]",
+        "context.res.Whats360_Order_Alert[\"message\"]"
+      ],
+      "Whats360_Order_Alert": [
+        "context.req.body"
+      ]
+    },
+    "variables": {
+      "context.req.body": {
+        "type": "string",
+        "usedInFunctions": [
+          "Whats360_Order_Alert"
+        ]
+      },
+      "context.req.body[\"audio_url\"]": {
+        "type": "string",
+        "usedInFunctions": [
+          "Send_Audio"
+        ]
+      },
+      "context.req.body[\"image_url\"]": {
+        "type": "string",
+        "usedInFunctions": [
+          "Send_Image"
+        ]
+      },
+      "context.req.body[\"video_url\"]": {
+        "type": "string",
+        "usedInFunctions": [
+          "Send_Video"
+        ]
+      },
+      "context.req.body[\"invoice_url\"]": {
+        "type": "string",
+        "usedInFunctions": [
+          "Send_Document"
+        ]
+      },
+      "context.res.Whats360_Order_Alert[\"phone\"]": {
+        "type": "string",
+        "usedInFunctions": [
+          "Send_Audio",
+          "Send_Text_Message",
+          "Send_Image",
+          "Send_Video",
+          "Send_Document"
+        ]
+      },
+      "context.res.Whats360_Order_Alert[\"message\"]": {
+        "type": "string",
+        "usedInFunctions": [
+          "Send_Text_Message"
+        ]
+      }
+    },
+    "payloadData": {
+      "context": {
+        "req": {
+          "body": {
+            "audio_url": "your_value_here",
+            "image_url": "your_value_here",
+            "video_url": "your_value_here",
+            "invoice_url": "your_value_here"
+          }
+        },
+        "res": {
+          "Whats360_Order_Alert": {
+            "phone": "your_value_here",
+            "message": "your_value_here"
+          }
+        }
+      }
+    }
+  }
+}

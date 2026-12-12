@@ -1,0 +1,206 @@
+{
+  "_note": "Sanitised export of a live Whats360 flow. Phone numbers, JIDs, device ids and auth/connection ids are placeholders. Block metaData is pruned to the chosen action, its version and its selected values; the plug definition it caches (source code, input schema, help) is not part of the flow.",
+  "source": {
+    "flow_id": "scriOOmq6Z8o",
+    "read_at": "2026-12-12T16:11:44.660Z",
+    "api": "flow-api.viasocket.com/projects/proj20642/scripts/scriOOmq6Z8o?type=flow"
+  },
+  "flow": {
+    "title": "Blueprint - Three Nodes",
+    "description": "",
+    "trigger": {
+      "type": "published",
+      "userId": 25277,
+      "triggerType": "webhook"
+    },
+    "blocks": {
+      "response": {
+        "type": "response",
+        "status": "DRAFTED",
+        "identifier": "response",
+        "metaData": {}
+      },
+      "Send_Text_Message": {
+        "type": "plugin",
+        "status": "DRAFTED",
+        "iconUrl": "https://affiegy.com/wp-content/uploads/2026/12/whats360-icon-512-b06d5966.png",
+        "service": {
+          "eventId": "row84wi1cooj",
+          "serviceId": "rowytqjdijwn",
+          "authVersionId": "<AUTH_ID>",
+          "actionVersionId": "rowm08i3ax3f"
+        },
+        "identifier": "funcMQItXv4I",
+        "metaData": {
+          "type": "action",
+          "actionName": "Send_Text_Message",
+          "actionVersionId": "rowm08i3ax3f",
+          "authIdLookup": "<AUTH_ID>",
+          "selectedCreate": "row84wi1cooj",
+          "selectedValues": {
+            "authData": {
+              "id": "<AUTH_ID>",
+              "type": "Basic",
+              "description": "الحساب التانى",
+              "connection_label": "API Key : de7******609"
+            },
+            "inputData": {
+              "jid": "<NUMBER>",
+              "msg": "البلوبرنت نود ١ — من الجهاز <NUMBER> (حساب 66)",
+              "_jid": "<NUMBER>",
+              "_msg": "البلوبرنت نود ١ — من الجهاز <NUMBER> (حساب 66)",
+              "_jid-Type": "string",
+              "_msg-Type": "string",
+              "instance_id": "device_mvwo1frf",
+              "_instance_id": "device_mvwo1frf",
+              "_instance_id-Type": "dropdown"
+            }
+          },
+          "sampleData": {
+            "message": "Message sent successfully",
+            "success": true,
+            "response": {}
+          }
+        }
+      },
+      "Send_Text_Message_1": {
+        "type": "plugin",
+        "status": "DRAFTED",
+        "iconUrl": "https://affiegy.com/wp-content/uploads/2026/12/whats360-icon-512-b06d5966.png",
+        "service": {
+          "eventId": "row84wi1cooj",
+          "serviceId": "rowytqjdijwn",
+          "authVersionId": "<AUTH_ID>",
+          "actionVersionId": "rowm08i3ax3f"
+        },
+        "identifier": "funcjif4Zqi7",
+        "metaData": {
+          "type": "action",
+          "actionName": "Send_Text_Message",
+          "actionVersionId": "rowm08i3ax3f",
+          "authIdLookup": "<AUTH_ID>",
+          "selectedCreate": "row84wi1cooj",
+          "selectedValues": {
+            "authData": {
+              "id": "<AUTH_ID>",
+              "type": "Basic",
+              "description": "الحساب التانى",
+              "connection_label": "API Key : de7******609"
+            },
+            "inputData": {
+              "jid": "<NUMBER>",
+              "msg": "البلوبرنت نود ٢ — من الجهاز <NUMBER> (نفس حساب 66)",
+              "_jid": "<NUMBER>",
+              "_msg": "البلوبرنت نود ٢ — من الجهاز <NUMBER> (نفس حساب 66)",
+              "_jid-Type": "string",
+              "_msg-Type": "string",
+              "instance_id": "device_mvwo1uth",
+              "_instance_id": "device_mvwo1uth",
+              "_instance_id-Type": "dropdown"
+            }
+          },
+          "sampleData": {
+            "message": "Message sent successfully",
+            "success": true,
+            "response": {}
+          }
+        }
+      },
+      "Send_Text_Message_2": {
+        "type": "plugin",
+        "status": "DRAFTED",
+        "iconUrl": "https://affiegy.com/wp-content/uploads/2026/12/whats360-icon-512-b06d5966.png",
+        "service": {
+          "eventId": "row84wi1cooj",
+          "serviceId": "rowytqjdijwn",
+          "authVersionId": "<AUTH_ID>",
+          "actionVersionId": "rowm08i3ax3f"
+        },
+        "identifier": "funcs3rbg7rs",
+        "metaData": {
+          "type": "action",
+          "actionName": "Send_Text_Message",
+          "actionVersionId": "rowm08i3ax3f",
+          "authIdLookup": "<AUTH_ID>",
+          "selectedCreate": "row84wi1cooj",
+          "selectedValues": {
+            "authData": {
+              "id": "basicr1lH6gr_rowytqjdijwn",
+              "type": "Basic",
+              "description": "",
+              "connection_label": "API Key : d6d******fad"
+            },
+            "inputData": {
+              "jid": "<NUMBER>",
+              "msg": "البلوبرنت نود ٣ — من الجهاز <NUMBER> (حساب 011)",
+              "_jid": "<NUMBER>",
+              "_msg": "البلوبرنت نود ٣ — من الجهاز <NUMBER> (حساب 011)",
+              "_jid-Type": "string",
+              "_msg-Type": "string",
+              "instance_id": "whats360user",
+              "_instance_id": "whats360user",
+              "_instance_id-Type": "dropdown"
+            }
+          },
+          "sampleData": {
+            "message": "Message sent successfully",
+            "success": true,
+            "response": {}
+          }
+        }
+      }
+    },
+    "order": {
+      "root": [
+        "Send_Text_Message",
+        "Send_Text_Message_1",
+        "Send_Text_Message_2"
+      ]
+    }
+  },
+  "used_variables": {
+    "plugin": {
+      "Send_Text_Message": {
+        "jid": "<NUMBER>",
+        "msg": "البلوبرنت نود ١ — من الجهاز <NUMBER> (حساب 66)",
+        "_jid": "<NUMBER>",
+        "_msg": "البلوبرنت نود ١ — من الجهاز <NUMBER> (حساب 66)",
+        "_jid-Type": "string",
+        "_msg-Type": "string",
+        "instance_id": "device_mvwo1frf",
+        "_instance_id": "device_mvwo1frf",
+        "_instance_id-Type": "dropdown"
+      },
+      "Send_Text_Message_1": {
+        "jid": "<NUMBER>",
+        "msg": "البلوبرنت نود ٢ — من الجهاز <NUMBER> (نفس حساب 66)",
+        "_jid": "<NUMBER>",
+        "_msg": "البلوبرنت نود ٢ — من الجهاز <NUMBER> (نفس حساب 66)",
+        "_jid-Type": "string",
+        "_msg-Type": "string",
+        "instance_id": "device_mvwo1uth",
+        "_instance_id": "device_mvwo1uth",
+        "_instance_id-Type": "dropdown"
+      },
+      "Send_Text_Message_2": {
+        "jid": "<NUMBER>",
+        "msg": "البلوبرنت نود ٣ — من الجهاز <NUMBER> (حساب 011)",
+        "_jid": "<NUMBER>",
+        "_msg": "البلوبرنت نود ٣ — من الجهاز <NUMBER> (حساب 011)",
+        "_jid-Type": "string",
+        "_msg-Type": "string",
+        "instance_id": "whats360user",
+        "_instance_id": "whats360user",
+        "_instance_id-Type": "dropdown"
+      }
+    },
+    "functions": {
+      "response": [],
+      "Send_Text_Message": [],
+      "Send_Text_Message_1": [],
+      "Send_Text_Message_2": []
+    },
+    "variables": {},
+    "payloadData": {}
+  }
+}

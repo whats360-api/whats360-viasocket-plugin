@@ -1,0 +1,899 @@
+{
+  "_note": "Sanitised export of a live Whats360 flow. Phone numbers, JIDs, device ids and auth/connection ids are placeholders. Block metaData is pruned to the chosen action, its version and its selected values; the plug definition it caches (source code, input schema, help) is not part of the flow.",
+  "source": {
+    "flow_id": "scrigTYu10vT",
+    "read_at": "2026-12-12T16:11:43.147Z",
+    "api": "flow-api.viasocket.com/projects/proj20642/scripts/scrigTYu10vT?type=flow"
+  },
+  "flow": {
+    "title": "",
+    "description": "",
+    "trigger": {
+      "type": "trigger",
+      "iconUrl": "https://raw.githubusercontent.com/whats360-api/whats360-viasocket-plugin/main/assets/whats360-icon-512.png",
+      "perform": null,
+      "authType": null,
+      "inputJson": {
+        "steps": {
+          "root": [
+            "setup_guide",
+            "node_guide"
+          ]
+        },
+        "blocks": {
+          "node_guide": {
+            "key": "node_guide",
+            "help": "Fires when Whats360 sends its \"subscription ending\" webhook event for one of your bots, so a flow can warn you before or as the subscription lapses. Pick the bot the event belongs to. The payload carries the same fields as the other Whats360 webhook events: the bot's own number (phone), the sender name, the message body, the message id, the chat JID, the timestamp, a media URL when there is one, and the instance id.\n\nيعمل عند إرسال Whats360 حدث «انتهاء اشتراك» لأحد بوتاتك، حتى ينبّهك الـflow قبل انتهاء الاشتراك أو عند حدوثه. اختر البوت الذي يخصه الحدث. تحتوي البيانات نفس حقول بقية أحداث Whats360: رقم البوت نفسه (phone)، واسم المرسل، ونص الرسالة، ومعرّف الرسالة، ومعرّف المحادثة (chat JID)، والوقت، ورابط الوسائط إن وُجد، ومعرّف النسخة (instance id).\n\nLimitation you should know: Whats360's documentation lists only these HTTP codes - 400, 401, 403, 404, 463, 500 - and gives 403 as \"limit reached (messages or requests)\". It does not separate an expired subscription from an exhausted package, and the API has no documented endpoint for subscription state. This trigger fires only on the \"subscription ending\" webhook event; the send actions report the HTTP status and the server's own message verbatim instead of naming the cause. Anything the documentation does not state is unproven.\n\nحدود يجب معرفتها: توثّق Whats360 هذه الرموز فقط - 400 و401 و403 و404 و463 و500 - والرمز 403 معناه «تم الوصول إلى الحد (رسائل أو طلبات)». لا يفرّق التوثيق بين اشتراك منتهٍ وحزمة مستهلكة، ولا توجد في الـAPI نقطة موثّقة لحالة الاشتراك. يعمل هذا المشغّل على حدث «انتهاء اشتراك» وحده، وتُظهر إجراءات الإرسال رمز الحالة ونص رسالة الخادم كما هما دون تسمية السبب. وما لم يرد في التوثيق يبقى غير مُثبت.\n\nDevices: one connection is tied to one Whats360 account. That account can hold several devices, and this action uses the device chosen in Device: the list shows every device on the account, and a mapped value works too. A flow can use more than one connection, one per node, so a flow can send from two different Whats360 accounts; each node stores the connection you pick for it. To choose the connection: in the Connection field, click the connection itself, the one showing the key or the email. That opens the list of every connection on this plug; pick one and save, and it is stored on that node only. The chip next to it opens a rename box for the connection, not the choice of connection.\nالأجهزة: الاتصال الواحد بيتحدد بحساب Whats360 واحد. الحساب ده ممكن يكون فيه أكتر من جهاز، والأكشن بتمسك الجهاز اللي تختاره في خانة Device، والخانة فيها كل أجهزة الحساب وينفع تحط فيها قيمة من متغير. والفلو الواحد يقدر يستخدم أكتر من اتصال، واحد لكل نود، يعني تقدر تبعت من حسابين واتس 360 مختلفين في نفس الفلو، وكل نود بتحفظ الاتصال اللي تختارها فيه. ولاختيار الاتصال: في خانة الاتصال، دوس على الاتصال نفسه، اللي مكتوب فيه المفتاح أو الإيميل. ده بيفتح قائمة كل الاتصالات المسجلة على البلاجن، تختار واحد وتحفظ، والاتصال بيتثبت على النود دي لوحدها. والشريحة اللي جنبه بتفتح إعادة تسمية الاتصال، مش اختياره.\n\nReceiving: the trigger is the only part of this app that receives; a node cannot receive, and a flow's webhook URL comes from the trigger. Whats360's hookurl page records an address and counts hits but forwards nothing, so give the store the trigger's URL. Errors: this action has no field checks of its own. Whats360's own refusal comes back with its message: 400 a parameter is missing or wrong, 401 the token is invalid or expired (save the connection again), 403 the limit was reached, 404 the device was not found, 463 a recipient-related refusal, 500 a server error. These codes come from Whats360's API notes, so confirm them in the dashboard.\nالاستقبال: التريجر هو الجزء الوحيد في التطبيق اللي بيستقبل؛ النود مش بتستقبل، ولينك الويب هوك بيجي من التريجر. وصفحة hookurl في وتساب بتسجل العنوان وبتعد الطلبات بس مش بتمرر أي حدث، فادّي المتجر لينك التريجر. الأخطاء: الأكشن دي مش بتعمل فحوصات على الحقول. أي رفض من Whats360 بيرجع برسالته: 400 باراميتر ناقص أو غلط، 401 التوكن غلط أو منتهي (احفظ الاتصال تاني)، 403 وصلت للحد، 404 الجهاز مش موجود، 463 رفض متعلق بالمستقبل، 500 خطأ في السيرفر. الأكواد دي من ملاحظات API وتساب، فتأكد منها في الداشبورد.\n\nLimits: Whats360's webhook retry settings decide how a failed delivery is retried; a trigger has no fields to validate.\nالحدود: إعدادات إعادة المحاولة في ويب هوك وتساب هي اللي بتحدد إعادة تسليم الطلب اللي فشل؛ والتريجر ملهاش حقول تتفحص.",
+            "type": "help",
+            "dependsOn": []
+          },
+          "setup_guide": {
+            "key": "setup_guide",
+            "help": "<div style=\"font-family: Arial, sans-serif; line-height: 1.6;\">\n  <p><strong>🔗 Webhook Setup Guide / دليل ربط الويب هوك</strong></p>\n  <p><img src=\"https://raw.githubusercontent.com/whats360-api/whats360-viasocket-plugin/main/assets/screenshots/whats360-new-webhook.png\" alt=\"Whats360 New Webhook dialog: name, direction, URL, optional Secret, the four event types, and retry settings\" style=\"max-width:100%;border:1px solid #d0d7de;border-radius:6px;\"></p>\n  <ol>\n    <li>In Whats360, open <strong>Webhooks</strong> and click <strong>New</strong>. / في Whats360 افتح <strong>Webhooks</strong> ثم <strong>جديد</strong>.</li>\n    <li>Choose the direction <strong>إرسال بيانات (عند الإرسال)</strong>, the direction where Whats360 posts to your URL. / اختر الاتجاه <strong>إرسال بيانات (عند الإرسال)</strong>.</li>\n    <li>Paste the <strong>Webhook URL</strong> shown above, tick the <strong>Subscription end</strong> event, and save. / الصق رابط الويب هوك أعلاه، واختر حدث <strong>انتهاء اشتراك</strong>، ثم احفظ.</li>\n    <li>Turn the webhook on with its <strong>Activate</strong> switch. / شغّل الويب هوك من مفتاح التفعيل.</li>\n  </ol>\n  <p><strong>⚠️ The Secret field and what it does not prove / حقل السر وما لا يثبته</strong></p>\n  <ul><li>Whats360 offers an optional <strong>Secret</strong> on the webhook, described in its own dialog as being for verifying the request source. How Whats360 transmits that secret is <strong>not documented</strong>, so this trigger cannot check it. Fill the Secret if you want it on the Whats360 side, but the flow must still treat the body as data, not as proof of origin. / يوفّر Whats360 حقل <strong>Secret</strong> اختياريًا للتحقق من مصدر الطلب، لكن طريقة إرساله <strong>غير موثّقة</strong>، فلا يمكن للمحفّز التحقق منه.</li></ul>\n  <p><strong>🔁 Retries and duplicates / الإعادة والتكرار</strong></p>\n  <ul><li>The same dialog sets retries: 1 to 5 attempts with a delay between them (3 attempts and 30 seconds by default). A retried delivery can therefore arrive more than once. Use the <strong>message id</strong> as the duplicate guard. / نفس النافذة تضبط الإعادة: من 1 إلى 5 محاولات بفاصل زمني (3 محاولات و 30 ثانية افتراضيًا)، فقد يصل الحدث أكثر من مرة. استخدم <strong>معرّف الرسالة</strong> لمنع التكرار.</li></ul>\n</div>",
+            "type": "help",
+            "dependsOn": []
+          }
+        }
+      },
+      "isDrafted": true,
+      "serviceId": "rowytqjdijwn",
+      "actionName": "Subscription_Ending",
+      "brandcolor": "#25D366",
+      "sampleData": {
+        "url": "https://flow.sokt.io/func/xxxxxxxx",
+        "body": {
+          "event": "",
+          "phone": "<NUMBER>",
+          "message": {
+            "id": "3EB0C767D097B7C7C030",
+            "type": "text",
+            "source": "",
+            "content": "Hello, is my order ready?",
+            "chat_jid": "<PHONE>@s.whatsapp.net",
+            "is_group": false,
+            "media_url": "",
+            "timestamp": "2026-12-10T22:32:07Z",
+            "is_from_me": false,
+            "media_mime": "",
+            "sender_jid": "<NUMBER>@lid",
+            "sender_name": "Ahmed"
+          },
+          "timestamp": "<TIMESTAMP>",
+          "instance_id": "ab12cd34ef56"
+        },
+        "query": {},
+        "headers": {
+          "content-type": "application/json"
+        },
+        "attachment": {},
+        "requestType": "POST",
+        "viasocket_help": "Real shape of the webhook body. body.phone is your device number; the sender is body.message.sender_jid."
+      },
+      "canpaginate": false,
+      "description": "Fires when Whats360 sends its \"subscription ending\" webhook event for one of your bots, so a flow can warn you before or as the subscription lapses. Pick the bot the event belongs to. The payload carries the same fields as the other Whats360 webhook events: the bot's own number (phone), the sender name, the message body, the message id, the chat JID, the timestamp, a media URL when there is one, and the instance id.\n\nيعمل عند إرسال Whats360 حدث «انتهاء اشتراك» لأحد بوتاتك، حتى ينبّهك الـflow قبل انتهاء الاشتراك أو عند حدوثه. اختر البوت الذي يخصه الحدث. تحتوي البيانات نفس حقول بقية أحداث Whats360: رقم البوت نفسه (phone)، واسم المرسل، ونص الرسالة، ومعرّف الرسالة، ومعرّف المحادثة (chat JID)، والوقت، ورابط الوسائط إن وُجد، ومعرّف النسخة (instance id).\n\nLimitation you should know: Whats360's documentation lists only these HTTP codes - 400, 401, 403, 404, 463, 500 - and gives 403 as \"limit reached (messages or requests)\". It does not separate an expired subscription from an exhausted package, and the API has no documented endpoint for subscription state. This trigger fires only on the \"subscription ending\" webhook event; the send actions report the HTTP status and the server's own message verbatim instead of naming the cause. Anything the documentation does not state is unproven.\n\nحدود يجب معرفتها: توثّق Whats360 هذه الرموز فقط - 400 و401 و403 و404 و463 و500 - والرمز 403 معناه «تم الوصول إلى الحد (رسائل أو طلبات)». لا يفرّق التوثيق بين اشتراك منتهٍ وحزمة مستهلكة، ولا توجد في الـAPI نقطة موثّقة لحالة الاشتراك. يعمل هذا المشغّل على حدث «انتهاء اشتراك» وحده، وتُظهر إجراءات الإرسال رمز الحالة ونص رسالة الخادم كما هما دون تسمية السبب. وما لم يرد في التوثيق يبقى غير مُثبت.\n\nDevices: one connection is tied to one Whats360 account. That account can hold several devices, and this action uses the device chosen in Device: the list shows every device on the account, and a mapped value works too. A flow can use more than one connection, one per node, so a flow can send from two different Whats360 accounts; each node stores the connection you pick for it. To choose the connection: in the Connection field, click the connection itself, the one showing the key or the email. That opens the list of every connection on this plug; pick one and save, and it is stored on that node only. The chip next to it opens a rename box for the connection, not the choice of connection.\nالأجهزة: الاتصال الواحد بيتحدد بحساب Whats360 واحد. الحساب ده ممكن يكون فيه أكتر من جهاز، والأكشن بتمسك الجهاز اللي تختاره في خانة Device، والخانة فيها كل أجهزة الحساب وينفع تحط فيها قيمة من متغير. والفلو الواحد يقدر يستخدم أكتر من اتصال، واحد لكل نود، يعني تقدر تبعت من حسابين واتس 360 مختلفين في نفس الفلو، وكل نود بتحفظ الاتصال اللي تختارها فيه. ولاختيار الاتصال: في خانة الاتصال، دوس على الاتصال نفسه، اللي مكتوب فيه المفتاح أو الإيميل. ده بيفتح قائمة كل الاتصالات المسجلة على البلاجن، تختار واحد وتحفظ، والاتصال بيتثبت على النود دي لوحدها. والشريحة اللي جنبه بتفتح إعادة تسمية الاتصال، مش اختياره.\n\nReceiving: the trigger is the only part of this app that receives; a node cannot receive, and a flow's webhook URL comes from the trigger. Whats360's hookurl page records an address and counts hits but forwards nothing, so give the store the trigger's URL. Errors: this action has no field checks of its own. Whats360's own refusal comes back with its message: 400 a parameter is missing or wrong, 401 the token is invalid or expired (save the connection again), 403 the limit was reached, 404 the device was not found, 463 a recipient-related refusal, 500 a server error. These codes come from Whats360's API notes, so confirm them in the dashboard.\nالاستقبال: التريجر هو الجزء الوحيد في التطبيق اللي بيستقبل؛ النود مش بتستقبل، ولينك الويب هوك بيجي من التريجر. وصفحة hookurl في وتساب بتسجل العنوان وبتعد الطلبات بس مش بتمرر أي حدث، فادّي المتجر لينك التريجر. الأخطاء: الأكشن دي مش بتعمل فحوصات على الحقول. أي رفض من Whats360 بيرجع برسالته: 400 باراميتر ناقص أو غلط، 401 التوكن غلط أو منتهي (احفظ الاتصال تاني)، 403 وصلت للحد، 404 الجهاز مش موجود، 463 رفض متعلق بالمستقبل، 500 خطأ في السيرفر. الأكواد دي من ملاحظات API وتساب، فتأكد منها في الداشبورد.\n\nLimits: Whats360's webhook retry settings decide how a failed delivery is retried; a trigger has no fields to validate.\nالحدود: إعدادات إعادة المحاولة في ويب هوك وتساب هي اللي بتحدد إعادة تسليم الطلب اللي فشل؛ والتريجر ملهاش حقول تتفحص.\n\nSupport / الدعم: https://whats360.live/user/tickets — for help with the plug or with your Whats360 account. / للمساعدة في الـplug أو في حساب Whats360.",
+      "inputFields": [
+        {
+          "key": "setup_guide",
+          "help": "<div style=\"font-family: Arial, sans-serif; line-height: 1.6;\">\n  <p><strong>🔗 Webhook Setup Guide / دليل ربط الويب هوك</strong></p>\n  <p><img src=\"https://raw.githubusercontent.com/whats360-api/whats360-viasocket-plugin/main/assets/screenshots/whats360-new-webhook.png\" alt=\"Whats360 New Webhook dialog: name, direction, URL, optional Secret, the four event types, and retry settings\" style=\"max-width:100%;border:1px solid #d0d7de;border-radius:6px;\"></p>\n  <ol>\n    <li>In Whats360, open <strong>Webhooks</strong> and click <strong>New</strong>. / في Whats360 افتح <strong>Webhooks</strong> ثم <strong>جديد</strong>.</li>\n    <li>Choose the direction <strong>إرسال بيانات (عند الإرسال)</strong>, the direction where Whats360 posts to your URL. / اختر الاتجاه <strong>إرسال بيانات (عند الإرسال)</strong>.</li>\n    <li>Paste the <strong>Webhook URL</strong> shown above, tick the <strong>Subscription end</strong> event, and save. / الصق رابط الويب هوك أعلاه، واختر حدث <strong>انتهاء اشتراك</strong>، ثم احفظ.</li>\n    <li>Turn the webhook on with its <strong>Activate</strong> switch. / شغّل الويب هوك من مفتاح التفعيل.</li>\n  </ol>\n  <p><strong>⚠️ The Secret field and what it does not prove / حقل السر وما لا يثبته</strong></p>\n  <ul><li>Whats360 offers an optional <strong>Secret</strong> on the webhook, described in its own dialog as being for verifying the request source. How Whats360 transmits that secret is <strong>not documented</strong>, so this trigger cannot check it. Fill the Secret if you want it on the Whats360 side, but the flow must still treat the body as data, not as proof of origin. / يوفّر Whats360 حقل <strong>Secret</strong> اختياريًا للتحقق من مصدر الطلب، لكن طريقة إرساله <strong>غير موثّقة</strong>، فلا يمكن للمحفّز التحقق منه.</li></ul>\n  <p><strong>🔁 Retries and duplicates / الإعادة والتكرار</strong></p>\n  <ul><li>The same dialog sets retries: 1 to 5 attempts with a delay between them (3 attempts and 30 seconds by default). A retried delivery can therefore arrive more than once. Use the <strong>message id</strong> as the duplicate guard. / نفس النافذة تضبط الإعادة: من 1 إلى 5 محاولات بفاصل زمني (3 محاولات و 30 ثانية افتراضيًا)، فقد يصل الحدث أكثر من مرة. استخدم <strong>معرّف الرسالة</strong> لمنع التكرار.</li></ul>\n</div>",
+          "type": "help"
+        },
+        {
+          "key": "node_guide",
+          "help": "Fires when Whats360 sends its \"subscription ending\" webhook event for one of your bots, so a flow can warn you before or as the subscription lapses. Pick the bot the event belongs to. The payload carries the same fields as the other Whats360 webhook events: the bot's own number (phone), the sender name, the message body, the message id, the chat JID, the timestamp, a media URL when there is one, and the instance id.\n\nيعمل عند إرسال Whats360 حدث «انتهاء اشتراك» لأحد بوتاتك، حتى ينبّهك الـflow قبل انتهاء الاشتراك أو عند حدوثه. اختر البوت الذي يخصه الحدث. تحتوي البيانات نفس حقول بقية أحداث Whats360: رقم البوت نفسه (phone)، واسم المرسل، ونص الرسالة، ومعرّف الرسالة، ومعرّف المحادثة (chat JID)، والوقت، ورابط الوسائط إن وُجد، ومعرّف النسخة (instance id).\n\nLimitation you should know: Whats360's documentation lists only these HTTP codes - 400, 401, 403, 404, 463, 500 - and gives 403 as \"limit reached (messages or requests)\". It does not separate an expired subscription from an exhausted package, and the API has no documented endpoint for subscription state. This trigger fires only on the \"subscription ending\" webhook event; the send actions report the HTTP status and the server's own message verbatim instead of naming the cause. Anything the documentation does not state is unproven.\n\nحدود يجب معرفتها: توثّق Whats360 هذه الرموز فقط - 400 و401 و403 و404 و463 و500 - والرمز 403 معناه «تم الوصول إلى الحد (رسائل أو طلبات)». لا يفرّق التوثيق بين اشتراك منتهٍ وحزمة مستهلكة، ولا توجد في الـAPI نقطة موثّقة لحالة الاشتراك. يعمل هذا المشغّل على حدث «انتهاء اشتراك» وحده، وتُظهر إجراءات الإرسال رمز الحالة ونص رسالة الخادم كما هما دون تسمية السبب. وما لم يرد في التوثيق يبقى غير مُثبت.\n\nDevices: one connection is tied to one Whats360 account. That account can hold several devices, and this action uses the device chosen in Device: the list shows every device on the account, and a mapped value works too. A flow can use more than one connection, one per node, so a flow can send from two different Whats360 accounts; each node stores the connection you pick for it. To choose the connection: in the Connection field, click the connection itself, the one showing the key or the email. That opens the list of every connection on this plug; pick one and save, and it is stored on that node only. The chip next to it opens a rename box for the connection, not the choice of connection.\nالأجهزة: الاتصال الواحد بيتحدد بحساب Whats360 واحد. الحساب ده ممكن يكون فيه أكتر من جهاز، والأكشن بتمسك الجهاز اللي تختاره في خانة Device، والخانة فيها كل أجهزة الحساب وينفع تحط فيها قيمة من متغير. والفلو الواحد يقدر يستخدم أكتر من اتصال، واحد لكل نود، يعني تقدر تبعت من حسابين واتس 360 مختلفين في نفس الفلو، وكل نود بتحفظ الاتصال اللي تختارها فيه. ولاختيار الاتصال: في خانة الاتصال، دوس على الاتصال نفسه، اللي مكتوب فيه المفتاح أو الإيميل. ده بيفتح قائمة كل الاتصالات المسجلة على البلاجن، تختار واحد وتحفظ، والاتصال بيتثبت على النود دي لوحدها. والشريحة اللي جنبه بتفتح إعادة تسمية الاتصال، مش اختياره.\n\nReceiving: the trigger is the only part of this app that receives; a node cannot receive, and a flow's webhook URL comes from the trigger. Whats360's hookurl page records an address and counts hits but forwards nothing, so give the store the trigger's URL. Errors: this action has no field checks of its own. Whats360's own refusal comes back with its message: 400 a parameter is missing or wrong, 401 the token is invalid or expired (save the connection again), 403 the limit was reached, 404 the device was not found, 463 a recipient-related refusal, 500 a server error. These codes come from Whats360's API notes, so confirm them in the dashboard.\nالاستقبال: التريجر هو الجزء الوحيد في التطبيق اللي بيستقبل؛ النود مش بتستقبل، ولينك الويب هوك بيجي من التريجر. وصفحة hookurl في وتساب بتسجل العنوان وبتعد الطلبات بس مش بتمرر أي حدث، فادّي المتجر لينك التريجر. الأخطاء: الأكشن دي مش بتعمل فحوصات على الحقول. أي رفض من Whats360 بيرجع برسالته: 400 باراميتر ناقص أو غلط، 401 التوكن غلط أو منتهي (احفظ الاتصال تاني)، 403 وصلت للحد، 404 الجهاز مش موجود، 463 رفض متعلق بالمستقبل، 500 خطأ في السيرفر. الأكواد دي من ملاحظات API وتساب، فتأكد منها في الداشبورد.\n\nLimits: Whats360's webhook retry settings decide how a failed delivery is retried; a trigger has no fields to validate.\nالحدود: إعدادات إعادة المحاولة في ويب هوك وتساب هي اللي بتحدد إعادة تسليم الطلب اللي فشل؛ والتريجر ملهاش حقول تتفحص.",
+          "type": "help"
+        }
+      ],
+      "performList": "const help = \"This is the exact shape Whats360 posts to your webhook URL. body.phone is YOUR device number, not the sender. The person who wrote in is body.message.sender_jid, a linked ID like <NUMBER>@lid, and it is NOT a phone number; body.message.sender_name is their WhatsApp name. The text is body.message.content, the message id is body.message.id - use it as the duplicate guard - and body.message.type tells you whether it is text, image, video, audio or document.\";\nreturn {\n  body: {\n    event: \"\",\n    instance_id: \"ab12cd34ef56\",\n    message: {\n      chat_jid: \"<PHONE>@s.whatsapp.net\",\n      content: \"Hello, is my order ready?\",\n      id: \"3EB0C767D097B7C7C030\",\n      is_from_me: false,\n      is_group: false,\n      media_mime: \"\",\n      media_url: \"\",\n      sender_jid: \"<NUMBER>@lid\",\n      sender_name: \"Ahmed\",\n      source: \"\",\n      timestamp: \"2026-12-10T22:32:07Z\",\n      type: \"text\"\n    },\n    phone: \"<NUMBER>\",\n    timestamp: <NUMBER>\n  },\n  headers: { \"content-type\": \"application/json\" },\n  query: {},\n  requestType: \"POST\",\n  url: \"https://flow.sokt.io/func/xxxxxxxx\",\n  attachment: {},\n  viasocket_help: help,\n  /* The event name for this webhook is set by Whats360; only message_incoming and message_outgoing are confirmed with a real event. The rest of the envelope is the same. */\n};\n",
+      "serviceName": "Whats360 — WhatsApp API",
+      "triggerType": "manual_webhook",
+      "authIdLookup": "<AUTH_ID>",
+      "selectedCreate": "rowoht7manm3",
+      "selectedValues": {
+        "authData": {},
+        "inputData": {}
+      },
+      "transferOption": null,
+      "actionVersionId": "roww5f6j4yce",
+      "performSubscribe": null,
+      "modifyTriggerData": null,
+      "performUnsubscribe": null
+    },
+    "blocks": {
+      "Chatbot": {
+        "type": "plugin",
+        "status": "DRAFTED",
+        "iconUrl": "https://raw.githubusercontent.com/whats360-api/whats360-viasocket-plugin/main/assets/whats360-icon-512.png",
+        "service": {
+          "eventId": "row41he6p0oy",
+          "serviceId": "rowytqjdijwn",
+          "actionVersionId": "rowgwqhgyihw"
+        },
+        "identifier": "func3cSXKTGV",
+        "metaData": {
+          "type": "action",
+          "actionName": "Chatbot",
+          "actionVersionId": "rowgwqhgyihw",
+          "authIdLookup": "<AUTH_ID>",
+          "selectedCreate": "row41he6p0oy",
+          "selectedValues": {
+            "authData": {},
+            "inputData": {}
+          },
+          "sampleData": {
+            "jid": "2010xxxxxxx@s.whatsapp.net",
+            "reply_text": "السعر في الرسالة اللي تحت",
+            "reply_type": "text",
+            "incoming_message": "السعر"
+          }
+        }
+      },
+      "Send_Audio": {
+        "type": "plugin",
+        "status": "DRAFTED",
+        "iconUrl": "https://raw.githubusercontent.com/whats360-api/whats360-viasocket-plugin/main/assets/whats360-icon-512.png",
+        "service": {
+          "eventId": "rownlm37kog2",
+          "serviceId": "rowytqjdijwn",
+          "actionVersionId": "rowz32pprrve"
+        },
+        "identifier": "funcGpzwhZBW",
+        "metaData": {
+          "type": "action",
+          "actionName": "Send_Audio",
+          "actionVersionId": "rowz32pprrve",
+          "authIdLookup": "<AUTH_ID>",
+          "selectedCreate": "rownlm37kog2",
+          "selectedValues": {
+            "authData": {},
+            "inputData": {}
+          },
+          "sampleData": {
+            "message": "Message sent successfully",
+            "success": true,
+            "response": {}
+          }
+        }
+      },
+      "Send_Image": {
+        "type": "plugin",
+        "status": "DRAFTED",
+        "iconUrl": "https://raw.githubusercontent.com/whats360-api/whats360-viasocket-plugin/main/assets/whats360-icon-512.png",
+        "service": {
+          "eventId": "rowkemkvsw11",
+          "serviceId": "rowytqjdijwn",
+          "actionVersionId": "rowtqqi0y7b0"
+        },
+        "identifier": "funcP10otsgE",
+        "metaData": {
+          "type": "action",
+          "actionName": "Send_Image",
+          "actionVersionId": "rowtqqi0y7b0",
+          "authIdLookup": "<AUTH_ID>",
+          "selectedCreate": "rowkemkvsw11",
+          "selectedValues": {
+            "authData": {},
+            "inputData": {}
+          },
+          "sampleData": {
+            "message": "Message sent successfully",
+            "success": true,
+            "response": {}
+          }
+        }
+      },
+      "Send_Video": {
+        "type": "plugin",
+        "status": "DRAFTED",
+        "iconUrl": "https://raw.githubusercontent.com/whats360-api/whats360-viasocket-plugin/main/assets/whats360-icon-512.png",
+        "service": {
+          "eventId": "row7wnlj2hpg",
+          "serviceId": "rowytqjdijwn",
+          "actionVersionId": "rowije58i9mv"
+        },
+        "identifier": "funcxvXAtntg",
+        "metaData": {
+          "type": "action",
+          "actionName": "Send_Video",
+          "actionVersionId": "rowije58i9mv",
+          "authIdLookup": "<AUTH_ID>",
+          "selectedCreate": "row7wnlj2hpg",
+          "selectedValues": {
+            "authData": {},
+            "inputData": {}
+          },
+          "sampleData": {
+            "message": "Message sent successfully",
+            "success": true,
+            "response": {}
+          }
+        }
+      },
+      "Group_Sender": {
+        "type": "plugin",
+        "status": "DRAFTED",
+        "iconUrl": "https://raw.githubusercontent.com/whats360-api/whats360-viasocket-plugin/main/assets/whats360-icon-512.png",
+        "service": {
+          "eventId": "rowq7a4i4y6x",
+          "serviceId": "rowytqjdijwn",
+          "actionVersionId": "rowobox2wocl"
+        },
+        "identifier": "funcXMlHRAkx",
+        "metaData": {
+          "type": "action",
+          "actionName": "Group_Sender",
+          "actionVersionId": "rowobox2wocl",
+          "authIdLookup": "<AUTH_ID>",
+          "selectedCreate": "rowq7a4i4y6x",
+          "selectedValues": {
+            "authData": {},
+            "inputData": {}
+          },
+          "sampleData": {
+            "jid": "12<GROUP_ID>@g.us",
+            "quote": "Hello, is my order ready?",
+            "mention": "<NUMBER>",
+            "message": "Hello group",
+            "options": "",
+            "media_url": "",
+            "instance_id": "device_mvwo1frf",
+            "contact_name": "Ahmed",
+            "message_type": "text",
+            "contact_phone": "<NUMBER>",
+            "keyword_replies": "سعر | كلمة | السعر في الرسالة اللي تحت\nمساعدة | يساوي | اكتب كلمة مساعدة",
+            "incoming_message": "عايز اعرف السعر",
+            "options_question": ""
+          }
+        }
+      },
+      "List_Devices": {
+        "type": "plugin",
+        "status": "DRAFTED",
+        "iconUrl": "https://raw.githubusercontent.com/whats360-api/whats360-viasocket-plugin/main/assets/whats360-icon-512.png",
+        "service": {
+          "eventId": "row5pgxjwlca",
+          "serviceId": "rowytqjdijwn",
+          "actionVersionId": "rowu4m8uyvtq"
+        },
+        "identifier": "func8sHAMOoN",
+        "metaData": {
+          "type": "action",
+          "actionName": "List_Devices",
+          "actionVersionId": "rowu4m8uyvtq",
+          "authIdLookup": "<AUTH_ID>",
+          "selectedCreate": "row5pgxjwlca",
+          "selectedValues": {
+            "authData": {},
+            "inputData": {}
+          },
+          "sampleData": {
+            "data": {
+              "count": 1,
+              "success": true,
+              "instances": [
+                {
+                  "id": "ab12cd34ef56",
+                  "name": "<NUMBER>",
+                  "phone": "<NUMBER>",
+                  "status": "connected",
+                  "channel": "whatsapp",
+                  "created_at": "<NUMBER>",
+                  "unread_msgs": 0,
+                  "auto_connect": true,
+                  "unread_chats": 0
+                }
+              ]
+            },
+            "message": null
+          }
+        }
+      },
+      "Create_Device": {
+        "type": "plugin",
+        "status": "DRAFTED",
+        "iconUrl": "https://raw.githubusercontent.com/whats360-api/whats360-viasocket-plugin/main/assets/whats360-icon-512.png",
+        "service": {
+          "eventId": "rownwcu6wlva",
+          "serviceId": "rowytqjdijwn",
+          "actionVersionId": "rows2tiro6kl"
+        },
+        "identifier": "funcyQ3xwmeb",
+        "metaData": {
+          "type": "action",
+          "actionName": "Create_Device",
+          "actionVersionId": "rows2tiro6kl",
+          "authIdLookup": "<AUTH_ID>",
+          "selectedCreate": "rownwcu6wlva",
+          "selectedValues": {
+            "authData": {},
+            "inputData": {}
+          },
+          "sampleData": {
+            "message": "Device created successfully",
+            "success": true,
+            "response": {}
+          }
+        }
+      },
+      "Delete_Device": {
+        "type": "plugin",
+        "status": "DRAFTED",
+        "iconUrl": "https://raw.githubusercontent.com/whats360-api/whats360-viasocket-plugin/main/assets/whats360-icon-512.png",
+        "service": {
+          "eventId": "row6lkbncy14",
+          "serviceId": "rowytqjdijwn",
+          "actionVersionId": "rowo4k6e3q90"
+        },
+        "identifier": "func53fypEiq",
+        "metaData": {
+          "type": "action",
+          "actionName": "Delete_Device",
+          "actionVersionId": "rowo4k6e3q90",
+          "authIdLookup": "<AUTH_ID>",
+          "selectedCreate": "row6lkbncy14",
+          "selectedValues": {
+            "authData": {},
+            "inputData": {}
+          },
+          "sampleData": {
+            "message": "Device deleted successfully",
+            "success": true,
+            "response": {}
+          }
+        }
+      },
+      "Send_Document": {
+        "type": "plugin",
+        "status": "DRAFTED",
+        "iconUrl": "https://raw.githubusercontent.com/whats360-api/whats360-viasocket-plugin/main/assets/whats360-icon-512.png",
+        "service": {
+          "eventId": "rowa4hek7d73",
+          "serviceId": "rowytqjdijwn",
+          "actionVersionId": "row6q5rvrmni"
+        },
+        "identifier": "funcG6uNtOb8",
+        "metaData": {
+          "type": "action",
+          "actionName": "Send_Document",
+          "actionVersionId": "row6q5rvrmni",
+          "authIdLookup": "<AUTH_ID>",
+          "selectedCreate": "rowa4hek7d73",
+          "selectedValues": {
+            "authData": {},
+            "inputData": {}
+          },
+          "sampleData": {
+            "message": "Message sent successfully",
+            "success": true,
+            "response": {}
+          }
+        }
+      },
+      "Stop_Campaign": {
+        "type": "plugin",
+        "status": "DRAFTED",
+        "iconUrl": "https://raw.githubusercontent.com/whats360-api/whats360-viasocket-plugin/main/assets/whats360-icon-512.png",
+        "service": {
+          "eventId": "row5mrme68xm",
+          "serviceId": "rowytqjdijwn",
+          "actionVersionId": "row12gteqr9p"
+        },
+        "identifier": "funcbAHyXeb7",
+        "metaData": {
+          "type": "action",
+          "actionName": "Stop_Campaign",
+          "actionVersionId": "row12gteqr9p",
+          "authIdLookup": "<AUTH_ID>",
+          "selectedCreate": "row5mrme68xm",
+          "selectedValues": {
+            "authData": {},
+            "inputData": {}
+          },
+          "sampleData": {
+            "message": "Campaign stoped successfully",
+            "success": true,
+            "response": {}
+          }
+        }
+      },
+      "Connect_Device": {
+        "type": "plugin",
+        "status": "DRAFTED",
+        "iconUrl": "https://raw.githubusercontent.com/whats360-api/whats360-viasocket-plugin/main/assets/whats360-icon-512.png",
+        "service": {
+          "eventId": "rowwl8aptwxe",
+          "serviceId": "rowytqjdijwn",
+          "actionVersionId": "rowfscdcfx0y"
+        },
+        "identifier": "funcipX3utiR",
+        "metaData": {
+          "type": "action",
+          "actionName": "Connect_Device",
+          "actionVersionId": "rowfscdcfx0y",
+          "authIdLookup": "<AUTH_ID>",
+          "selectedCreate": "rowwl8aptwxe",
+          "selectedValues": {
+            "authData": {},
+            "inputData": {}
+          },
+          "sampleData": {
+            "message": "Device connected successfully",
+            "success": true,
+            "response": {}
+          }
+        }
+      },
+      "List_Campaigns": {
+        "type": "plugin",
+        "status": "DRAFTED",
+        "iconUrl": "https://raw.githubusercontent.com/whats360-api/whats360-viasocket-plugin/main/assets/whats360-icon-512.png",
+        "service": {
+          "eventId": "rowoiwvozaik",
+          "serviceId": "rowytqjdijwn",
+          "actionVersionId": "rowbj9ooz3bf"
+        },
+        "identifier": "func5KyfeZzU",
+        "metaData": {
+          "type": "action",
+          "actionName": "List_Campaigns",
+          "actionVersionId": "rowbj9ooz3bf",
+          "authIdLookup": "<AUTH_ID>",
+          "selectedCreate": "rowoiwvozaik",
+          "selectedValues": {
+            "authData": {},
+            "inputData": {}
+          },
+          "sampleData": {
+            "data": {
+              "success": true,
+              "campaigns": [
+                {
+                  "id": "3f2a1b4c-5d6e-7f80-9a1b-2c3d4e5f6a7b",
+                  "name": "August offers",
+                  "sent": 0,
+                  "error": "",
+                  "total": 2,
+                  "failed": 0,
+                  "status": "draft",
+                  "skipped": 0,
+                  "user_id": "9a1b2c3d-4e5f-6071-8293-a4b5c6d7e8f9",
+                  "timezone": "Africa/Cairo",
+                  "media_url": "",
+                  "variables": "{}",
+                  "batch_size": 20,
+                  "created_at": "<NUMBER>",
+                  "exclusions": "[]",
+                  "media_type": "text",
+                  "started_at": 0,
+                  "daily_limit": 500,
+                  "instance_id": "ab12cd34ef56",
+                  "completed_at": 0,
+                  "instance_ids": "[\"ab12cd34ef56\"]",
+                  "max_delay_ms": 7000,
+                  "min_delay_ms": 3000,
+                  "campaign_type": "promotional",
+                  "pending_count": 2,
+                  "save_to_inbox": true,
+                  "send_hour_end": 22,
+                  "batch_pause_max": 10,
+                  "batch_pause_min": 5,
+                  "message_content": "Hello {{name}}, our August offers are live.",
+                  "send_hour_start": 8,
+                  "content_variants": "[]",
+                  "rate_limit_global": 0,
+                  "rate_limit_per_device": 0
+                }
+              ]
+            },
+            "message": null
+          }
+        }
+      },
+      "Pause_Campaign": {
+        "type": "plugin",
+        "status": "DRAFTED",
+        "iconUrl": "https://raw.githubusercontent.com/whats360-api/whats360-viasocket-plugin/main/assets/whats360-icon-512.png",
+        "service": {
+          "eventId": "row88xdps4ns",
+          "serviceId": "rowytqjdijwn",
+          "actionVersionId": "row6nml3fpna"
+        },
+        "identifier": "funcNQFarU58",
+        "metaData": {
+          "type": "action",
+          "actionName": "Pause_Campaign",
+          "actionVersionId": "row6nml3fpna",
+          "authIdLookup": "<AUTH_ID>",
+          "selectedCreate": "row88xdps4ns",
+          "selectedValues": {
+            "authData": {},
+            "inputData": {}
+          },
+          "sampleData": {
+            "message": "Campaign pauseed successfully",
+            "success": true,
+            "response": {}
+          }
+        }
+      },
+      "Start_Campaign": {
+        "type": "plugin",
+        "status": "DRAFTED",
+        "iconUrl": "https://raw.githubusercontent.com/whats360-api/whats360-viasocket-plugin/main/assets/whats360-icon-512.png",
+        "service": {
+          "eventId": "rowh01dq8r20",
+          "serviceId": "rowytqjdijwn",
+          "actionVersionId": "rowpe74k8ebg"
+        },
+        "identifier": "funcsnYJVS9m",
+        "metaData": {
+          "type": "action",
+          "actionName": "Start_Campaign",
+          "actionVersionId": "rowpe74k8ebg",
+          "authIdLookup": "<AUTH_ID>",
+          "selectedCreate": "rowh01dq8r20",
+          "selectedValues": {
+            "authData": {},
+            "inputData": {}
+          },
+          "sampleData": {
+            "message": "Campaign started successfully",
+            "success": true,
+            "response": {}
+          }
+        }
+      },
+      "Create_Campaign": {
+        "type": "plugin",
+        "status": "DRAFTED",
+        "iconUrl": "https://raw.githubusercontent.com/whats360-api/whats360-viasocket-plugin/main/assets/whats360-icon-512.png",
+        "service": {
+          "eventId": "row1lfr8bq7x",
+          "serviceId": "rowytqjdijwn",
+          "actionVersionId": "rowd7xm2tl9n"
+        },
+        "identifier": "func33Kt5Dly",
+        "metaData": {
+          "type": "action",
+          "actionName": "Create_Campaign",
+          "actionVersionId": "rowd7xm2tl9n",
+          "authIdLookup": "<AUTH_ID>",
+          "selectedCreate": "row1lfr8bq7x",
+          "selectedValues": {
+            "authData": {},
+            "inputData": {}
+          },
+          "sampleData": {
+            "message": "Campaign created successfully",
+            "success": true,
+            "response": {}
+          }
+        }
+      },
+      "Delete_Campaign": {
+        "type": "plugin",
+        "status": "DRAFTED",
+        "iconUrl": "https://raw.githubusercontent.com/whats360-api/whats360-viasocket-plugin/main/assets/whats360-icon-512.png",
+        "service": {
+          "eventId": "row0rnm1zxq3",
+          "serviceId": "rowytqjdijwn",
+          "actionVersionId": "row62ezfddla"
+        },
+        "identifier": "func3FaaFc2h",
+        "metaData": {
+          "type": "action",
+          "actionName": "Delete_Campaign",
+          "actionVersionId": "row62ezfddla",
+          "authIdLookup": "<AUTH_ID>",
+          "selectedCreate": "row0rnm1zxq3",
+          "selectedValues": {
+            "authData": {},
+            "inputData": {}
+          },
+          "sampleData": {
+            "message": "Campaign deleteed successfully",
+            "success": true,
+            "response": {}
+          }
+        }
+      },
+      "Resume_Campaign": {
+        "type": "plugin",
+        "status": "DRAFTED",
+        "iconUrl": "https://raw.githubusercontent.com/whats360-api/whats360-viasocket-plugin/main/assets/whats360-icon-512.png",
+        "service": {
+          "eventId": "row8yky0vtcq",
+          "serviceId": "rowytqjdijwn",
+          "actionVersionId": "rowfhjy5nz0j"
+        },
+        "identifier": "funcWpcgvO2c",
+        "metaData": {
+          "type": "action",
+          "actionName": "Resume_Campaign",
+          "actionVersionId": "rowfhjy5nz0j",
+          "authIdLookup": "<AUTH_ID>",
+          "selectedCreate": "row8yky0vtcq",
+          "selectedValues": {
+            "authData": {},
+            "inputData": {}
+          },
+          "sampleData": {
+            "message": "Campaign resumeed successfully",
+            "success": true,
+            "response": {}
+          }
+        }
+      },
+      "Disconnect_Device": {
+        "type": "plugin",
+        "status": "DRAFTED",
+        "iconUrl": "https://raw.githubusercontent.com/whats360-api/whats360-viasocket-plugin/main/assets/whats360-icon-512.png",
+        "service": {
+          "eventId": "row3zp4es4cl",
+          "serviceId": "rowytqjdijwn",
+          "actionVersionId": "rowjw1d5a3c7"
+        },
+        "identifier": "funcK268tO3X",
+        "metaData": {
+          "type": "action",
+          "actionName": "Disconnect_Device",
+          "actionVersionId": "rowjw1d5a3c7",
+          "authIdLookup": "<AUTH_ID>",
+          "selectedCreate": "row3zp4es4cl",
+          "selectedValues": {
+            "authData": {},
+            "inputData": {}
+          },
+          "sampleData": {
+            "message": "Device disconnected successfully",
+            "success": true,
+            "response": {}
+          }
+        }
+      },
+      "Get_Device_Status": {
+        "type": "plugin",
+        "status": "DRAFTED",
+        "iconUrl": "https://raw.githubusercontent.com/whats360-api/whats360-viasocket-plugin/main/assets/whats360-icon-512.png",
+        "service": {
+          "eventId": "rowk6wvxiqf8",
+          "serviceId": "rowytqjdijwn",
+          "actionVersionId": "row3x4kp5wty"
+        },
+        "identifier": "funcz3YiNfTY",
+        "metaData": {
+          "type": "action",
+          "actionName": "Get_Device_Status",
+          "actionVersionId": "row3x4kp5wty",
+          "authIdLookup": "<AUTH_ID>",
+          "selectedCreate": "rowk6wvxiqf8",
+          "selectedValues": {
+            "authData": {},
+            "inputData": {}
+          },
+          "sampleData": {
+            "id": "ab12cd34ef56",
+            "name": "<NUMBER>",
+            "phone": "<NUMBER>",
+            "status": "connected",
+            "success": true,
+            "connected": true,
+            "logged_in": true,
+            "push_name": "Whats360 Store"
+          }
+        }
+      },
+      "Get_Device_QR_Code": {
+        "type": "plugin",
+        "status": "DRAFTED",
+        "iconUrl": "https://raw.githubusercontent.com/whats360-api/whats360-viasocket-plugin/main/assets/whats360-icon-512.png",
+        "service": {
+          "eventId": "rowpyhj4f5eg",
+          "serviceId": "rowytqjdijwn",
+          "actionVersionId": "row37ykzib02"
+        },
+        "identifier": "funcn7a5sI1C",
+        "metaData": {
+          "type": "action",
+          "actionName": "Get_Device_QR_Code",
+          "actionVersionId": "row37ykzib02",
+          "authIdLookup": "<AUTH_ID>",
+          "selectedCreate": "rowpyhj4f5eg",
+          "selectedValues": {
+            "authData": {},
+            "inputData": {}
+          },
+          "sampleData": {
+            "qr": null,
+            "status": "connected",
+            "success": true
+          }
+        }
+      },
+      "Get_Campaign_Status": {
+        "type": "plugin",
+        "status": "DRAFTED",
+        "iconUrl": "https://raw.githubusercontent.com/whats360-api/whats360-viasocket-plugin/main/assets/whats360-icon-512.png",
+        "service": {
+          "eventId": "rowponj79kde",
+          "serviceId": "rowytqjdijwn",
+          "actionVersionId": "rowqcsbstk8i"
+        },
+        "identifier": "funcvAwoK5Ea",
+        "metaData": {
+          "type": "action",
+          "actionName": "Get_Campaign_Status",
+          "actionVersionId": "rowqcsbstk8i",
+          "authIdLookup": "<AUTH_ID>",
+          "selectedCreate": "rowponj79kde",
+          "selectedValues": {
+            "authData": {},
+            "inputData": {}
+          },
+          "sampleData": {
+            "success": true,
+            "campaign": {
+              "id": "3f2a1b4c-5d6e-7f80-9a1b-2c3d4e5f6a7b",
+              "name": "August offers",
+              "sent": 0,
+              "error": "",
+              "total": 2,
+              "failed": 0,
+              "status": "draft",
+              "skipped": 0,
+              "created_at": "<NUMBER>",
+              "started_at": 0,
+              "completed_at": 0
+            }
+          }
+        }
+      },
+      "Whats360_Order_Alert": {
+        "type": "plugin",
+        "status": "DRAFTED",
+        "iconUrl": "https://raw.githubusercontent.com/whats360-api/whats360-viasocket-plugin/main/assets/whats360-icon-512.png",
+        "service": {
+          "eventId": "rowgdsb0c1e3",
+          "serviceId": "rowytqjdijwn",
+          "actionVersionId": "row99jw70p8x"
+        },
+        "identifier": "funcDoD9a8GK",
+        "metaData": {
+          "type": "action",
+          "actionName": "Whats360_Order_Alert",
+          "actionVersionId": "row99jw70p8x",
+          "authIdLookup": "<AUTH_ID>",
+          "selectedCreate": "rowgdsb0c1e3",
+          "selectedValues": {
+            "authData": {},
+            "inputData": {}
+          },
+          "sampleData": {
+            "name": "Ahmed",
+            "phone": "<NUMBER>",
+            "message": "Order 1042 for Ahmed is confirmed, total 540.00 EGP.",
+            "media_url": "https://example.com/invoice-1042.pdf",
+            "media_type": "document"
+          }
+        }
+      },
+      "Send_Numbered_Options": {
+        "type": "plugin",
+        "status": "DRAFTED",
+        "iconUrl": "https://raw.githubusercontent.com/whats360-api/whats360-viasocket-plugin/main/assets/whats360-icon-512.png",
+        "service": {
+          "eventId": "rowjft0iu8w0",
+          "serviceId": "rowytqjdijwn",
+          "actionVersionId": "rowc4fhg714m"
+        },
+        "identifier": "funcpITV1wdO",
+        "metaData": {
+          "type": "action",
+          "actionName": "Send_Numbered_Options",
+          "actionVersionId": "rowc4fhg714m",
+          "authIdLookup": "<AUTH_ID>",
+          "selectedCreate": "rowjft0iu8w0",
+          "selectedValues": {
+            "authData": {},
+            "inputData": {}
+          },
+          "sampleData": {
+            "message": "Message sent successfully",
+            "success": true,
+            "message_text": "اختر الخدمة التي تريدها\n\n1) شحن\n2) الشحنة",
+            "options_sent": 2
+          }
+        }
+      },
+      "Whats360_Order_Alert_1": {
+        "type": "plugin",
+        "status": "DRAFTED",
+        "iconUrl": "https://raw.githubusercontent.com/whats360-api/whats360-viasocket-plugin/main/assets/whats360-icon-512.png",
+        "service": {
+          "eventId": "rowgdsb0c1e3",
+          "serviceId": "rowytqjdijwn",
+          "actionVersionId": "row99jw70p8x"
+        },
+        "identifier": "funcjfZNJSGr",
+        "metaData": {
+          "type": "action",
+          "actionName": "Whats360_Order_Alert",
+          "actionVersionId": "row99jw70p8x",
+          "authIdLookup": "<AUTH_ID>",
+          "selectedCreate": "rowgdsb0c1e3",
+          "selectedValues": {
+            "authData": {},
+            "inputData": {}
+          },
+          "sampleData": {
+            "name": "Ahmed",
+            "phone": "<NUMBER>",
+            "message": "Order 1042 for Ahmed is confirmed, total 540.00 EGP.",
+            "media_url": "https://example.com/invoice-1042.pdf",
+            "media_type": "document"
+          }
+        }
+      },
+      "Add_Campaign_Recipients": {
+        "type": "plugin",
+        "status": "DRAFTED",
+        "iconUrl": "https://raw.githubusercontent.com/whats360-api/whats360-viasocket-plugin/main/assets/whats360-icon-512.png",
+        "service": {
+          "eventId": "rowmea9nf1p4",
+          "serviceId": "rowytqjdijwn",
+          "actionVersionId": "rowd7w6pmhvr"
+        },
+        "identifier": "funcShMSIe8S",
+        "metaData": {
+          "type": "action",
+          "actionName": "Add_Campaign_Recipients",
+          "actionVersionId": "rowd7w6pmhvr",
+          "authIdLookup": "<AUTH_ID>",
+          "selectedCreate": "rowmea9nf1p4",
+          "selectedValues": {
+            "authData": {},
+            "inputData": {}
+          },
+          "sampleData": {
+            "message": "Recipients added successfully",
+            "success": true,
+            "response": {}
+          }
+        }
+      }
+    },
+    "order": {
+      "root": [
+        "Whats360_Order_Alert",
+        "Send_Document",
+        "Send_Numbered_Options",
+        "Chatbot",
+        "Group_Sender",
+        "Whats360_Order_Alert_1",
+        "Send_Image",
+        "Send_Video",
+        "Send_Audio",
+        "List_Devices",
+        "Get_Device_Status",
+        "Get_Device_QR_Code",
+        "List_Campaigns",
+        "Create_Campaign",
+        "Add_Campaign_Recipients",
+        "Start_Campaign",
+        "Pause_Campaign",
+        "Resume_Campaign",
+        "Stop_Campaign",
+        "Delete_Campaign",
+        "Create_Device",
+        "Connect_Device",
+        "Disconnect_Device",
+        "Delete_Device",
+        "Get_Campaign_Status"
+      ]
+    }
+  },
+  "used_variables": {
+    "functions": {},
+    "variables": {},
+    "payloadData": {}
+  }
+}
