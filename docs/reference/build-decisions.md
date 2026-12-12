@@ -82,3 +82,5 @@
 - `https://github.com/whats360-api/whats360-viasocket-plugin`
 - ملفات مرجعية: `docs/reference/subscription-and-failure-signals.md`، `docs/actions/numbered-options.md`، وهذا الملف.
 - سجل النشر: الإصدار، إيميل حساب المطور، الورك سبيس، روابط المطور والسوق والمستودع والدليل، الهاشات، والنسخ اللي اتجربت.
+
+9. **النشر على المنصة (publish)**: مفيش route اسمه publish. النشر = تحديثين: PUT /developers/20642/update/actions?identifier=<actionId>&filter=updateActionDetails بجسم {"status":"published","actionversionrecordid":"<version rowid>"}، وبعده PUT /developers/20642/update/action_version?identifier=<version rowid>&filter=updateActionVersionDetails بجسم {"status":"published"}. الهيدرز: x-dh-agent-via: chatbot و x-dh-agent-skill: viasocket-developer-hub-action. actionversionrecordid بياخد rowid بتاع صف الإصدار مش الليبل V12. التحقق: getAllActions يرجع actionversionrecordid الجديد، وشيب الـ Developer Hub يقرأ Shared V<n>. التفاصيل في docs/reference/node-save-bug.md.
