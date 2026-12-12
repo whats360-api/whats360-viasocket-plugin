@@ -33,21 +33,17 @@ the same rules, one keyword per line.
 chosen on this node, not from the device that received the message, and that device must be a member of
 the group. The flow is two nodes: the Whats360 Webhook trigger and this node.
 
-**EN** — «بيتجاهل رسايله»: any message that comes from the same device that sends the reply is
-left unanswered. The node returns without sending anything.
+**EN** — The node ignores its own messages: a message that comes from the same device that sends the reply still reaches the flow, and the node skips it without replying.
 
 **AR** — صف الويب هوك والرد ممكن يكونوا على جهازين مختلفين. الرد بيطلع من الجهاز المختار على النود دي، مش
 من الجهاز اللي استقبل الرسالة، والجهاز ده لازم يكون عضو في الجروب. والفلو نودين: تريجر Whats360 Webhook
 والنود دي.
 
-**AR** — «بيتجاهل رسايله»: أي رسالة جاية من نفس الجهاز اللي بيرد بتتساب من غير رد، والنود بترجع
-من غير ما تبعت حاجة.
+**AR** — «النود بتتجاهل رسايلها»: أي رسالة جاية من نفس الجهاز اللي بيرد بتوصل للفلو، والنود بتسكبها من غير رد.
 
 **Evidence / الدليل**: 2026-12-12, a live group run: the webhook row on one device, the replies from a
-second device, five replies delivered in the group, and six messages that came back from the replying
-device were skipped in the log with "inbound came from this node own sending device; no reply sent".
-تجربة حقيقية في جروب: الهوك على جهاز، والردود من جهاز تاني، وخمس ردود وصلت، وست رسائل راجعة من جهاز الرد
-اتسجّلت في اللوج واتسابت بالرسالة نفسها.
+second device, five replies delivered in the group, and six runs after the five replies each arrived from the replying device and were skipped by the node with "inbound came from this node own sending device".
+تجربة حقيقية في جروب: الهوك على جهاز، والردود من جهاز تاني، وخمس ردود وصلت، وست تشغيلات بعد الخمس ردود وصلت من جهاز الرد وسكبتها النود بالرسالة "inbound came from this node own sending device".
 
 ## Rule line grammar
 
