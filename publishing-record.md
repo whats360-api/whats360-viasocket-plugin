@@ -119,3 +119,17 @@ Five fine-grained GitHub token cycles this session (one for the initial upload, 
 - Per-plan quotas and fixed response wording (undocumented; the errors note is user-supplied and unverified).
 - The Send Numbered Options action on the wire (its matching logic was tested in node; no real message was sent from it).
 - How Whats360 transmits the webhook Secret (the field exists in the product UI; the transmission method is undocumented).
+
+## Pending documentation paths (freeze, 2026-12-12)
+
+Three documentation paths are still pending, and the reason is one outage, not a decision.
+
+app.viasocket.com, the host that serves the ViaSocket app and its developer hub, has returned a Cloudflare 520 origin error since 2026-12-12 14:01 UTC. Every route on that host returns the same 520 page, including a cache-busting root load and a direct plug edit URL, so this is the origin, not a session. flow.viasocket.com (the flow builder) and flow-api.viasocket.com answer normally, and the API host has no read route for the plug definition (404 `Route does not exist` on the plug and action paths the runbook uses), so the hub's rows cannot be read or written another way.
+
+Pending because of it:
+
+1. The in-node guide on the live action version the flow runs.
+2. The plug description and the icon at ViaSocket level.
+3. The manifest re-export, and the action pages that are generated from it.
+
+Everything else in this repository is current: the real identifiers are redacted, the official support number stands with the tickets link beside it, and both guide PDFs were regenerated from the current HTML.
