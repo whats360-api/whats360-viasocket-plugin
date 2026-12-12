@@ -44,7 +44,7 @@ get_campaign_status,Get Campaign Status,campaign_id,dropdown,Campaign,True,True,
 create_campaign,Create Campaign,instance_id,dropdown,Device,True,True,True,True,True,ok,"README.md,docs/actions/add_campaign_recipients.md,docs/actions/chatbot-ar.md,docs/actions/chatbot.md,docs/actions/connec"
 create_campaign,Create Campaign,name,string,Campaign Name,True,True,True,True,True,ok,"README.md,docs/actions/add_campaign_recipients.md,docs/actions/chatbot-ar.md,docs/actions/chatbot.md,docs/actions/create"
 create_campaign,Create Campaign,message_content,string,Message,True,True,True,True,True,ok,"README.md,docs/actions/add_campaign_recipients.md,docs/actions/chatbot-ar.md,docs/actions/chatbot.md,docs/actions/connec"
-create_campaign,Create Campaign,campaign_type,dropdown,Campaign Type,False,True,False,True,True,ok,"docs/actions/create_campaign.md,docs/actions/list_campaigns.md,docs/reference/field-reference.md,docs/reference/plug-pag"
+create_campaign,Create Campaign,campaign_type,dropdown,Campaign Type,False,True,True,True,True,ok,"docs/actions/create_campaign.md,docs/actions/list_campaigns.md,docs/reference/field-reference.md,docs/reference/plug-pag"
 create_campaign,Create Campaign,daily_limit,number,Daily Limit,False,True,True,True,True,ok,"docs/actions/create_campaign.md,docs/actions/list_campaigns.md,docs/reference/field-reference.md,docs/reference/plug-pag"
 create_campaign,Create Campaign,min_delay_ms,number,Minimum Delay (ms),False,True,False,True,True,ok,"docs/actions/create_campaign.md,docs/actions/list_campaigns.md,docs/reference/field-reference.md,docs/reference/plug-pag"
 create_campaign,Create Campaign,max_delay_ms,number,Maximum Delay (ms),False,True,True,True,True,ok,"docs/actions/create_campaign.md,docs/actions/list_campaigns.md,docs/reference/field-reference.md,docs/reference/plug-pag"
@@ -72,6 +72,9 @@ create_device,Create Device,device_name,string,Device Name,False,True,True,True,
 connect_device,Connect Device,instance_id,dropdown,Device,True,True,True,True,True,ok,"README.md,docs/actions/add_campaign_recipients.md,docs/actions/chatbot-ar.md,docs/actions/chatbot.md,docs/actions/connec"
 disconnect_device,Disconnect Device,instance_id,dropdown,Device,True,True,True,True,True,ok,"README.md,docs/actions/add_campaign_recipients.md,docs/actions/chatbot-ar.md,docs/actions/chatbot.md,docs/actions/connec"
 delete_device,Delete Device,instance_id,dropdown,Device,True,True,True,True,True,ok,"README.md,docs/actions/add_campaign_recipients.md,docs/actions/chatbot-ar.md,docs/actions/chatbot.md,docs/actions/connec"
+outgoing_message_sent,Outgoing Message Sent,(no_inputs),none,لا حقول إدخال,False,True,True,True,True,no-input,
+message_send_failed,Message Send Failed,(no_inputs),none,لا حقول إدخال,False,True,True,True,True,no-input,
+subscription_ending,Subscription Ending,(no_inputs),none,لا حقول إدخال,False,True,True,True,True,no-input,
 send_numbered_options,Send Numbered Options,instance_id,dropdown,Device,True,True,True,True,True,ok,"README.md,docs/actions/add_campaign_recipients.md,docs/actions/chatbot-ar.md,docs/actions/chatbot.md,docs/actions/connec"
 send_numbered_options,Send Numbered Options,jid,string,Recipient (phone number or WhatsApp JID),True,True,True,True,True,ok,"docs/actions/chatbot-ar.md,docs/actions/chatbot.md,docs/actions/group-sender.md,docs/actions/numbered-options.md,docs/ac"
 send_numbered_options,Send Numbered Options,question,string,Question,True,True,True,True,True,ok,"README.md,docs/actions/chatbot.md,docs/actions/group-sender-ar.md,docs/actions/group-sender.md,docs/actions/match_number"

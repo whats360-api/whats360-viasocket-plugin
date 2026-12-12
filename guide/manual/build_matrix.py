@@ -43,7 +43,16 @@ def main():
                           if "plug-page" in k or "publishing-record" in k or k == "README.md")
 
     rows = []
+    all_docs = "".join(docs.values())
     for item in manifest["items"]:
+        if not item.get("inputs"):
+            name = item.get("name") or item["key"]
+            pat = re.compile(re.escape(name), re.I)
+            rows.append([item["key"], name, "(no_inputs)", "none", "لا حقول إدخال", False,
+                         bool(pat.search(guide_text)), bool(pat.search(explained_text)),
+                         bool(pat.search(all_docs)), bool(pat.search(plug_text)),
+                         "no-input", ""])
+            continue
         for inp in item.get("inputs", []):
             fk = inp.get("key", "")
             label = inp.get("label") or ""
@@ -90,7 +99,7 @@ def main():
     print("fields:", len(rows))
     for k, v in counts.most_common():
         print("  %-20s %d" % (k, v))
-    real = [r for r in rows if r[10] != "help-note"]
+    real = [r for r in rows if r[10] not in ("help-note", "no-input")]
     print("real input fields:", len(real))
     print("gaps that are not plug-page-pending:",
           [r[2] for r in real if r[10] not in ("ok", "plug-page-pending")])
