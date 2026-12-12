@@ -27,7 +27,7 @@ disconnect_device,Disconnect Device,action,V1,1,Documented only,مبني ومن�
 delete_device,Delete Device,action,V1,1,Documented only,مبني ومنشور وموثق من الـ manifest واللوحة، ومجرّبناهوش بنفسنا,guide/shots/panel-delete-device.png
 outgoing_message_sent,Outgoing Message Sent,trigger,V4,0,Documented only,مبني ومنشور وموثق من الـ manifest واللوحة، ومجرّبناهوش بنفسنا,guide/shots/panel-trigger-outgoing-sent.png
 message_send_failed,Message Send Failed,trigger,V3,0,Documented only,مبني ومنشور وموثق من الـ manifest واللوحة، ومجرّبناهوش بنفسنا,guide/shots/panel-trigger-send-failed.png
-subscription_ending,Subscription Ending,trigger,V3,0,Documented only,مبني ومنشور وموثق من الـ manifest واللوحة، ومجرّبناهوش بنفسنا,guide/shots/panel-trigger-subscription-ending.png
+subscription_ending,Subscription Ending,trigger,V3,0,متوفرة,مبني ومنشور وموثق من الـ manifest واللوحة,guide/shots/panel-trigger-subscription-ending.png
 send_numbered_options,Send Numbered Options,action,V1,6,Documented only,مبني ومنشور وموثق من الـ manifest واللوحة، ومجرّبناهوش بنفسنا,
 whats360_group_sender,Whats360 Group Sender,action,V24,16,Tested,Group Sender (V24 في المحرر) اتجرب على جروب حقيقي، والرسالة وصلت للجروب,
 numbered_option_reply,Numbered Option Reply,trigger,V4,3,Documented only,مبني ومنشور وموثق من الـ manifest واللوحة، ومجرّبناهوش بنفسنا,
