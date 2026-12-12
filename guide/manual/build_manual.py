@@ -109,9 +109,11 @@ def render_block(b, root):
             ins = [i for i in item.get("inputs", []) if i.get("type") != "help"]
             if not ins:
                 continue
+            ver = str(item.get("version", "?"))
+            if ver.upper().startswith("V"):
+                ver = ver[1:]
             parts.append("<h3>%s (%s) — V%s</h3>" % (
-                esc(item.get("name") or item["key"]), esc(item["key"]),
-                esc(item.get("version", "?"))))
+                esc(item.get("name") or item["key"]), esc(item["key"]), esc(ver)))
             rows = [[i.get("label") or "", i["key"],
                      "مطلوب" if i.get("required") else "اختياري",
                      i.get("type", "")] for i in ins]
