@@ -49,7 +49,7 @@
 | `memory` | نتيجة عقدة Find record | مربوط بـ `Find_record` |
 | `start_keyword` | الكلمة اللي بتبدأ المحادثة | `ابدأ` |
 | `questions` | الأسئلة بالترتيب (JSON) | مصفوفة من 3 أسئلة (شوف القسم 4) |
-| `dest_number` | رقم استقبال الطلب النهائي | `201030741766` |
+| `dest_number` | رقم استقبال الطلب النهائي | `201234567890` |
 | `done_text` | رسالة إتمام الطلب | `تم استلام طلبك، شكرا!` |
 
 نصيحة: لو غيّرت `dest_number` اكتب الرقم بصيغة دولية بدون + وبدون مسافات.
@@ -139,7 +139,7 @@
 ```bash
 curl -X POST '<webhook-url>' \
   -H 'Content-Type: application/json' \
-  -d '{"event":"message","instance_id":"YOUR_INSTANCE_ID","message":{"sender_jid":"201030741766@s.whatsapp.net","sender_name":"Test","content":"ابدأ","id":"TEST-1","type":"text"},"phone":"<رقم الجهاز>","timestamp":"2026-12-11T10:20:00.000Z"}'
+  -d '{"event":"message","instance_id":"YOUR_INSTANCE_ID","message":{"sender_jid":"201234567890@s.whatsapp.net","sender_name":"Test","content":"ابدأ","id":"TEST-1","type":"text"},"phone":"<رقم الجهاز>","timestamp":"2026-12-11T10:20:00.000Z"}'
 ```
 
 الرد المتوقع: `{"message":"Flow Queued","flowHitId":...}`. بعدها من تبويب **Log** تختار التشغيل وتفتح عقدة «جمع المعلومات» وتشوف:

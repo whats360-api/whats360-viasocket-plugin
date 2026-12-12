@@ -22,34 +22,34 @@ Field names are the field label with its `key` in backticks; flows and code read
 | Action / trigger | Field | Required | Type | What it is | Example |
 | --- | --- | --- | --- | --- | --- |
 | Send Text Message | Device (`instance_id`) | required | dropdown | Select the Whats360 device this action works on. The list comes from your Whats360 account. | ab12cd34ef56 |
-| Send Text Message | Recipient (phone number or WhatsApp JID) (`jid`) | required | string | Enter the recipient's phone with country code (201030741766) or full JID (201030741766@s.whatsapp.net). | 201030741766@s.whatsapp.net |
+| Send Text Message | Recipient (phone number or WhatsApp JID) (`jid`) | required | string | Enter the recipient's phone with country code (201234567890) or full JID (201234567890@s.whatsapp.net). | 201234567890@s.whatsapp.net |
 | Send Text Message | Message (`msg`) | required | string | Enter the message text to send, e.g. Your order #1234 is confirmed. | Your order #1234 is confirmed. |
 | Send Text Message | Contact name ({name}) / اسم جهة الاتصال (`contact_name`) | optional | string | Optional. Fills {name} in the message, e.g. Ahmed. Leave empty to send {name} as written. | Ahmed |
-| Send Text Message | Contact number ({phone}) / رقم جهة الاتصال (`contact_phone`) | optional | string | Optional. Fills {phone} in the message, e.g. 201030741766. Leave empty to send {phone} as written. | 201030741766 |
+| Send Text Message | Contact number ({phone}) / رقم جهة الاتصال (`contact_phone`) | optional | string | Optional. Fills {phone} in the message, e.g. 201234567890. Leave empty to send {phone} as written. | 201234567890 |
 | Send Text Message | Quote Reference (original message text) (`quote_ref`) | optional | string | Optional. Paste the incoming message text (body.message.content) to quote it above your reply. | Hello, is my order ready? |
 | Send Image | Device (`instance_id`) | required | dropdown | Select the Whats360 device this action works on. The list comes from your Whats360 account. | ab12cd34ef56 |
-| Send Image | Recipient (phone number or WhatsApp JID) (`jid`) | required | string | Enter the recipient's phone with country code (201030741766) or full JID (201030741766@s.whatsapp.net). | 201030741766@s.whatsapp.net |
+| Send Image | Recipient (phone number or WhatsApp JID) (`jid`) | required | string | Enter the recipient's phone with country code (201234567890) or full JID (201234567890@s.whatsapp.net). | 201234567890@s.whatsapp.net |
 | Send Image | Image URL (`imageurl`) | required | string | Enter a public link to the image, e.g. https://example.com/photo.jpg. | https://example.com/photo.jpg |
 | Send Image | Caption (`caption`) | optional | string | Enter a caption for the media, e.g. Your order #1234 is confirmed. Leave empty to send none. | Your order #1234 is confirmed. |
 | Send Image | Contact name ({name}) / اسم جهة الاتصال (`contact_name`) | optional | string | Optional. Fills {name} in the message, e.g. Ahmed. Leave empty to send {name} as written. | Ahmed |
-| Send Image | Contact number ({phone}) / رقم جهة الاتصال (`contact_phone`) | optional | string | Optional. Fills {phone} in the message, e.g. 201030741766. Leave empty to send {phone} as written. | 201030741766 |
+| Send Image | Contact number ({phone}) / رقم جهة الاتصال (`contact_phone`) | optional | string | Optional. Fills {phone} in the message, e.g. 201234567890. Leave empty to send {phone} as written. | 201234567890 |
 | Send Image | Quote Reference (original message text) (`quote_ref`) | optional | string | Optional. Paste the incoming message text (body.message.content) to quote it above your reply. | Hello, is my order ready? |
 | Send Video | Device (`instance_id`) | required | dropdown | Select the Whats360 device this action works on. The list comes from your Whats360 account. | ab12cd34ef56 |
-| Send Video | Recipient (phone number or WhatsApp JID) (`jid`) | required | string | Enter the recipient's phone with country code (201030741766) or full JID (201030741766@s.whatsapp.net). | 201030741766@s.whatsapp.net |
+| Send Video | Recipient (phone number or WhatsApp JID) (`jid`) | required | string | Enter the recipient's phone with country code (201234567890) or full JID (201234567890@s.whatsapp.net). | 201234567890@s.whatsapp.net |
 | Send Video | Video URL (`videourl`) | required | string | Enter a public link to the video, e.g. https://example.com/clip.mp4. | https://example.com/clip.mp4 |
 | Send Video | Caption (`caption`) | optional | string | Enter a caption for the media, e.g. Your order #1234 is confirmed. Leave empty to send none. | Your order #1234 is confirmed. |
 | Send Video | Contact name ({name}) / اسم جهة الاتصال (`contact_name`) | optional | string | Optional. Fills {name} in the message, e.g. Ahmed. Leave empty to send {name} as written. | Ahmed |
-| Send Video | Contact number ({phone}) / رقم جهة الاتصال (`contact_phone`) | optional | string | Optional. Fills {phone} in the message, e.g. 201030741766. Leave empty to send {phone} as written. | 201030741766 |
+| Send Video | Contact number ({phone}) / رقم جهة الاتصال (`contact_phone`) | optional | string | Optional. Fills {phone} in the message, e.g. 201234567890. Leave empty to send {phone} as written. | 201234567890 |
 | Send Video | Quote Reference (original message text) (`quote_ref`) | optional | string | Optional. Paste the incoming message text (body.message.content) to quote it above your reply. | Hello, is my order ready? |
 | Send Audio | Device (`instance_id`) | required | dropdown | Select the Whats360 device this action works on. The list comes from your Whats360 account. | ab12cd34ef56 |
-| Send Audio | Recipient (phone number or WhatsApp JID) (`jid`) | required | string | Enter the recipient's phone with country code (201030741766) or full JID (201030741766@s.whatsapp.net). | 201030741766@s.whatsapp.net |
+| Send Audio | Recipient (phone number or WhatsApp JID) (`jid`) | required | string | Enter the recipient's phone with country code (201234567890) or full JID (201234567890@s.whatsapp.net). | 201234567890@s.whatsapp.net |
 | Send Audio | Audio URL (`audiourl`) | required | string | Enter a public link to the audio file, e.g. https://example.com/note.mp3. | https://example.com/note.mp3 |
 | Send Document | Device (`instance_id`) | required | dropdown | Select the Whats360 device this action works on. The list comes from your Whats360 account. | ab12cd34ef56 |
-| Send Document | Recipient (phone number or WhatsApp JID) (`jid`) | required | string | Enter the recipient's phone with country code (201030741766) or full JID (201030741766@s.whatsapp.net). | 201030741766@s.whatsapp.net |
+| Send Document | Recipient (phone number or WhatsApp JID) (`jid`) | required | string | Enter the recipient's phone with country code (201234567890) or full JID (201234567890@s.whatsapp.net). | 201234567890@s.whatsapp.net |
 | Send Document | Document URL (`docurl`) | required | string | Enter a public link to the document, e.g. https://example.com/invoice.pdf. | https://example.com/invoice.pdf |
 | Send Document | Caption (`caption`) | optional | string | Enter a caption for the media, e.g. Your order #1234 is confirmed. Leave empty to send none. | Your order #1234 is confirmed. |
 | Send Document | Contact name ({name}) / اسم جهة الاتصال (`contact_name`) | optional | string | Optional. Fills {name} in the message, e.g. Ahmed. Leave empty to send {name} as written. | Ahmed |
-| Send Document | Contact number ({phone}) / رقم جهة الاتصال (`contact_phone`) | optional | string | Optional. Fills {phone} in the message, e.g. 201030741766. Leave empty to send {phone} as written. | 201030741766 |
+| Send Document | Contact number ({phone}) / رقم جهة الاتصال (`contact_phone`) | optional | string | Optional. Fills {phone} in the message, e.g. 201234567890. Leave empty to send {phone} as written. | 201234567890 |
 | Send Document | Quote Reference (original message text) (`quote_ref`) | optional | string | Optional. Paste the incoming message text (body.message.content) to quote it above your reply. | Hello, is my order ready? |
 | List Devices | Response Fields (`response_fields`) | optional | multiselect | Select the fields to return. Leave empty to return every field. | ["id","name"] |
 | Get Device Status | Device (`instance_id`) | required | dropdown | Select the Whats360 device this action works on. The list comes from your Whats360 account. | ab12cd34ef56 |
@@ -72,7 +72,7 @@ Field names are the field label with its `key` in backticks; flows and code read
 | Create Campaign | Variables (`variables`) | optional | dictionary | Optional. Key and value pairs used as {{key}} in the message, e.g. store = Whats360. | store = Whats360 |
 | Add Campaign Recipients | Device (`instance_id`) | required | dropdown | Select the Whats360 device this action works on. The list comes from your Whats360 account. | ab12cd34ef56 |
 | Add Campaign Recipients | Campaign (`campaign_id`) | required | dropdown | Select the campaign this action works on. | 12 |
-| Add Campaign Recipients | Recipients (`recipients`) | required | string | Enter a JSON array, e.g. [{"phone":"201030741766","name":"Ahmed"}], or phone numbers separated by commas. | [{"phone":"201030741766","name":"Ahmed"}] |
+| Add Campaign Recipients | Recipients (`recipients`) | required | string | Enter a JSON array, e.g. [{"phone":"201234567890","name":"Ahmed"}], or phone numbers separated by commas. | [{"phone":"201234567890","name":"Ahmed"}] |
 | Start Campaign | Device (`instance_id`) | required | dropdown | Select the Whats360 device this action works on. The list comes from your Whats360 account. | ab12cd34ef56 |
 | Start Campaign | Campaign (`campaign_id`) | required | dropdown | Select the campaign this action works on. | 12 |
 | Pause Campaign | Device (`instance_id`) | required | dropdown | Select the Whats360 device this action works on. The list comes from your Whats360 account. | ab12cd34ef56 |
@@ -93,7 +93,7 @@ Field names are the field label with its `key` in backticks; flows and code read
 | Message Send Failed | Setup guide note | optional | help | Webhook setup instructions shown in the step. Not an input; nothing to fill. | - |
 | Subscription Ending | Setup guide note | optional | help | Webhook setup instructions shown in the step. Not an input; nothing to fill. | - |
 | Send Numbered Options | Device (`instance_id`) | required | dropdown | Select the Whats360 device this action works on. The list comes from your Whats360 account. | ab12cd34ef56 |
-| Send Numbered Options | Recipient (phone number or WhatsApp JID) (`jid`) | required | string | Enter the recipient's phone with country code (201030741766) or full JID (201030741766@s.whatsapp.net). | 201030741766@s.whatsapp.net |
+| Send Numbered Options | Recipient (phone number or WhatsApp JID) (`jid`) | required | string | Enter the recipient's phone with country code (201234567890) or full JID (201234567890@s.whatsapp.net). | 201234567890@s.whatsapp.net |
 | Send Numbered Options | Question (`question`) | required | string | Enter the question shown above the numbered list, e.g. Choose the service you need. | Choose the service you need |
 | Send Numbered Options | Options (one per line) (`options`) | required | string | Enter one choice per line, e.g. Shipping on line 1 and Shipment on line 2. Lines are numbered automatically. | Shipping on line 1, Shipment on line 2 |
 | Send Numbered Options | Minimum delay (seconds) (`min_delay_seconds`) | optional | number | Optional. Shortest random wait before sending, 0 to 10 seconds, e.g. 0. | 0 |

@@ -6,7 +6,7 @@
 
 ## What it does
 
-Fires once for every message Whats360 sends from a device, whether it came from a flow action, the dashboard or the API. Example: log every outgoing reply to a CRM, or count daily sends. The body has the same envelope as the incoming trigger, with body.event message_outgoing, body.message.is_from_me true, body.message.source api:v1 when it came from the API, and body.message.sender_jid like 201030741766:1@s.whatsapp.net. body.phone is the device number, body.message.chat_jid is the chat the message went to, and body.message.content is the text. Beware loops: a flow that sends on this trigger will see its own send and can trigger itself again, so filter on body.message.source or on the sender.
+Fires once for every message Whats360 sends from a device, whether it came from a flow action, the dashboard or the API. Example: log every outgoing reply to a CRM, or count daily sends. The body has the same envelope as the incoming trigger, with body.event message_outgoing, body.message.is_from_me true, body.message.source api:v1 when it came from the API, and body.message.sender_jid like 201234567890:1@s.whatsapp.net. body.phone is the device number, body.message.chat_jid is the chat the message went to, and body.message.content is the text. Beware loops: a flow that sends on this trigger will see its own send and can trigger itself again, so filter on body.message.source or on the sender.
 
 يعمل مرة لكل رسالة يرسلها Whats360 من أي جهاز. احترس من الحلقات: إرسال من داخل نفس الـflow سيظهر هنا ويستطيع تشغيله مرة أخرى.
 

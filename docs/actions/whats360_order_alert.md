@@ -67,7 +67,7 @@ What each template reads when its path fields are empty:
 
 | path | type | what it carries | how the next node uses it |
 |---|---|---|---|
-| `phone` | str | The phone after normalisation: `+`, spaces and dashes removed, and a leading `0` replaced by the country code. `+20 123 456 7890` becomes `201030741766`. | the send action's Chat ID |
+| `phone` | str | The phone after normalisation: `+`, spaces and dashes removed, and a leading `0` replaced by the country code. `+20 123 456 7890` becomes `201234567890`. | the send action's Chat ID |
 | `name` | str | The customer name, or empty when the payload has none. | fills `{{name}}`; also usable in a text node |
 | `message` | str | Your message with `{{name}}`, `{{order}}` and `{{total}}` filled in. A placeholder with no value is left as written. | the send action's Message or Caption |
 | `media_url` | str | The media URL the payload pointed at, or empty. | the Image, Video, Audio or Document URL field |
@@ -88,7 +88,7 @@ The error names the path that failed and the keys that exist, so a wrong path is
 
 ## Limits and traps
 
-**The three path fields take a path or the value itself.** A JSONPath like `$.customer.phone` works, and so does an already-resolved value like `201030741766`. That second form is the one to use when the builder will not keep a typed path: it converts any dotted text typed into a path field into a variable chip, so a typed path can arrive as `body.customer.phone` and find nothing.
+**The three path fields take a path or the value itself.** A JSONPath like `$.customer.phone` works, and so does an already-resolved value like `201234567890`. That second form is the one to use when the builder will not keep a typed path: it converts any dotted text typed into a path field into a variable chip, so a typed path can arrive as `body.customer.phone` and find nothing.
 *How we know:* the field help on the published version says "or map the phone itself", and V2 was built for exactly that reason.
 
 **Media path needs the value, not a typed path.** Map the URL into Media path, or pass it as the value. In V1 the field did not keep a value at all, so `media_url` came back empty and a media step had to take the URL from Whats360 Webhook body; that is what the value form fixes.
@@ -116,7 +116,7 @@ With Template `shopify`, Source data `body`, and Message `Order {{order}} for {{
 
 | output | value |
 |---|---|
-| `phone` | `201030741766` |
+| `phone` | `201234567890` |
 | `name` | `Ahmed` |
 | `message` | `Order 1042 for Ahmed is confirmed, total 540.00 EGP.` |
 | `media_url` | empty when Media path is empty (the payload's `invoice_url` is not read by the template); map the URL value into Media path on V4 |

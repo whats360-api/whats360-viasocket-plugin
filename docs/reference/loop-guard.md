@@ -34,7 +34,7 @@ body.message.sender_jid  = "123456789012345:7@lid"
 body.message.sender_name = ""
 body.message.source      = ""
 body.message.timestamp   = "2026-12-12T06:37:16Z"
-body.phone               = "201030741766"
+body.phone               = "201234567890"
 ```
 
 The same run's Group Sender response (what the node itself sent):
@@ -42,8 +42,8 @@ The same run's Group Sender response (what the node itself sent):
 ```
 response.id           = "3EB023BB2E761256C1E174"
 response.chat_jid     = "120363000000000000@g.us"
-response.sender_jid   = "201030741766:1@s.whatsapp.net"
-response.content      = "> وعليكم السلام ورحمة الله وبركاته\n@201030741766 وعليكم السلام ورحمة الله وبركاته"
+response.sender_jid   = "201234567890:1@s.whatsapp.net"
+response.content      = "> وعليكم السلام ورحمة الله وبركاته\n@201234567890 وعليكم السلام ورحمة الله وبركاته"
 response.is_from_me   = true
 response.is_group     = false
 response.timestamp    = "2026-12-12T06:37:23Z"
@@ -121,8 +121,8 @@ HTTP client stubbed, so any send attempt is recorded instead of performed. Three
 | payload | output | send calls |
 | --- | --- | --- |
 | jid `120363000000000000@g.us`, `is_group` true, content `السلام عليكم` | `{"skipped":true,"reason":"group message; this chatbot answers 1:1 chats only"}` | 0 |
-| jid `201030741766@s.whatsapp.net`, `is_group` false, content `zzz no match` | the action's own 400: `Text or caption is empty and no keyword rule matched, so there is nothing to send. Fill Text or caption, or add a rule for this message.` | 0 |
-| jid `201030741766@s.whatsapp.net`, `is_group` false, content `السلام عليكم` | reaches matching | 1, to `/api/v1/send-text` |
+| jid `201234567890@s.whatsapp.net`, `is_group` false, content `zzz no match` | the action's own 400: `Text or caption is empty and no keyword rule matched, so there is nothing to send. Fill Text or caption, or add a rule for this message.` | 0 |
+| jid `201234567890@s.whatsapp.net`, `is_group` false, content `السلام عليكم` | reaches matching | 1, to `/api/v1/send-text` |
 
 A no-match is not silent in the published action: the action raises that 400 instead of returning an
 empty result. On 12 December a real 1:1 inbound that matched no keyword failed exactly that way,
