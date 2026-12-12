@@ -158,3 +158,9 @@ A message from the second device (01030741766, "66") arrives at the 011 account 
 phone number. That is why the mutual reply loop read like a self-echo at first: both devices
 present as the same app name. Use `chat_jid`, `is_from_me` and the device that sent the webhook
 row, never `sender_name`, to tell who is who.
+
+## Known minor gaps
+
+- `quote_reply` help text is Arabic only. The label ("اقتباس الرد / Quote the reply") and the
+  options ("نعم (yes)" / "لا (no)") are bilingual; the one-sentence explanation is not. It will be
+  translated the next time these two actions get a version for another reason.
