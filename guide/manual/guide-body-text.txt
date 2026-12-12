@@ -689,7 +689,7 @@ Disconnect Device | أكشن | V1 | Documented only | مبني ومنشور وم
 Delete Device | أكشن | V1 | Documented only | مبني ومنشور وموثق من الـ manifest واللوحة، ومجرّبناهوش بنفسنا
 Outgoing Message Sent | تريجر | V4 | Documented only | مبني ومنشور وموثق من الـ manifest واللوحة، ومجرّبناهوش بنفسنا
 Message Send Failed | تريجر | V3 | Documented only | مبني ومنشور وموثق من الـ manifest واللوحة، ومجرّبناهوش بنفسنا
-Subscription Ending | تريجر | V3 | متوفرة | متوفرة في الإضافة، وحقولها وشرحها في الدليل ده وفي صفحات المستودع
+Subscription Ending | تريجر | V3 | متوفرة | مبني ومنشور وموثق من الـ manifest واللوحة
 Send Numbered Options | أكشن | V1 | Documented only | مبني ومنشور وموثق من الـ manifest واللوحة، ومجرّبناهوش بنفسنا
 Whats360 Group Sender | أكشن | V24 | Tested | Group Sender (V24 في المحرر) اتجرب على جروب حقيقي، والرسالة وصلت للجروب
 Numbered Option Reply | تريجر | V4 | Documented only | مبني ومنشور وموثق من الـ manifest واللوحة، ومجرّبناهوش بنفسنا
