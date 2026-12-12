@@ -12,7 +12,7 @@
 
 ## What it does
 
-Sends one video from a public URL to one chat and returns Whats360's envelope with the message id, media_url, media_mime and timestamp. Example: send https://example.com/demo.mp4 with the caption "Product demo" to 201234567890@s.whatsapp.net. Video URL must be publicly reachable by Whats360; the link is fetched server side, so a private or expiring link fails. Caption is the text shown with the video, leave it empty for a bare video. Recipient takes a phone number or a full JID, and a plain number is converted to <number>@s.whatsapp.net.
+Sends one video from a public URL to one chat and returns Whats360's envelope with the message id, media_url, media_mime and timestamp. Example: send https://example.com/demo.mp4 with the caption "Product demo" to 201030741766@s.whatsapp.net. Video URL must be publicly reachable by Whats360; the link is fetched server side, so a private or expiring link fails. Caption is the text shown with the video, leave it empty for a bare video. Recipient takes a phone number or a full JID, and a plain number is converted to <number>@s.whatsapp.net.
 
 يرسل فيديو واحد من رابط عام إلى محادثة واحدة ويعيد معرّف الرسالة ونوع الملف.
 
@@ -75,11 +75,11 @@ example for each field.
 | field | label | required | what it is | example |
 |---|---|---|---|---|
 | `instance_id` | Device | required | Select the Whats360 device this action works on. The list comes from your Whats360 account. | ab12cd34ef56 |
-| `jid` | Recipient (phone number or WhatsApp JID) | required | Enter the recipient's phone with country code (201234567890) or full JID (201234567890@s.whatsapp.net). | 201234567890@s.whatsapp.net |
+| `jid` | Recipient (phone number or WhatsApp JID) | required | Enter the recipient's phone with country code (201030741766) or full JID (201030741766@s.whatsapp.net). | 201030741766@s.whatsapp.net |
 | `videourl` | Video URL | required | Enter a public link to the video, e.g. https://example.com/clip.mp4. | https://example.com/clip.mp4 |
 | `caption` | Caption | optional | Enter a caption for the media, e.g. Your order #1234 is confirmed. Leave empty to send none. | Your order #1234 is confirmed. |
 | `contact_name` | Contact name ({name}) / اسم جهة الاتصال | optional | Optional. Fills {name} in the message, e.g. Ahmed. Leave empty to send {name} as written. | Ahmed |
-| `contact_phone` | Contact number ({phone}) / رقم جهة الاتصال | optional | Optional. Fills {phone} in the message, e.g. 201234567890. Leave empty to send {phone} as written. | 201234567890 |
+| `contact_phone` | Contact number ({phone}) / رقم جهة الاتصال | optional | Optional. Fills {phone} in the message, e.g. 201030741766. Leave empty to send {phone} as written. | 201030741766 |
 | `quote_ref` | Quote Reference (original message text) | optional | Optional. Paste the incoming message text (body.message.content) to quote it above your reply. | Hello, is my order ready? |
 
 ## Returns / المخرجات

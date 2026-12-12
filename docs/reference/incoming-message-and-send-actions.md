@@ -27,7 +27,7 @@ outputs, so they are listed here — only the ones a reply flow actually maps.
 
 | Field | Example from a real inbound | Use when mapping |
 |-------|-----------------------------|------------------|
-| `body.message.chat_jid` | `201234567890@s.whatsapp.net` | The reply target: in a 1:1 chat this is the sender; in a group it is the group id, ending `@g.us` |
+| `body.message.chat_jid` | `201030741766@s.whatsapp.net` | The reply target: in a 1:1 chat this is the sender; in a group it is the group id, ending `@g.us` |
 | `body.message.is_group` | `false` | `true` for a group message, `false` for a direct chat |
 | `body.message.sender_name` | `Whats360.live` | The sender's own WhatsApp name; may be an empty string (section 5) |
 | `body.message.content` | `هللل` | The incoming text |
@@ -35,7 +35,7 @@ outputs, so they are listed here — only the ones a reply flow actually maps.
 | `body.message.id` | `A5807E29D9FF29CDF82E369038FCF3E5` | The provider message id, for logs and the duplicate guard |
 | `body.message.media_url`, `body.message.media_mime` | `""` or a URL / `image/jpeg` | Media on the incoming message |
 | `body.message.sender_jid` | `<lid>@lid` | **Not a reply address** — a LID, not a phone number |
-| `body.phone` | `201234567890` | **The receiving device's own number**, not the sender's |
+| `body.phone` | `201030741766` | **The receiving device's own number**, not the sender's |
 
 Two consequences decide most flows: the reply goes to `chat_jid`, and `sender_jid` cannot be used as
 a recipient.
@@ -120,14 +120,14 @@ in a node. On success the media actions return `media_url`, `media_mime`, `media
 string, and the send node does not substitute an empty value, so the placeholder itself is delivered:
 
 ```
-أهلاً {name}، تم استلام رسالتك من الرقم 201234567890@s.whatsapp.net
+أهلاً {name}، تم استلام رسالتك من الرقم 201030741766@s.whatsapp.net
 ```
 
 Keep customer-facing text number-only unless a name is guaranteed; the wording proven live is
 `أهلاً بك، تم استلام رسالتك من الرقم {phone}`.
 
 **`{phone}` renders a JID.** It is filled from `chat_jid`, so it arrives as
-`201234567890@s.whatsapp.net`, which is not customer-facing. The clean fix is a trigger-level
+`201030741766@s.whatsapp.net`, which is not customer-facing. The clean fix is a trigger-level
 `sender_number` field carrying digits only.
 
 ---
@@ -138,7 +138,7 @@ Flow: Whats360 Webhook → five send nodes, every recipient mapped from `body.me
 
 | Action | Result |
 |--------|--------|
-| Send Text Message | id `3EB00A82F4B182828DDD5A`, text `أهلاً أحمد، تم استلام رسالتك من الرقم 201234567890@s.whatsapp.net` (name from `sender_name`, number in JID form) |
+| Send Text Message | id `3EB00A82F4B182828DDD5A`, text `أهلاً أحمد، تم استلام رسالتك من الرقم 201030741766@s.whatsapp.net` (name from `sender_name`, number in JID form) |
 | Send Image | id `3EB087F31089DA80576B58`, `image/png`, 8991 bytes |
 | Send Video | id `3EB06EDA7AFF5E0EA6C3C6`, `video/mp4`, 991017 bytes |
 | Send Audio | id `3EB019DD327E691B2F9D86`, `audio/ogg; codecs=opus`, 29372 bytes, 7 s |
