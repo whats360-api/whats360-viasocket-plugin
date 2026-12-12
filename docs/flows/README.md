@@ -1,6 +1,6 @@
 # Flow exports
 
-Sanitised JSON exports of live Whats360 flows on viaSocket (project `proj20642`). Each file was read from the flow API and cleaned before it was committed: phone numbers, JIDs, device ids, auth/connection ids, the platform user id, webhook URLs and numeric samples are placeholders (`<PHONE>`, `<GROUP_ID>`, `<DEVICE_ID>`, `<AUTH_ID>`, `<USER_ID>`, `<WEBHOOK_URL>`, `<NUMBER>`, `<TIMESTAMP>`). Block `metaData` keeps only the chosen action, its version and its selected values; the plug definition it caches (source code, input schema, help) is not part of the flow.
+Sanitised JSON exports of live Whats360 flows on viaSocket (project `proj20642`). Each file was read from the flow API and cleaned before it was committed: phone numbers, JIDs, device ids, auth/connection ids, the platform user id, webhook URLs and numeric samples are placeholders (`<PHONE>`, `<GROUP_ID>`, `<DEVICE_ID>`, `<AUTH_ID>`, `<USER_ID>`, `<WEBHOOK_URL>`, `<NUMBER>`, `<TIMESTAMP>`, `<ADDRESS>`). Block `metaData` keeps only the chosen action, its version and its selected values; the plug definition it caches (source code, input schema, help) is not part of the flow.
 
 | file | flow id | title | nodes | description chars | read at |
 |---|---|---|---|---|---|
