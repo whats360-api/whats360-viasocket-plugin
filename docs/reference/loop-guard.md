@@ -10,9 +10,9 @@ Two flows on two devices answered each other inside one WhatsApp group
 (`120363432307686626@g.us`, named "تست وركفلو"), and neither stopped.
 
 - Flow `scriACRahzgb` ("Chatbot keyword reply test") runs on device `device_mvwo1frf`
-  (01030741766, the 66 number), connection `basicsXUDFVU_rowytqjdijwn` (de7).
+  (the second device), connection `basicsXUDFVU_rowytqjdijwn` (de7).
 - Flow `scrikxufVrsh` ("Group Sender keyword reply test") runs on device `whats360user`
-  (01154257224, the 011 number), connection `basicr1lH6gr_rowytqjdijwn` (d6d).
+  (the first device), connection `basicr1lH6gr_rowytqjdijwn` (d6d).
 
 Run counts read from the flows list on the day: Chatbot 101 runs, Group Sender 171 runs
 (45 of them errors), Trigger Test 373. The Group Sender's own run history showed 19 runs, all
@@ -34,7 +34,7 @@ body.message.sender_jid  = "211883739074807:7@lid"
 body.message.sender_name = ""
 body.message.source      = ""
 body.message.timestamp   = "2026-12-12T06:37:16Z"
-body.phone               = "201154257224"
+body.phone               = "201234567890"
 ```
 
 The same run's Group Sender response (what the node itself sent):
@@ -42,8 +42,8 @@ The same run's Group Sender response (what the node itself sent):
 ```
 response.id           = "3EB023BB2E761256C1E174"
 response.chat_jid     = "120363432307686626@g.us"
-response.sender_jid   = "201154257224:1@s.whatsapp.net"
-response.content      = "> وعليكم السلام ورحمة الله وبركاته\n@201030741766 وعليكم السلام ورحمة الله وبركاته"
+response.sender_jid   = "201234567890:1@s.whatsapp.net"
+response.content      = "> وعليكم السلام ورحمة الله وبركاته\n@201234567890 وعليكم السلام ورحمة الله وبركاته"
 response.is_from_me   = true
 response.is_group     = false
 response.timestamp    = "2026-12-12T06:37:23Z"
@@ -118,8 +118,8 @@ HTTP client stubbed, so any send attempt is recorded instead of performed. Three
 | payload | output | send calls |
 | --- | --- | --- |
 | jid `120363432307686626@g.us`, `is_group` true, content `السلام عليكم` | `{"skipped":true,"reason":"group message; this chatbot answers 1:1 chats only"}` | 0 |
-| jid `201154257224@s.whatsapp.net`, `is_group` false, content `zzz no match` | the action's own 400: `Text or caption is empty and no keyword rule matched, so there is nothing to send. Fill Text or caption, or add a rule for this message.` | 0 |
-| jid `201154257224@s.whatsapp.net`, `is_group` false, content `السلام عليكم` | reaches matching | 1, to `/api/v1/send-text` |
+| jid `201234567890@s.whatsapp.net`, `is_group` false, content `zzz no match` | the action's own 400: `Text or caption is empty and no keyword rule matched, so there is nothing to send. Fill Text or caption, or add a rule for this message.` | 0 |
+| jid `201234567890@s.whatsapp.net`, `is_group` false, content `السلام عليكم` | reaches matching | 1, to `/api/v1/send-text` |
 
 A no-match is not silent in the published V13: the action raises that 400 instead of returning an
 empty result. On 12 December a real 1:1 inbound that matched no keyword failed exactly that way,
@@ -132,7 +132,7 @@ fires. The same method, run per media keyword, showed each one reaching its own 
 
 ## What is still unproven
 
-One real inbound to the 011 device producing exactly one reply, run count 1, and nothing further
+One real inbound to the first device producing exactly one reply, run count 1, and nothing further
 for two minutes. The guard proof above is deterministic but it is not a live run.
 
 ## The quote setting
@@ -151,9 +151,9 @@ Chatbot node's quote box stores a literal string, not a reference, and the actio
 literal as the quote text. On 12 December that literal was in the Chatbot node for one run; it
 did not cause the 400 that run returned (a no-match did), but it was still wrong.
 
-## What the 66 device looks like in a payload
+## What the second device looks like in a payload
 
-A message from the second device (01030741766, "66") arrives at the 011 account with
+A message from the second device arrives at the first device's account with
 `sender_name` = `Whats360.live` and a `@lid` sender jid such as `211883739074807:7@lid`, not a
 phone number. That is why the mutual reply loop read like a self-echo at first: both devices
 present as the same app name. Use `chat_jid`, `is_from_me` and the device that sent the webhook

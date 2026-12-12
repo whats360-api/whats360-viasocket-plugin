@@ -1828,9 +1828,9 @@
      "label": "Mention (phone number)",
      "type": "string",
      "required": false,
-     "default": "201030741766",
-     "help": "Optional. A real phone number in international form, for example 201030741766, folded into the text as @number so WhatsApp resolves it into a real mention. Nothing else works: a LID such as 123456789012345@lid will not resolve, and @all is plain text with no mention, so a group event alone cannot mention the sender.",
-     "placeholder": "201030741766",
+     "default": "201234567890",
+     "help": "Optional. A real phone number in international form, for example 201234567890, folded into the text as @number so WhatsApp resolves it into a real mention. Nothing else works: a LID such as 123456789012345@lid will not resolve, and @all is plain text with no mention, so a group event alone cannot mention the sender.",
+     "placeholder": "201234567890",
      "dynamic": false
     },
     {
