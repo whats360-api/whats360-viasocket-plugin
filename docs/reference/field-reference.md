@@ -2,7 +2,7 @@
 
 Every input field of every action and trigger in the Whats360 app on viaSocket, with the help text that users see next to the field.
 
-- App: Whats360 — WhatsApp API (app rowytqjdijwn, org 20642), 23 actions and 5 triggers.
+- App: Whats360 — WhatsApp API (app rowytqjdijwn, org 20642), 25 actions and 5 triggers.
 - 85 rows: 80 input fields plus the 5 trigger setup-guide notes.
 - The `help` column is the text stored in each field's `help` property. viaSocket shows it with the field label, and for dropdown, multiselect and boolean fields it also shows `customHelp` when the user types or maps a value.
 - Rendered per action by viaSocket: `https://viasocket.com/docs/whats360/<action>.details.md` (for example `https://viasocket.com/docs/whats360/send-text-message.details.md`).

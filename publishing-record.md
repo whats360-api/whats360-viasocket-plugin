@@ -12,8 +12,8 @@
 - **definition_updated_at**: the publish event that followed the last field-help patch (see the version table below; every item's live version is listed there)
 - **connection_type**: Basic (token + device id)
 - **preferred_auth_version**: `rowr6gf7jpc4`
-- **actions_count**: 24 (23 in the manifest export; Whats360 Order Alert was published after it)
-- **triggers_count**: 5
+- **actions_count**: 25 published, plus one unpublished draft (`chatbot`, row0xtxb2kcb). Read live on 2026-12-12T17:22Z.
+- **triggers_count**: 5, all published. Read live on 2026-12-12T17:22Z.
 - **categories**: Communication / Marketing / Notifications / Commerce
 - **tags_count**: 33
 - **description_chars**: 2879 (read on a fresh page load of App Details, 2026-12-11T11:54Z)
@@ -60,6 +60,8 @@
 8. **App description.** Updated to 22 actions and 5 triggers, names the numbered options pair, and carries the support link.
 9. **App description, second pass (2026-12-11).** Corrected to 23 actions (Match Numbered Reply now exists) and a "Flow nodes" section added in English and Arabic describing the collect-info node and the chat-bot node of the شحن flow, with the docs link https://github.com/whats360-api/whats360-viasocket-plugin/tree/main/docs/nodes. Saved in App Details at 11:54Z and read back identical on a fresh page load. The public marketplace card still served the older text (Actions (21), Triggers (4)) when checked at 11:58Z.
 10. **Manifest regenerated from the live plug** (same run): 28 items, 23 actions and 5 triggers, every item carrying its live inputs, outputs and version ids. `generated_at` and `app.updated_at` come from that export.
+
+> Those two entries are the log of 2026-12-11 and are left as they were written. The current counts are the ones at the top of this record and in `manifest/whats360-manifest.json`: 25 published actions and 5 published triggers, read live on 2026-12-12T17:22Z.
 11. **Trigger and send-action reference** (commit `bd53caf`): `docs/reference/incoming-message-and-send-actions.md` and `-ar.md` — the Whats360 Webhook fields and what each is for, the mapping-icon rule (a typed `{{body.message.chat_jid}}` is sent literally and the API answers invalid JID), the per-action mapping table for the five send actions, the media-URL rule (Whats360 downloads the URL itself, so a host that refuses a non-browser fetcher fails the node with 403), and the `{name}` trap (an empty `sender_name` delivers the literal placeholder, so the proven wording is number-only).
 12. **Templates folder**: top-level `templates/` with `README.md` and `README-ar.md` (what a ViaSocket template carries and does not carry, the Share → Create Template route and the Duplicate route, the absence of any JSON export or import, and the no-secrets rule) plus the first blueprint, `from-trigger-to-sender.md` and its Arabic twin: one trigger and five send nodes, with the mapping table, the media-URL rule and the two traps.
 
