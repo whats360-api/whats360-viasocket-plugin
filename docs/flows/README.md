@@ -1,10 +1,10 @@
 # Flow exports
 
-Sanitised JSON exports of live Whats360 flows on viaSocket (project `proj20642`). Each file was read from the flow API and cleaned before it was committed: phone numbers, JIDs, device ids, auth/connection ids, the platform user id, webhook URLs and numeric samples are placeholders (`<PHONE>`, `<GROUP_ID>`, `<DEVICE_ID>`, `<AUTH_ID>`, `<USER_ID>`, `<WEBHOOK_URL>`, `<NUMBER>`, `<TIMESTAMP>`, `<ADDRESS>`). Block `metaData` keeps only the chosen action, its version and its selected values; the plug definition it caches (source code, input schema, help) is not part of the flow.
+Sanitised JSON exports of live Whats360 flows on viaSocket (project `proj20642`). Each file was read from the flow API and cleaned before it was committed: phone numbers, JIDs, device ids, auth/connection ids, the platform user id, webhook URLs, shop addresses and numeric samples are placeholders (`<PHONE>`, `<GROUP_ID>`, `<DEVICE_ID>`, `<AUTH_ID>`, `<USER_ID>`, `<WEBHOOK_URL>`, `<ADDRESS>`, `<NUMBER>`, `<TIMESTAMP>`). Block `metaData` keeps only the chosen action, its version and its selected values; the plug definition it caches (source code, input schema, help) is not part of the flow.
 
 | file | flow id | title | nodes | description chars | read at |
 |---|---|---|---|---|---|
-| `scri15IyUqlY.json` | `scri15IyUqlY` | Chatbot 011 v2 | 1 | 2108 | 2026-12-12T17:34:45.764Z |
+| `scri15IyUqlY.json` | `scri15IyUqlY` | Chatbot 011 v2 | 1 | 2296 | 2026-12-12T18:01:24.440Z |
 | `scri426dppHd.json` | `scri426dppHd` | Chatbot 362 DM guarded test | 1 | 1897 | 2026-12-12T16:11:40.040Z |
 | `scriAYa7mFhm.json` | `scriAYa7mFhm` | WhatsApp order alert with media replies | 7 | 57 | 2026-12-12T16:11:42.358Z |
 | `scriOOmq6Z8o.json` | `scriOOmq6Z8o` | Blueprint - Three Nodes | 4 | 0 | 2026-12-12T16:11:44.660Z |
