@@ -3,8 +3,8 @@
 <!-- hand-added page: the item is published in the app but has no generated page in the manifest export. Keep it when the manifest is regenerated. -->
 
 - key: `numbered_option_reply`
-- type: trigger ()
-- version: V1 published (trigger `rowimgvzknr4`, version `rowc6jhwpr8c`)
+- type: trigger (fires on every incoming WhatsApp message)
+- version: V9 published (trigger `rowimgvzknr4`, live version record `rowe6h3q4hz0`, read 2026-12-12)
 
 ## What it does
 

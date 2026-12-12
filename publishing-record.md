@@ -90,14 +90,14 @@
 | send_audio | action | `rownlm37kog2` | `rowyqb9be99j` | 4 |
 | send_document | action | `rowa4hek7d73` | `row7a4tloz3u` | 5 |
 | send_image | action | `rowkemkvsw11` | `rowd2vvi3fd7` | 5 |
-| send_numbered_options | action | `rowjft0iu8w0` | `rowshgms7oci` | 1 |
+| send_numbered_options | action | `rowjft0iu8w0` | `rowc4fhg714m` | 6 |
 | send_text_message | action | `row84wi1cooj` | `rownphyzmhb8` | 5 |
 | send_video | action | `row7wnlj2hpg` | `rowt2c201amh` | 5 |
 | start_campaign | action | `rowh01dq8r20` | `row9xf7v22ni` | 1 |
 | stop_campaign | action | `row5mrme68xm` | `rowmthnus438` | 1 |
 | message_send_failed | trigger | `rowsp2pnfd1r` | `rowfznzk8zpj` | 3 |
 | new_incoming_message | trigger | `rowb8fw7rd79` | `row6diun8dz5` | 3 |
-| numbered_option_reply | trigger | `rowimgvzknr4` | `rowc6jhwpr8c` | 4 |
+| numbered_option_reply | trigger | `rowimgvzknr4` | `rowe6h3q4hz0` | 9 |
 | outgoing_message_sent | trigger | `row0m2zep2t8` | `row976bbznpm` | 4 |
 | subscription_ending | trigger | `rowoht7manm3` | `row74y7cffqh` | 3 |
 
