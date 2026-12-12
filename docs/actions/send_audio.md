@@ -12,7 +12,7 @@
 
 ## What it does
 
-Sends one audio file from a public URL to one chat as a voice note and returns Whats360's envelope with the message id, media_url, media_mime and timestamp. Example: send https://example.com/greeting.mp3 to 201234567890@s.whatsapp.net. Audio URL must be public and directly downloadable; Whats360 converts it, and the response reports the converted type, for example audio/ogg with the opus codec. There is no caption field for audio: use Send Text Message for text that should accompany the file. Recipient takes a phone number or a full JID.
+Sends one audio file from a public URL to one chat as a voice note and returns Whats360's envelope with the message id, media_url, media_mime and timestamp. Example: send https://example.com/greeting.mp3 to 201030741766@s.whatsapp.net. Audio URL must be public and directly downloadable; Whats360 converts it, and the response reports the converted type, for example audio/ogg with the opus codec. There is no caption field for audio: use Send Text Message for text that should accompany the file. Recipient takes a phone number or a full JID.
 
 يرسل ملف صوتي واحد من رابط عام كرسالة صوتية ويعيد معرّف الرسالة ونوع الملف بعد التحويل.
 
@@ -75,7 +75,7 @@ example for each field.
 | field | label | required | what it is | example |
 |---|---|---|---|---|
 | `instance_id` | Device | required | Select the Whats360 device this action works on. The list comes from your Whats360 account. | ab12cd34ef56 |
-| `jid` | Recipient (phone number or WhatsApp JID) | required | Enter the recipient's phone with country code (201234567890) or full JID (201234567890@s.whatsapp.net). | 201234567890@s.whatsapp.net |
+| `jid` | Recipient (phone number or WhatsApp JID) | required | Enter the recipient's phone with country code (201030741766) or full JID (201030741766@s.whatsapp.net). | 201030741766@s.whatsapp.net |
 | `audiourl` | Audio URL | required | Enter a public link to the audio file, e.g. https://example.com/note.mp3. | https://example.com/note.mp3 |
 
 ## Returns / المخرجات

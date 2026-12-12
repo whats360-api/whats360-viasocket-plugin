@@ -54,7 +54,7 @@ Everything below is editable in the node panel. No Arabic text is hard-coded in 
 | `memory` | The output of the **Find record** step | mapped to `Find_record` |
 | `start_keyword` | The word that opens a conversation | `ابدأ` |
 | `questions` | The ordered questions as JSON (section 4) | the three-question array |
-| `dest_number` | Where the finished order is sent; international format, no `+`, no spaces | `201234567890` |
+| `dest_number` | Where the finished order is sent; international format, no `+`, no spaces | `201030741766` |
 | `done_text` | The thank-you message sent after the last answer | `تم استلام طلبك، شكرا!` |
 
 Two more values exist in the code as defaults and only work if you add them as Input Values:
@@ -207,7 +207,7 @@ the newest `ci_updated`. On the last answer the state is reset to
 | `نور` | TS9102 | `question_index: 1`, sends «كام سنك؟» → `3EB0D6B0D74F807DD880A3` |
 | `abc` | TS9103 | `invalid: true`, sends «السن لازم يكون رقم، اكتبه تاني.» → `3EB012C79A82ADC03DE6E7`, then «كام سنك؟» → `3EB04E54EC221804D14CBC`, still `question_index: 1` |
 | `40` | TS9104 | `question_index: 2`, sends «ايه عنوانك بالتفصيل؟» → `3EB030D85BEC7F4C708D59` |
-| `شارع الجيش، المنصورة` | TS9105 | `order_complete: true`, sends «تم استلام طلبك، شكرا!» → `3EB0D2F242AC0B5CFCC111`, then the order to `201234567890` → `3EB058E06AFFC8EDFF8D1F` |
+| `شارع الجيش، المنصورة` | TS9105 | `order_complete: true`, sends «تم استلام طلبك، شكرا!» → `3EB0D2F242AC0B5CFCC111`, then the order to `201030741766` → `3EB058E06AFFC8EDFF8D1F` |
 
 Order text of that run: `طلب جديد / الاسم: نور / السن: 40 / العنوان: شارع الجيش، المنصورة`.
 
