@@ -34,16 +34,67 @@ def field(f):
     return blocks
 
 
-def node_chapter(title, intro, fields, mistakes, shots=(), toc=None):
+def success_block(s):
+    """The proven-success section: exact setup, real values, traps, evidence."""
+    b = [("h2", "طريقة النجاح المثبتة")]
+    if s.get("setup"):
+        b.append(("p", s["setup"]))
+    if s.get("fields"):
+        b.append(("h3", "الحقول وقيمها اللي اشتغلت"))
+        b.append(("ul", s["fields"]))
+    if s.get("traps"):
+        b.append(("h3", "اللي بيكسر النود (من التجربة)"))
+        b.append(("ul", s["traps"]))
+    if s.get("evidence"):
+        b.append(("note", "الدليل: " + s["evidence"]))
+    return b
+
+
+def node_chapter(title, intro, fields, mistakes, shots=(), toc=None, success=None):
     blocks = list(intro)
     for f in fields:
         blocks.extend(field(f))
+    if success:
+        blocks.extend(success_block(success))
     blocks.append(("h2", "أخطاء شائعة في هذا النود"))
     blocks.append(("ul", mistakes))
     for s in shots:
         blocks.append(s)
     return {"title": title, "blocks": blocks, "newpage": True,
             "toc": toc or [f["name"].split("/")[0].strip() for f in fields]}
+
+
+SUCCESS = {
+    "send_numbered_options": {
+        "setup": "جهاز Whats360 واحد متصل بالحساب، والفلوس بيبدأ من تريجر Whats360 Webhook. "
+                 "الرسالة بتطلع من نفس الجهاز اللي هتستقبل عليه الرد، وده شرط النجاح.",
+        "fields": [
+            "Question: نص السؤال زي ما هيوصلك للعميل، من غير ترقيم — الإضافة هي اللي بترقّم الخيارات.",
+            "Options: كل خيار في سطر لوحده.",
+            "Delay: تأخير قصير بين 0 و5 ثواني.",
+        ],
+        "traps": [
+            "الفاصلة بين الخيارات بتخليهم خيار واحد: «شحن, سعر, مواعيد» بتطلع خيار واحد بالاسم ده. "
+            "الخيارات لازم سطر جديد لكل خيار.",
+            "الرد لازم يرجع على نفس المحادثة اللي طلعت منها الرسالة، ومن نفس الجهاز اللي استقبلها. "
+            "لو الرد اتبعت من جهاز تاني أو على محادثة تانية، المطابقة مش بتحصل.",
+        ],
+    },
+    "match_numbered_reply": {
+        "setup": "نفس الجهاز اللي استقبل الرسالة الواردة، ونفس حساب Whats360. "
+                 "الفلوس بيبدأ من تريجر Whats360 Webhook على حدث رسالة واردة.",
+        "fields": [
+            "Device: مربوط من التريجر (الجهاز اللي استقبل الرسالة)، مش قيمة ثابتة.",
+            "jid المحادثة: مربوط من التريجر، نفس المحادثة اللي وصلت منها الرسالة.",
+            "الرسالة الواردة: نص الرسالة من التريجر.",
+            "الكلمات المفتاحية: الكلمات اللي بترد عليها.",
+        ],
+        "traps": [
+            "الرد لازم يروح على نفس المحادثة اللي وصلت منها الرسالة ومن نفس الجهاز اللي استقبلها. "
+            "جهاز مختلف = الرسالة تطلع من رقم مختلف، ومحادثة مختلفة = الرد يضيع.",
+        ],
+    },
+}
 
 
 # ---------------------------------------------------------------- chapters
@@ -337,6 +388,7 @@ NODE_NUMOPT = node_chapter(
      "رقّمنا الاختيارات بإدينا فطلع \"1) 1- شحن\": النود بيرقم تلقائي، متكتبش الأرقام بنفسك.",
      "كتبنا اختيارين في سطر واحد: النود قراهم اختيار واحد.",
      "سيبنا الحد الأقصى 30 ثانية وهو أقصى حاجة بيقبلها النود 10 ثواني، فالتأخير الحقيقي كان 10."],
+    success=SUCCESS["send_numbered_options"],
 )
 
 NODE_CHATBOT = node_chapter(
@@ -441,6 +493,7 @@ NODE_CHATBOT = node_chapter(
      "حطينا نوع الرد صورة من غير رابط ملف: الرد فشل والعميل مبعتش له حاجة.",
      "عرضنا النود في المحرر وتوقعنا نشوف 16 حقل زي الـ manifest: الواجهة بتعرض 3 بس، "
      "فالقيم اللي محتاجينها لازم تيجي من مصدر تاني أو تتربط من نسخة أقدم."],
+    success=SUCCESS["match_numbered_reply"],
 )
 
 NODE_GROUP = node_chapter(
