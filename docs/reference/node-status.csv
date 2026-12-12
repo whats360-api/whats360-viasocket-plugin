@@ -1,0 +1,31 @@
+node_key,node_name,type,version,inputs,state,evidence,screenshot
+send_text_message,Send Text Message,,V9,7,Tested,شغلناه فعليا في فلوهات الإرسال الخمسة، والرسالة وصلت على واتساب,
+send_image,Send Image,,V10,8,Tested,اتجرب في نفس سلسلة الإرسال، والصورة وصلت,
+send_video,Send Video,,V10,8,Tested,اتجرب في نفس سلسلة الإرسال، والفيديو وصل,
+send_audio,Send Audio,,V7,4,Tested,اتجرب في نفس سلسلة الإرسال، والصوت وصل,
+send_document,Send Document,,V10,8,Tested,اتجرب في نفس سلسلة الإرسال، والمستند وصل,
+list_devices,List Devices,,V1,1,Documented only,مبني ومنشور وموثق من الـ manifest واللوحة، ومجرّبناهوش بنفسنا,guide/shots/panel-list-devices.png
+get_device_status,Get Device Status,,V1,1,Documented only,مبني ومنشور وموثق من الـ manifest واللوحة، ومجرّبناهوش بنفسنا,guide/shots/panel-get-device-status.png
+get_device_qr,Get Device QR Code,,V1,1,Documented only,مبني ومنشور وموثق من الـ manifest واللوحة، ومجرّبناهوش بنفسنا,guide/shots/panel-get-device-qr.png
+list_campaigns,List Campaigns,,V1,2,Documented only,مبني ومنشور وموثق من الـ manifest واللوحة، ومجرّبناهوش بنفسنا,guide/shots/panel-list-campaigns.png
+get_campaign_status,Get Campaign Status,,V1,2,Documented only,مبني ومنشور وموثق من الـ manifest واللوحة، ومجرّبناهوش بنفسنا,
+create_campaign,Create Campaign,,V3,11,Documented only,مبني ومنشور وموثق من الـ manifest واللوحة، ومجرّبناهوش بنفسنا,guide/shots/panel-create-campaign.png
+add_campaign_recipients,Add Campaign Recipients,,V4,3,Documented only,مبني ومنشور وموثق من الـ manifest واللوحة، ومجرّبناهوش بنفسنا,
+start_campaign,Start Campaign,,V1,2,Documented only,مبني ومنشور وموثق من الـ manifest واللوحة، ومجرّبناهوش بنفسنا,
+pause_campaign,Pause Campaign,,V1,2,Documented only,مبني ومنشور وموثق من الـ manifest واللوحة، ومجرّبناهوش بنفسنا,
+resume_campaign,Resume Campaign,,V1,2,Documented only,مبني ومنشور وموثق من الـ manifest واللوحة، ومجرّبناهوش بنفسنا,
+stop_campaign,Stop Campaign,,V1,2,Documented only,مبني ومنشور وموثق من الـ manifest واللوحة، ومجرّبناهوش بنفسنا,
+delete_campaign,Delete Campaign,,V1,2,Documented only,مبني ومنشور وموثق من الـ manifest واللوحة، ومجرّبناهوش بنفسنا,
+new_incoming_message,New Incoming Message,,V7,2,Tested,اتجرب ضمن تجربة الشات بوت: الرد كان بيبدأ من رسالة واردة فعلا,
+create_device,Create Device,,V1,2,Documented only,مبني ومنشور وموثق من الـ manifest واللوحة، ومجرّبناهوش بنفسنا,
+connect_device,Connect Device,,V1,1,Documented only,مبني ومنشور وموثق من الـ manifest واللوحة، ومجرّبناهوش بنفسنا,
+disconnect_device,Disconnect Device,,V1,1,Documented only,مبني ومنشور وموثق من الـ manifest واللوحة، ومجرّبناهوش بنفسنا,
+delete_device,Delete Device,,V1,1,Documented only,مبني ومنشور وموثق من الـ manifest واللوحة، ومجرّبناهوش بنفسنا,
+outgoing_message_sent,Outgoing Message Sent,,V4,0,Documented only,مبني ومنشور وموثق من الـ manifest واللوحة، ومجرّبناهوش بنفسنا,
+message_send_failed,Message Send Failed,,V3,0,Documented only,مبني ومنشور وموثق من الـ manifest واللوحة، ومجرّبناهوش بنفسنا,
+subscription_ending,Subscription Ending,,V3,0,Documented only,مبني ومنشور وموثق من الـ manifest واللوحة، ومجرّبناهوش بنفسنا,
+send_numbered_options,Send Numbered Options,,V1,6,Documented only,مبني ومنشور وموثق من الـ manifest واللوحة، ومجرّبناهوش بنفسنا,
+whats360_group_sender,Whats360 Group Sender,,V17,16,Tested,Group Sender (V24 في المحرر) اتجرب على جروب حقيقي، والرسالة وصلت للجروب,
+numbered_option_reply,Numbered Option Reply,,V4,3,Documented only,مبني ومنشور وموثق من الـ manifest واللوحة، ومجرّبناهوش بنفسنا,
+match_numbered_reply,Match Numbered Reply,,V11,17,Tested,الشات بوت (V19 في المحرر) اتجرب برد على رسالة واردة، والرد رجع صح,
+whats360_order_alert,Whats360 Order Alert,action,,,Missing,موجود في المحرر وموثق في الدليل، لكنه مش موجود في الـ manifest ولا ليه صفحة في الريبو. اتجرب جزئيا بس (تنبيه واحد),guide/shots/order-alert-fields.png

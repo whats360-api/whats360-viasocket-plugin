@@ -151,6 +151,51 @@ td { border:1px solid #e2ecea; padding:1.8mm 2.4mm; vertical-align: top; }
 <div class="lvl2">Message</div>
 <div class="lvl2">Media path</div>
 <div class="lvl2">Country code</div>
+<li>نود List Devices</li>
+<div class="lvl2">Response fields</div>
+<li>نود Get Device Status</li>
+<div class="lvl2">Device</div>
+<li>نود Get Device QR Code</li>
+<div class="lvl2">Device</div>
+<li>نود List Campaigns</li>
+<div class="lvl2">Device</div>
+<div class="lvl2">Response fields</div>
+<li>نود Get Campaign Status</li>
+<div class="lvl2">Device</div>
+<div class="lvl2">Campaign</div>
+<li>نود Create Campaign</li>
+<div class="lvl2">Device</div>
+<div class="lvl2">Name</div>
+<div class="lvl2">Message content</div>
+<div class="lvl2">Campaign type</div>
+<div class="lvl2">Daily limit</div>
+<div class="lvl2">Min delay</div>
+<div class="lvl2">Max delay</div>
+<div class="lvl2">Batch size</div>
+<div class="lvl2">Batch pause</div>
+<div class="lvl2">Send hour start</div>
+<div class="lvl2">Send hour end</div>
+<li>نود Add Campaign Recipients</li>
+<div class="lvl2">Device</div>
+<div class="lvl2">Campaign</div>
+<div class="lvl2">Recipients</div>
+<li>نودز دورة حياة الحملة: Start / Pause / Resume / Stop / Delete</li>
+<div class="lvl2">Device</div>
+<div class="lvl2">Campaign</div>
+<div class="lvl2">الفرق بين الخمسة</div>
+<li>نود Create Device</li>
+<div class="lvl2">Device ID</div>
+<div class="lvl2">Device name</div>
+<li>نودز الجهاز: Connect / Disconnect / Delete</li>
+<div class="lvl2">Device</div>
+<li>التريجرات: Outgoing Message Sent / Message Send Failed / Subscription Ending</li>
+<div class="lvl2">Outgoing Message Sent</div>
+<div class="lvl2">Message Send Failed</div>
+<div class="lvl2">Subscription Ending</div>
+<li>حالة كل نود: متجرب ولا موثق ولا ناقص</li>
+<div class="lvl2">الجدول</div>
+<div class="lvl2">اللي موثق بس</div>
+<div class="lvl2">اللي ناقص</div>
 <li>نودز الأجهزة والحملات</li>
 <div class="lvl2">إدارة الأجهزة</div>
 <div class="lvl2">الحملات</div>
@@ -636,6 +681,216 @@ td { border:1px solid #e2ecea; padding:1.8mm 2.4mm; vertical-align: top; }
 <h2>أخطاء شائعة في هذا النود</h2>
 <ul><li>ربطنا حقل واحد في Source data بدل جسم التريجر، فكل المسارات رجعت فاضية.</li><li>نسينا كود الدولة، فالرسالة رجعت مرفوضة لأن الرقم محلي.</li><li>استخدمنا متغير {{order}} ومفيش حقل بالاسم ده في بيانات المتجر، فالعميل قرا {{order}}.</li><li>مسار الميديا كان صفحة فاتورة محمية بتسجيل دخول، فالمرفق فشل.</li></ul>
 </section>
+<section class="node">
+<h2>نود List Devices</h2>
+<p>ده أول نود بتستخدمه في أي فلو جد. بيرجع كل الأجهزة اللي في حساب Whats360 بتاعك: id، الاسم، الرقم، الحالة، والرسايل اللي مقروءة واللي لأ. من غيره إنت بتكتب device id بإيدك، وده أول مكان بيغلط فيه الناس.</p>
+<p>مش بيبعت أي حاجة ومش بيغيّر أي حاجة: قراءة بس.</p>
+<div class="shot"><img src="shots/panel-list-devices.png"/><div class="cap">نود List Devices في المحرر: الحقل الوحيد Response fields وشرح النود</div></div>
+<div class="note">في نسخة المحرر اللي صورناها، لوحة النود بتفتح فاضية (مستطيل رمادي بدون حقول) لحد ما تختار Using Connection. الصورة فوق من الحالة دي، والحقول تحت من الـ manifest نفسه، فلو شفتها فاضية مش معناها إن النود بايظ.</div>
+<h3>Response fields / الحقول المطلوبة  (اختياري)</h3>
+<p>ما معناه: بتحدد أنهي حقول ترجع من الجهاز. لو سبته فاضي بيرجع كل حاجة.</p>
+<p>ماذا تضع فيه: سيبه فاضي في أول الفلو. لو هتستخدم النود جوه Loop أو هتبعت الناتج لـ Google Sheets، اختار id و name و status بس عشان الناتج يبقى صغير ومقروء.</p>
+<p>لو كان خطأ أو فاضي: لو اختارت حقول ناقصة زي status وإنت بتبني عليها شرط، الشرط هيفضل فاضي ومش هيعرف يقرر.</p>
+<h2>أخطاء شائعة في هذا النود</h2>
+<ul><li>كتبنا device id بإيدنا من الذاكرة بدل ما نجيبه من List Devices، والنود اللي بعده رجع "device not found".</li><li>استخدمنا النود جوه Loop على 50 صف، والناتج الكبير خلى كل خطوة تاخد وقت أطول من اللازم.</li><li>افترضنا إن النود بيرجع الأجهزة المتصلة بس، وهو بيرجع كل الأجهزة بما فيها الموقوفة.</li></ul>
+</section>
+<section class="node">
+<h2>نود Get Device Status</h2>
+<p>بيقرا جهاز واحد ويرجع: connected، logged_in، status، phone، push_name، name. ده الحارس اللي بتحطه قبل أي إرسال: لو الجهاز مش متصل، الفلو يقف بهدوء بدل ما الإرسال يفشل في النص.</p>
+<p>قراءة بس: مش بيوصل ومش بيفصل الجهاز.</p>
+<div class="shot"><img src="shots/panel-get-device-status.png"/><div class="cap">نود Get Device Status في المحرر: حقل Device وشرح النود</div></div>
+<h3>Device / الجهاز  (مطلوب)</h3>
+<p>ما معناه: الجهاز اللي عايز تعرف حالته. ده device id مش رقم تليفون.</p>
+<p>ماذا تضع فيه: اختاره من القايمة، أو اربطه بـ id اللي رجع من List Devices.</p>
+<p>لو كان خطأ أو فاضي: لو حطيت رقم تليفون أو اسم الجهاز، النود بيرجع خطأ أو جهاز غلط. ولو الجهاز متمسوح، خطأ 404.</p>
+<h2>أخطاء شائعة في هذا النود</h2>
+<ul><li>اختبرنا الشرط على status بدل connected، والقيمة في الحالتين مش واحدة: connected هي مفتاح التشغيل الحقيقي.</li><li>شغلنا النود مرة واحدة قبل الفلو بس؛ والجهاز فصل في النص، فالإرسال اللي بعده فشل. خليه قبل كل إرسال مهم.</li><li>خلطنا بين logged_in و connected: ممكن يبقى logged_in ومش connected، وساعتها الإرسال بيفشل.</li></ul>
+</section>
+<section class="node">
+<h2>نود Get Device QR Code</h2>
+<p>بيجيب كود QR بتاع جهاز، عشان تمسحه من الموبايل وتوصل الواتساب. ده النود اللي بتحتاجه أول مرة بتظبط فيها جهاز جديد، أو لما الجلسة تقع والجهاز محتاج إعادة ربط.</p>
+<p>اللي بيرجع غالبا status = qr_pending ومعاه كود الـ QR. بعد ما تمسح الكود، الحالة بتتغير لـ connected، وبتتأكد منها بـ Get Device Status.</p>
+<div class="shot"><img src="shots/panel-get-device-qr.png"/><div class="cap">نود Get Device QR Code في المحرر: حقل Device وشرح النود</div></div>
+<div class="warn">الكود بيبطل بعد وقت قصير. لو سيبته في ورقة أو شاشة ومحدش مسحه، هتحتاج تشغل النود تاني عشان كود جديد.</div>
+<h3>Device / الجهاز  (مطلوب)</h3>
+<p>ما معناه: الجهاز اللي عايز كود الربط بتاعه.</p>
+<p>ماذا تضع فيه: اختاره من القايمة. لو الجهاز جديد، اعمله الأول بـ Create Device وبعدين اختاره هنا.</p>
+<p>لو كان خطأ أو فاضي: جهاز مش موجود أو متمسوح = خطأ، ومفيش كود. ولو الجهاز متصل أصلا، مش هتحتاج الكود أصلا.</p>
+<h2>أخطاء شائعة في هذا النود</h2>
+<ul><li>صورنا الكود وحطيناه في مستند، وبعد نص ساعة مبقاش ينفع. الـ QR عمره قصير.</li><li>شغلنا النود على جهاز متصل فعلا، فرجع حالة connected من غير QR، وافتكرنا إن النود بايظ.</li><li>نسينا نتأكد بـ Get Device Status بعد المسح، فالفلو كمّل على جهاز لسه بيربط.</li></ul>
+</section>
+<section class="node">
+<h2>نود List Campaigns</h2>
+<p>بيسرد حملات جهاز واحد، ويرجع data.count و data.campaigns، وكل حملة فيها id و name و status و total و sent و failed و skipped. منه بتجيب campaign id اللي كل نودز الحملة التانية محتاجاه.</p>
+<p>قراءة بس: مش بيغير ولا بيبعت.</p>
+<div class="shot"><img src="shots/panel-list-campaigns.png"/><div class="cap">نود List Campaigns في المحرر: الحقلين وشرح النود</div></div>
+<h3>Device / الجهاز  (مطلوب)</h3>
+<p>ما معناه: الجهاز اللي عايز تسرد حملاته. ده الجهاز مش الحملة.</p>
+<p>ماذا تضع فيه: اختاره من القايمة أو اربطه من List Devices.</p>
+<p>لو كان خطأ أو فاضي: لو ربطت campaign id هنا بالغلط، النود مش هيلاقي حاجة ويرجع ليستة فاضية.</p>
+<h3>Response fields / الحقول المطلوبة  (اختياري)</h3>
+<p>ما معناه: بتحدد أنهي حقول ترجع لكل حملة.</p>
+<p>ماذا تضع فيه: سيبه فاضي لو محتاج كل حاجة. لو هتختار حملة بشرط، خلي id و status موجودين.</p>
+<p>لو كان خطأ أو فاضي: لو خليت الحقول اللي بتبني عليها شرط برّه الاختيار، الشرط هيرجع فاضي.</p>
+<h2>أخطاء شائعة في هذا النود</h2>
+<ul><li>دورنا على campaign id في النود نفسه بدل ما نجيبه من List Campaigns، والنود التالي رفض القيمة.</li><li>الحملات على الحساب أكتر من جهاز، وسردنا حملات الجهاز الغلط، فطلعت ليستة مش فيها الحملة المطلوبة.</li><li>نسينا إن اللي راجع حملات draft كمان، مش الشغالة بس.</li></ul>
+</section>
+<section class="node">
+<h2>نود Get Campaign Status</h2>
+<p>بيقرا حملة واحدة ويرجع تقدمها: status، total، sent، failed، skipped، started_at، completed_at، و error لو فيه. ده النود اللي بتستخدمه بعد Start Campaign عشان تعرف خلصت ولا لسه.</p>
+<p>قراءة بس، بس هو اللي بيقولك إمتى تكتب النتيجة في شيت أو تبعت تقرير.</p>
+<div class="note">الصورة مؤجلة: المحرر ما استجابش لإضافة النود في آخر جلسة تصوير، والحقول تحت من الـ manifest وصفحة الأكشن في الريبو.</div>
+<h3>Device / الجهاز  (مطلوب)</h3>
+<p>ما معناه: الجهاز اللي الحملة شغالة عليه.</p>
+<p>ماذا تضع فيه: نفس الجهاز اللي عملت عليه الحملة. متخلطش أجهزة.</p>
+<p>لو كان خطأ أو فاضي: جهاز غلط = الحملة مش موجودة، والنود بيرجع خطأ أو بيانات فاضية.</p>
+<h3>Campaign / الحملة  (مطلوب)</h3>
+<p>ما معناه: الحملة اللي عايز تعرف حالتها. بالـ id مش بالاسم.</p>
+<p>ماذا تضع فيه: اربطه بـ id اللي رجع من Create Campaign أو من List Campaigns.</p>
+<p>لو كان خطأ أو فاضي: لو حطيت اسم الحملة، النود مش هيلاقيها. والاسم مش مفتاح في Whats360.</p>
+<h2>أخطاء شائعة في هذا النود</h2>
+<ul><li>كتبنا اسم الحملة بدل الـ id، والنود رجع "campaign not found".</li><li>قرينا الحالة مرة واحدة بعد Start على طول، ولقيناها pending فافتكرنا إنها فشلت. اسأل كل دقيقة لحد completed.</li><li>بصينا على sent بس، والـ failed كان فيه 40. لازم تقرا failed و skipped كمان.</li></ul>
+</section>
+<section class="node">
+<h2>نود Create Campaign</h2>
+<p>بيعمل حملة جديدة على جهاز، ويرجع الحملة ومعاها id. الحملة بتتعمل في حالة draft، ومش بتبعت أي حاجة: الإرسال بيبدأ بس لما تشغل Start Campaign بعد ما تضيف المستلمين.</p>
+<p>ده النود اللي فيه كل إعدادات الإرسال الجماعي: النص، الحد اليومي، الفواصل، حجم الدفعة، وساعات الإرسال. الحقول الاختيارية كلها ليها افتراضي في Whats360، ولو سيبتها فاضية بتاخد الافتراضي.</p>
+<div class="shot"><img src="shots/panel-create-campaign.png"/><div class="cap">نود Create Campaign في المحرر: حقل Device وباقي إعدادات الحملة</div></div>
+<div class="note">الـ 11 حقل تحت هم الـ manifest بالكامل. الحقول الاختيارية بتظهر في المحرر بعد ما تضغط على "Optional fields"، فمتبصش على اللوحة وتقول الحقول ناقصة.</div>
+<h3>Device / الجهاز  (مطلوب)</h3>
+<p>ما معناه: الجهاز اللي هيشغل الحملة.</p>
+<p>ماذا تضع فيه: اختاره من القايمة. ده الجهاز اللي رقمه هيبعت الرسايل.</p>
+<p>لو كان خطأ أو فاضي: جهاز مش متصل = الحملة بتتعمل بس مش هتبعت. تأكد بـ Get Device Status الأول.</p>
+<h3>Name / اسم الحملة  (مطلوب)</h3>
+<p>ما معناه: اسم للحملة تشوفه في الداشبورد وفي List Campaigns.</p>
+<p>ماذا تضع فيه: اسم يفرّقها: November offers - segment A. متسميهاش test وتنساها شغالة.</p>
+<p>لو كان خطأ أو فاضي: اسم فاضي = رفض. واسم مكرر = صعب تفرّق بينهم بعدين، والـ id هو اللي بيفرق فعلا.</p>
+<h3>Message content / نص الرسالة  (مطلوب)</h3>
+<p>ما معناه: نص الرسالة اللي هتتبعت لكل مستلم. بيقبل متغيرات بأقواس مزدوجة زي {{name}}.</p>
+<p>ماذا تضع فيه: اكتب النص كامل، والمتغيرات تكون من الحقول اللي بتحددها في Variables أو في بيانات المستلم.</p>
+<p>لو كان خطأ أو فاضي: متغير مش موجود في بيانات المستلم = العميل بيقرا {{name}} زي ما هي. ونص فاضي = رفض.</p>
+<h3>Campaign type / نوع الحملة  (اختياري)</h3>
+<p>ما معناه: نوع الحملة. القيمة الفاضية معناها النوع الافتراضي للحساب.</p>
+<p>ماذا تضع فيه: سيبه فاضي إلا لو حسابك فيه أكتر من نوع ولازم تحدد.</p>
+<p>لو كان خطأ أو فاضي: نوع غلط = الحملة تتقيد بقواعد مختلفة (زي قوالب معتمدة) وتفشل في الإرسال.</p>
+<h3>Daily limit / الحد اليومي  (اختياري)</h3>
+<p>ما معناه: أقصى عدد رسايل في اليوم. افتراضي Whats360 500، وأقصى قيمة 1000.</p>
+<p>ماذا تضع فيه: سيبه على الافتراضي في أول حملة. لو رقمك جديد، ابدأ أقل من كده بكتير.</p>
+<p>لو كان خطأ أو فاضي: رقم أكبر من 1000 = رفض. ورقم كبير على رقم جديد = حظر أو رسايل مش بتوصل.</p>
+<h3>Min delay (ms) / أقصر فاصل  (اختياري)</h3>
+<p>ما معناه: أقصر وقت بين رسالتين بالمللي ثانية. الافتراضي 3000.</p>
+<p>ماذا تضع فيه: 3000 أو أكتر. 1000 معناها رسالة كل ثانية، وده أسرع من إن رقم عادي يستحمل.</p>
+<p>لو كان خطأ أو فاضي: فاصل صغير = رسايل بتتحظر أو بتفشل. ولو الحد الأدنى أكبر من الأقصى، الحملة مش هتبعت.</p>
+<h3>Max delay (ms) / أطول فاصل  (اختياري)</h3>
+<p>ما معناه: أطول وقت بين رسالتين بالمللي ثانية. الافتراضي 7000.</p>
+<p>ماذا تضع فيه: خليه أكبر من الحد الأدنى. 7000 معناها رسالة كل 3 لـ 7 ثواني.</p>
+<p>لو كان خطأ أو فاضي: أصغر من الحد الأدنى = تعارض، والحملة تقف.</p>
+<h3>Batch size / حجم الدفعة  (اختياري)</h3>
+<p>ما معناه: عدد الرسايل في الدفعة الواحدة، من 1 لـ 50. الافتراضي 20.</p>
+<p>ماذا تضع فيه: 20 في العادي. لو الرقم جديد، 10.</p>
+<p>لو كان خطأ أو فاضي: رقم أكبر من 50 = رفض. ودفعة كبيرة بفواصل صغيرة = نفس مشكلة الحظر.</p>
+<h3>Batch pause / الراحة بين الدفعات  (اختياري)</h3>
+<p>ما معناه: الراحة بين كل دفعة والتانية. لوحة Whats360 بتسمي القيمة دي بالثواني، والتوثيق نفسه بيقول إن الوحدة مش مؤكدة. اعتبرها غير مؤكدة وتعامل على أساس إنها الأصغر.</p>
+<p>ماذا تضع فيه: سيبه فاضي في أول حملة. لو محتاج تبطّأ، جرّب على حملة صغيرة الأول وقيس الوقت الفعلي.</p>
+<p>لو كان خطأ أو فاضي: لو افترضت إنها دقايق وهي ثواني، الحملة هتبعت أسرع بكتير من اللي حسبته.</p>
+<h3>Send hour start / ساعة بدء الإرسال  (اختياري)</h3>
+<p>ما معناه: الساعة اللي الإرسال يبدأ فيها، من 0 لـ 23. الافتراضي 08:00.</p>
+<p>ماذا تضع فيه: حسب توقيت جمهورك، مش توقيتك. لو جمهورك في السعودية وإنت في مصر، فرق ساعة.</p>
+<p>لو كان خطأ أو فاضي: بداية في نص الليل = رسايل في وقت مش مناسب، وناس بتحظر الرقم.</p>
+<h3>Send hour end / ساعة إيقاف الإرسال  (اختياري)</h3>
+<p>ما معناه: الساعة اللي الإرسال يقف فيها، من 0 لـ 23. الافتراضي 22:00.</p>
+<p>ماذا تضع فيه: 22 أو أقل. خليها أكبر من ساعة البداية.</p>
+<p>لو كان خطأ أو فاضي: أصغر من ساعة البداية = نافذة إرسال مقلوبة، والحملة مش هتبعت.</p>
+<h2>أخطاء شائعة في هذا النود</h2>
+<ul><li>نسينا Add Campaign Recipients، فالحملة اتعملت وبقت draft للأبد.</li><li>خلطنا بين اسم الحملة والـ id، وكل نودز الحملة التانية محتاجة الـ id.</li><li>ظبطنا الفواصل على 1000/1000 ودفعة 50، والرسايل بدأت تفشل بعد 60 رسالة.</li><li>حسبنا batch_pause_min بالدقايق، وطلعت وحدة تانية، فالحملة بقت أسرع من الخطة.</li><li>سيبنا الحملة draft وافتكرنا إن الإرسال بدأ لوحده. مفيش إرسال من غير Start Campaign.</li></ul>
+</section>
+<section class="node">
+<h2>نود Add Campaign Recipients</h2>
+<p>بيضيف مستلمين لحملة موجودة، ويرجع added و success. من غيره الحملة بتفضل فاضية و Start Campaign مش بيلاقي حد يبعتله.</p>
+<p>بيقبل شكلين: JSON array من objects فيها phone و name، أو ليستة أرقام بسيطة مفصولة بفواصل أو مسافات أو سطور جديدة.</p>
+<div class="note">الصورة مؤجلة: وقت التصوير المحرر رجّع صفحة خطأ من Cloudflare (520) بدل لوحة النود. الحقول تحت من الـ manifest وصفحة الأكشن في الريبو.</div>
+<h3>Device / الجهاز  (مطلوب)</h3>
+<p>ما معناه: الجهاز اللي الحملة شغالة عليه.</p>
+<p>ماذا تضع فيه: نفس الجهاز اللي عملت عليه الحملة.</p>
+<p>لو كان خطأ أو فاضي: جهاز مختلف = الحملة مش موجودة على الجهاز ده، والإضافة بتفشل.</p>
+<h3>Campaign / الحملة  (مطلوب)</h3>
+<p>ما معناه: الحملة اللي بتضيف عليها. بالـ id اللي رجع من Create Campaign.</p>
+<p>ماذا تضع فيه: اربطه بمخرجات Create Campaign مباشرة، مش بكتابة يدوية.</p>
+<p>لو كان خطأ أو فاضي: id غلط = added = 0 أو خطأ، والمستلمين بيروحوا في الهوا.</p>
+<h3>Recipients / المستلمون  (مطلوب)</h3>
+<p>ما معناه: الأرقام أو الـ JSON اللي بيتضاف. الأرقام لازم تكون بصيغة دولية.</p>
+<p>ماذا تضع فيه: JSON زي [{"phone":"201234567890","name":"Ahmed"}] أو أرقام مفصولة بفاصلة. في الفلو، اربطه بليستة من Google Sheets أو من Loop.</p>
+<p>لو كان خطأ أو فاضي: رقم محلي بدون كود الدولة = مرفوض أو بيتبعت لرقم غلط. وJSON بايظ = added = 0.</p>
+<h2>أخطاء شائعة في هذا النود</h2>
+<ul><li>بعتنا الأرقام محلية (01xxxxxxxxx)، والحملة مضافتهمش. لازم كود الدولة.</li><li>حطينا الأرقام في نص الرسالة بدل حقل Recipients، فمحدش اتضاف.</li><li>شكل الـ JSON كان فيه علامة تنصيص زيادة، والنود رجع added = 0 بدون توضيح.</li><li>ضفنا نفس المستلم مرتين، والرسالة وصلتله مرتين. النود مش بيمنع التكرار.</li></ul>
+</section>
+<section class="node">
+<h2>نودز دورة حياة الحملة: Start / Pause / Resume / Stop / Delete</h2>
+<p>خمس نودز بتشترك في نفس الحقلين بالظبط (Device و Campaign)، والفرق بينهم في اللي بيحصل للحملة. عشان كده مجمعينهم في فصل واحد: الحقول واحدة، والقرار هو اللي مختلف.</p>
+<p>الترتيب الطبيعي: Create Campaign، بعدها Add Campaign Recipients، بعدها Start Campaign، وبعدها Get Campaign Status كل فترة، وPause لو احتجت توقف مؤقت، وResume لما ترجع، وStop لو خلاص مش عايز تكمل، وDelete بعد ما تخلص.</p>
+<div class="note">الصور مؤجلة للنودز الخمسة: المحرر ما استجابش لإضافة النود في آخر جلسة تصوير. الحقول من الـ manifest ومن صفحة الأكشن في الريبو.</div>
+<h2>الفرق بين الخمسة في سطر واحد</h2>
+<ul><li>Start: بيبدأ الإرسال. من غيره الحملة draft للأبد. ومش بيبدأ لو مفيش مستلمين.</li><li>Pause: بيوقف مؤقتا وبيحفظ اللي لسه مابعتش، فتقدر تكمل.</li><li>Resume: بيكمل من بعد الوقفة، وبيرجع pending بعدد اللي فاضل.</li><li>Stop: بيوقف نهائيا ويرمي اللي لسه مابعتش. مفيش رجوع.</li><li>Delete: بيمسح الحملة وليستة مستلميها خالص. مفيش رجوع.</li></ul>
+<h3>Device / الجهاز  (مطلوب)</h3>
+<p>ما معناه: الجهاز اللي الحملة عليه، في كل نود من الخمسة.</p>
+<p>ماذا تضع فيه: نفس الجهاز اللي عملت عليه الحملة. اربطه بمتغير واحد في الفلو بدل ما تكرر الاختيار خمس مرات.</p>
+<p>لو كان خطأ أو فاضي: جهاز غلط = campaign not found، وساعات خطأ عام بدون تفاصيل.</p>
+<h3>Campaign / الحملة  (مطلوب)</h3>
+<p>ما معناه: الحملة اللي هتتنفذ عليها العملية. بالـ id، مش بالاسم.</p>
+<p>ماذا تضع فيه: اربطه بـ id اللي رجع من Create Campaign أو من List Campaigns.</p>
+<p>لو كان خطأ أو فاضي: اسم بدل id = فشل. وحملة خلصت = Stop و Pause بيرجعوا success بس من غير تأثير.</p>
+<h2>أخطاء شائعة في هذا النود</h2>
+<ul><li>عملنا Stop بدل Pause، وضاع علينا 800 مستلم لسه مابعتلهمش. Stop مش رجوع.</li><li>مسحنا حملة بـ Delete عشان نعمل غيرها، وراحت معاها ليستة المستلمين والتقارير.</li><li>شغلنا Resume على حملة شغالة أصلا، فرجع pending غلط وافتكرنا إن فيه مشكلة.</li><li>عملنا Start على حملة من غير مستلمين، ورجع success من غير ما يبعت حاجة.</li></ul>
+</section>
+<section class="node">
+<h2>نود Create Device</h2>
+<p>بيعمل جهاز جديد في حساب Whats360 ويرجع instance فيه id و name و status. بعد كده بتوصل الجهاز بـ Connect Device وتاخد QR، وبعدها تختاره في أي نود إرسال.</p>
+<p>ده نود إداري: مش بيوصل واتساب بنفسه، ومش بيبعت.</p>
+<div class="note">الصورة مؤجلة: المحرر ما استجابش لإضافة النود في آخر جلسة تصوير. الحقول من الـ manifest.</div>
+<h3>Device ID / معرّف الجهاز  (مطلوب)</h3>
+<p>ما معناه: slug تختاره إنت: حروف وأرقام وشرطات بس، زي store-2. ده اللي كل النودز التانية هتستخدمه.</p>
+<p>ماذا تضع فيه: اسم قصير وواضح بالانجليزي. store-2 أو support-cairo. متحطش مسافات ولا عربي.</p>
+<p>لو كان خطأ أو فاضي: مسافة أو رمز غريب = رفض. والـ id مبيتغيرش بعد الإنشاء، فلو غلط هتعمل جهاز جديد وتسيبه.</p>
+<h3>Device name / اسم الجهاز  (اختياري)</h3>
+<p>ما معناه: اسم للعرض في الداشبورد. لو سيبته فاضي، الاسم بيبقى نفس الـ device id.</p>
+<p>ماذا تضع فيه: اسم يوصف الشغل: Cairo store support.</p>
+<p>لو كان خطأ أو فاضي: مش بيكسر حاجة، بس الاسم الفاضي بيخلي الداشبورد كلها ids ومش هتعرف تفرق.</p>
+<h2>أخطاء شائعة في هذا النود</h2>
+<ul><li>كتبنا device_id فيه مسافة، والطلب رفض. الـ slug حروف وأرقام وشرطات بس.</li><li>عملنا جهاز جديد بدل ما نستخدم جهاز موجود، وبقى عندنا جهاز زيادة في الحساب.</li><li>افتكرنا إن الجهاز بعد الإنشاء جاهز للإرسال. لسه محتاج Connect Device ومسح QR.</li></ul>
+</section>
+<section class="node">
+<h2>نودز الجهاز: Connect / Disconnect / Delete</h2>
+<p>تلاتة نودز بحقل واحد بس: Device. الفرق في اللي بيحصل للجهاز، والقرار هو اللي مهم.</p>
+<ul><li>Connect: بيبدأ الربط ويرجع qr و phone و status. غالبا status = qr_pending لحد ما تمسح الكود.</li><li>Disconnect: بيفصل جلسة الواتساب بس. الجهاز بيفضل في الحساب وحملاته وتقاريره، وتقدر توصل تاني.</li><li>Delete: بيمسح الجهاز من الحساب نهائيا، والجلسة بتنتهي، وحملاته وتقاريره تروح معاه.</li></ul>
+<div class="note">الصور مؤجلة للنودز التلاتة: المحرر ما استجابش لإضافة النود في آخر جلسة تصوير. الحقل من الـ manifest.</div>
+<h3>Device / الجهاز  (مطلوب)</h3>
+<p>ما معناه: الجهاز اللي هتتنفذ عليه العملية. الـ id مش رقم التليفون.</p>
+<p>ماذا تضع فيه: اختاره من القايمة أو اربطه من List Devices. في Delete، راجع الاسم مرتين قبل التشغيل.</p>
+<p>لو كان خطأ أو فاضي: جهاز غلط في Delete = مسحت جهاز شغال وحملاته. ده أخطر حقل في الإضافة كلها من ناحية الضرر.</p>
+<h2>أخطاء شائعة في هذا النود</h2>
+<ul><li>عملنا Delete على جهاز بدل Disconnect عشان نغير الموبايل، وراحت الحملات والتقارير.</li><li>حطينا رقم التليفون في حقل Device، والنود رجع خطأ إن الجهاز مش موجود.</li><li>شغلنا Connect على جهاز متصل، ورجع connected من غير QR، وافتكرنا إن فيه مشكلة.</li><li>نسينا نتأكد من الحالة بعد المسح، والفلو كمّل إرسال على جهاز لسه بيربط.</li></ul>
+</section>
+<section class="node">
+<h2>التريجرات: Outgoing Message Sent / Message Send Failed / Subscription Ending</h2>
+<p>تلات تريجرات ملهاش أي حقل إدخال في الـ manifest: بتشتغل من الويب هوك اللي Whats360 بيبعته، وإنت بتختار التريجر وخلاص. اللي بيفرق بينهم هو الحدث نفسه.</p>
+<ul><li>Outgoing Message Sent (V4): بيشتغل لكل رسالة Whats360 بيبعتها الجهاز، سواء من نود في الفلو، أو من الداشبورد، أو من الـ API. مفيد لتسجيل كل المرسل في CRM أو عدّ الإرسال اليومي.</li><li>Message Send Failed (V3): بيشتغل لما Whats360 ميقدرش يوصل رسالة. اقرا body.message.id وسبب الفشل، وبعدها قرر: تعيد الإرسال بـ Send Text Message ولا تسجل الحالة وتكلم الدعم.</li><li>Subscription Ending (V3): بيشتغل لما Whats360 يبعت حدث قرب انتهاء الاشتراك لبوت من بوتباتك. بتختار البوت اللي الحدث بتاعه، والباقي زي أي حدث Whats360 تاني.</li></ul>
+<div class="note">الصور مؤجلة للتلاتة: المحرر ما استجابش لإضافة التريجر في آخر جلسة تصوير. الوصف من الـ manifest ومن صفحة كل تريجر في الريبو.</div>
+<h2>أخطاء شائعة في التريجرات</h2>
+<ul><li>شغلنا Outgoing Message Sent في نفس الفلو اللي بيبعت، فكل رسالة بتعمل تشغيل جديد للفلو. لازم شرط يوقف التكرار (رقم الرسالة أو علامة في الشيت).</li><li>افترضنا إن Message Send Failed معناه إن الرسالة اتقفلت، وهو مجرد إشعار: الإرسال مش بيتعاد لوحده.</li><li>اختبرنا Subscription Ending بمحاولة تفعيله يدويا، ومفيش طريقة: هو حدث من Whats360 نفسه.</li><li>نسينا نسجل body كامل في التريجرات دي، ولما حصل فشل حقيقي مكناش عارفين سبب أي رسالة بالظبط.</li></ul>
+<h2>أخطاء شائعة في هذا النود</h2>
+<ul><li>شغلنا Outgoing Message Sent جوه نفس الفلو اللي بيبعت، فبقى تشغيل متكرر بلا نهاية.</li><li>افترضنا إن Message Send Failed بيعيد الإرسال لوحده، وهو مجرد إشعار.</li><li>نسينا نسجل body كامل في التريجرات دي، فلما حصل فشل حقيقي مكناش عارفين سبب أي رسالة بالظبط.</li></ul>
+</section>
+<section class="node">
+<h2>حالة كل نود: متجرب ولا موثق ولا ناقص</h2>
+<p>الفصل ده بيقول الحقيقة عن كل نود: هل جربناه بإيدينا، ولا هو مبني وموثق بس، ولا ناقص. الفرق مهم لأن النود اللي اتجرب إحنا شايفينه بيشتغل على حساب حقيقي، والنود اللي موثق بس وصفه مبني على الـ manifest واللوحة، وممكن يطلع فيه سلوك مش مكتوب.</p>
+<div class="note">الأرقام: 29 نود في الـ manifest (24 action و5 triggers)، منهم 8 اتجرب، و21 موثق بس. وفيه نود واحد موجود في المحرر ومش في الـ manifest. نفس الجدول في الريبو في docs/reference/node-status.csv.</div>
+<h2>الجدول</h2>
+<table class="big"><thead><tr><th>النود</th><th>النوع</th><th>الإصدار</th><th>الحالة</th><th>الدليل</th></tr></thead><tbody><tr><td>Send Text Message</td><td>أكشن</td><td>V9</td><td>Tested</td><td>شغلناه فعليا في فلوهات الإرسال الخمسة، والرسالة وصلت على واتساب</td></tr><tr><td>Send Image</td><td>أكشن</td><td>V10</td><td>Tested</td><td>اتجرب في نفس سلسلة الإرسال، والصورة وصلت</td></tr><tr><td>Send Video</td><td>أكشن</td><td>V10</td><td>Tested</td><td>اتجرب في نفس سلسلة الإرسال، والفيديو وصل</td></tr><tr><td>Send Audio</td><td>أكشن</td><td>V7</td><td>Tested</td><td>اتجرب في نفس سلسلة الإرسال، والصوت وصل</td></tr><tr><td>Send Document</td><td>أكشن</td><td>V10</td><td>Tested</td><td>اتجرب في نفس سلسلة الإرسال، والمستند وصل</td></tr><tr><td>List Devices</td><td>أكشن</td><td>V1</td><td>Documented only</td><td>مبني ومنشور وموثق من الـ manifest واللوحة، ومجرّبناهوش بنفسنا</td></tr><tr><td>Get Device Status</td><td>أكشن</td><td>V1</td><td>Documented only</td><td>مبني ومنشور وموثق من الـ manifest واللوحة، ومجرّبناهوش بنفسنا</td></tr><tr><td>Get Device QR Code</td><td>أكشن</td><td>V1</td><td>Documented only</td><td>مبني ومنشور وموثق من الـ manifest واللوحة، ومجرّبناهوش بنفسنا</td></tr><tr><td>List Campaigns</td><td>أكشن</td><td>V1</td><td>Documented only</td><td>مبني ومنشور وموثق من الـ manifest واللوحة، ومجرّبناهوش بنفسنا</td></tr><tr><td>Get Campaign Status</td><td>أكشن</td><td>V1</td><td>Documented only</td><td>مبني ومنشور وموثق من الـ manifest واللوحة، ومجرّبناهوش بنفسنا</td></tr><tr><td>Create Campaign</td><td>أكشن</td><td>V3</td><td>Documented only</td><td>مبني ومنشور وموثق من الـ manifest واللوحة، ومجرّبناهوش بنفسنا</td></tr><tr><td>Add Campaign Recipients</td><td>أكشن</td><td>V4</td><td>Documented only</td><td>مبني ومنشور وموثق من الـ manifest واللوحة، ومجرّبناهوش بنفسنا</td></tr><tr><td>Start Campaign</td><td>أكشن</td><td>V1</td><td>Documented only</td><td>مبني ومنشور وموثق من الـ manifest واللوحة، ومجرّبناهوش بنفسنا</td></tr><tr><td>Pause Campaign</td><td>أكشن</td><td>V1</td><td>Documented only</td><td>مبني ومنشور وموثق من الـ manifest واللوحة، ومجرّبناهوش بنفسنا</td></tr><tr><td>Resume Campaign</td><td>أكشن</td><td>V1</td><td>Documented only</td><td>مبني ومنشور وموثق من الـ manifest واللوحة، ومجرّبناهوش بنفسنا</td></tr><tr><td>Stop Campaign</td><td>أكشن</td><td>V1</td><td>Documented only</td><td>مبني ومنشور وموثق من الـ manifest واللوحة، ومجرّبناهوش بنفسنا</td></tr><tr><td>Delete Campaign</td><td>أكشن</td><td>V1</td><td>Documented only</td><td>مبني ومنشور وموثق من الـ manifest واللوحة، ومجرّبناهوش بنفسنا</td></tr><tr><td>New Incoming Message</td><td>أكشن</td><td>V7</td><td>Tested</td><td>اتجرب ضمن تجربة الشات بوت: الرد كان بيبدأ من رسالة واردة فعلا</td></tr><tr><td>Create Device</td><td>أكشن</td><td>V1</td><td>Documented only</td><td>مبني ومنشور وموثق من الـ manifest واللوحة، ومجرّبناهوش بنفسنا</td></tr><tr><td>Connect Device</td><td>أكشن</td><td>V1</td><td>Documented only</td><td>مبني ومنشور وموثق من الـ manifest واللوحة، ومجرّبناهوش بنفسنا</td></tr><tr><td>Disconnect Device</td><td>أكشن</td><td>V1</td><td>Documented only</td><td>مبني ومنشور وموثق من الـ manifest واللوحة، ومجرّبناهوش بنفسنا</td></tr><tr><td>Delete Device</td><td>أكشن</td><td>V1</td><td>Documented only</td><td>مبني ومنشور وموثق من الـ manifest واللوحة، ومجرّبناهوش بنفسنا</td></tr><tr><td>Outgoing Message Sent</td><td>أكشن</td><td>V4</td><td>Documented only</td><td>مبني ومنشور وموثق من الـ manifest واللوحة، ومجرّبناهوش بنفسنا</td></tr><tr><td>Message Send Failed</td><td>أكشن</td><td>V3</td><td>Documented only</td><td>مبني ومنشور وموثق من الـ manifest واللوحة، ومجرّبناهوش بنفسنا</td></tr><tr><td>Subscription Ending</td><td>أكشن</td><td>V3</td><td>Documented only</td><td>مبني ومنشور وموثق من الـ manifest واللوحة، ومجرّبناهوش بنفسنا</td></tr><tr><td>Send Numbered Options</td><td>أكشن</td><td>V1</td><td>Documented only</td><td>مبني ومنشور وموثق من الـ manifest واللوحة، ومجرّبناهوش بنفسنا</td></tr><tr><td>Whats360 Group Sender</td><td>أكشن</td><td>V17</td><td>Tested</td><td>Group Sender (V24 في المحرر) اتجرب على جروب حقيقي، والرسالة وصلت للجروب</td></tr><tr><td>Numbered Option Reply</td><td>أكشن</td><td>V4</td><td>Documented only</td><td>مبني ومنشور وموثق من الـ manifest واللوحة، ومجرّبناهوش بنفسنا</td></tr><tr><td>Match Numbered Reply</td><td>أكشن</td><td>V11</td><td>Tested</td><td>الشات بوت (V19 في المحرر) اتجرب برد على رسالة واردة، والرد رجع صح</td></tr><tr><td>Whats360 Order Alert</td><td>أكشن</td><td></td><td>Missing</td><td>موجود في المحرر وموثق في الدليل، لكنه مش موجود في الـ manifest ولا ليه صفحة في الريبو. اتجرب جزئيا بس (تنبيه واحد)</td></tr></tbody></table>
+<h2>اللي موثق بس: يعني إيه بالظبط</h2>
+<p>يعني النود موجود في الإضافة، وليه صفحة في الريبو، وكل حقوله موثقة في الدليل ده من الـ manifest ومن اللوحة اللي صورناها. اللي مش موجود هو إننا شغلناه على حساب حقيقي وشوفنا نتيجته. لو هتعتمد عليه في شغل جدي، جربه على حملة أو جهاز تجريبي الأول.</p>
+<h2>اللي ناقص</h2>
+<p>Whats360 Order Alert موجود في المحرر وموثق في الدليل، لكنه مش موجود في الـ manifest ومش ليه صفحة في الريبو. اتجرب جزئيا (تنبيه واحد)، والدليل بيوصفه من اللي شفناه في المحرر.</p>
+</section>
 <section>
 <h2>نودز الأجهزة والحملات</h2>
 <p>دي نودز إدارة مش إرسال: بتتعامل مع أجهزة Whats360 والحملات المرسلة منها. مفيش فيها رسالة بتوصل لعميل، لكن الغلط فيها بيأثر على كل الفلوات اللي بتستخدم نفس الجهاز.</p>
@@ -688,7 +943,7 @@ td { border:1px solid #e2ecea; padding:1.8mm 2.4mm; vertical-align: top; }
 <section>
 <h2>ملحق: مصفوفة تغطية الحقول</h2>
 <p>المصفوفة دي بتتولد أوتوماتيك من manifest الإضافة ومن نص الدليل وصفحات المستودع ونص صفحة الإضافة. الملف الخام موجود في المستودع تحت docs/reference/coverage-matrix.csv، وكل سطر فيه حقل واحد.</p>
-<table><thead><tr><th>النود</th><th>حقول إدخال</th><th>شرح حقل بحقل</th><th>مذكور في الدليل</th><th>في صفحات المستودع</th><th>في نص صفحة الإضافة</th></tr></thead><tbody><tr><td>Send Text Message</td><td>6</td><td>6</td><td>6</td><td>6</td><td>6</td></tr><tr><td>Send Image</td><td>7</td><td>7</td><td>7</td><td>7</td><td>7</td></tr><tr><td>Send Video</td><td>7</td><td>7</td><td>7</td><td>7</td><td>7</td></tr><tr><td>Send Audio</td><td>3</td><td>3</td><td>3</td><td>3</td><td>3</td></tr><tr><td>Send Document</td><td>7</td><td>7</td><td>7</td><td>7</td><td>7</td></tr><tr><td>List Devices</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td></tr><tr><td>Get Device Status</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td></tr><tr><td>Get Device QR Code</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td></tr><tr><td>List Campaigns</td><td>2</td><td>2</td><td>2</td><td>2</td><td>2</td></tr><tr><td>Get Campaign Status</td><td>2</td><td>2</td><td>2</td><td>2</td><td>2</td></tr><tr><td>Create Campaign</td><td>11</td><td>7</td><td>11</td><td>11</td><td>11</td></tr><tr><td>Add Campaign Recipients</td><td>3</td><td>3</td><td>3</td><td>3</td><td>3</td></tr><tr><td>Start Campaign</td><td>2</td><td>2</td><td>2</td><td>2</td><td>2</td></tr><tr><td>Pause Campaign</td><td>2</td><td>2</td><td>2</td><td>2</td><td>2</td></tr><tr><td>Resume Campaign</td><td>2</td><td>2</td><td>2</td><td>2</td><td>2</td></tr><tr><td>Stop Campaign</td><td>2</td><td>2</td><td>2</td><td>2</td><td>2</td></tr><tr><td>Delete Campaign</td><td>2</td><td>2</td><td>2</td><td>2</td><td>2</td></tr><tr><td>Whats360 Webhook</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td></tr><tr><td>Create Device</td><td>2</td><td>2</td><td>2</td><td>2</td><td>2</td></tr><tr><td>Connect Device</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td></tr><tr><td>Disconnect Device</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td></tr><tr><td>Delete Device</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td></tr><tr><td>Send Numbered Options</td><td>6</td><td>6</td><td>6</td><td>6</td><td>6</td></tr><tr><td>Group Sender</td><td>16</td><td>16</td><td>16</td><td>16</td><td>16</td></tr><tr><td>Numbered Option Reply</td><td>3</td><td>3</td><td>3</td><td>3</td><td>3</td></tr><tr><td>Chatbot</td><td>17</td><td>17</td><td>17</td><td>17</td><td>17</td></tr><tr><td>الإجمالي</td><td>108</td><td>104</td><td>108</td><td>108</td><td>108</td></tr></tbody></table>
+<table><thead><tr><th>النود</th><th>حقول إدخال</th><th>شرح حقل بحقل</th><th>مذكور في الدليل</th><th>في صفحات المستودع</th><th>في نص صفحة الإضافة</th></tr></thead><tbody><tr><td>Send Text Message</td><td>6</td><td>6</td><td>6</td><td>6</td><td>6</td></tr><tr><td>Send Image</td><td>7</td><td>7</td><td>7</td><td>7</td><td>7</td></tr><tr><td>Send Video</td><td>7</td><td>7</td><td>7</td><td>7</td><td>7</td></tr><tr><td>Send Audio</td><td>3</td><td>3</td><td>3</td><td>3</td><td>3</td></tr><tr><td>Send Document</td><td>7</td><td>7</td><td>7</td><td>7</td><td>7</td></tr><tr><td>List Devices</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td></tr><tr><td>Get Device Status</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td></tr><tr><td>Get Device QR Code</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td></tr><tr><td>List Campaigns</td><td>2</td><td>2</td><td>2</td><td>2</td><td>2</td></tr><tr><td>Get Campaign Status</td><td>2</td><td>2</td><td>2</td><td>2</td><td>2</td></tr><tr><td>Create Campaign</td><td>11</td><td>8</td><td>11</td><td>11</td><td>11</td></tr><tr><td>Add Campaign Recipients</td><td>3</td><td>3</td><td>3</td><td>3</td><td>3</td></tr><tr><td>Start Campaign</td><td>2</td><td>2</td><td>2</td><td>2</td><td>2</td></tr><tr><td>Pause Campaign</td><td>2</td><td>2</td><td>2</td><td>2</td><td>2</td></tr><tr><td>Resume Campaign</td><td>2</td><td>2</td><td>2</td><td>2</td><td>2</td></tr><tr><td>Stop Campaign</td><td>2</td><td>2</td><td>2</td><td>2</td><td>2</td></tr><tr><td>Delete Campaign</td><td>2</td><td>2</td><td>2</td><td>2</td><td>2</td></tr><tr><td>Whats360 Webhook</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td></tr><tr><td>Create Device</td><td>2</td><td>2</td><td>2</td><td>2</td><td>2</td></tr><tr><td>Connect Device</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td></tr><tr><td>Disconnect Device</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td></tr><tr><td>Delete Device</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td></tr><tr><td>Outgoing Message Sent</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td></tr><tr><td>Message Send Failed</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td></tr><tr><td>Subscription Ending</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td></tr><tr><td>Send Numbered Options</td><td>6</td><td>6</td><td>6</td><td>6</td><td>6</td></tr><tr><td>Group Sender</td><td>16</td><td>16</td><td>16</td><td>16</td><td>16</td></tr><tr><td>Numbered Option Reply</td><td>3</td><td>3</td><td>3</td><td>3</td><td>3</td></tr><tr><td>Chatbot</td><td>17</td><td>17</td><td>17</td><td>17</td><td>17</td></tr><tr><td>الإجمالي</td><td>111</td><td>108</td><td>111</td><td>111</td><td>111</td></tr></tbody></table>
 <h2>اللي محتاج يتغير في تعريف الإضافة</h2>
 <ol><li>whats360_group_sender: الـ manifest فيه 16 حقل والواجهة بتعرض 19. الناقص: incoming_jid، is_from_me، source.</li><li>match_numbered_reply (Chatbot): 16 حقل في التعريف، و3 حقول إدخال بس في الواجهة. الباقي بيطبع كنص.</li><li>send_numbered_options: صفحات المستودع كانت بتذكر 5 حقول والـ manifest فيه 7. اتصلح.</li></ol>
 </section>
