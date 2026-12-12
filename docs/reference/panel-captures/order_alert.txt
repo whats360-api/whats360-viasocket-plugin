@@ -1,0 +1,127 @@
+Using Connection *
+
+de7******609
+الحساب التانى
+​
+
+Setup guide
+
+الشرح / Guide — Whats360 Order Alert
+
+حساب واحد لكل اتصال / One account per connection
+الاتصال الواحد في باي سوكيت بيتبط بحساب وتس 360 واحد. الحساب ده ممكن يكون فيه أكتر من جهاز، والجهاز بيتحدد في كل أكشن. والفلو الواحد يقدر يستخدم أكتر من اتصال، واحد لكل نود، يعني تقدر تبعت من حسابين واتس 360 مختلفين في نفس الفلو، وكل نود بتحفظ الاتصال اللي تختارها فيه.
+One ViaSocket connection is tied to a single Whats360 account. That account may hold several devices, and the sending device is chosen per send action. A flow can use more than one connection, one per node, so a flow can send from two different Whats360 accounts; each node stores the connection you pick for it.
+
+شغلة النود في سطر: بتاخد الطلب اللي التريجر استقبله، وتطلّع منه أربع حاجات: رقم الموبايل، والاسم، ونص الرسالة، ورابط الوسائط. النود مش بتستقبل حاجة، الاستقبال دايماً على تريجر الويب هوك.
+What it does in one line: it turns the store order the trigger received into a phone number, a name, a message and a media URL. It does not receive anything: the webhook trigger receives.
+
+الخطوات الأربعة / Four setup steps
+
+ضيف تريجر Webhook في أول الفلو. / Add a Webhook trigger at the start of the flow.
+انسخ رابط التريجر وحطه في المتجر (شوبيفاي: Settings ثم Notifications ثم Webhooks، حدث Order creation). / Copy the trigger URL into the store (Shopify: Settings, Notifications, Webhooks, event Order creation).
+ضيف نود Whats360 Order Alert واختار القالب. / Add this node and pick the template.
+ضيف أكشن الإرسال اللي محتاجه (Send Text Message مثلاً) واربط الحقول من مخرجات النود. / Add the send action you need and map its fields from this node's outputs.
+
+الحقول / Fields
+
+Template / القالب: Shopify أو WooCommerce أو Custom. بيحدد المسارات الافتراضية. مثال: Shopify.
+Source data / بيانات المصدر: اربط هنا جسم الطلب من التريجر (body). مثال: body.
+Phone path / مسار الرقم: مسار الرقم جوه الطلب، أو اربط الرقم نفسه من قائمة المتغيرات. مثال: $.customer.phone
+Name path / مسار الاسم: مسار اسم العميل أو اربط الاسم نفسه. مثال: $.customer.first_name
+Message / نص الرسالة: النص بالمتغيرات {{order}} و{{name}} و{{total}}. مثال: طلب رقم {{order}} لـ {{name}} اتأكد، الإجمالي {{total}} جنيه.
+Media path / مسار الوسائط: مسار رابط الفاتورة أو البوليصة، أو اربط الرابط نفسه. اختياري. مثال: $.invoice_url
+Country code / كود الدولة: الكود اللي بيتحط مكان الصفر في أول الرقم. افتراضي 20. مثال: 20
+
+القوالب: كل قالب بيملا إيه / What each template pre-fills
+
+Shopify: phone = customer.phone، name = customer.first_name، order = order_number، total = total_price.
+WooCommerce: phone = billing.phone، name = billing.first_name، order = number، total = total.
+Custom: phone = phone، name = name، order = order، total = total — وده لطلب مسطّح مفاتيحه بالأسماء دي؛ ولو مختلف اربط الحقول بنفسك من قائمة المتغيرات.
+
+المخرجات وربطها بأكشن الإرسال / Outputs and how a send action maps them
+
+phone ← حقل Recipient في أكشن الإرسال (بعد التنظيف وكود الدولة).
+name ← حقل Contact name ({name}).
+message ← حقل Message.
+media_url وmedia_type ← حقل الرابط في Send Image أو Send Video أو Send Audio أو Send Document، حسب النوع.
+
+رسائل الأخطاء / Error messages and what to do
+
+Source data is required. — مفيش جسم طلب مربوط. اربط body من التريجر.
+No payload is mapped. Map the trigger's body.
+Message is required. — اكتب نص الرسالة.
+Enter the message text.
+Source data is not a JSON object. Map the trigger request body here. — اللي مربوط مش جسم طلب. اربط body مش نص.
+The mapped value is not an object. Map body, not a string.
+Phone path "$.customer.phone" found nothing in the payload. Available top-level keys: ... — المسار مش موجود. راجع المسار أو استخدم المفاتيح المذكورة.
+The path does not exist. Fix the path or use one of the listed keys.
+Phone "abc" has no digits in it. — القيمة اللي وصلت مش رقم.
+The resolved value has no digits.
+Name path "..." found nothing in the payload. Available top-level keys: ... وMedia path "..." found nothing in the payload. Available top-level keys: ... — نفس المعالجة للاسم والوسائط.
+Same fix for name and media.
+
+مثال ١: طلب شوبيفاي / Example 1: a Shopify order
+الطلب الواصل: {"order_number":1042,"total_price":"540.00","customer":{"first_name":"Ahmed","phone":"+20 100 000 0000"},"invoice_url":"https://example.com/invoice.pdf"}
+الإعداد: القالب Shopify، بيانات المصدر body، الرسالة: طلب رقم {{order}} لـ {{name}} اتأكد، الإجمالي {{total}} جنيه.
+النتيجة: phone = 201000000000 (اتشال منه + والمسافات)، name = Ahmed، message = طلب رقم 1042 لـ Ahmed اتأكد، الإجمالي 540.00 جنيه، media_url = رابط الفاتورة، media_type = document.
+
+مثال ٢: طلب ووكومرس / Example 2: a WooCommerce order
+الطلب الواصل: {"number":"1042","total":"540.00","billing":{"first_name":"Ahmed","phone":"01000000000"}}
+الإعداد: القالب WooCommerce، بيانات المصدر body.
+النتيجة: phone = 201000000000 (الصفر اتستبدل بكود الدولة)، name = Ahmed، message = Order 1042 for Ahmed is confirmed, total 540.00.
+
+كود الدولة وتنظيف الرقم / Country code and phone normalisation
+الرقم بيتنضف تلقائيًا: بتتشال منه علامة + والمسافات والشرط. ولو أول الرقم صفر، الصفر بيتستبدل بكود الدولة (افتراضي 20). يعني 01000000000 يبقى 20100000000، و+20 100 000 0000 يبقى 201000000000.
+The number is cleaned automatically: the plus sign, spaces and dashes are removed, and a leading zero is replaced by the country code (default 20).
+
+ملاحظة مهمة / Important note
+حقول المسار بتاخد شكلين: مسار زي $.customer.phone، أو قيمة جاهزة بتربطها من قائمة المتغيرات. لو ربطت القيمة نفسها، النود بتستخدمها على طول.
+The path fields accept either a JSONPath such as $.customer.phone, or an already-resolved value mapped from the variable picker; a mapped value is used as it is.
+
+Turns the store payload a webhook trigger received into the phone, name, message, media URL and media type that the five send actions use. It receives nothing itself: the trigger receives the store event, and this node only translates it.
+
+Returns phone, name, message, media_url and media_type. The phone has +, spaces and dashes stripped, and a leading 0 is replaced by the country code (20 by default). Example: template Shopify, source data mapped to the trigger body, message "Order {{order}} for {{name}}, total {{total}}"; a paid order comes back as phone 201234567890, name Ahmed, the message with the order number and total filled in, and no media URL when the payload has no media path.
+
+Devices: one connection is tied to a single Whats360 account. That account may hold several devices, and the sending device is chosen per send action. A flow can use more than one connection, one per node, so a flow can send from two different Whats360 accounts; each node stores the connection you pick for it. To choose the connection: in the Connection field, click the connection itself, the one showing the key or the email. That opens the list of every connection on this plug; pick one and save, and it is stored on that node only. The chip next to it opens a rename box for the connection, not the choice of connection.
+الأجهزة: الاتصال الواحد في فيسوكيت بيتبط بحساب وتس 360 واحد. الحساب ده ممكن يكون فيه أكتر من جهاز، والجهاز بيتحدد في كل أكشن. والفلو الواحد يقدر يستخدم أكتر من اتصال، واحد لكل نود، يعني تقدر تبعت من حسابين واتس 360 مختلفين في نفس الفلو، وكل نود بتحفظ الاتصال اللي تختارها فيه. ولاختيار الاتصال: في خانة الاتصال، دوس على الاتصال نفسه، اللي مكتوب فيه المفتاح أو الإيميل. ده بيفتح قائمة كل الاتصالات المسجلة على البلاجن، تختار واحد وتحفظ، والاتصال بيتثبت على النود دي لوحدها. والشريحة اللي جنبه بتفتح إعادة تسمية الاتصال، مش اختياره.
+
+Errors: Source data is required. / Message is required. / Source data is not a JSON object. Map the trigger request body here. / Phone is required. Enter the path to the phone, e.g. $.customer.phone. / path "
+
+Limits: this node only translates the payload; it sends nothing and calls nothing.
+
+يحوّل بيانات المتجر اللي وصلت للتريجر إلى الرقم والاسم والرسالة ولينك الميديا ونوعها، ودي اللي الخمس أكشنز بيبعتها. النود نفسها مش بتستقبل حاجة: التريجر هو اللي بيستقبل حدث المتجر، والنود دي بتترجمه بس. بترجع phone وname وmessage وmedia_url وmedia_type، والرقم بيتشال منه + والمسافات والشرطات، والصفر في الأول بيتحول لكود الدولة (20 افتراضيًا). مثال: تمبلت Shopify والـsource data مربوط بجسم التريجر ورسالة فيها {{order}} و{{name}} و{{total}}، فترجع الرقم 201234567890 والاسم Ahmed والرسالة بالطلب والإجمالي، ومن غير لينك ميديا لو الـpayload ملهوش مسار ميديا. الأخطاء: الحقول الناقصة بترجع بأسمائها، ورسالة المسار بتقول إن المسار مش موجود وبتطبع المفاتيح الموجودة. الحدود: النود بتترجم الـpayload بس، مش بتبعت ومش بتنادي أي حاجة.
+
+Template
+
+*
+Select template
+
+Source data
+
+*
+ 
+
+Phone path
+
+ 
+
+Name path
+
+ 
+
+Message
+
+*
+ 
+
+Media path
+
+ 
+
+Country code
+
+ 
+Test
+Save
+
+Give Feedback

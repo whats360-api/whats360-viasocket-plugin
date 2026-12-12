@@ -1,0 +1,57 @@
+Using Connection *
+
+de7******609
+الحساب التانى
+​
+
+الجهاز (Instance ID) / Device
+
+*
+Select device
+
+jid المحادثة / Chat jid
+
+*
+ 
+
+الرسالة الواردة / Incoming message
+
+*
+ 
+الردود بالكلمات المفتاحية / Keyword replies
+,
+نوع الرد الافتراضي / Default reply type
+,
+رابط ملف الرد الافتراضي / Default reply file URL
+,
+النص أو التعليق / Text or caption
+,
+نوع الرسالة / Message type
+,
+رابط الملف / Media URL
+,
+سؤال القايمة / Question above the list
+,
+خيارات القايمة / Options
+,
+قايمة الكلمات تحت الرسالة / Append keyword list
+,
+اسم العميل / Contact name
+,
+رقم العميل / Contact phone
+,
+الاقتباس / Quote
+,
+اقتباس الرد / Quote the reply
+,
+الدليل / Node guide
+,
+is_from_me / From me
+,
+is_group
+,
+المصدر / Source
+Test
+Save
+
+Give Feedback

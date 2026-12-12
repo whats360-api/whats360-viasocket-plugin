@@ -1,0 +1,58 @@
+Using Connection *
+
+de7******609
+الحساب التانى
+​
+
+Device
+
+*
+Select device
+
+Sends a question followed by a numbered list of choices, so the customer can answer by number or by word. WhatsApp in the Whats360 API has no buttons and no interactive messages, so a numbered list in the message body is the only shape that can be sent; this action never pretends to send buttons.
+
+Options are numbered in the order you write them. Nothing is hardcoded: the question and the labels are your own words, in any language. An optional random delay between a minimum and a maximum seconds spreads a batch of sends out; the maximum is capped at 10 seconds.
+
+Pair it with the Numbered Option Reply trigger, which matches the customer's answer against the keyword map you set there. This action stores nothing: one flow handles one open question at a time. Holding several open questions at once needs external storage, for example a Google Sheets row per question, and this plug does not write to Sheets.
+
+يرسل سؤالًا يتبعه قائمة مرقّمة من الاختيارات ليجيب العميل بالرقم أو بالكلمة. لا توجد أزرار ولا رسائل تفاعلية في واجهة Whats360 API، لذلك القائمة المرقّمة داخل نص الرسالة هي الشكل الوحيد المتاح، ولا يدّعي هذا الإجراء إرسال أزرار.
+
+تُرقَّم الاختيارات بترتيب كتابتها، ولا شيء مكتوب مسبقًا: السؤال والعناوين بكلماتك وبأي لغة. ويمكن تأخير الإرسال عشوائيًا بين حد أدنى وحد أقصى بالثواني، والأقصى 10 ثوانٍ.
+
+استخدمه مع محفّز «الرد على الاختيار المرقّم» الذي يطابق رد العميل مع خريطة الكلمات التي تضبطها هناك. لا يخزّن هذا الإجراء شيئًا: كل flow يتعامل مع سؤال مفتوح واحد في المرة. وحفظ عدة أسئلة مفتوحة يحتاج تخزينًا خارجيًا، مثل صف في Google Sheets لكل سؤال، وهذا الـplug لا يكتب في Sheets.
+
+Devices: one connection is tied to one Whats360 account. That account can hold several devices, and this action uses the device chosen in Device: the list shows every device on the account, and a mapped value works too. A flow can use more than one connection, one per node, so a flow can send from two different Whats360 accounts; each node stores the connection you pick for it. To choose the connection: in the Connection field, click the connection itself, the one showing the key or the email. That opens the list of every connection on this plug; pick one and save, and it is stored on that node only. The chip next to it opens a rename box for the connection, not the choice of connection.
+الأجهزة: الاتصال الواحد بيتحدد بحساب Whats360 واحد. الحساب ده ممكن يكون فيه أكتر من جهاز، والأكشن بتمسك الجهاز اللي تختاره في خانة Device، والخانة فيها كل أجهزة الحساب وينفع تحط فيها قيمة من متغير. والفلو الواحد يقدر يستخدم أكتر من اتصال، واحد لكل نود، يعني تقدر تبعت من حسابين واتس 360 مختلفين في نفس الفلو، وكل نود بتحفظ الاتصال اللي تختارها فيه. ولاختيار الاتصال: في خانة الاتصال، دوس على الاتصال نفسه، اللي مكتوب فيه المفتاح أو الإيميل. ده بيفتح قائمة كل الاتصالات المسجلة على البلاجن، تختار واحد وتحفظ، والاتصال بيتثبت على النود دي لوحدها. والشريحة اللي جنبه بتفتح إعادة تسمية الاتصال، مش اختياره.
+
+Errors: Device is required. / Recipient is required. / Question text is required. / Add at least one option, one per line. — the named field is empty; fill it. Whats360's own refusal comes back with its message: 400 a parameter is missing or wrong, 401 the token is invalid or expired (save the connection again), 403 the limit was reached, 404 the device was not found, 463 a recipient-related refusal, 500 a server error. These codes come from Whats360's API notes, so confirm them in the dashboard.
+الأخطاء: Device is required. / Recipient is required. / Question text is required. / Add at least one option, one per line. — معناها إن الحقل المذكور فاضي. أي رفض من Whats360 بيرجع برسالته: 400 باراميتر ناقص أو غلط، 401 التوكن غلط أو منتهي (احفظ الاتصال تاني)، 403 وصلت للحد، 404 الجهاز مش موجود، 463 رفض متعلق بالمستقبل، 500 خطأ في السيرفر. الأكواد دي من ملاحظات API وتساب، فتأكد منها في الداشبورد.
+
+Limits: one option per line, numbered 1) 2) 3) automatically; the optional wait is random between min_delay_seconds and max_delay_seconds, 0 to 10 seconds.
+الحدود: اختيار واحد في كل سطر وبيتترقم 1) 2) 3) تلقائيًا، والانتظار الاختياري عشوائي بين min_delay_seconds وmax_delay_seconds من 0 لـ10 ثواني.
+
+Recipient (phone number or WhatsApp JID)
+
+*
+ 
+
+Question
+
+*
+ 
+
+Options (one per line)
+
+*
+ 
+
+Minimum delay (seconds)
+
+ 
+
+Maximum delay (seconds)
+
+ 
+Test
+Save
+
+Give Feedback
