@@ -1,0 +1,56 @@
+Using Connection *
+
+de7******609
+الحساب التانى
+​
+
+⚠️ إرسال فردي: رقم واحد ورسالة واحدة. ممنوع تستخدمها لقايمة مستلمين، لأنها بتبعت ورا بعضها من غير فواصل. للإرسال الجماعي استخدم نود الحملات.
+Single send only: one recipient, one message. Do not use with a recipient list, sends fire back to back with no spacing. Use the campaign action for bulk sends.
+
+Sends one video from a public URL to one chat and returns Whats360's envelope with the message id, media_url, media_mime and timestamp. Example: send https://example.com/demo.mp4 with the caption "Product demo" to 201234567890@s.whatsapp.net. Video URL must be publicly reachable by Whats360; the link is fetched server side, so a private or expiring link fails. Caption is the text shown with the video, leave it empty for a bare video. Recipient takes a phone number or a full JID, and a plain number is converted to @s.whatsapp.net.
+
+يرسل فيديو واحد من رابط عام إلى محادثة واحدة ويعيد معرّف الرسالة ونوع الملف.
+
+Devices: one connection is tied to one Whats360 account. That account can hold several devices, and this action uses the device chosen in Device: the list shows every device on the account, and a mapped value works too. A flow can use more than one connection, one per node, so a flow can send from two different Whats360 accounts; each node stores the connection you pick for it. To choose the connection: in the Connection field, click the connection itself, the one showing the key or the email. That opens the list of every connection on this plug; pick one and save, and it is stored on that node only. The chip next to it opens a rename box for the connection, not the choice of connection.
+الأجهزة: الاتصال الواحد بيتحدد بحساب Whats360 واحد. الحساب ده ممكن يكون فيه أكتر من جهاز، والأكشن بتمسك الجهاز اللي تختاره في خانة Device، والخانة فيها كل أجهزة الحساب وينفع تحط فيها قيمة من متغير. والفلو الواحد يقدر يستخدم أكتر من اتصال، واحد لكل نود، يعني تقدر تبعت من حسابين واتس 360 مختلفين في نفس الفلو، وكل نود بتحفظ الاتصال اللي تختارها فيه. ولاختيار الاتصال: في خانة الاتصال، دوس على الاتصال نفسه، اللي مكتوب فيه المفتاح أو الإيميل. ده بيفتح قائمة كل الاتصالات المسجلة على البلاجن، تختار واحد وتحفظ، والاتصال بيتثبت على النود دي لوحدها. والشريحة اللي جنبه بتفتح إعادة تسمية الاتصال، مش اختياره.
+
+Errors: Device is required. / Chat ID is required. / Video URL is required. — the named field is empty; fill it. Whats360's own refusal comes back with its message: 400 a parameter is missing or wrong, 401 the token is invalid or expired (save the connection again), 403 the limit was reached, 404 the device was not found, 463 a recipient-related refusal, 500 a server error. These codes come from Whats360's API notes, so confirm them in the dashboard.
+الأخطاء: Device is required. / Chat ID is required. / Video URL is required. — معناها إن الحقل المذكور فاضي. أي رفض من Whats360 بيرجع برسالته: 400 باراميتر ناقص أو غلط، 401 التوكن غلط أو منتهي (احفظ الاتصال تاني)، 403 وصلت للحد، 404 الجهاز مش موجود، 463 رفض متعلق بالمستقبل، 500 خطأ في السيرفر. الأكواد دي من ملاحظات API وتساب، فتأكد منها في الداشبورد.
+
+Limits: one recipient and one message per run; quoted text is cut at 300 characters; a media link must be reachable by Whats360 itself, so a host that blocks non-browser fetchers answers 403; rate limits and monthly quotas are not documented by Whats360.
+الحدود: مستقبل واحد ورسالة واحدة في كل تشغيل، والاقتباس بيتقص عند 300 حرف، ولينك الميديا لازم يكون متاح لسيرفر وتساب نفسه، فأي استضافة بتمنع الطلبات غير المتصفحة بترجع 403، وحدود المعدل والكوتا الشهرية مش موثقة عند وتساب.
+
+Device
+
+*
+Select device
+
+Recipient (phone number or WhatsApp JID)
+
+*
+ 
+
+Video URL
+
+*
+ 
+
+Caption
+
+ 
+
+Contact name ({name}) / اسم جهة الاتصال
+
+ 
+
+Contact number ({phone}) / رقم جهة الاتصال
+
+ 
+
+Quote Reference (original message text)
+
+ 
+Test
+Save
+
+Give Feedback

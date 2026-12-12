@@ -1,0 +1,180 @@
+Using Connection *
+
+de7******609
+الحساب التانى
+​
+
+الشرح / Guide — Whats360 Group Sender
+
+شغلة النود في سطر: بتبعت رسالة جوه جروب واتساب من جهاز Whats360: نص أو صورة أو فيديو أو صوت أو مستند، ومعاها اختياري منشن برقم، واقتباس كنص، وردود بكلمات مفتاحية على رسالة واردة.
+What it does in one line: sends into a WhatsApp group from a Whats360 device - text, image, video, audio or document - with an optional mention by phone number, an optional quote prefix, and optional keyword replies to an incoming message.
+
+خطوات التركيب / Setup
+
+التريجر / The trigger:
+
+في Whats360 افتح صفحة الويب هوك، واختار صف الويب هوك بتاع ViaSocket. / In Whats360 open the webhook screen and pick the ViaSocket webhook row.
+Direction: إرسال بيانات. Event: رسالة واردة only، ومفيش أي event تاني متعلم. / Direction: إرسال بيانات. Event: رسالة واردة only, with nothing else ticked.
+في ViaSocket انسخ رابط الفلو من التريجر، والصقه في خانة URL في صف الويب هوك، واحفظ. / Copy the flow URL from the ViaSocket trigger, paste it into the URL field on the webhook row, and save.
+
+النود / The node:
+
+حط نود Group Sender بعد التريجر. / Add Group Sender after the trigger.
+اختار الجهاز، والصق Group ID، واختار نوع الرسالة. / Pick the Device, paste the Group ID, pick the Message type.
+لو محتاج ردود تلقائية: اربط Incoming message من التريجر، واكتب قواعد الكلمات المفتاحية. / For automatic replies: map Incoming message from the trigger and fill Keyword replies.
+
+Group ID منين؟ / Where the Group ID comes from
+
+طريقتين، اختار اللي يناسبك. / Two ways, pick whichever suits you.
+
+من غير تريجر / No trigger: افتح إدارة المجموعات على https://whats360.live/user/groups، دوس على اسم الجروب، وهتلاقي Group ID مكتوب تحت اسم الجروب أرقام، خده كوبي، وضيف عليه @g.us.
+Open group administration at https://whats360.live/user/groups, click the group name, and the Group ID is shown under the group name as digits; copy it and add @g.us.
+بالتريجر / With a trigger: اربط message > chat_jid من Whats360 Webhook، وهو بييجي جاهز بالشكل الكامل، فمش محتاج تضيف @g.us.
+Map message > chat_jid from the Whats360 Webhook trigger: it already arrives as the full id, so there is nothing to add.
+
+الشكل: Group ID تحت اسم الجروب في صفحة إدارة المجموعات. / Shown: the Group ID under the group name on the group administration page.
+
+الحقول / Fields
+
+Device: الجهاز اللي بيبعت. / The device that sends.
+Group ID: مثال 120363000000000000@g.us — رابط إدارة المجموعات / group administration: https://whats360.live/user/groups
+Message type: text / image / video / audio / document
+Text or caption: نص الرسالة، أو كابشن الصورة والفيديو والمستند. مع الصوت مفيش كابشن في الـ API، فالنود بتبعت النص كرسالة تانية بعد الصوت. / The body for text, the caption for image, video and document. Audio has no caption in the API, so the text is sent as a separate message right after the audio.
+Media URL: رابط مباشر وعام للملف. نوع الملف بييجي من Content-Type بتاع الرابط، لأن الـ endpoint ماعندهاش باراميتر للاسم أو النوع: نفس الـ PDF بيوصل PDF لو السيرفر باعته application/pdf، وبيوصل ملف عام لو اتبعت application/octet-stream. / A direct public link. The type comes from the URL's Content-Type: the same PDF arrives as a PDF if the server sends application/pdf, and as a generic file if it sends application/octet-stream.
+Mention: رقم حقيقي فقط، مثال 201234567890. الـ LID مش بيتحول، و@all نص عادي مش منشن. / A real phone number only. A LID does not resolve and @all is plain text.
+Question / Options: اختياري. لو مليت السؤال والاختيارات، النود بتبعت قائمة مرقمة كرسالة نص واحدة بدل Text أو الكابشن، والرد بالكلمة المفتاحية لو اتطابق بيكسب. مفيش أزرار حقيقية في الـAPI، فالقائمة المرقمة هي الشكل الوحيد. / Optional. Fill the question and the options and the node sends a numbered menu as one text message instead of Text or caption; a matching keyword reply still wins. The API has no buttons, so a numbered list is the only shape.
+Quote: نص رسالة قديمة، بيتحط كسطر يبدأ بـ > وبعده سطر فاضي. ده شكل نصي مش رد واتساب حقيقي. / Text of an earlier message, folded in as a > line then a blank line. It looks quoted but it is not a real WhatsApp reply.
+
+الوسائط / Media
+الصورة والفيديو والمستند والصوت كلهم بمجرد رابط مباشر. الصورة لازم رابط ينتهي بـ jpg أو png، والمستند رابط تحميل للـ PDF، والصوت ملف mp3 على رابط مباشر. مواقع الرفع المجانية زي imgur وأمثالها تنفع لتجربة سريعة بس، مش مكان دائم، لأنها بتحذف الملفات أو بتمنع التحميل منها.
+Image, video, document and audio all take a direct link. An image needs a link ending in jpg or png, a document needs a download link to the PDF, and audio needs an mp3 file on a direct link. Free upload hosts such as imgur are fine for a quick test only, not as a permanent home, because they delete files or block hotlinking.
+
+قواعد الكلمات المفتاحية / Keyword replies
+سطر لكل قاعدة: الكلمة | الوضع | الرد. الأوضاع: يساوي (الرسالة كلها تساوي الكلمة)، كلمة (الكلمة كلمة مستقلة، وهو الافتراضي)، جزء (الكلمة موجودة في أي مكان في الجملة).
+One rule per line: keyword | mode | reply. Modes: يساوي the whole message equals the keyword, كلمة the keyword as a standalone word (default), جزء the keyword anywhere in the sentence.
+
+سعر | كلمة | السعر في الرسالة اللي تحت
+مساعدة | يساوي | اكتب كلمة مساعدة لو محتاج مساعدة
+خصم | جزء | فيه خصم 10% النهاردة
+
+المتغيرات في الرد / Placeholders in the reply: {name} من Contact name، {phone} من Contact phone، {group} رقم الجروب، {message} نص الرسالة الواردة.
+القواعد ممكن تتكتب أو تيجي من شيت: اربط عمود الشيت في نفس الخانة.
+Rules can be typed or come from a sheet: map the sheet column into the same field.
+
+قائمة الكلمات تحت رسالة الترحيب / The keyword list under the welcome message
+لو Append keyword list = yes، قائمة الكلمات بتظهر تحت رسالة الترحيب، كلمة في كل سطر، وده اللي العميل بيختار منه. الرد الكامل بيتبعت لما العميل يكتب الكلمة. / With Append keyword list = yes the keyword list appears under the welcome message, one keyword per line, and that is what the customer picks from. The full reply is sent when the customer types the keyword.
+
+شكل سطر القاعدة / Rule line
+كلمة أو أكتر مفصولة بفاصلة | الوضع | نص الرد | النوع | رابط الملف. الأجزاء 1 و2 و3 أساسية، والرابع والخامس اختياريين. الوضع: يساوي أو كلمة أو جزء، ولو سيبته فاضي الافتراضي جزء. النوع: نص أو صورة أو ملف أو صوت أو فيديو، أو pdf/img/voice/mp4. الفاصلة في الجزء الأول معناها أكتر من كلمة لنفس الرد.
+keyword(s) separated by commas | mode | reply text | type | file URL. Parts 1 to 3 are required, 4 and 5 optional. Mode: equals, word or contains (contains is the default when empty). Type: text, image, file, audio or video, or pdf/img/voice/mp4. A comma in part 1 means several keywords share one reply.
+
+إزاي بتطابق / How matching works
+التطبيع بيشيل التشكيل والتطويل، ويوحّد أ إ آ ٱ لـ ا، وى لـ ي، وة لـ ه، ويشيل ال التعريف من أول كل كلمة. الوضع الافتراضي جزء: بتطابق لو الرسالة تحتوي الكلمة، أو الكلمة تحتوي كلمة من الرسالة طولها 3 حروف أو أكتر، مع تجاهل كلمات زي من في على عن الى ان او لا ما هو هي يا. كلمة ناقصة جوه الكلمة المفتاحية بتطابق برضه، فاختار كلماتك المفتاحية بعناية.
+Normalisation removes tashkeel and tatweel, unifies alef forms, ى to ي and ة to ه, and strips a leading ال from each word. The default contains mode matches when the message contains the keyword, or the keyword contains a message word of 3 characters or more, ignoring stop words such as من في على عن الى ان او لا ما هو هي يا. A partial word inside a keyword also matches, so choose short keywords with care.
+
+فلوان مش واحد / Two flows
+الردود على الرسائل محتاجة فلو بتريجر Whats360 Webhook، والإرسال الدوري محتاج فلو تاني بتريجر Schedule. الفلو الواحد بيشيل تريجر واحد بس.
+Replies to messages need a flow with the Whats360 Webhook trigger; the periodic send needs a second flow with a Schedule trigger. One flow carries one trigger.
+
+الحفظ مش نشر / Save is not publish
+الحفظ بيكتب نسخة مسودة بس. لازم تعمل Publish بعد الحفظ، وزرار Publish بيظهر بعد ما الفلو يرجع شغال. من غير Publish الفلو بيفضل يشتغل بالنسخة القديمة.
+Save only writes a draft. You must press Publish after saving, and the Publish button appears once the flow is live again. Without it the flow keeps running the old version.
+
+وقت الرد / Reply timing
+أول رد ممكن ياخد لحد حوالي 30 ثانية، والردود اللي بعده أسرع.
+The first reply can take up to about 30 seconds; later ones are faster.
+
+اللي النود مابتعملهوش / What this node does NOT do
+
+مفيش قايمة جروبات ولا إدارة جروبات (إضافة أو إزالة أعضاء، إعدادات، لينك دعوة). / No group list and no group management.
+مفيش رد واتساب حقيقي على رسالة معينة؛ الاقتباس نص فقط. / No real WhatsApp reply to a specific message; the quote is text only.
+مفيش منشن للمرسل من الـ LID؛ لازم رقم حقيقي. / No mention of the sender from a LID; a real number is required.
+مفيش كابشن أصلي للصوت؛ النص بيتبعت كرسالة منفصلة. / No native audio caption; the text goes as a separate message.
+مفيش تاريخ الجروب ولا قراءة رسايله. / No group history and no reading group messages.
+
+Device
+
+*
+Select device
+
+Group ID (WhatsApp group JID)
+
+*
+ 
+
+Message type
+
+*
+Select type
+
+Text or caption
+
+ 
+
+Question (numbered options)
+
+ 
+
+Options (one per line)
+
+ 
+
+Media URL
+
+ 
+
+Mention (phone number)
+
+ 
+
+Quote (earlier message text)
+
+ 
+
+اقتباس الرد / Quote the reply
+
+yes
+
+Keyword replies (optional)
+
+ 
+
+Append keyword list
+
+no
+
+نوع الرد / Reply type
+
+text
+
+رابط الملف / Reply file URL
+
+ 
+
+Contact name ({name})
+
+ 
+
+Contact phone ({phone})
+
+ 
+
+Incoming message ({message})
+
+ 
+
+incoming_jid
+
+ 
+
+is_from_me
+
+ 
+
+source
+
+ 
+Test
+Save
+
+Give Feedback
