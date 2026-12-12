@@ -22,16 +22,16 @@ Distribution file: none; the app definition is the deliverable and `whats360-man
 | S7 | XSS / HTML injection | HTML is only in help blocks authored by us (`setup_guide`), never built from user data. Message text is passed to Whats360, never rendered by the plug. | Passed |
 | S8 | File writes | None. The plug writes no files and reads no local paths. | Not Applicable |
 | S9 | CSRF | No browser-facing endpoints; actions run server-side from flows. | Not Applicable |
-| S10 | Data leakage in samples | All samples use placeholders (`201234567890`, `Ahmed`, example.com URLs). No customer number, chat, or message from the live account appears in the app definition. | Passed |
+| S10 | Data leakage in samples | All samples use placeholders (`201030741766`, `Ahmed`, example.com URLs). No customer number, chat, or message from the live account appears in the app definition. | Passed |
 
 ## 2. Functional testing — every action and trigger
 
-All sends went to one fixed test recipient only: the Whats360 official support number (+201234567890). Its LID is not printed here.
+All sends went to one fixed test recipient only: the Whats360 official support number (+201030741766). Its LID is not printed here.
 
 | Item | Exercised | Mode | Provider result | Result |
 |---|---|---|---|---|
 | Send Text Message | JID recipient | real send | id 3EB09443D57DBBBADAF5CB | Passed |
-| Send Text Message | plain number +201234567890 (official support) | real send | id 3EB099013D90316077272C, chat_jid 201234567890@s.whatsapp.net | Passed |
+| Send Text Message | plain number +201030741766 (official support) | real send | id 3EB099013D90316077272C, chat_jid 201030741766@s.whatsapp.net | Passed |
 | Send Image | PNG from affiegy.com | real send | id 3EB07B3B69EF58499E4805, image/png | Passed |
 | Send Video | MP4 | real send | id 3EB062B4ED4CC6DB302205, video/mp4 | Passed |
 | Send Audio | MP3 | real send | id 3EB090863E9CF2E6C8641C, audio/ogg opus | Passed |
@@ -78,7 +78,7 @@ Every call above went to `https://whats360.live/api/v1` with the account's own t
 
 ## 5. Clean installation
 
-Not Applicable as written: there is no distribution file, installer, database or environment to install into; the plug is a hosted definition created through the vendor's API. The equivalent was exercised: a second connection with separate credentials (`basicsXUDFVU_rowytqjdijwn`) was created and proved isolated (its List Devices returned its own 3 devices), a fresh device was created, connected, disconnected and deleted, and a fresh campaign was created and deleted. Reinstall after uninstall was exercised for the device (create, delete, create again, delete).
+Not Applicable as written: there is no distribution file, installer, database or environment to install into; the plug is a hosted definition created through the vendor's API. The equivalent was exercised: a second connection with separate credentials (`basic00000000_rowytqjdijwn`) was created and proved isolated (its List Devices returned its own 3 devices), a fresh device was created, connected, disconnected and deleted, and a fresh campaign was created and deleted. Reinstall after uninstall was exercised for the device (create, delete, create again, delete).
 
 ## 6. End-to-end verification (inbox reconciliation)
 

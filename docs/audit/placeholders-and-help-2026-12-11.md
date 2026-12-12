@@ -17,7 +17,7 @@ published Whats360 app in ViaSocket. Everything below was read back after the ch
 
 ## 2) What changed in the repository
 
-- Example recipients are now `201234567890` (a placeholder) everywhere the support line was standing in
+- Example recipients are now `201030741766` (a placeholder) everywhere the support line was standing in
   as a customer's number. The support line itself keeps its label where it is meant as support:
   `docs/reference/build-decisions.md` rule 1, `publishing-record.*`, and the guide's support row.
 - The device id is gone from the flow guide and the audit report.

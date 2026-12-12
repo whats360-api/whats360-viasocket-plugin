@@ -30,8 +30,8 @@ Guard code must not depend on a field the panel cannot render: read context.req.
 
 Passing result, 2026-12-12, after re-picking the device:
 
-- Chatbot node: actionVersionId rowr9vlfvfyq, instance_id whats360user, jid from body.message.chat_jid, keyword_replies 722 characters.
-- Group Sender node: actionVersionId rowf1o939i2e, instance_id whats360user, jid 120363432307686626@g.us, keyword_replies 571 characters, 27 used_variables keys.
+- Chatbot node: actionVersionId rowr9vlfvfyq, instance_id ab12cd34ef56, jid from body.message.chat_jid, keyword_replies 722 characters.
+- Group Sender node: actionVersionId rowf1o939i2e, instance_id ab12cd34ef56, jid 120363000000000000@g.us, keyword_replies 571 characters, 27 used_variables keys.
 
 Nothing blanked in either case. A node that still blanks after this sequence is a different bug and must not be published.
 
