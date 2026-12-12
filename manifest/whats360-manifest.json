@@ -987,7 +987,7 @@
      "type": "string",
      "required": true,
      "default": null,
-     "help": "Enter the recipients. Either a JSON array of objects - [{\"phone\":\"201030741766\",\"name\":\"Ahmed\"}] - or a plain list of phone numbers separated by commas, spaces or new lines: 201030741766, 201098765432. Each phone needs the country code, without +. A recipient object can carry the name flat as name, or as a variable for the campaign message, [{\"phone\":\"201030741766\",\"variables\":{\"name\":\"Ahmed\",\"store\":\"Cairo\"}}]; Whats360 documents both shapes. Which one wins when a recipient carries both is not documented, and no endpoint reads a recipient back to check. Variables sent this way apply to that recipient only; a plain phone list sends none. / أدخل المستلمين: مصفوفة JSON من كائنات فيها حقل phone، أو قائمة أرقام مفصولة بفواصل أو مسافات أو أسطر، وكل رقم يحتاج رمز الدولة بدون +. ويمكن أن يحمل كائن المستلم الاسم مباشرة في حقل name، أو كمتغيّر لرسالة الحملة في variables، والوثائق بتذكر الشكلين. وأيّهما يفوز لو الكائن حمل الاتنين غير موثّق، ومفيش endpoint بيرجّع المستلم للتحقق. والمتغيّرات المرسلة بالطريقة دي تخص هذا المستلم وحده، وقائمة الأرقام المجرّدة لا ترسل أي متغيّر.",
+     "help": "Enter the recipients. Either a JSON array of objects - [{\"phone\":\"201030741766\",\"name\":\"Ahmed\"}] - or a plain list of phone numbers separated by commas, spaces or new lines: 201030741766, 201030741766. Each phone needs the country code, without +. A recipient object can carry the name flat as name, or as a variable for the campaign message, [{\"phone\":\"201030741766\",\"variables\":{\"name\":\"Ahmed\",\"store\":\"Cairo\"}}]; Whats360 documents both shapes. Which one wins when a recipient carries both is not documented, and no endpoint reads a recipient back to check. Variables sent this way apply to that recipient only; a plain phone list sends none. / أدخل المستلمين: مصفوفة JSON من كائنات فيها حقل phone، أو قائمة أرقام مفصولة بفواصل أو مسافات أو أسطر، وكل رقم يحتاج رمز الدولة بدون +. ويمكن أن يحمل كائن المستلم الاسم مباشرة في حقل name، أو كمتغيّر لرسالة الحملة في variables، والوثائق بتذكر الشكلين. وأيّهما يفوز لو الكائن حمل الاتنين غير موثّق، ومفيش endpoint بيرجّع المستلم للتحقق. والمتغيّرات المرسلة بالطريقة دي تخص هذا المستلم وحده، وقائمة الأرقام المجرّدة لا ترسل أي متغيّر.",
      "placeholder": "[{\"phone\":\"201030741766\",\"name\":\"Ahmed\"}]",
      "dynamic": false
     }
@@ -2213,6 +2213,119 @@
     }
    ],
    "version_note": "Live published version is V11 (rowcqej8nq1v), which carries the node guide and the plug description. The test flow scriACRahzgb still has its Chatbot node pinned to V10 (rownzsglhwq1), so the node panel shows the older guide until someone presses Update on that node; the action itself is V11."
+  },
+{
+   "key": "whats360_order_alert",
+   "name": "Whats360 Order Alert",
+   "type": "action",
+   "category": "CREATE",
+   "sub_category": "Add",
+   "description": "Turns the store payload a webhook trigger received into the five values the send actions need: phone, name, message, media_url and media_type. It receives nothing itself: Whats360 Webhook receives the store event and this node only translates it. It does not send and writes nothing back to the store, and it holds no device and no connection. Pick the template (Shopify, WooCommerce or Custom) and it reads the phone, name, order and total from that store's payload; fill Phone path, Name path and Media path only when the defaults do not fit. The message takes {{name}}, {{order}} and {{total}}. The phone comes back normalised: +, spaces and dashes removed, and a leading 0 replaced by the country code.\n\nيحوّل بيانات المتجر اللي وصلت على الويب هوك لخمس قيم جاهزة للإرسال: phone وname وmessage وmedia_url وmedia_type. هو ما بيستقبلش حاجة بنفسه، وWhats360 Webhook هو اللي بيستقبل، والنود دي بتترجم بس: ما بتبعتش وما بتكتبش حاجة في المتجر، وما فيهاش جهاز ولا اتصال. اختار القالب (Shopify أو WooCommerce أو Custom) وهو بيقرا الرقم والاسم والطلب والإجمالي من حمولة المتجر؛ واملأ Phone path وName path وMedia path بس لو المسارات الافتراضية مش مناسبة. الرسالة بتاخد {{name}} و{{order}} و{{total}}. والرقم بيرجع مطبَّع: علامة + والمسافات والشرطات بتتشال، والصفر اللي في الأول بيتحول لكود الدولة.\n\nSupport / الدعم: https://whats360.live/user/tickets — for help with the plug or with your Whats360 account. / للمساعدة في الـplug أو في حساب Whats360.",
+   "status": "published",
+   "version": "V10",
+   "version_rowid": null,
+   "hand_added": true,
+   "provenance": "Added by hand on 2026-12-12 from docs/actions/whats360_order_alert.md. The action row id rowgdsb0c1e3 and the published version V10 come from the owner's read of the live row; the version rowid and the live field help were not re-read because app.viasocket.com returned Cloudflare 520 from 14:01 UTC. Replace this entry with the next real export.",
+   "inputs": [
+    {
+     "key": "template",
+     "label": "Template",
+     "type": "dropdown",
+     "required": true,
+     "default": "Select template",
+     "help": "The store the payload comes from. It supplies the default paths when a path field is empty: shopify reads customer.phone, customer.first_name, order_number and total_price; woocommerce reads billing.phone, billing.first_name, number and total; custom reads order and total and takes the phone and name from the path fields.",
+     "placeholder": "Select template",
+     "dynamic": false
+    },
+    {
+     "key": "source_data",
+     "label": "Source data",
+     "type": "string",
+     "required": true,
+     "default": "",
+     "help": "Map Whats360 Webhook request body here. The node reads everything else out of it: the phone, the name, the order number, the total and the media URL.",
+     "placeholder": "",
+     "dynamic": false
+    },
+    {
+     "key": "phone_path",
+     "label": "Phone path",
+     "type": "string",
+     "required": false,
+     "default": "",
+     "help": "A path into Source data that leads to the phone. Leave it empty to use the template's path. Example: $.customer.phone.",
+     "placeholder": "$.customer.phone",
+     "dynamic": false
+    },
+    {
+     "key": "name_path",
+     "label": "Name path",
+     "type": "string",
+     "required": false,
+     "default": "",
+     "help": "A path into Source data that leads to the customer name. Leave it empty to use the template's path. Example: $.customer.first_name.",
+     "placeholder": "$.customer.first_name",
+     "dynamic": false
+    },
+    {
+     "key": "message",
+     "label": "Message",
+     "type": "string",
+     "required": true,
+     "default": "",
+     "help": "The text to send, with {{name}}, {{order}} and {{total}} where payload values should go. A placeholder with no value is left as written.",
+     "placeholder": "Order {{order}} for {{name}} is confirmed, total {{total}} EGP.",
+     "dynamic": false
+    },
+    {
+     "key": "media_path",
+     "label": "Media path",
+     "type": "string",
+     "required": false,
+     "default": "",
+     "help": "A path to a media URL, an invoice or a shipping label. Leave it empty for text only.",
+     "placeholder": "$.invoice_url",
+     "dynamic": false
+    },
+    {
+     "key": "country_code",
+     "label": "Country code",
+     "type": "string",
+     "required": false,
+     "default": "20",
+     "help": "Added to a number that starts with 0. Defaults to 20.",
+     "placeholder": "20",
+     "dynamic": false
+    }
+   ],
+   "outputs": [
+    {
+     "path": "phone",
+     "type": "str",
+     "description": "The phone after normalisation: +, spaces and dashes removed, and a leading 0 replaced by the country code. Use it as the send action's Chat ID."
+    },
+    {
+     "path": "name",
+     "type": "str",
+     "description": "The customer name, or empty when the payload has none. Fills {{name}}."
+    },
+    {
+     "path": "message",
+     "type": "str",
+     "description": "Your message with {{name}}, {{order}} and {{total}} filled in. Use it as the send action's Message or Caption."
+    },
+    {
+     "path": "media_url",
+     "type": "str",
+     "description": "The media URL the payload pointed at, or empty. Use it in the Image, Video, Audio or Document URL field."
+    },
+    {
+     "path": "media_type",
+     "type": "str",
+     "description": "image, video, audio or document, read from the file extension; empty when there is no media. Picks which send action the branch runs."
+    }
+   ],
+   "version_note": null
   }
  ],
  "screenshots": [],

@@ -5,7 +5,7 @@ This repository is generated from that manifest, not written by hand.
 
 - Marketplace: https://viasocket.com/integrations/whats360
 - App id: `rowytqjdijwn` · slug `whats360` · org 20642
-- Status: published · audience Public · 25 actions · 5 triggers (24 of them in the manifest export of 2026-12-11; Whats360 Order Alert was published after that export)
+- Status: published · audience Public · 25 actions · 5 triggers, all of them in the manifest. Whats360 Order Alert was added to the manifest by hand on 2026-12-12, marked `hand_added` with its provenance, and the next real export replaces that entry.
 - Connection: Basic (token + device id), preferred version `rowr6gf7jpc4`
 - Manifest generated: 2026-12-12T00:30:00Z
 
@@ -42,15 +42,16 @@ marketplace items: you build them in a flow the same way the pages describe.
 
 - [The collect-info node «جمع المعلومات»](docs/nodes/collect-info.md) · [بالعربي](docs/nodes/collect-info-ar.md) — a guided Arabic conversation (start keyword, ordered questions, a per-question error message, state in ViaSocket Memory, the finished order to one number).
 - [The chat-bot node of the شحن flow](docs/nodes/chat-bot-shipping.md) · [بالعربي](docs/nodes/chat-bot-shipping-ar.md) — keyword matching with a catch-all path that sends nothing on an unmatched message.
-- [Whats360 Order Alert](docs/actions/whats360_order_alert.md) — the seventh item and the only one that is a translator: a store posts an order at Whats360 Webhook, this node turns the payload into phone, name, message, media_url and media_type, and the send actions take it from there. Published V1 in the app; documented here by hand until the next manifest export carries it.
+- [Whats360 Order Alert](docs/actions/whats360_order_alert.md) · [بالعربي](docs/actions/whats360_order_alert-ar.md) — the seventh item and the only one that is a translator: a store posts an order at Whats360 Webhook, this node turns the payload into phone, name, message, media_url and media_type, and the send actions take it from there. Published V10 in the app (action `rowgdsb0c1e3`); its manifest entry is hand-added with the version read from the owner, not from the hub, because the hub was down.
 
-## Actions (24)
+## Actions (25)
 
 > ⚠️ إرسال فردي: رقم واحد ورسالة واحدة. ممنوع تستخدمها لقايمة مستلمين، لأنها بتبعت ورا بعضها من غير فواصل. للإرسال الجماعي استخدم نود الحملات.
 >
 > ⚠️ Single send only: one recipient, one message. Do not use with a recipient list, sends fire back to back with no spacing. Use the campaign action for bulk sends.
 
-- [Whats360 Order Alert](docs/actions/whats360_order_alert.md) — turns a store order payload into the five values the send actions use
+- [Whats360 Order Alert](docs/actions/whats360_order_alert.md) · [بالعربي](docs/actions/whats360_order_alert-ar.md) — turns a store order payload into the five values the send actions use
+- [Group Sender](docs/actions/group-sender.md) · [بالعربي](docs/actions/group-sender-ar.md) — sends into a group, with keyword replies and the rule grammar
 - [Send Text Message](docs/actions/send_text_message.md)
 - [Send Image](docs/actions/send_image.md)
 - [Send Video](docs/actions/send_video.md)

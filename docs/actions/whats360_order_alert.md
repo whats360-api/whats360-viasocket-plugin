@@ -67,7 +67,7 @@ What each template reads when its path fields are empty:
 
 | path | type | what it carries | how the next node uses it |
 |---|---|---|---|
-| `phone` | str | The phone after normalisation: `+`, spaces and dashes removed, and a leading `0` replaced by the country code. `+20 123 456 7890` becomes `201030741766`. | the send action's Chat ID |
+| `phone` | str | The phone after normalisation: `+`, spaces and dashes removed, and a leading `0` replaced by the country code. `+20 103 074 1766` becomes `201030741766`. | the send action's Chat ID |
 | `name` | str | The customer name, or empty when the payload has none. | fills `{{name}}`; also usable in a text node |
 | `message` | str | Your message with `{{name}}`, `{{order}}` and `{{total}}` filled in. A placeholder with no value is left as written. | the send action's Message or Caption |
 | `media_url` | str | The media URL the payload pointed at, or empty. | the Image, Video, Audio or Document URL field |
@@ -107,7 +107,7 @@ The store posts this at the webhook URL:
   "order_number": 1042,
   "total_price": "540.00",
   "currency": "EGP",
-  "customer": { "first_name": "Ahmed", "phone": "+20 123 456 7890" },
+  "customer": { "first_name": "Ahmed", "phone": "+20 103 074 1766" },
   "invoice_url": "https://example.com/invoice-1042.pdf"
 }
 ```
@@ -128,7 +128,7 @@ With Template `shopify`, Source data `body`, and Message `Order {{order}} for {{
 {
   "number": "1043",
   "total": "310.00",
-  "billing": { "first_name": "Mona", "phone": "01098765432" },
+  "billing": { "first_name": "Mona", "phone": "01030741766" },
   "meta_data": []
 }
 ```
