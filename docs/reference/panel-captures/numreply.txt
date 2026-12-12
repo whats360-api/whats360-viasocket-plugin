@@ -1,0 +1,72 @@
+Webhook URL
+
+https://flow.sokt.io/func/scrigTYu10vT
+
+🔗 Webhook Setup Guide / دليل ربط الويب هوك
+
+In Whats360, open Webhooks and click New. / في Whats360 افتح Webhooks ثم جديد.
+Choose the direction إرسال بيانات (عند الإرسال), the direction where Whats360 posts to your URL. / اختر الاتجاه إرسال بيانات (عند الإرسال).
+Paste the Webhook URL shown above, tick the Incoming message event, and save. / الصق رابط الويب هوك أعلاه، واختر حدث رسالة واردة، ثم احفظ.
+Turn the webhook on with its Activate switch. / شغّل الويب هوك من مفتاح التفعيل.
+
+⚠️ The Secret field and what it does not prove / حقل السر وما لا يثبته
+
+Whats360 offers an optional Secret on the webhook, described in its own dialog as being for verifying the request source. How Whats360 transmits that secret is not documented, so this trigger cannot check it. Fill the Secret if you want it on the Whats360 side, but the flow must still treat the body as data, not as proof of origin. / يوفّر Whats360 حقل Secret اختياريًا للتحقق من مصدر الطلب، لكن طريقة إرساله غير موثّقة، فلا يمكن للمحفّز التحقق منه.
+
+🔁 Retries and duplicates / الإعادة والتكرار
+
+The same dialog sets retries: 1 to 5 attempts with a delay between them (3 attempts and 30 seconds by default). A retried delivery can therefore arrive more than once. Use the message id as the duplicate guard. / نفس النافذة تضبط الإعادة: من 1 إلى 5 محاولات بفاصل زمني (3 محاولات و 30 ثانية افتراضيًا)، فقد يصل الحدث أكثر من مرة. استخدم معرّف الرسالة لمنع التكرار.
+
+Fires on every incoming WhatsApp message and matches the customer's reply against the numbered options you list here. The result is added to the event as body.reply: matched (true or false), option_label, option_index, match_mode and options_known, so the flow branches on body.reply.matched.
+
+How the keyword map works: one line per option, the label first, then a pipe, then the keywords that mean it, separated by commas. Example:
+
+شحن | شحن, شحنة
+الشحنة | الشحنة, الطلب
+The number in front is only for reading; the order of the lines is the order of matching, and the first line that matches wins.
+
+Three matching modes, named as in the Whats360 dashboard: تحتوي على الكلمة (contains, the default) matches when the reply contains the keyword anywhere; كلمة كاملة matches only when the keyword appears as a whole word; الرسالة كلها matches only when the whole reply equals the keyword. Matching ignores case, extra spaces, Arabic diacritics, and the common letter variants (أ إ آ vs ا, ى vs ي, ة vs ه), so شحنة and شحنه both match.
+
+If nothing matches, the event still fires with matched false and option_label set to the catch-all label you enter (الرد على أي رسالة أخرى), so no reply is dropped silently.
+
+Limits worth knowing: the trigger stores nothing, so it matches against the map on this trigger, not against the question a particular action sent. One flow therefore handles one open question at a time; several open questions at once need external storage, for example a Google Sheets row per question, and this plug does not write to Sheets. The webhook carries no signature or secret header, so the body is data, not proof of origin.
+
+يعمل على كل رسالة واتساب واردة ويطابق رد العميل مع الاختيارات المرقّمة التي تكتبها هنا. يضيف المحفّز إلى الحدث body.reply وفيه matched و option_label و option_index و match_mode و options_known، والربط يكون على body.reply.matched.
+
+خريطة الكلمات: سطر لكل اختيار، العنوان أولًا ثم علامة | ثم الكلمات التي تعني هذا الاختيار مفصولة بفواصل. مثال: 1) شحن | شحن, شحنة و 2) الشحنة | الشحنة, الطلب. الرقم في البداية للقراءة فقط، وترتيب السطور هو ترتيب المطابقة وأول سطر يطابق هو الفائز.
+
+ثلاث طرق للمطابقة بأسماء لوحة Whats360: تحتوي على الكلمة (الافتراضية) تطابق إذا وردت الكلمة داخل الرد، وكلمة كاملة إذا وردت كلمة مستقلة، والرسالة كلها إذا كان الرد كله يساوي الكلمة. يُهمل الفرق بين الحروف الكبيرة والصغيرة والمسافات الزائدة والتشكيل وصور الحروف الشائعة (أ إ آ مع ا، وى مع ي، وة مع ه)، فتتطابق شحنة وشحنه.
+
+وإذا لم يطابق شيء يبقى الحدث يعمل مع matched=false و option_label يساوي عنوان الرد على أي رسالة أخرى الذي تكتبه، فلا يُسقط أي رد بصمت.
+
+حدود يجب معرفتها: لا يخزّن المحفّز شيئًا، فهو يطابق على خريطته لا على السؤال الذي أرسله إجراء معيّن. لذلك يتعامل كل flow مع سؤال مفتوح واحد في المرة، وحفظ عدة أسئلة مفتوحة يحتاج تخزينًا خارجيًا مثل صف في Google Sheets لكل سؤال، وهذا الـplug لا يكتب في Sheets. والويبهوك بلا توقيع ولا هيدر سري، فالمحتوى بيانات لا دليل مصدر.
+
+Receiving: the trigger is the only part of this app that receives; a node cannot receive, and a flow's webhook URL comes from the trigger. Whats360's hookurl page records an address and counts hits but forwards nothing, so give the store the trigger's URL.
+الاستقبال: التريجر هو الجزء الوحيد في التطبيق اللي بيستقبل؛ النود مش بتستقبل، ولينك الويب هوك بيجي من التريجر. وصفحة hookurl في وتساب بتسجل العنوان وبتعد الطلبات بس مش بتمرر أي حدث، فادّي المتجر لينك التريجر.
+
+Devices: one connection is tied to a single Whats360 account. That account may hold several devices, and the sending device is chosen per send action. A flow can use more than one connection, one per node, so a flow can send from two different Whats360 accounts; each node stores the connection you pick for it. To choose the connection: in the Connection field, click the connection itself, the one showing the key or the email. That opens the list of every connection on this plug; pick one and save, and it is stored on that node only. The chip next to it opens a rename box for the connection, not the choice of connection.
+الأجهزة: الاتصال الواحد في فيسوكيت بيتبط بحساب وتس 360 واحد. الحساب ده ممكن يكون فيه أكتر من جهاز، والجهاز بيتحدد في كل أكشن. والفلو الواحد يقدر يستخدم أكتر من اتصال، واحد لكل نود، يعني تقدر تبعت من حسابين واتس 360 مختلفين في نفس الفلو، وكل نود بتحفظ الاتصال اللي تختارها فيه. ولاختيار الاتصال: في خانة الاتصال، دوس على الاتصال نفسه، اللي مكتوب فيه المفتاح أو الإيميل. ده بيفتح قائمة كل الاتصالات المسجلة على البلاجن، تختار واحد وتحفظ، والاتصال بيتثبت على النود دي لوحدها. والشريحة اللي جنبه بتفتح إعادة تسمية الاتصال، مش اختياره.
+
+Errors: a trigger has no fields to validate. If nothing arrives, check the webhook's direction, URL and event types in Whats360, and that the device is connected.
+الأخطاء: التريجر ملهاش حقول تتفحص. لو مفيش حاجة بتوصل، راجع اتجاه الويب هوك ولينكه وأنواع الأحداث في وتساب، وتأكد إن الجهاز متصل.
+
+Limits: Whats360's webhook retry settings decide how a failed delivery is retried.
+الحدود: إعدادات إعادة المحاولة في ويب هوك وتساب هي اللي بتحدد إعادة تسليم الطلب اللي فشل.
+
+Keyword map (one option per line)
+
+*
+ 
+
+Matching mode / طريقة المطابقة
+
+*
+contains
+
+Catch-all label / الرد على أي رسالة أخرى
+
+ 
+Test
+Save
+
+Give Feedback
