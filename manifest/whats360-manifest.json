@@ -2034,54 +2034,150 @@
   },
   {
    "key": "match_numbered_reply",
-   "name": "Match Numbered Reply",
+   "name": "Chatbot",
    "type": "action",
    "category": "CREATE",
    "sub_category": "Send",
-   "description": "Matches an incoming WhatsApp reply against a numbered keyword map and returns which option it was, so the flow can branch or answer. Map the message text here (body.message.content from Whats360 Webhook), write the keyword map, choose the matching mode and an optional catch-all label.\n\nHow the keyword map works: one line per option, the label first, then a pipe, then the keywords that mean it, separated by commas. Example:\n1) شحن | شحن, شحنة\n2) الشحنة | الشحنة, الطلب\nThe number in front is only for reading; the order of the lines is the order of matching, and the first line that matches wins.\n\nOutput: matched (true or false), option_label, option_index (1-based, null when nothing matched), match_mode and options_known.\n\nThree matching modes, named as in the Whats360 dashboard: تحتوي على الكلمة (contains, the default) matches when the keyword appears anywhere in the reply; كلمة كاملة matches only when the keyword appears as a whole word; الرسالة كلها matches only when the whole reply equals the keyword. Matching ignores case, extra spaces, Arabic diacritics, and the common letter variants (أ إ آ vs ا, ى vs ي, ة vs ه), so شحنة and شحنه both match.\n\nWhen nothing matches, matched is false and option_label is the catch-all label you enter, so no reply is dropped silently. This action stores nothing: it matches against the map you give it, not against a question an earlier action sent. One flow therefore handles one open question at a time; several open questions at once need external storage, for example a Google Sheets row per question, and this plug does not write to Sheets.\n\nيطابق هذا الإجراء رد واتساب وارد مع خريطة كلمات مرقّمة ويعيد الاختيار الذي طابقه، ليفرّع الـflow أو يرد. ضع نص الرسالة هنا (body.message.content من Whats360 Webhook) واكتب خريطة الكلمات واختر طريقة المطابقة وعنوان الرد الاحتياطي إن أردت.\n\nخريطة الكلمات: سطر لكل اختيار، العنوان أولًا ثم علامة | ثم الكلمات مفصولة بفواصل، مثال: 1) شحن | شحن, شحنة و 2) الشحنة | الشحنة, الطلب. الرقم في البداية للقراءة فقط، وترتيب السطور هو ترتيب المطابقة وأول سطر يطابق هو الفائز.\n\nالمخرجات: matched و option_label و option_index (يبدأ من 1 ويكون null عند عدم المطابقة) و match_mode و options_known. وثلاث طرق للمطابقة بأسماء لوحة Whats360: تحتوي على الكلمة (الافتراضية)، وكلمة كاملة، والرسالة كلها. يُهمل التشكيل والمسافات الزائدة وصور الحروف الشائعة (أ إ آ مع ا، وى مع ي، وة مع ه).\n\nوإذا لم يطابق شيء يبقى matched=false و option_label يساوي عنوان الرد الاحتياطي، فلا يُسقط أي رد بصمت. ولا يخزّن الإجراء شيئًا، فهو يطابق على الخريطة التي تعطيها له لا على سؤال أرسله إجراء سابق، لذلك يتعامل كل flow مع سؤال مفتوح واحد في المرة.\n\nSupport / الدعم: https://whats360.live/user/tickets — for help with the plug or with your Whats360 account. / للمساعدة في الـplug أو في حساب Whats360.",
+   "description": "Chatbot — runs on the Whats360 Webhook trigger and does nothing without it. It replies to the person who messaged the device in a direct chat (not a group) using keyword rules. One rule per line: keywords (comma separated) | match mode | reply | optional reply type | optional file URL. Modes contains (default), word, equals; Arabic forms جزء، كلمة، يساوي work too. Replies can be text, image, document, audio or video, inferred from the file extension and overridable per rule. Arabic normalisation, two-way matching, stop words, a 3-character minimum and first-rule-wins apply. Reply text supports {name}, {phone} and {message}. Map chat_jid from the trigger into jid and the message content into Incoming message. The Device field is a dropdown fed by GET https://whats360.live/api/v1/instances through the selected connection's token, so it lists only that connection's devices; a device id used under another connection fails with \"instance not found\".\n\nالشات بوت — شغّال على ترigger الويب هوك بتاع Whats360، ومن غيره مش بيعمل حاجة. بيرد على اللي كلّم الجهاز في محادثة مباشرة (مش جروب) بقواعد كلمات مفتاحية، قاعدة في كل سطر: الكلمات (بفاصلة إنجليزي) | طريقة المطابقة | الرد | نوع الرد (اختياري) | لينك الملف (اختياري). طرق المطابقة: يحتوي (الافتراضي)، كلمة، يساوي. أنواع الرد: نص، صورة، ملف، صوت، فيديو. الرد بيدعم {name} و{phone} و{message}. اربط chat_jid من الترigger في خانة jid، ومحتوى الرسالة في خانة الرسالة الواردة. خانة الجهاز قايمة منسدلة بيجيبها الاتصال من /api/v1/instances بالتوكن بتاعه، فبتوري أجهزة الاتصال ده بس.",
    "status": "published",
-   "version": "V1",
-   "version_rowid": "rowjq7tt0hpx",
+   "version": "V7",
+   "version_rowid": "row9kbf61fsb",
    "inputs": [
     {
-     "key": "message_text",
-     "label": "Incoming message text / نص الرسالة الواردة",
+     "key": "instance_id",
+     "label": "الجهاز (Instance ID) / Device",
      "type": "string",
      "required": true,
-     "default": null,
-     "help": "Map the incoming message text here, for example body.message.content from Whats360 Webhook. هذا هو النص الذي يُطابق على خريطة الكلمات.",
-     "placeholder": "1",
-     "dynamic": false
+     "default": "whats360user",
+     "help": "جهاز Whats360 اللي هيبعت منه الرد."
     },
     {
-     "key": "keyword_map",
-     "label": "Keyword map (one option per line)",
+     "key": "jid",
+     "label": "jid المحادثة / Chat jid",
      "type": "string",
      "required": true,
-     "default": null,
-     "help": "One line per option: the label, then |, then the keywords that mean it, separated by commas. Example: 1) شحن | شحن, شحنة and 2) الشحنة | الشحنة, الطلب. First matching line wins. سطر لكل اختيار: العنوان ثم | ثم الكلمات مفصولة بفواصل، وأول سطر يطابق هو الفائز.",
-     "placeholder": "1) شحن | شحن, شحنة\n2) الشحنة | الشحنة, الطلب",
-     "dynamic": false
+     "default": "${context.req.body?.[\"message\"]?.[\"chat_jid\"]}",
+     "help": "رقم اللي بعت الرسالة من تريجر Whats360 Webhook (chat_jid)، مش جروب."
     },
     {
-     "key": "match_mode",
-     "label": "Matching mode / طريقة المطابقة",
-     "type": "dropdown",
+     "key": "incoming_message",
+     "label": "الرسالة الواردة / Incoming message",
+     "type": "string",
      "required": true,
-     "default": null,
-     "help": "Same names as the Whats360 dashboard. تحتوي على الكلمة is the default: the keyword appears anywhere in the reply. كلمة كاملة: the keyword appears as a whole word. الرسالة كلها: the whole reply equals the keyword.",
-     "placeholder": "تحتوي على الكلمة",
-     "dynamic": false
+     "default": "${context.req.body?.[\"message\"]?.[\"content\"]}",
+     "help": "نص الرسالة من التريجر (content) اللي بيتطابق مع القواعد."
     },
     {
-     "key": "catch_all",
-     "label": "Catch-all label / الرد على أي رسالة أخرى",
+     "key": "keyword_replies",
+     "label": "الردود بالكلمات المفتاحية / Keyword replies",
      "type": "string",
      "required": false,
-     "default": null,
-     "help": "Optional. The option_label returned when no keyword matches, so an unmatched reply is labelled instead of dropped. اختياري: العنوان المستخدم عندما لا تطابق أي كلمة.",
-     "placeholder": "أخرى",
-     "dynamic": false
+     "default": "السعر, اسعار | كلمة | السعر في الرسالة اللي تحت",
+     "help": "كل قاعدة في سطر: الكلمات (بفاصلة إنجليزية) | طريقة المطابقة | نص الرد | نوع الرد اختياري | رابط الملف اختياري."
+    },
+    {
+     "key": "reply_type",
+     "label": "نوع الرد الافتراضي / Default reply type",
+     "type": "dropdown",
+     "required": false,
+     "default": "",
+     "help": "يُستخدم لو القاعدة ماحددتش نوع."
+    },
+    {
+     "key": "reply_media_url",
+     "label": "رابط ملف الرد الافتراضي / Default reply file URL",
+     "type": "string",
+     "required": false,
+     "default": "https://example.com/file.pdf",
+     "help": "يُستخدم لو القاعدة ماحددتش رابط."
+    },
+    {
+     "key": "message",
+     "label": "النص أو التعليق / Text or caption",
+     "type": "string",
+     "required": false,
+     "default": "أهلاً بيك",
+     "help": "رسالة عادية تُرسل لو مفيش قاعدة اتطابقت."
+    },
+    {
+     "key": "message_type",
+     "label": "نوع الرسالة / Message type",
+     "type": "dropdown",
+     "required": false,
+     "default": "",
+     "help": "نوع الرسالة العادية لو مفيش قاعدة اتطابقت."
+    },
+    {
+     "key": "media_url",
+     "label": "رابط الملف / Media URL",
+     "type": "string",
+     "required": false,
+     "default": "",
+     "help": "مطلوب لما نوع الرسالة صورة أو فيديو أو صوت أو ملف."
+    },
+    {
+     "key": "options_question",
+     "label": "سؤال القايمة / Question above the list",
+     "type": "string",
+     "required": false,
+     "default": "",
+     "help": "تبعت سؤال وتحته قايمة مرقّمة."
+    },
+    {
+     "key": "options",
+     "label": "خيارات القايمة / Options",
+     "type": "string",
+     "required": false,
+     "default": "",
+     "help": "خيار واحد في كل سطر."
+    },
+    {
+     "key": "append_keywords",
+     "label": "قايمة الكلمات تحت الرسالة / Append keyword list",
+     "type": "dropdown",
+     "required": false,
+     "default": "",
+     "help": "لو yes، قايمة الكلمات بتتضاف تحت نص الرسالة."
+    },
+    {
+     "key": "contact_name",
+     "label": "اسم العميل / Contact name",
+     "type": "string",
+     "required": false,
+     "default": "",
+     "help": "يملأ {name} في الرد."
+    },
+    {
+     "key": "contact_phone",
+     "label": "رقم العميل / Contact phone",
+     "type": "string",
+     "required": false,
+     "default": "",
+     "help": "يملأ {phone} في الرد."
+    },
+    {
+     "key": "quote",
+     "label": "الاقتباس / Quote",
+     "type": "string",
+     "required": false,
+     "default": "",
+     "help": "اقتباس اختياري لرسالة العميل."
+    },
+    {
+     "key": "node_guide",
+     "label": "الدليل / Node guide",
+     "type": "string",
+     "required": false,
+     "default": "",
+     "help": "⚡️ اقرأ ده الأول: النود دي بتشتغل مع تريجر Whats360 Webhook بس. من غيره مفيش رسالة واردة ومفيش رد، فهي معمولة تتضاف في نفس الفلو اللي فيه التريجر. لو ضفتها في فلو من غير التريجر، مش هتعمل حاجة.\n\nWHAT IT DOES — يرد على الشخص اللي كلّمك في شات فردي (مش جروب) بقواعد كلمات مفتاحية.\nPAYLOAD — خد chat_jid من التريجر في خانة jid، وخد content في خانة الرسالة الواردة. chat_jid هنا رقم الشخص مش جروب.\nRULE LINE — كل قاعدة في سطر: الكلمات (بفاصلة إنجليزية) | طريقة المطابقة | نص الرد | نوع الرد اختياري | رابط الملف اختياري.\nMODES — جزء (افتراضي)، كلمة، يساوي.\nREPLY TYPES — نص، صورة، ملف، صوت، فيديو. النوع بيتحدد من امتداد الرابط ويتغيّر من الجزء الرابع.\nVARIABLES — {name} و{phone} و{message}. مفيش {group} لأن الشات فردي.\nMEDIA LIMITS — filetourl: الرابط صالح 30 يوم، والـAPI بيسمح 3 رفع في اليوم. الصوت مفيش عليه caption.\nTIMING — معظم الردود في أقل من ثانيتين."
+    },
+    {
+     "key": "is_from_me",
+     "label": "is_from_me / From me",
+     "type": "string",
+     "required": false,
+     "default": "",
+     "help": "Map the trigger's is_from_me here. When it is true the node returns without sending, so the flow never answers its own outgoing messages (loop guard)."
     }
    ],
    "outputs": [
@@ -2130,4 +2226,4 @@
   ],
   "security": "Whats360 sends no signature and no secret header; use body.message.id as the duplicate guard."
  }
-}
+  }
