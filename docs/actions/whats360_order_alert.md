@@ -137,7 +137,7 @@ With Template `woocommerce` and the same message:
 
 | output | value |
 |---|---|
-| `phone` | `201098765432` (the leading `0` replaced by `20`) |
+| `phone` | `201030741766` (the leading `0` replaced by `20`) |
 | `name` | `Mona` |
 | `message` | `Order 1043 for Mona is confirmed, total 310.00 EGP.` |
 | `media_url` | empty |
