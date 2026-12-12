@@ -12,7 +12,7 @@ the third node sends from a device of the first account. One flow, two accounts,
 numbers, and the device chosen per node, including two different devices inside the same connection.
 
 No API keys, no connection ids, no device ids, no real numbers. The placeholders are obviously fake:
-`201030741766` for a number, `ab12cd34ef56` for a device id. The accounts and devices are described by
+`201234567890` for a number, `ab12cd34ef56` for a device id. The accounts and devices are described by
 their role, not by their labels in any real account.
 
 ---
@@ -46,7 +46,7 @@ and both are set per node.
 |---|---|---|---|
 | Connection | **connection B** (second account) | **connection B** (second account, same as node 2) | **connection A** (first account) |
 | Device | **device 1 of account B** | **device 2 of account B** | **the device on account A** |
-| Chat ID | `201030741766` | `201030741766` | `201030741766` |
+| Chat ID | `201234567890` | `201234567890` | `201234567890` |
 | Message | `Sent from account B, device 1.` | `Sent from account B, device 2.` | `Sent from account A.` |
 
 How to pick the connection on each node: in the **Connection** field, click the connection itself, the
