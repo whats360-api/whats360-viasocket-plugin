@@ -12,4 +12,4 @@ Sanitised JSON exports of live Whats360 flows on viaSocket (project `proj20642`)
 | `scripp5DAWI7.json` | `scripp5DAWI7` | From Trigger to Sender | 6 | 2026-12-12T16:11:46.117Z |
 | `scripzwldHF2.json` | `scripzwldHF2` | Blueprint - Three Nodes | 4 | 2026-12-12T16:11:45.385Z |
 
-The flow document for `scri426dppHd` is also saved as [scri426dppHd.md](scri426dppHd.md) and is the text stored in that flow's description field.
+Each flow also has a document next to its export (`<flow id>.md`), in Arabic, with what the flow does, its trigger, its connection and device, its nodes in order with the version each is pinned to, and its limits. The same text is stored in that flow's description field on viaSocket (`metadata.description`), written through `PUT /projects/proj20642/scripts/<flow id>` with a body of `{"description": "..."}` and read back with `GET /projects/proj20642/scripts/<flow id>?type=flow`. The builder shows it in the "Purpose of this flow" box.
