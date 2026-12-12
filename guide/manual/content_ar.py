@@ -895,8 +895,8 @@ CH_CAMPAIGN_STATUS = node_chapter(
         ("p", "بيقرا حملة واحدة ويرجع تقدمها: status، total، sent، failed، skipped، started_at، "
               "completed_at، و error لو فيه. ده النود اللي بتستخدمه بعد Start Campaign عشان تعرف خلصت ولا لسه."),
         ("p", "قراءة بس، بس هو اللي بيقولك إمتى تكتب النتيجة في شيت أو تبعت تقرير."),
-        ("note", "الصورة مؤجلة: المحرر ما استجابش لإضافة النود في آخر جلسة تصوير، والحقول تحت من الـ manifest "
-                 "وصفحة الأكشن في الريبو."),
+                ("shot", "guide/shots/panel-get-campaign-status.png",
+         "نود Get Campaign Status في المحرر: الحقلين وشرح النود"),
     ],
     [
         {"key": "instance_id", "name": "Device / الجهاز", "req": True,
@@ -988,8 +988,8 @@ CH_ADD_RECIPIENTS = node_chapter(
               "مش بيلاقي حد يبعتله."),
         ("p", "بيقبل شكلين: JSON array من objects فيها phone و name، أو ليستة أرقام بسيطة مفصولة بفواصل أو مسافات "
               "أو سطور جديدة."),
-        ("note", "الصورة مؤجلة: وقت التصوير المحرر رجّع صفحة خطأ من Cloudflare (520) بدل لوحة النود. "
-                 "الحقول تحت من الـ manifest وصفحة الأكشن في الريبو."),
+                ("shot", "guide/shots/panel-add-recipients.png",
+         "نود Add Campaign Recipients في المحرر: الحقلين وشرح النود"),
     ],
     [
         {"key": "instance_id", "name": "Device / الجهاز", "req": True,
@@ -1021,8 +1021,16 @@ CH_CAMPAIGN_LIFECYCLE = node_chapter(
         ("p", "الترتيب الطبيعي: Create Campaign، بعدها Add Campaign Recipients، بعدها Start Campaign، "
               "وبعدها Get Campaign Status كل فترة، وPause لو احتجت توقف مؤقت، وResume لما ترجع، "
               "وStop لو خلاص مش عايز تكمل، وDelete بعد ما تخلص."),
-        ("note", "الصور مؤجلة للنودز الخمسة: المحرر ما استجابش لإضافة النود في آخر جلسة تصوير. الحقول من الـ manifest "
-                 "ومن صفحة الأكشن في الريبو."),
+                ("shot", "guide/shots/panel-start-campaign.png",
+         "نود Start Campaign في المحرر"),
+        ("shot", "guide/shots/panel-pause-campaign.png",
+         "نود Pause Campaign في المحرر"),
+        ("shot", "guide/shots/panel-resume-campaign.png",
+         "نود Resume Campaign في المحرر"),
+        ("shot", "guide/shots/panel-stop-campaign.png",
+         "نود Stop Campaign في المحرر"),
+        ("shot", "guide/shots/panel-delete-campaign.png",
+         "نود Delete Campaign في المحرر"),
         ("h2", "الفرق بين الخمسة في سطر واحد"),
         ("ul", ["Start: بيبدأ الإرسال. من غيره الحملة draft للأبد. ومش بيبدأ لو مفيش مستلمين.",
                 "Pause: بيوقف مؤقتا وبيحفظ اللي لسه مابعتش، فتقدر تكمل.",
@@ -1053,7 +1061,8 @@ CH_CREATE_DEVICE = node_chapter(
         ("p", "بيعمل جهاز جديد في حساب Whats360 ويرجع instance فيه id و name و status. "
               "بعد كده بتوصل الجهاز بـ Connect Device وتاخد QR، وبعدها تختاره في أي نود إرسال."),
         ("p", "ده نود إداري: مش بيوصل واتساب بنفسه، ومش بيبعت."),
-        ("note", "الصورة مؤجلة: المحرر ما استجابش لإضافة النود في آخر جلسة تصوير. الحقول من الـ manifest."),
+                ("shot", "guide/shots/panel-create-device.png",
+         "نود Create Device في المحرر: حقل Device ID وشرح النود"),
     ],
     [
         {"key": "device_id", "name": "Device ID / معرّف الجهاز", "req": True,
@@ -1078,7 +1087,12 @@ CH_DEVICE_OPS = node_chapter(
         ("ul", ["Connect: بيبدأ الربط ويرجع qr و phone و status. غالبا status = qr_pending لحد ما تمسح الكود.",
                 "Disconnect: بيفصل جلسة الواتساب بس. الجهاز بيفضل في الحساب وحملاته وتقاريره، وتقدر توصل تاني.",
                 "Delete: بيمسح الجهاز من الحساب نهائيا، والجلسة بتنتهي، وحملاته وتقاريره تروح معاه."]),
-        ("note", "الصور مؤجلة للنودز التلاتة: المحرر ما استجابش لإضافة النود في آخر جلسة تصوير. الحقل من الـ manifest."),
+                ("shot", "guide/shots/panel-connect-device.png",
+         "نود Connect Device في المحرر"),
+        ("shot", "guide/shots/panel-disconnect-device.png",
+         "نود Disconnect Device في المحرر"),
+        ("shot", "guide/shots/panel-delete-device.png",
+         "نود Delete Device في المحرر"),
     ],
     [
         {"key": "instance_id", "name": "Device / الجهاز", "req": True,
@@ -1104,8 +1118,12 @@ CH_TRIGGERS_OUT = node_chapter(
                 "وبعدها قرر: تعيد الإرسال بـ Send Text Message ولا تسجل الحالة وتكلم الدعم.",
                 "Subscription Ending (V3): بيشتغل لما Whats360 يبعت حدث قرب انتهاء الاشتراك لبوت من بوتباتك. "
                 "بتختار البوت اللي الحدث بتاعه، والباقي زي أي حدث Whats360 تاني."]),
-        ("note", "الصور مؤجلة للتلاتة: المحرر ما استجابش لإضافة التريجر في آخر جلسة تصوير. الوصف من الـ manifest "
-                 "ومن صفحة كل تريجر في الريبو."),
+                ("shot", "guide/shots/panel-trigger-outgoing-sent.png",
+         "تريجر Outgoing Message Sent: رابط الويب هوك ودليل الإعداد"),
+        ("shot", "guide/shots/panel-trigger-send-failed.png",
+         "تريجر Message Send Failed: نفس الرابط، وحدث إرسال فشل"),
+        ("shot", "guide/shots/panel-trigger-subscription-ending.png",
+         "تريجر Subscription Ending: نفس الرابط، وحدث انتهاء الاشتراك"),
         ("h2", "أخطاء شائعة في التريجرات"),
         ("ul", ["شغلنا Outgoing Message Sent في نفس الفلو اللي بيبعت، فكل رسالة بتعمل تشغيل جديد للفلو. "
                 "لازم شرط يوقف التكرار (رقم الرسالة أو علامة في الشيت).",

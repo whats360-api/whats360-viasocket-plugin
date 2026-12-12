@@ -28,7 +28,21 @@ SHOTS = {
     "get_device_status": "guide/shots/panel-get-device-status.png",
     "get_device_qr": "guide/shots/panel-get-device-qr.png",
     "list_campaigns": "guide/shots/panel-list-campaigns.png",
+    "get_campaign_status": "guide/shots/panel-get-campaign-status.png",
     "create_campaign": "guide/shots/panel-create-campaign.png",
+    "add_campaign_recipients": "guide/shots/panel-add-recipients.png",
+    "start_campaign": "guide/shots/panel-start-campaign.png",
+    "pause_campaign": "guide/shots/panel-pause-campaign.png",
+    "resume_campaign": "guide/shots/panel-resume-campaign.png",
+    "stop_campaign": "guide/shots/panel-stop-campaign.png",
+    "delete_campaign": "guide/shots/panel-delete-campaign.png",
+    "create_device": "guide/shots/panel-create-device.png",
+    "connect_device": "guide/shots/panel-connect-device.png",
+    "disconnect_device": "guide/shots/panel-disconnect-device.png",
+    "delete_device": "guide/shots/panel-delete-device.png",
+    "outgoing_message_sent": "guide/shots/panel-trigger-outgoing-sent.png",
+    "message_send_failed": "guide/shots/panel-trigger-send-failed.png",
+    "subscription_ending": "guide/shots/panel-trigger-subscription-ending.png",
 }
 
 NAMES = {
