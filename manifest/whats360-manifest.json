@@ -2038,10 +2038,10 @@
    "type": "action",
    "category": "CREATE",
    "sub_category": "Send",
-   "description": "Chatbot — runs on the Whats360 Webhook trigger and does nothing without it. It replies to the person who messaged the device in a direct chat (not a group) using keyword rules. One rule per line: keywords (comma separated) | match mode | reply | optional reply type | optional file URL. Modes contains (default), word, equals; Arabic forms جزء، كلمة، يساوي work too. Replies can be text, image, document, audio or video, inferred from the file extension and overridable per rule. Arabic normalisation, two-way matching, stop words, a 3-character minimum and first-rule-wins apply. Reply text supports {name}, {phone} and {message}. Map chat_jid from the trigger into jid and the message content into Incoming message. The Device field is a dropdown fed by GET https://whats360.live/api/v1/instances through the selected connection's token, so it lists only that connection's devices; a device id used under another connection fails with \"instance not found\".\n\nالشات بوت — شغّال على ترigger الويب هوك بتاع Whats360، ومن غيره مش بيعمل حاجة. بيرد على اللي كلّم الجهاز في محادثة مباشرة (مش جروب) بقواعد كلمات مفتاحية، قاعدة في كل سطر: الكلمات (بفاصلة إنجليزي) | طريقة المطابقة | الرد | نوع الرد (اختياري) | لينك الملف (اختياري). طرق المطابقة: يحتوي (الافتراضي)، كلمة، يساوي. أنواع الرد: نص، صورة، ملف، صوت، فيديو. الرد بيدعم {name} و{phone} و{message}. اربط chat_jid من الترigger في خانة jid، ومحتوى الرسالة في خانة الرسالة الواردة. خانة الجهاز قايمة منسدلة بيجيبها الاتصال من /api/v1/instances بالتوكن بتاعه، فبتوري أجهزة الاتصال ده بس.",
+   "description": "Chatbot — runs on the Whats360 Webhook trigger and does nothing without it. It replies to the person who messaged the device in a direct chat (not a group) using keyword rules. One rule per line: keywords (comma separated) | match mode | reply | optional reply type | optional file URL. Modes contains (default), word, equals; Arabic forms جزء، كلمة، يساوي work too. Replies can be text, image, document, audio or video, inferred from the file extension and overridable per rule. Arabic normalisation, two-way matching, stop words, a 3-character minimum and first-rule-wins apply. Reply text supports {name}, {phone} and {message}. Map chat_jid from the trigger into jid and the message content into Incoming message. The Device field is a dropdown fed by GET https://whats360.live/api/v1/instances through the selected connection's token, so it lists only that connection's devices; a device id used under another connection fails with \"instance not found\".\n\nالشات بوت — شغّال على ترigger الويب هوك بتاع Whats360، ومن غيره مش بيعمل حاجة. بيرد على اللي كلّم الجهاز في محادثة مباشرة (مش جروب) بقواعد كلمات مفتاحية، قاعدة في كل سطر: الكلمات (بفاصلة إنجليزي) | طريقة المطابقة | الرد | نوع الرد (اختياري) | لينك الملف (اختياري). طرق المطابقة: يحتوي (الافتراضي)، كلمة، يساوي. أنواع الرد: نص، صورة، ملف، صوت، فيديو. الرد بيدعم {name} و{phone} و{message}. اربط chat_jid من الترigger في خانة jid، ومحتوى الرسالة في خانة الرسالة الواردة. خانة الجهاز قايمة منسدلة بيجيبها الاتصال من /api/v1/instances بالتوكن بتاعه، فبتوري أجهزة الاتصال ده بس.\n\nVersion note: Live published version is V11 (rowcqej8nq1v), which carries the node guide and the plug description. The test flow scriACRahzgb still has its Chatbot node pinned to V10 (rownzsglhwq1), so the node panel shows the older guide until someone presses Update on that node; the action itself is V11.",
    "status": "published",
-   "version": "V10",
-   "version_rowid": "rownzsglhwq1",
+   "version": "V11",
+   "version_rowid": "rowcqej8nq1v",
    "inputs": [
     {
      "key": "instance_id",
@@ -2211,7 +2211,8 @@
      "type": "str",
      "description": ""
     }
-   ]
+   ],
+   "version_note": "Live published version is V11 (rowcqej8nq1v), which carries the node guide and the plug description. The test flow scriACRahzgb still has its Chatbot node pinned to V10 (rownzsglhwq1), so the node panel shows the older guide until someone presses Update on that node; the action itself is V11."
   }
  ],
  "screenshots": [],
