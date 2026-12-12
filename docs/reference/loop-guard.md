@@ -65,7 +65,7 @@ What that means, in order:
    loop without any user input.
 
 The dashboard inbox showed the result plainly: in the group, 32 outgoing bubbles marked 🔌 API
-with the reply text, and 8 bubbles attributed to `+123456789012345:7`, all stamped 8:37 ص,
+with the reply text, and 8 bubbles attributed to `+201030741766:7`, all stamped 8:37 ص,
 99+ unread.
 
 ## The guards now in the actions
