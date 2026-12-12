@@ -7,12 +7,12 @@ flow run log, the webhook payloads, the dashboard inbox, and the published actio
 ## What happened
 
 Two flows on two devices answered each other inside one WhatsApp group
-(`120363432307686626@g.us`, named "تست وركفلو"), and neither stopped.
+(`120363000000000000@g.us`, named "تست وركفلو"), and neither stopped.
 
-- Flow `scriACRahzgb` ("Chatbot keyword reply test") runs on device `device_mvwo1frf`
-  (the second device), connection `basicsXUDFVU_rowytqjdijwn` (de7).
-- Flow `scrikxufVrsh` ("Group Sender keyword reply test") runs on device `whats360user`
-  (the first device), connection `basicr1lH6gr_rowytqjdijwn` (d6d).
+- Flow `scriACRahzgb` ("Chatbot keyword reply test") runs on device `device_0123abcd`
+  (the second device), connection `basic00000000_rowytqjdijwn`.
+- Flow `scrikxufVrsh` ("Group Sender keyword reply test") runs on device `ab12cd34ef56`
+  (the first device), connection `basic11111111_rowytqjdijwn`.
 
 Run counts read from the flows list on the day: Chatbot 101 runs, Group Sender 171 runs
 (45 of them errors), Trigger Test 373. The Group Sender's own run history showed 19 runs, all
@@ -24,26 +24,26 @@ Trigger payload of the 08:37:16 run of `scrikxufVrsh`, read from the run log, fi
 
 ```
 body.event               = "message_incoming"
-body.instance_id         = "whats360user"
-body.message.chat_jid    = "120363432307686626@g.us"
+body.instance_id         = "ab12cd34ef56"
+body.message.chat_jid    = "120363000000000000@g.us"
 body.message.content     = "وعليكم السلام ورحمة الله وبركاته"
 body.message.id          = "3EB035A6FD5E4612368432"
 body.message.is_from_me  = false
 body.message.is_group    = true
-body.message.sender_jid  = "211883739074807:7@lid"
+body.message.sender_jid  = "123456789012345:7@lid"
 body.message.sender_name = ""
 body.message.source      = ""
 body.message.timestamp   = "2026-12-12T06:37:16Z"
-body.phone               = "201234567890"
+body.phone               = "201030741766"
 ```
 
 The same run's Group Sender response (what the node itself sent):
 
 ```
 response.id           = "3EB023BB2E761256C1E174"
-response.chat_jid     = "120363432307686626@g.us"
-response.sender_jid   = "201234567890:1@s.whatsapp.net"
-response.content      = "> وعليكم السلام ورحمة الله وبركاته\n@201234567890 وعليكم السلام ورحمة الله وبركاته"
+response.chat_jid     = "120363000000000000@g.us"
+response.sender_jid   = "201030741766:1@s.whatsapp.net"
+response.content      = "> وعليكم السلام ورحمة الله وبركاته\n@201030741766 وعليكم السلام ورحمة الله وبركاته"
 response.is_from_me   = true
 response.is_group     = false
 response.timestamp    = "2026-12-12T06:37:23Z"
@@ -65,7 +65,7 @@ What that means, in order:
    loop without any user input.
 
 The dashboard inbox showed the result plainly: in the group, 32 outgoing bubbles marked 🔌 API
-with the reply text, and 8 bubbles attributed to `+211883739074807:7`, all stamped 8:37 ص,
+with the reply text, and 8 bubbles attributed to `+123456789012345:7`, all stamped 8:37 ص,
 99+ unread.
 
 ## The guards now in the actions
@@ -117,9 +117,9 @@ HTTP client stubbed, so any send attempt is recorded instead of performed. Three
 
 | payload | output | send calls |
 | --- | --- | --- |
-| jid `120363432307686626@g.us`, `is_group` true, content `السلام عليكم` | `{"skipped":true,"reason":"group message; this chatbot answers 1:1 chats only"}` | 0 |
-| jid `201234567890@s.whatsapp.net`, `is_group` false, content `zzz no match` | the action's own 400: `Text or caption is empty and no keyword rule matched, so there is nothing to send. Fill Text or caption, or add a rule for this message.` | 0 |
-| jid `201234567890@s.whatsapp.net`, `is_group` false, content `السلام عليكم` | reaches matching | 1, to `/api/v1/send-text` |
+| jid `120363000000000000@g.us`, `is_group` true, content `السلام عليكم` | `{"skipped":true,"reason":"group message; this chatbot answers 1:1 chats only"}` | 0 |
+| jid `201030741766@s.whatsapp.net`, `is_group` false, content `zzz no match` | the action's own 400: `Text or caption is empty and no keyword rule matched, so there is nothing to send. Fill Text or caption, or add a rule for this message.` | 0 |
+| jid `201030741766@s.whatsapp.net`, `is_group` false, content `السلام عليكم` | reaches matching | 1, to `/api/v1/send-text` |
 
 A no-match is not silent in the published V13: the action raises that 400 instead of returning an
 empty result. On 12 December a real 1:1 inbound that matched no keyword failed exactly that way,
@@ -154,7 +154,7 @@ did not cause the 400 that run returned (a no-match did), but it was still wrong
 ## What the second device looks like in a payload
 
 A message from the second device arrives at the first device's account with
-`sender_name` = `Whats360.live` and a `@lid` sender jid such as `211883739074807:7@lid`, not a
+`sender_name` = `Whats360.live` and a `@lid` sender jid such as `123456789012345:7@lid`, not a
 phone number. That is why the mutual reply loop read like a self-echo at first: both devices
 present as the same app name. Use `chat_jid`, `is_from_me` and the device that sent the webhook
 row, never `sender_name`, to tell who is who.

@@ -12,7 +12,7 @@ that one customer. The sending device is picked on each send node, not once for 
 can send from two devices of the same account.
 
 This blueprint contains no API keys, no connection ids, no device ids and no real phone numbers. Every
-placeholder is obviously fake: `201234567890` for a number, `ab12cd34ef56` for a device id,
+placeholder is obviously fake: `201030741766` for a number, `ab12cd34ef56` for a device id,
 `store-2` for a device name.
 
 ---
@@ -60,7 +60,7 @@ What it hands to the five send nodes:
 
 | output | example | where it goes |
 |---|---|---|
-| `phone` | `201234567890` | Chat ID on every send node |
+| `phone` | `201030741766` | Chat ID on every send node |
 | `name` | `Ahmed` | inside `{{name}}`, already filled in `message` |
 | `message` | `Order 1042 for Ahmed is confirmed, total 540.00 EGP.` | Message on Send Text, Caption on the media sends |
 | `media_url` | `https://example.com/invoice-1042.pdf` | the URL field on the media sends |
