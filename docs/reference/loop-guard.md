@@ -164,3 +164,9 @@ row, never `sender_name`, to tell who is who.
 - `quote_reply` help text is Arabic only. The label ("اقتباس الرد / Quote the reply") and the
   options ("نعم (yes)" / "لا (no)") are bilingual; the one-sentence explanation is not. It will be
   translated the next time these two actions get a version for another reason.
+
+## Known minor gaps
+
+- `quote_reply` help text is Arabic only. The label ("اقتباس الرد / Quote the reply") and the
+  options ("نعم (yes)" / "لا (no)") are bilingual; the one-sentence explanation is not. It will be
+  translated the next time these two actions get a version for another reason.
