@@ -50,7 +50,7 @@ second device, five replies delivered in the group, and six runs after the five 
 `keyword(s) | mode | reply text | type | file URL`
 
 Parts 1 to 3 are required, parts 4 and 5 optional. A comma in part 1 means several keywords share one
-reply. Modes: contains (the default when part 2 is empty), word, equals, each with Arabic and English
+reply; the comma has to be the Latin one (`,`), and an Arabic comma (`،`) does not split the keywords. Modes: contains (the default when part 2 is empty), word, equals, each with Arabic and English
 aliases. Part 4 sets the reply type for that rule and overrides the node: text, image, file, audio,
 video, and the words pdf, img, voice, mp4.
 
