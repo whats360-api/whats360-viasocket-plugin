@@ -10,7 +10,7 @@
     "description": "",
     "trigger": {
       "type": "published",
-      "userId": 25277,
+      "userId": "<USER_ID>",
       "triggerType": "webhook"
     },
     "blocks": {
@@ -23,7 +23,7 @@
       "Send_Text_Message": {
         "type": "plugin",
         "status": "ACTIVE",
-        "iconUrl": "https://affiegy.com/wp-content/uploads/2026/12/whats360-icon-512-b06d5966.png",
+        "iconUrl": "https://raw.githubusercontent.com/whats360-api/whats360-viasocket-plugin/main/assets/whats360-icon-512.png",
         "service": {
           "eventId": "row84wi1cooj",
           "serviceId": "rowytqjdijwn",
@@ -36,7 +36,7 @@
       "Send_Text_Message_1": {
         "type": "plugin",
         "status": "ACTIVE",
-        "iconUrl": "https://affiegy.com/wp-content/uploads/2026/12/whats360-icon-512-b06d5966.png",
+        "iconUrl": "https://raw.githubusercontent.com/whats360-api/whats360-viasocket-plugin/main/assets/whats360-icon-512.png",
         "service": {
           "eventId": "row84wi1cooj",
           "serviceId": "rowytqjdijwn",
@@ -49,7 +49,7 @@
       "Send_Text_Message_2": {
         "type": "plugin",
         "status": "ACTIVE",
-        "iconUrl": "https://affiegy.com/wp-content/uploads/2026/12/whats360-icon-512-b06d5966.png",
+        "iconUrl": "https://raw.githubusercontent.com/whats360-api/whats360-viasocket-plugin/main/assets/whats360-icon-512.png",
         "service": {
           "eventId": "row84wi1cooj",
           "serviceId": "rowytqjdijwn",
@@ -77,8 +77,8 @@
         "_msg": "البلوبرنت نود ١ — من الجهاز <NUMBER> (حساب 66)",
         "_jid-Type": "string",
         "_msg-Type": "string",
-        "instance_id": "device_mvwo1frf",
-        "_instance_id": "device_mvwo1frf",
+        "instance_id": "<DEVICE_ID>",
+        "_instance_id": "<DEVICE_ID>",
         "_instance_id-Type": "dropdown"
       },
       "Send_Text_Message_1": {
@@ -88,8 +88,8 @@
         "_msg": "البلوبرنت نود ٢ — من الجهاز <NUMBER> (نفس حساب 66)",
         "_jid-Type": "string",
         "_msg-Type": "string",
-        "instance_id": "device_mvwo1uth",
-        "_instance_id": "device_mvwo1uth",
+        "instance_id": "<DEVICE_ID>",
+        "_instance_id": "<DEVICE_ID>",
         "_instance_id-Type": "dropdown"
       },
       "Send_Text_Message_2": {
@@ -99,8 +99,8 @@
         "_msg": "البلوبرنت نود ٣ — من الجهاز <NUMBER> (حساب 011)",
         "_jid-Type": "string",
         "_msg-Type": "string",
-        "instance_id": "whats360user",
-        "_instance_id": "whats360user",
+        "instance_id": "<DEVICE_ID>",
+        "_instance_id": "<DEVICE_ID>",
         "_instance_id-Type": "dropdown"
       }
     },

@@ -59,7 +59,7 @@
             "sender_name": "Ahmed"
           },
           "timestamp": "<TIMESTAMP>",
-          "instance_id": "ab12cd34ef56"
+          "instance_id": "<DEVICE_ID>"
         },
         "query": {},
         "headers": {
@@ -235,7 +235,7 @@
             "message": "Hello group",
             "options": "",
             "media_url": "",
-            "instance_id": "device_mvwo1frf",
+            "instance_id": "<DEVICE_ID>",
             "contact_name": "Ahmed",
             "message_type": "text",
             "contact_phone": "<NUMBER>",
@@ -465,7 +465,7 @@
                   "media_type": "text",
                   "started_at": 0,
                   "daily_limit": 500,
-                  "instance_id": "ab12cd34ef56",
+                  "instance_id": "<DEVICE_ID>",
                   "completed_at": 0,
                   "instance_ids": "[\"ab12cd34ef56\"]",
                   "max_delay_ms": 7000,
