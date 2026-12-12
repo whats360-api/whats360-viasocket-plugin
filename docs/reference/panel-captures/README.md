@@ -13,6 +13,7 @@ one of these panels or against `manifest/whats360-manifest.json`.
 | `order_alert.txt` | Whats360 Order Alert | (order alert action) | Template, Source data, Phone path, Name path, Message, Media path, Country code |
 | `n_group2.txt` | Group Sender | `whats360_group_sender` | Device, Group ID, Message type, Text/caption, Media URL, Mention, Quote, Quote the reply, Keyword replies, Append keyword list, Reply type, Reply file URL, Contact name, Contact phone, Incoming message, incoming_jid, is_from_me, source |
 | `chatbot.txt` | Chatbot | `match_numbered_reply` | Device, Chat jid, Incoming message **only** (see note) |
+| `numreply.txt` | Numbered Option Reply | `numbered_option_reply` | Keyword map, Matching mode, Catch-all label (trigger) |
 
 ## Note on the Chatbot panel
 
