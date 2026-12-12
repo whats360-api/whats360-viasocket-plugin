@@ -1,59 +1,83 @@
-# Match Numbered Reply
+# Chatbot
 
-<!-- hand-added page: the item is published in the app but has no generated page in the manifest export. Keep it when the manifest is regenerated. -->
+<!-- hand-added page. The row is published in the app; this page follows the live item, read on
+2026-12-12. Keep it when the manifest is regenerated. -->
 
-- key: `match_numbered_reply`
-- type: action (matching, sends nothing)
-- version: V1 published
+- key: `match_numbered_reply` (unchanged when the node was renamed, so existing links still work)
+- name in the app: **Chatbot**
+- type: action (CREATE / Send)
+- version: V19 published (action `row41he6p0oy`, live version record `rowgwqhgyihw`, read from the
+  API on 2026-12-12 at 18:07 EET)
+- history: the row went live first as **Match Numbered Reply**, a matcher that sent nothing. It now
+  sends replies and its name is Chatbot. The old matching description is kept at the end of this page
+  as history, not as the page's subject.
 
 ## What it does
 
-Takes the text of an incoming message and a keyword map, and returns which option it matched, so a
-flow can branch without a second trigger. Example: the message text comes from
-[Whats360 Webhook](../triggers/new_incoming_message.md) and this action returns the label and the
-index the flow branches on. It sends nothing and stores nothing; it is pure matching, and its code was
-run against a set of replies rather than inspected.
+Answers a direct WhatsApp message from keyword rules. It reads the incoming text, finds the first rule
+that matches, and sends that rule's reply: text, or a file with an optional caption. It can quote the
+customer's message above the reply, and it carries a default guard that returns without sending when
+the message is a group message or one the node's own device sent.
 
-بياخد نص رسالة واردة وخريطة كلمات، ويرجّع الخيار اللي اطابق علشان الفلو يفرّع من غير تريجر تاني.
-ما بيبعتش وما بيخزّنش، هو مطابقة بس.
+It runs on the Whats360 Webhook trigger and does nothing without it: no incoming message, no reply.
+
+**بيرد على رسالة واتساب مباشرة بقواعد كلمات مفتاحية.** بيقرا نص الرسالة الواردة، بيلاقي أول قاعدة مطابقة، وبيبعت ردها:
+نص، أو ملف مع تعليق اختياري. ويقدر يقتبس رسالة العميل فوق الرد، وفيه حارس افتراضي بيرجع من غير إرسال لو الرسالة جاية من
+جروب أو من نفس الجهاز. بيشتغل على تريجر Whats360 Webhook بس.
 
 ## Fields / الحقول
 
-| field | label | required | what it is | example |
+| key | label | type | required | what it is |
 |---|---|---|---|---|
-| `message_text` | Incoming message text | required | The text to match, usually mapped from Whats360 Webhook. | `body.message.content` |
-| `keyword_map` | Keyword map (one per line) | required | One line per option, as label followed by its keywords. Longer keywords first. | line 1 `1) Shipping \| shipping, ship` |
-| `match_mode` | Matching mode | required | `contains` (default), whole word, or the whole message. | `contains` |
-| `catch_all` | Catch-all label | optional | The label used when nothing matches. | `Other` |
+| `instance_id` | الجهاز (Instance ID) / Device | dropdown | required | The Whats360 device that sends the reply. The list comes from the connection you picked. |
+| `jid` | jid المحادثة / Chat jid | string | required | The chat to answer: map `chat_jid` from Whats360 Webhook. A direct chat, not a group. |
+| `incoming_message` | الرسالة الواردة / Incoming message | string | required | The text the rules match against: map `content` from the trigger. |
+| `keyword_replies` | الردود بالكلمات المفتاحية / Keyword replies | string | optional | One rule per line: keywords (English commas) \| match mode \| reply text \| optional reply type \| optional file URL. |
+| `reply_type` | نوع الرد الافتراضي / Default reply type | dropdown | optional | Used when a rule names no type. |
+| `reply_media_url` | رابط ملف الرد الافتراضي / Default reply file URL | string | optional | Used when a rule names no file URL. |
+| `message` | النص أو التعليق / Text or caption | string | optional | A plain message sent when no rule matched. |
+| `message_type` | نوع الرسالة / Message type | dropdown | optional | The type of that plain message. |
+| `media_url` | رابط الملف / Media URL | string | optional | Required when the plain message is an image, video, audio or document. |
+| `options_question` | سؤال القايمة / Question above the list | string | optional | Sends a question with a numbered list under it. |
+| `options` | خيارات القايمة / Options | string | optional | One option per line. |
+| `append_keywords` | قايمة الكلمات تحت الرسالة / Append keyword list | dropdown | optional | When yes, the keyword list is appended under the message text. |
+| `contact_name` | اسم العميل / Contact name | string | optional | Fills `{name}` in the reply. |
+| `contact_phone` | رقم العميل / Contact phone | string | optional | Fills `{phone}` in the reply. |
+| `quote` | الاقتباس / Quote | string | optional | An optional quote of the customer's message. |
+| `quote_reply` | اقتباس الرد / Quote the reply | dropdown | optional | On: the reply quotes the incoming message. Off: the reply goes out plain. Default yes. |
+| `node_guide` | الدليل / Node guide | string | optional | The in-node guide: what the node does, the device list, the rule grammar and the traps. |
+| `is_from_me` | is_from_me / From me | string | optional | Map the trigger's `is_from_me`. When true the node returns without sending, so the flow never answers its own outgoing messages. |
+| `is_group` | is_group | string | optional | Map the trigger's `is_group`. A group message gets no reply from this node. |
+| `source` | المصدر / Source | string | optional | The message source from the webhook. The node reads it from the body itself; mapping it is not required. |
 
-## Returns / المخرجات
+## Behaviour
 
-The matched label, its index, and whether it matched. Unmatched text returns matched false with the
-catch-all label, so the flow can answer it instead of dropping it.
+- **Rules, one per line.** Keywords separated by English commas, then the match mode, then the reply.
+  The first rule that matches wins, so put the longer, more specific keywords above the shorter ones.
+- **Reply types.** Text, or a file with a caption: image, document, audio or video. A rule can set its
+  own type and file URL; the two default fields cover the rest.
+- **Quoting.** `quote_reply` on means the reply quotes the incoming message; `quote` carries an
+  explicit quote when you want to control it. This is a quote inside the text, not a WhatsApp reply
+  that is linked to the original message: the Whats360 send endpoint has no reply parameter.
+- **The guard.** `is_from_me` true means the message came from the node's own device, and the node
+  returns without sending. `is_group` true means a group message, and the node does not answer it.
+  Both are what keep a flow from answering itself in a loop.
+- **Numbered options inside the node.** `options_question` and `options` send a question with a
+  numbered list, and `append_keywords` adds the keyword list under the text. The matching itself is
+  this node's keyword matching, so a numbered answer is matched like any other keyword.
 
-## Errors / الأخطاء
+## What it does not do
 
-| what happens | what to do |
-|---|---|
-| Empty map. | Nothing matches, by design. Fill the map before relying on the branch. |
-| Wrong option matched. | Put the longer keyword above the shorter one, or switch mode to whole word. |
-| Text arrives empty. | Map the Whats360 Webhook's `message` field, not the whole body, into the message text field. |
+- It does not fire on its own: Whats360 Webhook receives the message, this node answers it.
+- It does not answer group messages, by default.
+- It stores nothing. Matching happens against the rules on the node, not against a question it sent
+  earlier in another run.
+- It cannot reply as a linked reply to the original message; the quote is text.
 
-## Worked example / مثال
+## History: the node as Match Numbered Reply
 
-Map `1) Shipping | shipping, ship`, mode `contains`, text `1`. It matches option 1 with index 1, and
-the leading number is stripped from the label. The same code matched `١` in whole-message mode and
-returned matched false with the catch-all label for an unmatched reply.
-
-## Limits and traps / الحدود والمصايد
-
-- **First match in list order wins**, and in contains mode a shorter prefix beats a longer keyword
-  that comes after it.
-- **It is not a trigger.** It needs text from somewhere; it cannot start a flow.
-- **No storage.** One open question at a time, same as the pair it belongs to.
-
-## Where it fits / مكانها في الفلو
-
-The third member of the numbered options set: Send Numbered Options asks, this action matches inside
-one flow, and Numbered Option Reply does the same job as a trigger. The worked build is in
-[chat-bot-shipping.md](../nodes/chat-bot-shipping.md).
+The row was first published as a pure matcher: it took the incoming text and a keyword map and
+returned which option matched, so a flow could branch without a second trigger. It sent nothing and
+stored nothing. That behaviour is now part of Chatbot, and the trigger that still exposes the match as
+event data is [Numbered Option Reply](../triggers/numbered_option_reply.md), which adds `body.reply`
+with `matched`, `option_label`, `option_index`, `match_mode` and `options_known`.

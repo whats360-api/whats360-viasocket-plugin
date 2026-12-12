@@ -153,8 +153,8 @@
    "key": "send_numbered_options",
    "type": "action",
    "rowid": "rowjft0iu8w0",
-   "latest_version": "rowshgms7oci",
-   "versions": 1
+   "latest_version": "rowc4fhg714m",
+   "versions": 6
   },
   {
    "key": "send_text_message",
@@ -202,8 +202,8 @@
    "key": "numbered_option_reply",
    "type": "trigger",
    "rowid": "rowimgvzknr4",
-   "latest_version": "rowc6jhwpr8c",
-   "versions": 4
+   "latest_version": "rowe6h3q4hz0",
+   "versions": 9
   },
   {
    "key": "outgoing_message_sent",
