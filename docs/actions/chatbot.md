@@ -14,6 +14,12 @@ no mention handling, first matching rule wins.
 محرك نود جروب سندر بس على المحادثات المباشرة: من غير متغيرات جروبات، ومن غير mention، وأول
 قاعدة بتطابق هي اللي بترد.
 
+**EN** — The flow is two nodes: the Whats360 Webhook trigger and this node. No third node is needed,
+and nothing is sent without an incoming message.
+
+**AR** — الفلو نودين: تريجر Whats360 Webhook والنود دي. مش محتاج نود تالتة، ومفيش إرسال من غير
+رسالة واردة.
+
 ## When to use it / امتى تستخدمه
 
 **EN** — Inside a flow whose trigger is the Whats360 Webhook, on an incoming direct-chat
