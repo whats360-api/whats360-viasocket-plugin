@@ -1130,12 +1130,6 @@ CH_TRIGGERS_OUT = node_chapter(
          "تريجر Message Send Failed: نفس الرابط، وحدث إرسال فشل"),
         ("shot", "guide/shots/panel-trigger-subscription-ending.png",
          "تريجر Subscription Ending: نفس الرابط، وحدث انتهاء الاشتراك"),
-        ("h2", "أخطاء شائعة في التريجرات"),
-        ("ul", ["شغلنا Outgoing Message Sent في نفس الفلو اللي بيبعت، فكل رسالة بتعمل تشغيل جديد للفلو. "
-                "لازم شرط يوقف التكرار (رقم الرسالة أو علامة في الشيت).",
-                "افترضنا إن Message Send Failed معناه إن الرسالة اتقفلت، وهو مجرد إشعار: الإرسال مش بيتعاد لوحده.",
-                "اختبرنا Subscription Ending بمحاولة تفعيله يدويا، ومفيش طريقة: هو حدث من Whats360 نفسه.",
-                "نسينا نسجل body كامل في التريجرات دي، ولما حصل فشل حقيقي مكناش عارفين سبب أي رسالة بالظبط."]),
     ],
     [],
     ["شغلنا Outgoing Message Sent جوه نفس الفلو اللي بيبعت، فبقى تشغيل متكرر بلا نهاية.",
@@ -1155,21 +1149,25 @@ def _status_rows():
     return list(_csv.DictReader(lines))
 
 
+def _state_counts(rows):
+    from collections import Counter
+    c = Counter(r["state"] for r in rows)
+    order = ["Tested", "Documented only", "Tested جزئيا", "متوفرة"]
+    return [(st, c[st]) for st in order if c[st]] + [(st, n) for st, n in c.items() if st not in order]
+
+
 def build_status_chapter():
     rows = _status_rows()
     blocks = [
         ("p", "الفصل ده بيقول الحقيقة عن كل نود: هل جربناه بإيدينا، ولا هو مبني وموثق بس، ولا ناقص. "
               "الفرق مهم لأن النود اللي اتجرب إحنا شايفينه بيشتغل على حساب حقيقي، والنود اللي موثق بس "
               "وصفه مبني على الـ manifest واللوحة، وممكن يطلع فيه سلوك مش مكتوب."),
-        ("note", "الأرقام: %d نود في الـ manifest (%d action و%d triggers)، منهم %d اتجربوا فعليا، "
-                 "و%d موثقين بس، و%d اتجرب جزئيا. نفس الجدول في الريبو في "
+        ("note", "الأرقام: %d نود في الـ manifest (%d action و%d triggers): %s. نفس الجدول في الريبو في "
                  "docs/reference/node-status.csv." % (
                      len(rows),
                      sum(1 for r in rows if r.get("type") == "action"),
                      sum(1 for r in rows if r.get("type") == "trigger"),
-                     sum(1 for r in rows if r["state"] == "Tested"),
-                     sum(1 for r in rows if r["state"] == "Documented only"),
-                     sum(1 for r in rows if r["state"] not in ("Tested", "Documented only")))),
+                     "، ".join("%s %d" % (st, n) for st, n in _state_counts(rows)))),
         ("h2", "الجدول"),
     ]
     tbl = [["النود", "النوع", "الإصدار", "الحالة", "الدليل"]]
