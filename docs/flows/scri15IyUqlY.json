@@ -1,0 +1,207 @@
+{
+  "_note": "Sanitised export of a live Whats360 flow. Phone numbers, JIDs, device ids and auth/connection ids are placeholders. Block metaData is pruned to the chosen action, its version and its selected values; the plug definition it caches (source code, input schema, help) is not part of the flow.",
+  "source": {
+    "flow_id": "scri15IyUqlY",
+    "read_at": "2026-12-12T17:34:45.764Z",
+    "api": "flow-api.viasocket.com/projects/proj20642/scripts/scri15IyUqlY?type=flow"
+  },
+  "flow": {
+    "title": "Chatbot 011 v2",
+    "description": "# الفلو: Chatbot 011 v2\n\n## بيعمل إيه\n\nفلو نودين: تريجر Whats360 Webhook بيستقبل الرسالة الواردة، ونود Chatbot بترد عليها بقاعدة كلمة مفتاحية.\nالرد بيطلع نص أو ملف حسب القاعدة. مفيش نود تالتة، ومفيش إرسال من غير رسالة واردة.\n\n## التريجر\n\n- Whats360 Webhook (`trigger`)، على جهاز الحساب اللي بيستقبل الرسايل\n- معاه نصوص الدليل: `single_send_warning` و`node_guide` و`setup_guide`\n\n## الاتصال والجهاز\n\n- الاتصال: اتصال Whats360 على الحساب\n- الجهاز: نفسه الجهاز اللي عليه صف الويب هوك، لأن الرد لازم يطلع من نفس الرقم اللي الناس بتبعت عليه\n- المستقبل: `chat_jid` من الرسالة الواردة، مش رقم مكتوب بإيد\n\n## القواعد الخمس\n\n| # | الكلمات | الوضع | الرد | النوع | الملف |\n|---|---|---|---|---|---|\n| ١ | سعر | كلمة | سعر الشحن 50 جنيه | نص | — |\n| ٢ | شحن | كلمة | الشحن من 3 لـ 5 أيام | ملف PDF | `1-shipping-policy.pdf` |\n| ٣ | استرجاع | كلمة | الاسترجاع خلال 14 يوم | صورة | `2-test.jpg` |\n| ٤ | عنوان | كلمة | العنوان: المنصورة شارع الجيش | فيديو | `1-4-test.mp4` |\n| ٥ | مواعيد | كلمة | شغالين من 9 صباحاً لـ 6 مساءً | صوت | `1-test.mp3` |\n\nالملفات مستضافة على مسار المستودع العام (`docs/assets/test/`) عشان Whats360 ينزّلها بنفسه وقت الإرسال.\n\n## طريقة النجاح المثبتة\n\n**الإعداد الصح**: التريجر على الجهاز المستقبل، و`jid` = `{{body.message.chat_jid}}`، والجهاز هو المستقبل،\nوكل قاعدة في سطر: الكلمات | الوضع | نص الرد | نوع الرد | رابط الملف.\n\n**القيم اللي اشتغلت**: الوضع `كلمة` (whole word) مع كلمات عربية مفردة، وردود نص وملف PDF وصورة وفيديو وصوت.\n\n**حقول بتكسر النود**: رقم مكتوب بإيد في `jid` (`invalid jid`)؛ استخدام `sender_jid` كمستقبل (LID مش رقم)؛\nجهاز مختلف عن اللي استقبل؛ سطر قاعدة من غير الوضع لما الوضع مش الافتراضي.\n\n**الدليل**: مجرّب فعلاً من تليفون المالك في 2026-12-12: خمس رسايل واردة وخمس ردود وصلت كاملة — نص، وملف PDF،\nوصورة، وفيديو، وصوت — من نفس المحادثة ومن نفس الجهاز.\n\n## حدود\n\n- سؤال واحد مفتوح لكل فلو: النود مابتخزّنش حاجة، والمطابقة على القواعد المكتوبة على النود.\n- الرد نص مش رد مرتبط بالرسالة الأصلية؛ الاقتباس جوه النص.\n- الأزرار غير موجودة في الـAPI، فأي «خيارات» لازم تكون نص.\n- الميديا بتتنزّل من الرابط وقت الإرسال، فلو الرابط مش عام أو بيرفض غير المتصفح، النود بتفشل.\n",
+    "trigger": {
+      "name": "trigger",
+      "type": "published",
+      "userId": "<USER_ID>",
+      "iconUrl": "https://raw.githubusercontent.com/whats360-api/whats360-viasocket-plugin/main/assets/whats360-icon-512.png",
+      "perform": null,
+      "actionId": "rowb8fw7rd79",
+      "authType": null,
+      "inputJson": {
+        "steps": {
+          "root": [
+            "single_send_warning",
+            "node_guide",
+            "setup_guide"
+          ]
+        },
+        "blocks": {
+          "node_guide": {
+            "key": "node_guide",
+            "help": "⚠️ إرسال فردي: رقم واحد ورسالة واحدة. ممنوع تستخدمها لقايمة مستلمين، لأنها بتبعت ورا بعضها من غير فواصل. للإرسال الجماعي استخدم نود الحملات.\nSingle send only: one recipient, one message. Do not use with a recipient list, sends fire back to back with no spacing. Use the campaign action for bulk sends.\n\nWHATS360 WEBHOOK — this node is a webhook receiver. It makes its own webhook URL when you add it to a flow. It holds no connection, no device and no account field, and it asks for no key: nothing on the node picks an account. The account is bound on the Whats360 side, by the webhook row you create there that posts to this URL.\n\nSETUP — required, in this order. The node generates its URL; you paste it into your Whats360 account.\n1. In ViaSocket, add Whats360 Webhook to the flow, open the step and copy the webhook URL it shows (https://flow.sokt.io/func/...).\n2. In Whats360, left menu → Webhooks (whats360.live/user/webhooks).\n3. Fill اسم الويب هوك (webhook name) with any name you will recognise, e.g. the flow name.\n4. Leave the direction on إرسال بيانات (عند الإرسال) (send data, on send). Do not switch it to استقبال بيانات (عند الاستقبال).\n5. Paste the URL from step 1 into URL.\n6. Under أنواع الأحداث — اختر متى يتم تفعيل الويب هوك, tick رسالة واردة (incoming message).\n7. Leave Secret (اختياري — للتحقق من مصدر الطلبات) empty. Whats360 does not document how it sends this value, so the trigger cannot check it.\n8. Save the row: it appears at the top of the Webhooks list.\n9. Turn the row on with its activate switch.\n10. Send a WhatsApp message to the device that belongs to that account: a new run appears in the flow's run log with the message text and chat_jid.\n\nخطوات الإعداد (إجباري، بالترتيب): 1) في فيسوكيت ضيف Whats360 Webhook وانسخ رابط الويب هوك اللي بتعرضه. 2) في Whats360 افتح Webhooks. 3) املأ اسم الويب هوك. 4) سيب الاتجاه على إرسال بيانات (عند الإرسال). 5) الصق الرابط في URL. 6) تحت أنواع الأحداث علّم على رسالة واردة. 7) سيب Secret (اختياري) فاضي. 8) احفظ الصف. 9) فعّله من سويتش التفعيل. 10) ابعت رسالة على الجهاز: رَن بيظهر في سجل التشغيل.\n\nWHY NO CONNECTION-BASED TRIGGER: the Whats360 public API has 22 endpoints — send (send-text, send-image, send-video, send-audio, send-doc), devices (instances, connect, disconnect, status, qr, delete) and campaigns. None reads received messages and none lists conversations, so a polling trigger that selects a connection cannot be built. The webhook is the only receive route. ليه مفيش تريجر بكونكشن: الـAPI فيه 22 endpoint بس (إرسال وأجهزة وحملات)، ومفيش واحد بيقرا الرسايل الواردة أو بيرجّع محادثات، فمفيش حاجة تريجر polling يسألها.\n\nPayload: phone, message, chat_jid, media_url, timestamp, message_id, instance_id, sender_name, is_group. Use message_id as the duplicate guard. Whats360 sends no signature and no secret header, so treat the body as data, not as proof of origin.\n\nGROUP MESSAGES — the trigger fires for WhatsApp group messages exactly as for direct chats. body.message.is_group is true for a group and false for a direct chat. body.message.chat_jid is the conversation to answer in, and for a group it ends in @g.us. In a group the sender arrives as body.message.sender_jid, a linked id ending in @lid, plus body.message.sender_name; group events carry no phone number for the sender, so a flow that needs the sender's number cannot be built from them. Mentions are not supported by the send actions: there is no field and no API parameter for them. Sending to a group JID is described by the send actions' recipient field (a JID ending in @g.us) but has not been verified against the API, so test it before relying on it.\nرسائل الجروبات — التريجر بيشتغل على رسايل جروبات واتساب زي الفردية بالظبط. is_group بتبقى true للجروب وfalse للمحادثة الفردية. وchat_jid هو المحادثة اللي ترد فيها، وفي الجروب بينتهي بـ@g.us. وفي الجروب المرسل بييجي في sender_jid كمعرّف LID بينتهي بـ@lid مع sender_name، ومفيش رقم هاتف للمرسل في رسايل الجروبات، فالفلو اللي محتاج رقم المرسل مينفعش يتبني منها. المنشن مش مدعوم في أكشنات الإرسال: مفيش خانة ولا باراميتر في الـAPI. والإرسال على JID جروب مكتوب في وصف خانة المستقبل (JID بينتهي بـ@g.us) بس لسه ما اتأكدش على الـAPI، فجرّبه قبل ما تعتمد عليه.\nProven from one live group message (event message_incoming, is_group true, chat_jid ending @g.us). مُثبت من رسالة جروب حقيقية واحدة.",
+            "type": "help",
+            "dependsOn": []
+          },
+          "setup_guide": {
+            "key": "setup_guide",
+            "help": "<div style=\"font-family: Arial, sans-serif; line-height: 1.6;\"><p><strong>🔗 Webhook Setup — required, in this order</strong></p><p>This node is a webhook receiver. It makes its own URL and holds <strong>no connection, no device and no account field</strong>. The account is bound in Whats360 by the row you create there.</p><ol><li>In ViaSocket, add <strong>Whats360 Webhook</strong> and copy the <strong>webhook URL</strong> the step shows.</li><li>In Whats360 open <strong>Webhooks</strong> (whats360.live/user/webhooks).</li><li>Fill <strong>اسم الويب هوك</strong> (webhook name) with any name you will recognise.</li><li>Leave the direction on <strong>إرسال بيانات (عند الإرسال)</strong>; do not switch it to استقبال بيانات.</li><li>Paste the URL into <strong>URL</strong>.</li><li>Under <strong>أنواع الأحداث</strong> tick <strong>رسالة واردة</strong> (incoming message).</li><li>Leave <strong>Secret (اختياري)</strong> empty: Whats360 does not document how it sends it, so the trigger cannot check it.</li><li>Save the row, then turn it on with its <strong>activate</strong> switch. The row shows as active.</li><li>Send a WhatsApp message to the device: a run appears in the flow's run log.</li></ol><p><strong>⚠️ No polling trigger exists:</strong> the Whats360 API has 22 endpoints (send, devices, campaigns) and none reads received messages or lists conversations, so a trigger that selects a connection cannot be built. The webhook is the only receive route.</p><p><strong>⚠️ What this webhook does not give you:</strong> no signature and no secret header, so treat the body as data, not proof of origin. Use <strong>message_id</strong> as the duplicate guard.</p><p><strong>👥 Group messages / رسائل الجروبات</strong></p><ul><li>The trigger fires for group messages exactly as for direct chats; <code>body.message.is_group</code> tells them apart. / التريجر بيشتغل على رسايل الجروبات زي الفردية، و<code>is_group</code> بتفرّق بينهم.</li><li><code>body.message.chat_jid</code> is the conversation to answer in; for a group it ends in <code>@g.us</code>. / <code>chat_jid</code> هو المحادثة اللي ترد فيها، وفي الجروب بينتهي بـ<code>@g.us</code>.</li><li>In a group the sender is a linked id ending in <code>@lid</code> plus the display name, not a phone number. / في الجروب المرسل معرّف LID بينتهي بـ<code>@lid</code> مع اسم العرض، مش رقم هاتف.</li><li>Mentions are not supported by the send actions: no field, no API parameter. / المنشن مش مدعوم في أكشنات الإرسال: مفيش خانة ولا باراميتر.</li><li>Sending to a group JID is described by the send actions recipient field but not yet verified against the API. / الإرسال على JID جروب موصوف في خانة المستقبل بس لسه ما اتأكدش على الـAPI.</li></ul><p><strong>Proven from one live group message</strong>: event <code>message_incoming</code>, <code>is_group</code> true, <code>chat_jid</code> ending <code>@g.us</code>, sender as <code>@lid</code>. / <strong>مُثبت من رسالة جروب حقيقية واحدة.</strong></p></div>",
+            "type": "help",
+            "dependsOn": []
+          },
+          "single_send_warning": {
+            "key": "single_send_warning",
+            "help": "⚠️ إرسال فردي: رقم واحد ورسالة واحدة. ممنوع تستخدمها لقايمة مستلمين، لأنها بتبعت ورا بعضها من غير فواصل. للإرسال الجماعي استخدم نود الحملات.\nSingle send only: one recipient, one message. Do not use with a recipient list, sends fire back to back with no spacing. Use the campaign action for bulk sends.",
+            "type": "help",
+            "dependsOn": []
+          }
+        },
+        "inputFields": [
+          {
+            "key": "single_send_warning",
+            "help": "⚠️ إرسال فردي: رقم واحد ورسالة واحدة. ممنوع تستخدمها لقايمة مستلمين، لأنها بتبعت ورا بعضها من غير فواصل. للإرسال الجماعي استخدم نود الحملات.\nSingle send only: one recipient, one message. Do not use with a recipient list, sends fire back to back with no spacing. Use the campaign action for bulk sends.",
+            "type": "help"
+          },
+          {
+            "key": "node_guide",
+            "help": "⚠️ إرسال فردي: رقم واحد ورسالة واحدة. ممنوع تستخدمها لقايمة مستلمين، لأنها بتبعت ورا بعضها من غير فواصل. للإرسال الجماعي استخدم نود الحملات.\nSingle send only: one recipient, one message. Do not use with a recipient list, sends fire back to back with no spacing. Use the campaign action for bulk sends.\n\nWHATS360 WEBHOOK — this node is a webhook receiver. It makes its own webhook URL when you add it to a flow. It holds no connection, no device and no account field, and it asks for no key: nothing on the node picks an account. The account is bound on the Whats360 side, by the webhook row you create there that posts to this URL.\n\nSETUP — required, in this order. The node generates its URL; you paste it into your Whats360 account.\n1. In ViaSocket, add Whats360 Webhook to the flow, open the step and copy the webhook URL it shows (https://flow.sokt.io/func/...).\n2. In Whats360, left menu → Webhooks (whats360.live/user/webhooks).\n3. Fill اسم الويب هوك (webhook name) with any name you will recognise, e.g. the flow name.\n4. Leave the direction on إرسال بيانات (عند الإرسال) (send data, on send). Do not switch it to استقبال بيانات (عند الاستقبال).\n5. Paste the URL from step 1 into URL.\n6. Under أنواع الأحداث — اختر متى يتم تفعيل الويب هوك, tick رسالة واردة (incoming message).\n7. Leave Secret (اختياري — للتحقق من مصدر الطلبات) empty. Whats360 does not document how it sends this value, so the trigger cannot check it.\n8. Save the row: it appears at the top of the Webhooks list.\n9. Turn the row on with its activate switch.\n10. Send a WhatsApp message to the device that belongs to that account: a new run appears in the flow's run log with the message text and chat_jid.\n\nخطوات الإعداد (إجباري، بالترتيب): 1) في فيسوكيت ضيف Whats360 Webhook وانسخ رابط الويب هوك اللي بتعرضه. 2) في Whats360 افتح Webhooks. 3) املأ اسم الويب هوك. 4) سيب الاتجاه على إرسال بيانات (عند الإرسال). 5) الصق الرابط في URL. 6) تحت أنواع الأحداث علّم على رسالة واردة. 7) سيب Secret (اختياري) فاضي. 8) احفظ الصف. 9) فعّله من سويتش التفعيل. 10) ابعت رسالة على الجهاز: رَن بيظهر في سجل التشغيل.\n\nWHY NO CONNECTION-BASED TRIGGER: the Whats360 public API has 22 endpoints — send (send-text, send-image, send-video, send-audio, send-doc), devices (instances, connect, disconnect, status, qr, delete) and campaigns. None reads received messages and none lists conversations, so a polling trigger that selects a connection cannot be built. The webhook is the only receive route. ليه مفيش تريجر بكونكشن: الـAPI فيه 22 endpoint بس (إرسال وأجهزة وحملات)، ومفيش واحد بيقرا الرسايل الواردة أو بيرجّع محادثات، فمفيش حاجة تريجر polling يسألها.\n\nPayload: phone, message, chat_jid, media_url, timestamp, message_id, instance_id, sender_name, is_group. Use message_id as the duplicate guard. Whats360 sends no signature and no secret header, so treat the body as data, not as proof of origin.\n\nGROUP MESSAGES — the trigger fires for WhatsApp group messages exactly as for direct chats. body.message.is_group is true for a group and false for a direct chat. body.message.chat_jid is the conversation to answer in, and for a group it ends in @g.us. In a group the sender arrives as body.message.sender_jid, a linked id ending in @lid, plus body.message.sender_name; group events carry no phone number for the sender, so a flow that needs the sender's number cannot be built from them. Mentions are not supported by the send actions: there is no field and no API parameter for them. Sending to a group JID is described by the send actions' recipient field (a JID ending in @g.us) but has not been verified against the API, so test it before relying on it.\nرسائل الجروبات — التريجر بيشتغل على رسايل جروبات واتساب زي الفردية بالظبط. is_group بتبقى true للجروب وfalse للمحادثة الفردية. وchat_jid هو المحادثة اللي ترد فيها، وفي الجروب بينتهي بـ@g.us. وفي الجروب المرسل بييجي في sender_jid كمعرّف LID بينتهي بـ@lid مع sender_name، ومفيش رقم هاتف للمرسل في رسايل الجروبات، فالفلو اللي محتاج رقم المرسل مينفعش يتبني منها. المنشن مش مدعوم في أكشنات الإرسال: مفيش خانة ولا باراميتر في الـAPI. والإرسال على JID جروب مكتوب في وصف خانة المستقبل (JID بينتهي بـ@g.us) بس لسه ما اتأكدش على الـAPI، فجرّبه قبل ما تعتمد عليه.\nProven from one live group message (event message_incoming, is_group true, chat_jid ending @g.us). مُثبت من رسالة جروب حقيقية واحدة.",
+            "type": "help"
+          },
+          {
+            "key": "setup_guide",
+            "help": "<div style=\"font-family: Arial, sans-serif; line-height: 1.6;\"><p><strong>🔗 Webhook Setup — required, in this order</strong></p><p>This node is a webhook receiver. It makes its own URL and holds <strong>no connection, no device and no account field</strong>. The account is bound in Whats360 by the row you create there.</p><ol><li>In ViaSocket, add <strong>Whats360 Webhook</strong> and copy the <strong>webhook URL</strong> the step shows.</li><li>In Whats360 open <strong>Webhooks</strong> (whats360.live/user/webhooks).</li><li>Fill <strong>اسم الويب هوك</strong> (webhook name) with any name you will recognise.</li><li>Leave the direction on <strong>إرسال بيانات (عند الإرسال)</strong>; do not switch it to استقبال بيانات.</li><li>Paste the URL into <strong>URL</strong>.</li><li>Under <strong>أنواع الأحداث</strong> tick <strong>رسالة واردة</strong> (incoming message).</li><li>Leave <strong>Secret (اختياري)</strong> empty: Whats360 does not document how it sends it, so the trigger cannot check it.</li><li>Save the row, then turn it on with its <strong>activate</strong> switch. The row shows as active.</li><li>Send a WhatsApp message to the device: a run appears in the flow's run log.</li></ol><p><strong>⚠️ No polling trigger exists:</strong> the Whats360 API has 22 endpoints (send, devices, campaigns) and none reads received messages or lists conversations, so a trigger that selects a connection cannot be built. The webhook is the only receive route.</p><p><strong>⚠️ What this webhook does not give you:</strong> no signature and no secret header, so treat the body as data, not proof of origin. Use <strong>message_id</strong> as the duplicate guard.</p><p><strong>👥 Group messages / رسائل الجروبات</strong></p><ul><li>The trigger fires for group messages exactly as for direct chats; <code>body.message.is_group</code> tells them apart. / التريجر بيشتغل على رسايل الجروبات زي الفردية، و<code>is_group</code> بتفرّق بينهم.</li><li><code>body.message.chat_jid</code> is the conversation to answer in; for a group it ends in <code>@g.us</code>. / <code>chat_jid</code> هو المحادثة اللي ترد فيها، وفي الجروب بينتهي بـ<code>@g.us</code>.</li><li>In a group the sender is a linked id ending in <code>@lid</code> plus the display name, not a phone number. / في الجروب المرسل معرّف LID بينتهي بـ<code>@lid</code> مع اسم العرض، مش رقم هاتف.</li><li>Mentions are not supported by the send actions: no field, no API parameter. / المنشن مش مدعوم في أكشنات الإرسال: مفيش خانة ولا باراميتر.</li><li>Sending to a group JID is described by the send actions recipient field but not yet verified against the API. / الإرسال على JID جروب موصوف في خانة المستقبل بس لسه ما اتأكدش على الـAPI.</li></ul><p><strong>Proven from one live group message</strong>: event <code>message_incoming</code>, <code>is_group</code> true, <code>chat_jid</code> ending <code>@g.us</code>, sender as <code>@lid</code>. / <strong>مُثبت من رسالة جروب حقيقية واحدة.</strong></p></div>",
+            "type": "help"
+          }
+        ]
+      },
+      "serviceId": "rowytqjdijwn",
+      "actionName": "Whats360 Webhook",
+      "brandcolor": "#25D366",
+      "sampleData": {
+        "url": "https://flow.sokt.io/func/xxxxxxxx",
+        "body": {
+          "event": "message_incoming",
+          "phone": "<NUMBER>",
+          "message": {
+            "id": "3EB0C767D097B7C7C030",
+            "type": "text",
+            "source": "",
+            "content": "Hello, is my order ready?",
+            "chat_jid": "<PHONE>@s.whatsapp.net",
+            "is_group": false,
+            "media_url": "",
+            "timestamp": "2026-12-10T22:32:07Z",
+            "is_from_me": false,
+            "media_mime": "",
+            "sender_jid": "<NUMBER>@lid",
+            "sender_name": "Ahmed"
+          },
+          "timestamp": "<NUMBER>",
+          "instance_id": "<DEVICE_ID>"
+        },
+        "query": {},
+        "headers": {
+          "content-type": "application/json"
+        },
+        "attachment": {},
+        "requestType": "POST",
+        "viasocket_help": "Real shape of the webhook body. body.phone is your device number; the sender is body.message.sender_jid."
+      },
+      "canpaginate": false,
+      "description": "⚠️ إرسال فردي: رقم واحد ورسالة واحدة. ممنوع تستخدمها لقايمة مستلمين، لأنها بتبعت ورا بعضها من غير فواصل. للإرسال الجماعي استخدم نود الحملات.\nSingle send only: one recipient, one message. Do not use with a recipient list, sends fire back to back with no spacing. Use the campaign action for bulk sends.\n\nWhats360 Webhook is a webhook receiver. It makes its own webhook URL when you add it to a flow. It holds no connection, no device and no account field, and it asks for no key: nothing on the node picks an account. The account is bound on the Whats360 side, by the webhook row you create there that posts to this URL.\n\nSETUP — required, in this order. The node generates its URL; you paste it into your Whats360 account.\n1. In ViaSocket, add Whats360 Webhook and copy the webhook URL the step shows.\n2. In Whats360 open Webhooks (whats360.live/user/webhooks).\n3. Fill اسم الويب هوك (webhook name) with any name you will recognise.\n4. Leave the direction on إرسال بيانات (عند الإرسال); do not switch it to استقبال بيانات.\n5. Paste the URL into URL.\n6. Under أنواع الأحداث — اختر متى يتم تفعيل الويب هوك, tick رسالة واردة (incoming message).\n7. Leave Secret (اختياري — للتحقق من مصدر الطلبات) empty: Whats360 does not document how it sends it, so the trigger cannot check it.\n8. Save the row: it appears at the top of the Webhooks list.\n9. Turn the row on with its activate switch.\n10. Send a WhatsApp message to the device: a new run appears in the flow's run log.\n\nThere is no polling alternative: the Whats360 API has 22 endpoints (send, devices, campaigns) and none reads received messages or lists conversations, so a trigger that selects a connection cannot be built. The webhook is the only receive route.\n\nPayload: phone (the receiving device), message, chat_jid (the reply target a send action needs), media_url, timestamp, message_id, instance_id, sender_name. body.message carries sender_jid (a LID, not a phone number) and the same values. Use message_id as the duplicate guard: Whats360 sends no signature and no secret header, so treat the body as data, not proof of origin.\n\nبالعربي: النود مستقبِل ويب هوك، بتعمل رابطها بنفسها، ومفيها ولا كونكشن ولا جهاز ولا خانة حساب. الحساب بيتربط في Whats360 من صف الويب هوك اللي بيبعت على الرابط ده. الخطوات: 1) ضيف النود وانسخ الرابط اللي بتعرضه. 2) افتح Webhooks في Whats360. 3) املأ اسم الويب هوك. 4) سيب الاتجاه على إرسال بيانات (عند الإرسال). 5) الصق الرابط في URL. 6) علّم على رسالة واردة. 7) سيب Secret (اختياري) فاضي. 8) احفظ الصف. 9) فعّله من سويتش التفعيل. 10) ابعت رسالة على الجهاز: رَن بيظهر في سجل التشغيل. مفيش تريجر بكونكشن: الـAPI فيه 22 endpoint ومفيش واحد بيقرا الرسايل الواردة أو بيرجّع محادثات. استخدم message_id كحماية من التكرار.\n\nGroup messages: the trigger fires for WhatsApp groups exactly as for direct chats. body.message.is_group is true for a group; body.message.chat_jid is the chat to answer in and ends in @g.us for a group; the sender arrives as a @lid id with a display name, not a phone number. Mentions are not supported by the send actions, and sending to a group JID is described by the recipient field but not yet verified against the API.\nرسائل الجروبات: التريجر بيشتغل على الجروبات زي الفردية. is_group بتبقى true للجروب، وchat_jid هو المحادثة اللي ترد فيها وبينتهي بـ@g.us، والمرسل بييجي كمعرّف @lid مع اسم عرض مش رقم هاتف. المنشن مش مدعوم في أكشنات الإرسال، والإرسال على JID جروب موصوف في خانة المستقبل بس لسه ما اتأكدش على الـAPI.",
+      "inputFields": [
+        {
+          "key": "single_send_warning",
+          "help": "⚠️ إرسال فردي: رقم واحد ورسالة واحدة. ممنوع تستخدمها لقايمة مستلمين، لأنها بتبعت ورا بعضها من غير فواصل. للإرسال الجماعي استخدم نود الحملات.\nSingle send only: one recipient, one message. Do not use with a recipient list, sends fire back to back with no spacing. Use the campaign action for bulk sends.",
+          "type": "help"
+        },
+        {
+          "key": "node_guide",
+          "help": "⚠️ إرسال فردي: رقم واحد ورسالة واحدة. ممنوع تستخدمها لقايمة مستلمين، لأنها بتبعت ورا بعضها من غير فواصل. للإرسال الجماعي استخدم نود الحملات.\nSingle send only: one recipient, one message. Do not use with a recipient list, sends fire back to back with no spacing. Use the campaign action for bulk sends.\n\nWHATS360 WEBHOOK — this node is a webhook receiver. It makes its own webhook URL when you add it to a flow. It holds no connection, no device and no account field, and it asks for no key: nothing on the node picks an account. The account is bound on the Whats360 side, by the webhook row you create there that posts to this URL.\n\nSETUP — required, in this order. The node generates its URL; you paste it into your Whats360 account.\n1. In ViaSocket, add Whats360 Webhook to the flow, open the step and copy the webhook URL it shows (https://flow.sokt.io/func/...).\n2. In Whats360, left menu → Webhooks (whats360.live/user/webhooks).\n3. Fill اسم الويب هوك (webhook name) with any name you will recognise, e.g. the flow name.\n4. Leave the direction on إرسال بيانات (عند الإرسال) (send data, on send). Do not switch it to استقبال بيانات (عند الاستقبال).\n5. Paste the URL from step 1 into URL.\n6. Under أنواع الأحداث — اختر متى يتم تفعيل الويب هوك, tick رسالة واردة (incoming message).\n7. Leave Secret (اختياري — للتحقق من مصدر الطلبات) empty. Whats360 does not document how it sends this value, so the trigger cannot check it.\n8. Save the row: it appears at the top of the Webhooks list.\n9. Turn the row on with its activate switch.\n10. Send a WhatsApp message to the device that belongs to that account: a new run appears in the flow's run log with the message text and chat_jid.\n\nخطوات الإعداد (إجباري، بالترتيب): 1) في فيسوكيت ضيف Whats360 Webhook وانسخ رابط الويب هوك اللي بتعرضه. 2) في Whats360 افتح Webhooks. 3) املأ اسم الويب هوك. 4) سيب الاتجاه على إرسال بيانات (عند الإرسال). 5) الصق الرابط في URL. 6) تحت أنواع الأحداث علّم على رسالة واردة. 7) سيب Secret (اختياري) فاضي. 8) احفظ الصف. 9) فعّله من سويتش التفعيل. 10) ابعت رسالة على الجهاز: رَن بيظهر في سجل التشغيل.\n\nWHY NO CONNECTION-BASED TRIGGER: the Whats360 public API has 22 endpoints — send (send-text, send-image, send-video, send-audio, send-doc), devices (instances, connect, disconnect, status, qr, delete) and campaigns. None reads received messages and none lists conversations, so a polling trigger that selects a connection cannot be built. The webhook is the only receive route. ليه مفيش تريجر بكونكشن: الـAPI فيه 22 endpoint بس (إرسال وأجهزة وحملات)، ومفيش واحد بيقرا الرسايل الواردة أو بيرجّع محادثات، فمفيش حاجة تريجر polling يسألها.\n\nPayload: phone, message, chat_jid, media_url, timestamp, message_id, instance_id, sender_name, is_group. Use message_id as the duplicate guard. Whats360 sends no signature and no secret header, so treat the body as data, not as proof of origin.\n\nGROUP MESSAGES — the trigger fires for WhatsApp group messages exactly as for direct chats. body.message.is_group is true for a group and false for a direct chat. body.message.chat_jid is the conversation to answer in, and for a group it ends in @g.us. In a group the sender arrives as body.message.sender_jid, a linked id ending in @lid, plus body.message.sender_name; group events carry no phone number for the sender, so a flow that needs the sender's number cannot be built from them. Mentions are not supported by the send actions: there is no field and no API parameter for them. Sending to a group JID is described by the send actions' recipient field (a JID ending in @g.us) but has not been verified against the API, so test it before relying on it.\nرسائل الجروبات — التريجر بيشتغل على رسايل جروبات واتساب زي الفردية بالظبط. is_group بتبقى true للجروب وfalse للمحادثة الفردية. وchat_jid هو المحادثة اللي ترد فيها، وفي الجروب بينتهي بـ@g.us. وفي الجروب المرسل بييجي في sender_jid كمعرّف LID بينتهي بـ@lid مع sender_name، ومفيش رقم هاتف للمرسل في رسايل الجروبات، فالفلو اللي محتاج رقم المرسل مينفعش يتبني منها. المنشن مش مدعوم في أكشنات الإرسال: مفيش خانة ولا باراميتر في الـAPI. والإرسال على JID جروب مكتوب في وصف خانة المستقبل (JID بينتهي بـ@g.us) بس لسه ما اتأكدش على الـAPI، فجرّبه قبل ما تعتمد عليه.\nProven from one live group message (event message_incoming, is_group true, chat_jid ending @g.us). مُثبت من رسالة جروب حقيقية واحدة.",
+          "type": "help"
+        },
+        {
+          "key": "setup_guide",
+          "help": "<div style=\"font-family: Arial, sans-serif; line-height: 1.6;\"><p><strong>🔗 Webhook Setup — required, in this order</strong></p><p>This node is a webhook receiver. It makes its own URL and holds <strong>no connection, no device and no account field</strong>. The account is bound in Whats360 by the row you create there.</p><ol><li>In ViaSocket, add <strong>Whats360 Webhook</strong> and copy the <strong>webhook URL</strong> the step shows.</li><li>In Whats360 open <strong>Webhooks</strong> (whats360.live/user/webhooks).</li><li>Fill <strong>اسم الويب هوك</strong> (webhook name) with any name you will recognise.</li><li>Leave the direction on <strong>إرسال بيانات (عند الإرسال)</strong>; do not switch it to استقبال بيانات.</li><li>Paste the URL into <strong>URL</strong>.</li><li>Under <strong>أنواع الأحداث</strong> tick <strong>رسالة واردة</strong> (incoming message).</li><li>Leave <strong>Secret (اختياري)</strong> empty: Whats360 does not document how it sends it, so the trigger cannot check it.</li><li>Save the row, then turn it on with its <strong>activate</strong> switch. The row shows as active.</li><li>Send a WhatsApp message to the device: a run appears in the flow's run log.</li></ol><p><strong>⚠️ No polling trigger exists:</strong> the Whats360 API has 22 endpoints (send, devices, campaigns) and none reads received messages or lists conversations, so a trigger that selects a connection cannot be built. The webhook is the only receive route.</p><p><strong>⚠️ What this webhook does not give you:</strong> no signature and no secret header, so treat the body as data, not proof of origin. Use <strong>message_id</strong> as the duplicate guard.</p><p><strong>👥 Group messages / رسائل الجروبات</strong></p><ul><li>The trigger fires for group messages exactly as for direct chats; <code>body.message.is_group</code> tells them apart. / التريجر بيشتغل على رسايل الجروبات زي الفردية، و<code>is_group</code> بتفرّق بينهم.</li><li><code>body.message.chat_jid</code> is the conversation to answer in; for a group it ends in <code>@g.us</code>. / <code>chat_jid</code> هو المحادثة اللي ترد فيها، وفي الجروب بينتهي بـ<code>@g.us</code>.</li><li>In a group the sender is a linked id ending in <code>@lid</code> plus the display name, not a phone number. / في الجروب المرسل معرّف LID بينتهي بـ<code>@lid</code> مع اسم العرض، مش رقم هاتف.</li><li>Mentions are not supported by the send actions: no field, no API parameter. / المنشن مش مدعوم في أكشنات الإرسال: مفيش خانة ولا باراميتر.</li><li>Sending to a group JID is described by the send actions recipient field but not yet verified against the API. / الإرسال على JID جروب موصوف في خانة المستقبل بس لسه ما اتأكدش على الـAPI.</li></ul><p><strong>Proven from one live group message</strong>: event <code>message_incoming</code>, <code>is_group</code> true, <code>chat_jid</code> ending <code>@g.us</code>, sender as <code>@lid</code>. / <strong>مُثبت من رسالة جروب حقيقية واحدة.</strong></p></div>",
+          "type": "help"
+        }
+      ],
+      "performList": "const help = \"This is the exact shape Whats360 posts to your webhook URL. body.phone is YOUR device number, not the sender. The person who wrote in is body.message.sender_jid, a linked ID like <NUMBER>@lid, and it is NOT a phone number; body.message.sender_name is their WhatsApp name. The text is body.message.content, the message id is body.message.id - use it as the duplicate guard - and body.message.type tells you whether it is text, image, video, audio or document.\";\nreturn {\n  body: {\n    event: \"message_incoming\",\n    instance_id: \"ab12cd34ef56\",\n    message: {\n      chat_jid: \"<PHONE>@s.whatsapp.net\",\n      content: \"Hello, is my order ready?\",\n      id: \"3EB0C767D097B7C7C030\",\n      is_from_me: false,\n      is_group: false,\n      media_mime: \"\",\n      media_url: \"\",\n      sender_jid: \"<NUMBER>@lid\",\n      sender_name: \"Ahmed\",\n      source: \"\",\n      timestamp: \"2026-12-10T22:32:07Z\",\n      type: \"text\"\n    },\n    phone: \"<NUMBER>\",\n    timestamp: <NUMBER>\n  },\n  headers: { \"content-type\": \"application/json\" },\n  query: {},\n  requestType: \"POST\",\n  url: \"https://flow.sokt.io/func/xxxxxxxx\",\n  attachment: {},\n  viasocket_help: help\n};\n",
+      "serviceName": "Whats360 — WhatsApp API",
+      "triggerType": "manual_webhook",
+      "authIdLookup": "<AUTH_ID>",
+      "hasToPublish": false,
+      "selectedCreate": "rowb8fw7rd79",
+      "selectedValues": {
+        "authData": {},
+        "inputData": {
+          "hookUrl": "<WEBHOOK_URL>"
+        }
+      },
+      "transferOption": null,
+      "actionVersionId": "row5h0fpmbot",
+      "performSubscribe": null,
+      "modifyTriggerData": null,
+      "performUnsubscribe": null
+    },
+    "blocks": {
+      "Chatbot": {
+        "type": "plugin",
+        "status": "ACTIVE",
+        "iconUrl": "https://raw.githubusercontent.com/whats360-api/whats360-viasocket-plugin/main/assets/whats360-icon-512.png",
+        "service": {
+          "eventId": "row41he6p0oy",
+          "serviceId": "rowytqjdijwn",
+          "authVersionId": "<AUTH_ID>",
+          "actionVersionId": "rowgwqhgyihw"
+        },
+        "identifier": "func9NGFD1c2",
+        "metaData": {}
+      }
+    },
+    "order": {
+      "root": [
+        "Chatbot"
+      ],
+      "swtcbP96hQhc": []
+    }
+  },
+  "used_variables": {
+    "plugin": {
+      "Chatbot": {
+        "jid": "${context.req.body?.[\"message\"]?.[\"chat_jid\"]}",
+        "_jid": "${context.req.body?.[\"message\"]?.[\"chat_jid\"]}",
+        "_jid-Type": "string",
+        "instance_id": "<DEVICE_ID>",
+        "_instance_id": "<DEVICE_ID>",
+        "keyword_replies": "سعر | كلمة | سعر الشحن 50 جنيه\nشحن | كلمة | الشحن من 3 لـ 5 أيام | file | https://cdn.jsdelivr.net/gh/whats360-api/whats360-viasocket-plugin@main/docs/assets/test/1-shipping-policy.pdf\nاسترجاع | كلمة | الاسترجاع خلال 14 يوم | image | https://cdn.jsdelivr.net/gh/whats360-api/whats360-viasocket-plugin@main/docs/assets/test/2-test.jpg\nعنوان | كلمة | العنوان: المنصورة شارع الجيش | video | https://cdn.jsdelivr.net/gh/whats360-api/whats360-viasocket-plugin@main/docs/assets/test/1-4-test.mp4\nمواعيد | كلمة | شغالين من 9 صباحاً لـ 6 مساءً | audio | https://cdn.jsdelivr.net/gh/whats360-api/whats360-viasocket-plugin@main/docs/assets/test/1-test.mp3",
+        "_keyword_replies": "سعر | كلمة | سعر الشحن 50 جنيه\nشحن | كلمة | الشحن من 3 لـ 5 أيام | file | https://cdn.jsdelivr.net/gh/whats360-api/whats360-viasocket-plugin@main/docs/assets/test/1-shipping-policy.pdf\nاسترجاع | كلمة | الاسترجاع خلال 14 يوم | image | https://cdn.jsdelivr.net/gh/whats360-api/whats360-viasocket-plugin@main/docs/assets/test/2-test.jpg\nعنوان | كلمة | العنوان: المنصورة شارع الجيش | video | https://cdn.jsdelivr.net/gh/whats360-api/whats360-viasocket-plugin@main/docs/assets/test/1-4-test.mp4\nمواعيد | كلمة | شغالين من 9 صباحاً لـ 6 مساءً | audio | https://cdn.jsdelivr.net/gh/whats360-api/whats360-viasocket-plugin@main/docs/assets/test/1-test.mp3",
+        "incoming_message": "${context.req.body?.[\"message\"]?.[\"content\"]}",
+        "_incoming_message": "${context.req.body?.[\"message\"]?.[\"content\"]}",
+        "_instance_id-Type": "dropdown",
+        "_keyword_replies-Type": "string",
+        "_incoming_message-Type": "string"
+      }
+    },
+    "functions": {
+      "Chatbot": [
+        "context.req.body[\"message\"][\"chat_jid\"]",
+        "context.req.body[\"message\"][\"content\"]"
+      ]
+    },
+    "variables": {
+      "context.req.body[\"message\"][\"content\"]": {
+        "type": "string",
+        "usedInFunctions": [
+          "Chatbot"
+        ]
+      },
+      "context.req.body[\"message\"][\"chat_jid\"]": {
+        "type": "string",
+        "usedInFunctions": [
+          "Chatbot"
+        ]
+      }
+    },
+    "payloadData": {
+      "context": {
+        "req": {
+          "body": {
+            "message": {
+              "content": "your_value_here",
+              "chat_jid": "your_value_here"
+            }
+          }
+        }
+      }
+    }
+  }
+}

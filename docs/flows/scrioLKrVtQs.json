@@ -11,8 +11,8 @@
     "trigger": {
       "name": "trigger",
       "type": "published",
-      "userId": 25277,
-      "iconUrl": "https://affiegy.com/wp-content/uploads/2026/12/whats360-icon-512-b06d5966.png",
+      "userId": "<USER_ID>",
+      "iconUrl": "https://raw.githubusercontent.com/whats360-api/whats360-viasocket-plugin/main/assets/whats360-icon-512.png",
       "perform": null,
       "authType": null,
       "inputJson": {
@@ -67,7 +67,7 @@
             "sender_name": "Ahmed"
           },
           "timestamp": "<TIMESTAMP>",
-          "instance_id": "ab12cd34ef56"
+          "instance_id": "<DEVICE_ID>"
         },
         "query": {},
         "headers": {
@@ -105,7 +105,7 @@
       "selectedValues": {
         "authData": {},
         "inputData": {
-          "hookUrl": "https://flow.sokt.io/func/scrikxufVrsh"
+          "hookUrl": "<WEBHOOK_URL>"
         }
       },
       "transferOption": null,
@@ -118,7 +118,7 @@
       "Group_Sender": {
         "type": "plugin",
         "status": "ACTIVE",
-        "iconUrl": "https://affiegy.com/wp-content/uploads/2026/12/whats360-icon-512-b06d5966.png",
+        "iconUrl": "https://raw.githubusercontent.com/whats360-api/whats360-viasocket-plugin/main/assets/whats360-icon-512.png",
         "service": {
           "eventId": "rowq7a4i4y6x",
           "serviceId": "rowytqjdijwn",
@@ -146,9 +146,9 @@
         "_mention": "<NUMBER>",
         "_jid-Type": "string",
         "_quote-Type": "string",
-        "instance_id": "device_mvwo1uth",
+        "instance_id": "<DEVICE_ID>",
         "quote_reply": "yes",
-        "_instance_id": "device_mvwo1uth",
+        "_instance_id": "<DEVICE_ID>",
         "_quote_reply": "yes",
         "contact_name": "${context.req.body?.[\"message\"]?.[\"sender_name\"]}",
         "incoming_jid": "${context.req.body?.[\"message\"]?.[\"chat_jid\"]}",

@@ -11,8 +11,8 @@
     "trigger": {
       "name": "trigger",
       "type": "published",
-      "userId": 25277,
-      "iconUrl": "https://affiegy.com/wp-content/uploads/2026/12/whats360-icon-512-b06d5966.png",
+      "userId": "<USER_ID>",
+      "iconUrl": "https://raw.githubusercontent.com/whats360-api/whats360-viasocket-plugin/main/assets/whats360-icon-512.png",
       "perform": null,
       "authType": null,
       "inputJson": {
@@ -53,7 +53,7 @@
             "sender_name": "Ahmed"
           },
           "timestamp": "<TIMESTAMP>",
-          "instance_id": "ab12cd34ef56"
+          "instance_id": "<DEVICE_ID>"
         },
         "query": {},
         "headers": {
@@ -81,7 +81,7 @@
       "selectedValues": {
         "authData": {},
         "inputData": {
-          "hookUrl": "https://flow.sokt.io/func/scripp5DAWI7"
+          "hookUrl": "<WEBHOOK_URL>"
         }
       },
       "transferOption": null,
@@ -100,7 +100,7 @@
       "Send_Audio": {
         "type": "plugin",
         "status": "ACTIVE",
-        "iconUrl": "https://affiegy.com/wp-content/uploads/2026/12/whats360-icon-512-b06d5966.png",
+        "iconUrl": "https://raw.githubusercontent.com/whats360-api/whats360-viasocket-plugin/main/assets/whats360-icon-512.png",
         "service": {
           "eventId": "rownlm37kog2",
           "serviceId": "rowytqjdijwn",
@@ -113,7 +113,7 @@
       "Send_Image": {
         "type": "plugin",
         "status": "ACTIVE",
-        "iconUrl": "https://affiegy.com/wp-content/uploads/2026/12/whats360-icon-512-b06d5966.png",
+        "iconUrl": "https://raw.githubusercontent.com/whats360-api/whats360-viasocket-plugin/main/assets/whats360-icon-512.png",
         "service": {
           "eventId": "rowkemkvsw11",
           "serviceId": "rowytqjdijwn",
@@ -126,7 +126,7 @@
       "Send_Video": {
         "type": "plugin",
         "status": "ACTIVE",
-        "iconUrl": "https://affiegy.com/wp-content/uploads/2026/12/whats360-icon-512-b06d5966.png",
+        "iconUrl": "https://raw.githubusercontent.com/whats360-api/whats360-viasocket-plugin/main/assets/whats360-icon-512.png",
         "service": {
           "eventId": "row7wnlj2hpg",
           "serviceId": "rowytqjdijwn",
@@ -139,7 +139,7 @@
       "Send_Document": {
         "type": "plugin",
         "status": "ACTIVE",
-        "iconUrl": "https://affiegy.com/wp-content/uploads/2026/12/whats360-icon-512-b06d5966.png",
+        "iconUrl": "https://raw.githubusercontent.com/whats360-api/whats360-viasocket-plugin/main/assets/whats360-icon-512.png",
         "service": {
           "eventId": "rowa4hek7d73",
           "serviceId": "rowytqjdijwn",
@@ -152,7 +152,7 @@
       "Send_Text_Message": {
         "type": "plugin",
         "status": "ACTIVE",
-        "iconUrl": "https://affiegy.com/wp-content/uploads/2026/12/whats360-icon-512-b06d5966.png",
+        "iconUrl": "https://raw.githubusercontent.com/whats360-api/whats360-viasocket-plugin/main/assets/whats360-icon-512.png",
         "service": {
           "eventId": "row84wi1cooj",
           "serviceId": "rowytqjdijwn",
@@ -182,8 +182,8 @@
         "audiourl": "https://download.samplelib.com/mp3/sample-3s.mp3",
         "_audiourl": "https://download.samplelib.com/mp3/sample-3s.mp3",
         "_jid-Type": "string",
-        "instance_id": "whats360user",
-        "_instance_id": "whats360user",
+        "instance_id": "<DEVICE_ID>",
+        "_instance_id": "<DEVICE_ID>",
         "_audiourl-Type": "string",
         "_instance_id-Type": "dropdown"
       },
@@ -193,8 +193,8 @@
         "imageurl": "https://raw.githubusercontent.com/github/explore/main/topics/python/python.png",
         "_imageurl": "https://raw.githubusercontent.com/github/explore/main/topics/python/python.png",
         "_jid-Type": "string",
-        "instance_id": "whats360user",
-        "_instance_id": "whats360user",
+        "instance_id": "<DEVICE_ID>",
+        "_instance_id": "<DEVICE_ID>",
         "_imageurl-Type": "string",
         "_instance_id-Type": "dropdown"
       },
@@ -204,8 +204,8 @@
         "videourl": "https://test-videos.co.uk/vids/bigbuckbunny/mp4/h264/360/Big_Buck_Bunny_360_10s_1MB.mp4",
         "_jid-Type": "string",
         "_videourl": "https://test-videos.co.uk/vids/bigbuckbunny/mp4/h264/360/Big_Buck_Bunny_360_10s_1MB.mp4",
-        "instance_id": "whats360user",
-        "_instance_id": "whats360user",
+        "instance_id": "<DEVICE_ID>",
+        "_instance_id": "<DEVICE_ID>",
         "_videourl-Type": "string",
         "_instance_id-Type": "dropdown"
       },
@@ -215,9 +215,9 @@
         "docurl": "https://www.w3.org/WAI/ER/tests/xhtml/testfiles/resources/pdf/dummy.pdf",
         "_docurl": "https://www.w3.org/WAI/ER/tests/xhtml/testfiles/resources/pdf/dummy.pdf",
         "_jid-Type": "string",
-        "instance_id": "whats360user",
+        "instance_id": "<DEVICE_ID>",
         "_docurl-Type": "string",
-        "_instance_id": "whats360user",
+        "_instance_id": "<DEVICE_ID>",
         "_instance_id-Type": "dropdown"
       },
       "Send_Text_Message": {
@@ -229,8 +229,8 @@
         "_msg-Type": "string",
         "quote_ref": "",
         "_quote_ref": "",
-        "instance_id": "whats360user",
-        "_instance_id": "whats360user",
+        "instance_id": "<DEVICE_ID>",
+        "_instance_id": "<DEVICE_ID>",
         "contact_name": "${context.req.body?.[\"message\"]?.[\"sender_name\"]}",
         "_contact_name": "${context.req.body?.[\"message\"]?.[\"sender_name\"]}",
         "contact_phone": "${context.req.body?.[\"message\"]?.[\"chat_jid\"]}",
