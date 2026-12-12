@@ -79,7 +79,9 @@ deliberately left unmapped on the Chatbot node: `is_from_me` and `is_group`. A m
 hands the action the string `"false"`, which is truthy in a guard test and would drop every 1:1
 reply. The guard reads the webhook body directly instead, where the values are real booleans.
 
-Chatbot (`row41he6p0oy`, version V13, `rowr9vlfvfyq`):
+Chatbot (`row41he6p0oy`, version V19, `rowgwqhgyihw`). V13 (`rowr9vlfvfyq`) is the version these
+notes were first written against; V19 is current, read from the API on 12 December 2026 at 15:29
+before the developer hub went down, and not re-read since because the hub returned 520:
 
 ```js
 var __grpRaw = is_group;
@@ -91,7 +93,8 @@ var __grp = __grpRaw === true
 if (__grp) { return { skipped: true, reason: 'group message; this chatbot answers 1:1 chats only' }; }
 ```
 
-Group Sender (`rowq7a4i4y6x`, version V20, `rowf1o939i2e`):
+Group Sender (`rowq7a4i4y6x`, version V24, `rowobox2wocl`). V20 (`rowf1o939i2e`) is the version
+these notes were first written against; V24 is current, read the same way and at the same time:
 
 ```js
 var __in = incoming_jid, __fm = is_from_me, __src = source;
@@ -121,7 +124,7 @@ HTTP client stubbed, so any send attempt is recorded instead of performed. Three
 | jid `201030741766@s.whatsapp.net`, `is_group` false, content `zzz no match` | the action's own 400: `Text or caption is empty and no keyword rule matched, so there is nothing to send. Fill Text or caption, or add a rule for this message.` | 0 |
 | jid `201030741766@s.whatsapp.net`, `is_group` false, content `السلام عليكم` | reaches matching | 1, to `/api/v1/send-text` |
 
-A no-match is not silent in the published V13: the action raises that 400 instead of returning an
+A no-match is not silent in the published action: the action raises that 400 instead of returning an
 empty result. On 12 December a real 1:1 inbound that matched no keyword failed exactly that way,
 which is why the live proof needed a message that matches a rule.
 
