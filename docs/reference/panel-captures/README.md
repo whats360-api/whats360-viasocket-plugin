@@ -29,6 +29,6 @@ between the manifest and the UI, and it is recorded in `coverage-matrix.csv`.
 
 ## Redaction
 
-Placeholder values only. Phone numbers are the manifest placeholders (`201234567890`), the
+Placeholder values only. Phone numbers are the manifest placeholders (`201030741766`), the
 group id is `120363000000000000@g.us`, and the connection id is shown by the builder itself
 in masked form. No token, key or real identifier is stored here.

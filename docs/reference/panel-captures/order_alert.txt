@@ -61,17 +61,17 @@ Name path "..." found nothing in the payload. Available top-level keys: ... وMe
 Same fix for name and media.
 
 مثال ١: طلب شوبيفاي / Example 1: a Shopify order
-الطلب الواصل: {"order_number":1042,"total_price":"540.00","customer":{"first_name":"Ahmed","phone":"+20 100 000 0000"},"invoice_url":"https://example.com/invoice.pdf"}
+الطلب الواصل: {"order_number":1042,"total_price":"540.00","customer":{"first_name":"Ahmed","phone":"+20 103 074 1766"},"invoice_url":"https://example.com/invoice.pdf"}
 الإعداد: القالب Shopify، بيانات المصدر body، الرسالة: طلب رقم {{order}} لـ {{name}} اتأكد، الإجمالي {{total}} جنيه.
-النتيجة: phone = 201000000000 (اتشال منه + والمسافات)، name = Ahmed، message = طلب رقم 1042 لـ Ahmed اتأكد، الإجمالي 540.00 جنيه، media_url = رابط الفاتورة، media_type = document.
+النتيجة: phone = 201030741766 (اتشال منه + والمسافات)، name = Ahmed، message = طلب رقم 1042 لـ Ahmed اتأكد، الإجمالي 540.00 جنيه، media_url = رابط الفاتورة، media_type = document.
 
 مثال ٢: طلب ووكومرس / Example 2: a WooCommerce order
-الطلب الواصل: {"number":"1042","total":"540.00","billing":{"first_name":"Ahmed","phone":"01000000000"}}
+الطلب الواصل: {"number":"1042","total":"540.00","billing":{"first_name":"Ahmed","phone":"01030741766"}}
 الإعداد: القالب WooCommerce، بيانات المصدر body.
-النتيجة: phone = 201000000000 (الصفر اتستبدل بكود الدولة)، name = Ahmed، message = Order 1042 for Ahmed is confirmed, total 540.00.
+النتيجة: phone = 201030741766 (الصفر اتستبدل بكود الدولة)، name = Ahmed، message = Order 1042 for Ahmed is confirmed, total 540.00.
 
 كود الدولة وتنظيف الرقم / Country code and phone normalisation
-الرقم بيتنضف تلقائيًا: بتتشال منه علامة + والمسافات والشرط. ولو أول الرقم صفر، الصفر بيتستبدل بكود الدولة (افتراضي 20). يعني 01000000000 يبقى 20100000000، و+20 100 000 0000 يبقى 201000000000.
+الرقم بيتنضف تلقائيًا: بتتشال منه علامة + والمسافات والشرط. ولو أول الرقم صفر، الصفر بيتستبدل بكود الدولة (افتراضي 20). يعني 01030741766 يبقى 201030741766، و+20 103 074 1766 يبقى 201030741766.
 The number is cleaned automatically: the plus sign, spaces and dashes are removed, and a leading zero is replaced by the country code (default 20).
 
 ملاحظة مهمة / Important note
@@ -80,7 +80,7 @@ The path fields accept either a JSONPath such as $.customer.phone, or an already
 
 Turns the store payload a webhook trigger received into the phone, name, message, media URL and media type that the five send actions use. It receives nothing itself: the trigger receives the store event, and this node only translates it.
 
-Returns phone, name, message, media_url and media_type. The phone has +, spaces and dashes stripped, and a leading 0 is replaced by the country code (20 by default). Example: template Shopify, source data mapped to the trigger body, message "Order {{order}} for {{name}}, total {{total}}"; a paid order comes back as phone 201234567890, name Ahmed, the message with the order number and total filled in, and no media URL when the payload has no media path.
+Returns phone, name, message, media_url and media_type. The phone has +, spaces and dashes stripped, and a leading 0 is replaced by the country code (20 by default). Example: template Shopify, source data mapped to the trigger body, message "Order {{order}} for {{name}}, total {{total}}"; a paid order comes back as phone 201030741766, name Ahmed, the message with the order number and total filled in, and no media URL when the payload has no media path.
 
 Devices: one connection is tied to a single Whats360 account. That account may hold several devices, and the sending device is chosen per send action. A flow can use more than one connection, one per node, so a flow can send from two different Whats360 accounts; each node stores the connection you pick for it. To choose the connection: in the Connection field, click the connection itself, the one showing the key or the email. That opens the list of every connection on this plug; pick one and save, and it is stored on that node only. The chip next to it opens a rename box for the connection, not the choice of connection.
 الأجهزة: الاتصال الواحد في فيسوكيت بيتبط بحساب وتس 360 واحد. الحساب ده ممكن يكون فيه أكتر من جهاز، والجهاز بيتحدد في كل أكشن. والفلو الواحد يقدر يستخدم أكتر من اتصال، واحد لكل نود، يعني تقدر تبعت من حسابين واتس 360 مختلفين في نفس الفلو، وكل نود بتحفظ الاتصال اللي تختارها فيه. ولاختيار الاتصال: في خانة الاتصال، دوس على الاتصال نفسه، اللي مكتوب فيه المفتاح أو الإيميل. ده بيفتح قائمة كل الاتصالات المسجلة على البلاجن، تختار واحد وتحفظ، والاتصال بيتثبت على النود دي لوحدها. والشريحة اللي جنبه بتفتح إعادة تسمية الاتصال، مش اختياره.
@@ -89,7 +89,7 @@ Errors: Source data is required. / Message is required. / Source data is not a J
 
 Limits: this node only translates the payload; it sends nothing and calls nothing.
 
-يحوّل بيانات المتجر اللي وصلت للتريجر إلى الرقم والاسم والرسالة ولينك الميديا ونوعها، ودي اللي الخمس أكشنز بيبعتها. النود نفسها مش بتستقبل حاجة: التريجر هو اللي بيستقبل حدث المتجر، والنود دي بتترجمه بس. بترجع phone وname وmessage وmedia_url وmedia_type، والرقم بيتشال منه + والمسافات والشرطات، والصفر في الأول بيتحول لكود الدولة (20 افتراضيًا). مثال: تمبلت Shopify والـsource data مربوط بجسم التريجر ورسالة فيها {{order}} و{{name}} و{{total}}، فترجع الرقم 201234567890 والاسم Ahmed والرسالة بالطلب والإجمالي، ومن غير لينك ميديا لو الـpayload ملهوش مسار ميديا. الأخطاء: الحقول الناقصة بترجع بأسمائها، ورسالة المسار بتقول إن المسار مش موجود وبتطبع المفاتيح الموجودة. الحدود: النود بتترجم الـpayload بس، مش بتبعت ومش بتنادي أي حاجة.
+يحوّل بيانات المتجر اللي وصلت للتريجر إلى الرقم والاسم والرسالة ولينك الميديا ونوعها، ودي اللي الخمس أكشنز بيبعتها. النود نفسها مش بتستقبل حاجة: التريجر هو اللي بيستقبل حدث المتجر، والنود دي بتترجمه بس. بترجع phone وname وmessage وmedia_url وmedia_type، والرقم بيتشال منه + والمسافات والشرطات، والصفر في الأول بيتحول لكود الدولة (20 افتراضيًا). مثال: تمبلت Shopify والـsource data مربوط بجسم التريجر ورسالة فيها {{order}} و{{name}} و{{total}}، فترجع الرقم 201030741766 والاسم Ahmed والرسالة بالطلب والإجمالي، ومن غير لينك ميديا لو الـpayload ملهوش مسار ميديا. الأخطاء: الحقول الناقصة بترجع بأسمائها، ورسالة المسار بتقول إن المسار مش موجود وبتطبع المفاتيح الموجودة. الحدود: النود بتترجم الـpayload بس، مش بتبعت ومش بتنادي أي حاجة.
 
 Template
 
