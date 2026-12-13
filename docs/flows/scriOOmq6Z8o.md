@@ -19,9 +19,9 @@
 
 | # | النود | الأكشن | إصدار مربوط |
 |---|---|---|---|
-| ١ | `Send_Text_Message` | Send Text Message | `rowm08i3ax3f` (V14) |
-| ٢ | `Send_Text_Message_1` | Send Text Message | `rowm08i3ax3f` (V14) |
-| ٣ | `Send_Text_Message_2` | Send Text Message | `rowm08i3ax3f` (V14) |
+| ١ | `Send_Text_Message` | Send Text Message | `<ROW_ID>` (V14) |
+| ٢ | `Send_Text_Message_1` | Send Text Message | `<ROW_ID>` (V14) |
+| ٣ | `Send_Text_Message_2` | Send Text Message | `<ROW_ID>` (V14) |
 
 ## ملاحظات وحدود
 
