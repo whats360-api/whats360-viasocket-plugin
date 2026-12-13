@@ -151,11 +151,11 @@ Everything else in this repository is current: the real identifiers are redacted
 - **App Details (plugin description and icon)**: https://flow.viasocket.com/developer/<ORG_ID>/plugin/<ROW_ID>/pluginDetails
 - **Node panel screenshots**: none in this record yet. The node screenshots are being captured by the node review pass; this line is replaced with the file list once they are in the repository under `assets/screenshots/`.
 
-## Commits pending push
+## Commits and push
 
-The documentation changes for Order Collector, the counts, the example-number swap and the flow document are committed
-locally and not yet on GitHub: the connected GitHub account gives API reads only, and no git credential is available in
-the environment, so `git push` fails. The patch handed to the user carries the same commits.
+The repository is pushed to `main` on 2026-12-13: `de61270` carries the Arabic node guide, its source images and the
+removal of the 38-page PDF, and `baa4ab0` lists the guide in the README. Earlier documentation commits for Order
+Collector, the counts, the example-number swap and the flow document are on `main` as well.
 
 ## Coverage and the three exceptions
 
@@ -168,10 +168,13 @@ the environment, so `git push` fails. The patch handed to the user carries the s
 
 ## The Arabic node guide (PDF)
 
-- **File**: [guide/whats360-nodes-guide-ar.pdf](https://github.com/whats360-api/whats360-viasocket-plugin/blob/main/guide/whats360-nodes-guide-ar.pdf) · [raw](https://raw.githubusercontent.com/whats360-api/whats360-viasocket-plugin/main/guide/whats360-nodes-guide-ar.pdf) · 4001103 bytes, sha256 `08d7625bfe0529937e8c62c295613197f38eb18fee0e13ad3dcf7035c4a1aac3`. Pushed through git, so the name carries no numeric prefix. It replaces `guide/6-whats360-nodes-guide-ar.pdf` (38 pages), which is deleted.
-- **Pages**: 101 — cover with the marketplace and repository links, index, the rules chapter, then one chapter per node, then the field-by-field appendix
-- **Content per node**: name, what it does, the full settings table in Arabic (field, key, required, explanation), the keyword and reply rules, the limits, the traps and the common mistakes, then two screenshots: the node in the flow and its panel with every field
-- **Screenshots**: 53 images — 25 nodes with a canvas shot plus a panel shot, and the three trigger cards that sit on a flow (`whats360_webhook`, `message_send_failed`, `subscription_ending`). `outgoing_message_sent` and `numbered_option_reply` are on no flow, so their pages carry a line saying the shot is not available instead of an image.
-- **Built from**: `guide/manual/content_ar.py` (text) plus `guide/canvas/` and `guide/panels/` (images), by `python3 guide/manual/build_manual.py`, then compressed with Ghostscript `/prepress` to fit the 5 MB upload limit
+- **File**: [guide/whats360-nodes-guide-ar.pdf](https://github.com/whats360-api/whats360-viasocket-plugin/blob/main/guide/whats360-nodes-guide-ar.pdf) · [raw](https://raw.githubusercontent.com/whats360-api/whats360-viasocket-plugin/main/guide/whats360-nodes-guide-ar.pdf) · 4,001,103 bytes · sha256 `08d7625bfe0529937e8c62c295613197f38eb18fee0e13ad3dcf7035c4a1aac3` · 2026-12-13. Pushed through git, so the name carries no numeric prefix.
+- **Replaces**: `guide/6-whats360-nodes-guide-ar.pdf` (38 pages) is deleted; the new file sits in `guide/` in its place. No other PDF was renamed or removed.
+- **Pages**: 101 — cover, index, the rules chapter, one chapter per node, then the field-by-field appendix
+- **Per node**: name, what it does, the full settings table in Arabic (field, key, required, explanation), the keyword and reply rules, the limits, the traps and the common mistakes
+- **Screenshots**: 53 images — 25 nodes with a canvas shot (the node in the flow) plus a full panel shot (every field, down to the last one), and the three trigger cards that sit on a flow: `whats360_webhook`, `message_send_failed`, `subscription_ending`
+- **No shot, by decision**: `outgoing_message_sent` and `numbered_option_reply` are on no flow in the account, and adding them would be an edit to a live flow, so their pages carry one clear line saying the shot is not available instead of an image
+- **Links**: [the PDF in the repository](https://github.com/whats360-api/whats360-viasocket-plugin/blob/main/guide/whats360-nodes-guide-ar.pdf) · [raw](https://raw.githubusercontent.com/whats360-api/whats360-viasocket-plugin/main/guide/whats360-nodes-guide-ar.pdf) · [the app page on ViaSocket](https://viasocket.com/integrations/whats360) · [App Details in the builder](https://flow.viasocket.com/developer/<ORG_ID>/plugin/<ROW_ID>/pluginDetails) · [the repository](https://github.com/whats360-api/whats360-viasocket-plugin)
+- **Built from**: `guide/manual/content_ar.py` (text) plus `guide/canvas/` and `guide/panels/` (the 53 source images), by `python3 guide/manual/build_manual.py`, then compressed with Ghostscript `/prepress` to fit the 5 MB upload limit
 - **Updated**: 2026-12-13
 - **No real numbers**: every example uses the reserved `201234567890`, and the screenshots carry no func URL, flow id, connection id or device number
