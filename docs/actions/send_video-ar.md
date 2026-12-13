@@ -17,11 +17,11 @@ Whats360 هو اللي بينزّل الفيديو، فلينك لازم يكو�
 | الحقل | المفتاح | مطلوب | بيعمل إيه | مثال |
 | --- | --- | --- | --- | --- |
 | Device | `instance_id` | آه | جهاز Whats360 اللي بيبعت. | جهازك المتصل |
-| Recipient | `jid` | آه | رقم بكود الدولة أو JID كامل. مستقبل واحد. | `201234567890@s.whatsapp.net` |
+| Recipient | `jid` | آه | رقم بكود الدولة أو JID كامل. مستقبل واحد. | `201030741766@s.whatsapp.net` |
 | Video URL | `videourl` | آه | لينك عام للفيديو. | `https://example.com/clip.mp4` |
 | Caption | `caption` | لا | نص يظهر مع الفيديو. سيبه فاضي لبعت من غير كابشن. | `شوف المنتج` |
 | Contact name (`{name}`) | `contact_name` | لا | اربطه بـ`message > sender_name`. | اسم العميل |
-| Contact number (`{phone}`) | `contact_phone` | لا | اربطه بـ`message > chat_jid`. | `201234567890@s.whatsapp.net` |
+| Contact number (`{phone}`) | `contact_phone` | لا | اربطه بـ`message > chat_jid`. | `201030741766@s.whatsapp.net` |
 | Quote Reference | `quote_ref` | لا | نص الرسالة الواردة لو عايز تقتبسها. | نص الرسالة |
 
 ## الناتج
