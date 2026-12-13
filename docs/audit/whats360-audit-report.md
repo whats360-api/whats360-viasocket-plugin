@@ -22,16 +22,16 @@ Distribution file: none; the app definition is the deliverable and `whats360-man
 | S7 | XSS / HTML injection | HTML is only in help blocks authored by us (`setup_guide`), never built from user data. Message text is passed to Whats360, never rendered by the plug. | Passed |
 | S8 | File writes | None. The plug writes no files and reads no local paths. | Not Applicable |
 | S9 | CSRF | No browser-facing endpoints; actions run server-side from flows. | Not Applicable |
-| S10 | Data leakage in samples | All samples use placeholders (`201234567890`, `Ahmed`, example.com URLs). No customer number, chat, or message from the live account appears in the app definition. | Passed |
+| S10 | Data leakage in samples | All samples use placeholders (`201030741766`, `Ahmed`, example.com URLs). No customer number, chat, or message from the live account appears in the app definition. | Passed |
 
 ## 2. Functional testing — every action and trigger
 
-All sends went to one fixed test recipient only: the Whats360 official support number (+201234567890). Its LID is not printed here.
+All sends went to one fixed test recipient only: the Whats360 official support number (+201030741766). Its LID is not printed here.
 
 | Item | Exercised | Mode | Provider result | Result |
 |---|---|---|---|---|
 | Send Text Message | JID recipient | real send | id <MESSAGE_ID> | Passed |
-| Send Text Message | plain number +201234567890 (official support) | real send | id <MESSAGE_ID>, chat_jid 201234567890@s.whatsapp.net | Passed |
+| Send Text Message | plain number +201030741766 (official support) | real send | id <MESSAGE_ID>, chat_jid 201030741766@s.whatsapp.net | Passed |
 | Send Image | PNG from affiegy.com | real send | id <MESSAGE_ID>, image/png | Passed |
 | Send Video | MP4 | real send | id <MESSAGE_ID>, video/mp4 | Passed |
 | Send Audio | MP3 | real send | id <MESSAGE_ID>, audio/ogg opus | Passed |
