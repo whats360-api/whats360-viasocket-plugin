@@ -17,7 +17,7 @@
 
 نفس جسم التريجر الوارد، مع `body.event` = `message_outgoing`، و`body.message.is_from_me` = true،
 و`body.message.source` = `api:v1` لما الرسالة تطلع من الـAPI، و`body.message.sender_jid` زي
-`201234567890:1@s.whatsapp.net`. و`body.phone` رقم الجهاز، و`body.message.chat_jid` الشات اللي اتبعتت له.
+`201030741766:1@s.whatsapp.net`. و`body.phone` رقم الجهاز، و`body.message.chat_jid` الشات اللي اتبعتت له.
 
 ## حدود ومصايد
 
