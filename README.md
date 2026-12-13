@@ -5,7 +5,7 @@ This repository is generated from that manifest, not written by hand.
 
 - Marketplace: https://viasocket.com/integrations/whats360
 - App id: `rowytqjdijwn` · slug `whats360` · org 20642
-- Status: published · audience Public · 26 actions · 5 triggers, all of them in the manifest and all confirmed against the live rows on 2026-12-13T15:35Z. One further action, `chatbot` (`row0xtxb2kcb`), exists in the app unpublished and is not counted. Order Collector (V11 `rowk0fmp9icx`) is the 26th published action: it was published on 2026-12-13 and its manifest entry was written from the live definition and the action body. Whats360 Order Alert was added to the manifest by hand on 2026-12-12, marked `hand_added` with its provenance, and the next real export replaces that entry.
+- Status: published · audience Public · 26 actions · 5 triggers, all of them in the manifest and all confirmed against the live rows on 2026-12-13T15:35Z. One further action, `chatbot` (`row0xtxb2kcb`), exists in the app unpublished and is not counted. Order Collector (V11 `row7zseii4qy`) is the 26th published action: it was published on 2026-12-13 and its manifest entry was written from the live definition and the action body. Whats360 Order Alert was added to the manifest by hand on 2026-12-12, marked `hand_added` with its provenance, and the next real export replaces that entry.
 - Connection: Basic (token + device id), preferred version `rowr6gf7jpc4`
 - Manifest generated: 2026-12-12T00:30:00Z · Order Collector entry added 2026-12-13
 
