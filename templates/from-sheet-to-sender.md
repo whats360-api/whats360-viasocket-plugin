@@ -111,9 +111,9 @@ live traffic runs the previous version.
 Flow published and Live, two rows in the sheet, webhook POSTed once:
 
 - Row 1 was addressed to the sending device's own number: the API returned message id
-  `3EB0B282264CF06F65442A`, `chat_jid` equal to that number and `is_from_me: true`. It is the self-chat
+  `<MESSAGE_ID>`, `chat_jid` equal to that number and `is_from_me: true`. It is the self-chat
   case described above, not a delivery to a customer.
-- Row 2 went to a different number: the API returned message id `3EB0AD402896820D7019A9` and the
+- Row 2 went to a different number: the API returned message id `<MESSAGE_ID>` and the
   message arrived in that chat.
 
 Both sends came from the same run, which is the point of the blueprint: one trigger, one sheet read,
