@@ -1,7 +1,7 @@
-# العدد محسوم من قراءة حية بتاريخ 2026-12-12T17:22Z (GET developers/20642/get/actions?identifier=rowytqjdijwn&filter=getAllActions):
-# 31 صف في التطبيق: 25 أكشن منشور + 5 تريجر منشور = 30 عنصر، وصف واحد زيادة اسمه chatbot (row0xtxb2kcb) غير منشور فمش محسوب.
-# يعني 25 صح، والمانيفست مطابق للقراءة الحية. Group Sender هو rowq7a4i4y6x والنسخة الحية rowobox2wocl (V24).
-# Whats360 Order Alert هو rowgdsb0c1e3 والنسخة الحية row99jw70p8x (V10 بحسب قراءة صاحب المنتج).
+# العدد محسوم من قراءة حية بتاريخ 2026-12-12T17:22Z (GET developers/<ORG_ID>/get/actions?identifier=<ROW_ID>&filter=getAllActions):
+# 31 صف في التطبيق: 25 أكشن منشور + 5 تريجر منشور = 30 عنصر، وصف واحد زيادة اسمه chatbot (<ROW_ID>) غير منشور فمش محسوب.
+# يعني 25 صح، والمانيفست مطابق للقراءة الحية. Group Sender هو <ROW_ID> والنسخة الحية <ROW_ID> (V24).
+# Whats360 Order Alert هو <ROW_ID> والنسخة الحية <ROW_ID> (V10 بحسب قراءة صاحب المنتج).
 node_key,node_name,type,version,inputs,state,evidence,screenshot
 send_text_message,Send Text Message,action,V9,7,Tested,شغلناه فعليا في فلوهات الإرسال الخمسة، والرسالة وصلت على واتساب,
 send_image,Send Image,action,V10,8,Tested,اتجرب في نفس سلسلة الإرسال، والصورة وصلت,
