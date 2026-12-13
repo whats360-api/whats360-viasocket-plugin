@@ -19,7 +19,7 @@
 
 | # | النود | الأكشن | إصدار مربوط |
 |---|---|---|---|
-| ١ | `Group_Sender` | Group Sender | `rowobox2wocl` (V24) |
+| ١ | `Group_Sender` | Group Sender | `<ROW_ID>` (V24) |
 
 ## ملاحظات وحدود
 
