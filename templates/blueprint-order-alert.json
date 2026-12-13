@@ -34,10 +34,10 @@
     "status": "ACTIVE",
     "iconUrl": "https://affiegy.com/wp-content/uploads/2026/12/whats360-icon-512-b06d5966.png",
     "service": {
-     "eventId": "rownlm37kog2",
-     "serviceId": "rowytqjdijwn",
+     "eventId": "<ROW_ID>",
+     "serviceId": "<ROW_ID>",
      "authVersionId": "{{WHATS360_CONNECTION_1_rowytqjdijwn}}",
-     "actionVersionId": "rowavc35018j"
+     "actionVersionId": "<ROW_ID>"
     },
     "identifier": "{{NODE_FUNCTION_ID_3}}"
    },
@@ -46,10 +46,10 @@
     "status": "ACTIVE",
     "iconUrl": "https://affiegy.com/wp-content/uploads/2026/12/whats360-icon-512-b06d5966.png",
     "service": {
-     "eventId": "rowkemkvsw11",
-     "serviceId": "rowytqjdijwn",
+     "eventId": "<ROW_ID>",
+     "serviceId": "<ROW_ID>",
      "authVersionId": "{{WHATS360_CONNECTION_1_rowytqjdijwn}}",
-     "actionVersionId": "rowq1xdzw2zt"
+     "actionVersionId": "<ROW_ID>"
     },
     "identifier": "{{NODE_FUNCTION_ID_4}}"
    },
@@ -58,10 +58,10 @@
     "status": "ACTIVE",
     "iconUrl": "https://affiegy.com/wp-content/uploads/2026/12/whats360-icon-512-b06d5966.png",
     "service": {
-     "eventId": "row7wnlj2hpg",
-     "serviceId": "rowytqjdijwn",
+     "eventId": "<ROW_ID>",
+     "serviceId": "<ROW_ID>",
      "authVersionId": "{{WHATS360_CONNECTION_1_rowytqjdijwn}}",
-     "actionVersionId": "rowsjj8750v0"
+     "actionVersionId": "<ROW_ID>"
     },
     "identifier": "{{NODE_FUNCTION_ID_2}}"
    },
@@ -70,10 +70,10 @@
     "status": "ACTIVE",
     "iconUrl": "https://affiegy.com/wp-content/uploads/2026/12/whats360-icon-512-b06d5966.png",
     "service": {
-     "eventId": "rowa4hek7d73",
-     "serviceId": "rowytqjdijwn",
+     "eventId": "<ROW_ID>",
+     "serviceId": "<ROW_ID>",
      "authVersionId": "{{WHATS360_CONNECTION_1_rowytqjdijwn}}",
-     "actionVersionId": "rowdksz584r7"
+     "actionVersionId": "<ROW_ID>"
     },
     "identifier": "{{NODE_FUNCTION_ID_1}}"
    },
@@ -82,10 +82,10 @@
     "status": "ACTIVE",
     "iconUrl": "https://affiegy.com/wp-content/uploads/2026/12/whats360-icon-512-b06d5966.png",
     "service": {
-     "eventId": "row84wi1cooj",
-     "serviceId": "rowytqjdijwn",
+     "eventId": "<ROW_ID>",
+     "serviceId": "<ROW_ID>",
      "authVersionId": "{{WHATS360_CONNECTION_1_rowytqjdijwn}}",
-     "actionVersionId": "rowczekuea24"
+     "actionVersionId": "<ROW_ID>"
     },
     "identifier": "{{NODE_FUNCTION_ID_5}}"
    },
@@ -94,10 +94,10 @@
     "status": "ACTIVE",
     "iconUrl": "https://affiegy.com/wp-content/uploads/2026/12/whats360-icon-512-b06d5966.png",
     "service": {
-     "eventId": "rowgdsb0c1e3",
-     "serviceId": "rowytqjdijwn",
+     "eventId": "<ROW_ID>",
+     "serviceId": "<ROW_ID>",
      "authVersionId": "{{WHATS360_CONNECTION_1_rowytqjdijwn}}",
-     "actionVersionId": "row7j9mpn2y3"
+     "actionVersionId": "<ROW_ID>"
     },
     "identifier": "{{NODE_FUNCTION_ID_6}}"
    }
