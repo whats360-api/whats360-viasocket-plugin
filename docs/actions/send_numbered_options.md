@@ -24,7 +24,7 @@ keyword map.
 | field | label | required | what it is | example |
 |---|---|---|---|---|
 | `instance_id` | Device | required | The Whats360 device that sends. One device per node. | your own device |
-| `jid` | Recipient | required | A phone number with country code, or a full JID. One recipient. | `201030741766@s.whatsapp.net` |
+| `jid` | Recipient | required | A phone number with country code, or a full JID. One recipient. | `201234567890@s.whatsapp.net` |
 | `question` | Question | required | The text shown above the list. Nothing is hardcoded in either language. | `Choose the service you need` |
 | `options` | Options (one per line) | required | The labels the customer sees, one per line. The action numbers them in this order. | line 1 `Shipping`, line 2 `Shipment` |
 | `min_delay_seconds` | Minimum delay (seconds) | optional | The shortest random wait before sending, 0 to 10. | `0` |
