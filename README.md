@@ -5,7 +5,7 @@ This repository is generated from that manifest, not written by hand.
 
 - Marketplace: https://viasocket.com/integrations/whats360
 - App id: `rowytqjdijwn` · slug `whats360` · org 20642
-- Status: published · audience Public · 26 actions · 5 triggers, all of them in the manifest and all confirmed against the live rows on 2026-12-13T15:35Z. One further action, `chatbot` (`row0xtxb2kcb`), exists in the app unpublished and is not counted. Order Collector (V11 `row7zseii4qy`) is the 26th published action: it was published on 2026-12-13 and its manifest entry was written from the live definition and the action body. Whats360 Order Alert was added to the manifest by hand on 2026-12-12, marked `hand_added` with its provenance, and the next real export replaces that entry.
+- Status: published · audience Public · **26 published actions + 5 published triggers = 31 published items**, confirmed against the live rows on 2026-12-13T17:50Z. One more action, `chatbot` (`row0xtxb2kcb`), is unpublished and empty (version null, code length 0): it is not part of the live app and is documented as a note only. Order Collector is V11 `row7zseii4qy`. Whats360 Order Alert was added to the manifest by hand on 2026-12-12, marked `hand_added` with its provenance, and the next real export replaces that entry.
 - Connection: Basic (token + device id), preferred version `rowr6gf7jpc4`
 - Manifest generated: 2026-12-12T00:30:00Z · Order Collector entry added 2026-12-13
 
@@ -52,42 +52,54 @@ marketplace items: you build them in a flow the same way the pages describe.
 
 - [Whats360 Order Alert](docs/actions/whats360_order_alert.md) · [بالعربي](docs/actions/whats360_order_alert-ar.md) — turns a store order payload into the five values the send actions use
 - [Group Sender](docs/actions/group-sender.md) · [بالعربي](docs/actions/group-sender-ar.md) — sends into a group, with keyword replies and the rule grammar; the reply can go out from a different device than the webhook row, and «النود بتتجاهل رسايلها»
-- [Send Text Message](docs/actions/send_text_message.md)
-- [Send Image](docs/actions/send_image.md)
-- [Send Video](docs/actions/send_video.md)
-- [Send Audio](docs/actions/send_audio.md)
-- [Send Document](docs/actions/send_document.md)
-- [Send Numbered Options](docs/actions/send_numbered_options.md)
-- [List Devices](docs/actions/list_devices.md)
-- [Get Device Status](docs/actions/get_device_status.md)
-- [Get Device QR Code](docs/actions/get_device_qr.md)
-- [List Campaigns](docs/actions/list_campaigns.md)
-- [Get Campaign Status](docs/actions/get_campaign_status.md)
-- [Create Campaign](docs/actions/create_campaign.md)
-- [Add Campaign Recipients](docs/actions/add_campaign_recipients.md)
-- [Start Campaign](docs/actions/start_campaign.md)
-- [Pause Campaign](docs/actions/pause_campaign.md)
-- [Resume Campaign](docs/actions/resume_campaign.md)
-- [Stop Campaign](docs/actions/stop_campaign.md)
-- [Delete Campaign](docs/actions/delete_campaign.md)
-- [Create Device](docs/actions/create_device.md)
-- [Connect Device](docs/actions/connect_device.md)
-- [Disconnect Device](docs/actions/disconnect_device.md)
-- [Delete Device](docs/actions/delete_device.md)
+- [Send Text Message](docs/actions/send_text_message.md) · [بالعربي](docs/actions/send_text_message-ar.md)
+- [Send Image](docs/actions/send_image.md) · [بالعربي](docs/actions/send_image-ar.md)
+- [Send Video](docs/actions/send_video.md) · [بالعربي](docs/actions/send_video-ar.md)
+- [Send Audio](docs/actions/send_audio.md) · [بالعربي](docs/actions/send_audio-ar.md)
+- [Send Document](docs/actions/send_document.md) · [بالعربي](docs/actions/send_document-ar.md)
+- [Send Numbered Options](docs/actions/send_numbered_options.md) · [بالعربي](docs/actions/send_numbered_options-ar.md)
+- [List Devices](docs/actions/list_devices.md) · [بالعربي](docs/actions/list_devices-ar.md)
+- [Get Device Status](docs/actions/get_device_status.md) · [بالعربي](docs/actions/get_device_status-ar.md)
+- [Get Device QR Code](docs/actions/get_device_qr.md) · [بالعربي](docs/actions/get_device_qr-ar.md)
+- [List Campaigns](docs/actions/list_campaigns.md) · [بالعربي](docs/actions/list_campaigns-ar.md)
+- [Get Campaign Status](docs/actions/get_campaign_status.md) · [بالعربي](docs/actions/get_campaign_status-ar.md)
+- [Create Campaign](docs/actions/create_campaign.md) · [بالعربي](docs/actions/create_campaign-ar.md)
+- [Add Campaign Recipients](docs/actions/add_campaign_recipients.md) · [بالعربي](docs/actions/add_campaign_recipients-ar.md)
+- [Start Campaign](docs/actions/start_campaign.md) · [بالعربي](docs/actions/start_campaign-ar.md)
+- [Pause Campaign](docs/actions/pause_campaign.md) · [بالعربي](docs/actions/pause_campaign-ar.md)
+- [Resume Campaign](docs/actions/resume_campaign.md) · [بالعربي](docs/actions/resume_campaign-ar.md)
+- [Stop Campaign](docs/actions/stop_campaign.md) · [بالعربي](docs/actions/stop_campaign-ar.md)
+- [Delete Campaign](docs/actions/delete_campaign.md) · [بالعربي](docs/actions/delete_campaign-ar.md)
+- [Create Device](docs/actions/create_device.md) · [بالعربي](docs/actions/create_device-ar.md)
+- [Connect Device](docs/actions/connect_device.md) · [بالعربي](docs/actions/connect_device-ar.md)
+- [Disconnect Device](docs/actions/disconnect_device.md) · [بالعربي](docs/actions/disconnect_device-ar.md)
+- [Delete Device](docs/actions/delete_device.md) · [بالعربي](docs/actions/delete_device-ar.md)
 - [Order Collector](docs/actions/order_collector.md) · [بالعربي](docs/actions/order_collector-ar.md) — runs a guided WhatsApp order conversation in ViaSocket Memory and sends every message itself: the next question, the invalid-answer message and the finished order, then the same order to a number and to a group; no send node needed
-- [Chatbot](docs/actions/chatbot.md) — answers a direct message from keyword rules, text or media, optional quote (technical key `match_numbered_reply`; that page is a short pointer to this one)
+- [Chatbot](docs/actions/chatbot.md) · [بالعربي](docs/actions/chatbot-ar.md) — answers a direct message from keyword rules, text or media, optional quote (technical key `match_numbered_reply`; that page is a short pointer to this one)
 
 ## Triggers (5)
+
+Each trigger has an Arabic page next to its English one. Triggers have **no connection and no device by design**: the panel carries Perform and a link message, because the Whats360 API has no endpoint that reads received messages, so receiving is a webhook and the account and device are bound in the Whats360 webhook row.
+
+### Connection and device: the exceptions
+
+Every published action carries a Connection field. Device (`instance_id`, a dropdown) is on every action **except three**:
+
+- **List Devices** has no device: it is the action that returns the devices.
+- **Create Device** takes `device_id` instead of `instance_id`, because the device does not exist yet.
+- **Whats360 Order Alert** is a payload translator: no connection, no device, no send.
+
+The five triggers have neither, for the reason above.
 
 > ⚠️ إرسال فردي: رقم واحد ورسالة واحدة. ممنوع تستخدمها لقايمة مستلمين، لأنها بتبعت ورا بعضها من غير فواصل. للإرسال الجماعي استخدم نود الحملات.
 >
 > ⚠️ Single send only: one recipient, one message. Do not use with a recipient list, sends fire back to back with no spacing. Use the campaign action for bulk sends.
 
-- [Whats360 Webhook](docs/triggers/new_incoming_message.md)
-- [Outgoing Message Sent](docs/triggers/outgoing_message_sent.md)
-- [Message Send Failed](docs/triggers/message_send_failed.md)
-- [Subscription Ending](docs/triggers/subscription_ending.md)
-- [Numbered Option Reply](docs/triggers/numbered_option_reply.md)
+- [Whats360 Webhook](docs/triggers/new_incoming_message.md) · [بالعربي](docs/triggers/new_incoming_message-ar.md)
+- [Outgoing Message Sent](docs/triggers/outgoing_message_sent.md) · [بالعربي](docs/triggers/outgoing_message_sent-ar.md)
+- [Message Send Failed](docs/triggers/message_send_failed.md) · [بالعربي](docs/triggers/message_send_failed-ar.md)
+- [Subscription Ending](docs/triggers/subscription_ending.md) · [بالعربي](docs/triggers/subscription_ending-ar.md)
+- [Numbered Option Reply](docs/triggers/numbered_option_reply.md) · [بالعربي](docs/triggers/numbered_option_reply-ar.md)
 
 ## Known limitations
 
