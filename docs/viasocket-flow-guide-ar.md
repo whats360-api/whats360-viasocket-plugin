@@ -2,7 +2,7 @@
 
 الحساب: حساب Whats360 الخاص بك · الجهاز: الجهاز المتصل بالحساب
 
-- لينك الفلو (وضع التعديل): https://flow.viasocket.com/projects/20642/proj20642/workflow/scriDqSOG4ys/draft
+- لينك الفلو (وضع التعديل): https://flow.viasocket.com/projects/<ORG_ID>/proj<ORG_ID>/workflow/<FLOW_ID>/draft
 - لينك الويب هوك: <webhook-url>
 - ملاحظة: لينك الويب هوك الحقيقي موجود جوه ViaSocket بس، وممنوع نشره في أي مكان عام.
 - الحالة: Live (منشور)
