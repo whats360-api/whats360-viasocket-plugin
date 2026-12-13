@@ -119,9 +119,9 @@ what each one is for.
 
 | path | type | what it carries | example |
 |---|---|---|---|
-| `phone` | str | The receiving device's own number, not the sender's. | `201234567890` |
+| `phone` | str | The receiving device's own number, not the sender's. | `201030741766` |
 | `message` | str | The incoming message text. Empty on a media-only message. | `where is my order?` |
-| `chat_jid` | str | The chat to answer in. This is the value a send action needs as its recipient. For a group message it is the group's id and ends in `@g.us`. | `201234567890@s.whatsapp.net` |
+| `chat_jid` | str | The chat to answer in. This is the value a send action needs as its recipient. For a group message it is the group's id and ends in `@g.us`. | `201030741766@s.whatsapp.net` |
 | `is_group` | bool | Whether the message came from a WhatsApp group (`true`) or a direct chat (`false`). | `false` |
 | `media_url` | str | The media file's URL when the message carried one. | `https://example.com/photo.jpg` |
 | `timestamp` | str | Whats360's timestamp for the event. | `1765400000` |
@@ -220,7 +220,7 @@ outside it:
 
 ## Worked example / مثال
 
-A customer writes to the shop number. Whats360 Webhook fires with `chat_jid` `201234567890@s.whatsapp.net`
+A customer writes to the shop number. Whats360 Webhook fires with `chat_jid` `201030741766@s.whatsapp.net`
 and `message` `where is my order?`. Send Text Message maps Chat ID from `chat_jid` and Message to
 `Your order is on the way.` The answer lands in the thread the customer wrote in, and `message_id` in
 a filter stops a redelivery from sending it twice.
