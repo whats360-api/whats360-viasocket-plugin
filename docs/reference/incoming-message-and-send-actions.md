@@ -138,11 +138,11 @@ Flow: Whats360 Webhook → five send nodes, every recipient mapped from `body.me
 
 | Action | Result |
 |--------|--------|
-| Send Text Message | id `3EB00A82F4B182828DDD5A`, text `أهلاً أحمد، تم استلام رسالتك من الرقم 201234567890@s.whatsapp.net` (name from `sender_name`, number in JID form) |
-| Send Image | id `3EB087F31089DA80576B58`, `image/png`, 8991 bytes |
-| Send Video | id `3EB06EDA7AFF5E0EA6C3C6`, `video/mp4`, 991017 bytes |
-| Send Audio | id `3EB019DD327E691B2F9D86`, `audio/ogg; codecs=opus`, 29372 bytes, 7 s |
-| Send Document | id `3EB0DCDD3C5C996A4B4004`, `dummy.pdf`, `application/pdf`, 13264 bytes |
+| Send Text Message | id `<MESSAGE_ID>`, text `أهلاً أحمد، تم استلام رسالتك من الرقم 201234567890@s.whatsapp.net` (name from `sender_name`, number in JID form) |
+| Send Image | id `<MESSAGE_ID>`, `image/png`, 8991 bytes |
+| Send Video | id `<MESSAGE_ID>`, `video/mp4`, 991017 bytes |
+| Send Audio | id `<MESSAGE_ID>`, `audio/ogg; codecs=opus`, 29372 bytes, 7 s |
+| Send Document | id `<MESSAGE_ID>`, `dummy.pdf`, `application/pdf`, 13264 bytes |
 
 With a contact whose `sender_name` was empty, the same flow delivered the literal `{name}`, which is
 why the published wording is number-only.
