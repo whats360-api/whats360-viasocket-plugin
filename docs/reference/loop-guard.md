@@ -1,6 +1,6 @@
 # The reply loop and the guards that stop it
 
-Written 2026-12-12 after a live incident on the Whats360 plug (`rowytqjdijwn`, org 20642).
+Written 2026-12-12 after a live incident on the Whats360 plug (`<ROW_ID>`, org <ORG_ID>).
 It replaces the earlier warning-only note. Everything below was read from the live surfaces: the
 flow run log, the webhook payloads, the dashboard inbox, and the published action code.
 
@@ -9,9 +9,9 @@ flow run log, the webhook payloads, the dashboard inbox, and the published actio
 Two flows on two devices answered each other inside one WhatsApp group
 (`120363000000000000@g.us`, named "تست وركفلو"), and neither stopped.
 
-- Flow `scriACRahzgb` ("Chatbot keyword reply test") runs on device `device_0123abcd`
+- Flow `<FLOW_ID>` ("Chatbot keyword reply test") runs on device `device_0123abcd`
   (the second device), connection `basic00000000_rowytqjdijwn`.
-- Flow `scrikxufVrsh` ("Group Sender keyword reply test") runs on device `ab12cd34ef56`
+- Flow `<FLOW_ID>` ("Group Sender keyword reply test") runs on device `ab12cd34ef56`
   (the first device), connection `basic11111111_rowytqjdijwn`.
 
 Run counts read from the flows list on the day: Chatbot 101 runs, Group Sender 171 runs
@@ -20,14 +20,14 @@ stamped 08:37, the first at 08:37:16, each Group Sender step completing in about
 
 ## The payload evidence
 
-Trigger payload of the 08:37:16 run of `scrikxufVrsh`, read from the run log, field values verbatim:
+Trigger payload of the 08:37:16 run of `<FLOW_ID>`, read from the run log, field values verbatim:
 
 ```
 body.event               = "message_incoming"
 body.instance_id         = "ab12cd34ef56"
 body.message.chat_jid    = "120363000000000000@g.us"
 body.message.content     = "وعليكم السلام ورحمة الله وبركاته"
-body.message.id          = "3EB035A6FD5E4612368432"
+body.message.id          = "<MESSAGE_ID>"
 body.message.is_from_me  = false
 body.message.is_group    = true
 body.message.sender_jid  = "123456789012345:7@lid"
@@ -40,7 +40,7 @@ body.phone               = "201234567890"
 The same run's Group Sender response (what the node itself sent):
 
 ```
-response.id           = "3EB023BB2E761256C1E174"
+response.id           = "<MESSAGE_ID>"
 response.chat_jid     = "120363000000000000@g.us"
 response.sender_jid   = "201234567890:1@s.whatsapp.net"
 response.content      = "> وعليكم السلام ورحمة الله وبركاته\n@201234567890 وعليكم السلام ورحمة الله وبركاته"
@@ -79,7 +79,7 @@ deliberately left unmapped on the Chatbot node: `is_from_me` and `is_group`. A m
 hands the action the string `"false"`, which is truthy in a guard test and would drop every 1:1
 reply. The guard reads the webhook body directly instead, where the values are real booleans.
 
-Chatbot (`row41he6p0oy`, version V19, `rowgwqhgyihw`). V13 (`rowr9vlfvfyq`) is the version these
+Chatbot (`<ROW_ID>`, version V19, `<ROW_ID>`). V13 (`<ROW_ID>`) is the version these
 notes were first written against; V19 is current, read from the API on 12 December 2026 at 15:29
 before the developer hub went down, and not re-read since because the hub returned 520:
 
@@ -93,7 +93,7 @@ var __grp = __grpRaw === true
 if (__grp) { return { skipped: true, reason: 'group message; this chatbot answers 1:1 chats only' }; }
 ```
 
-Group Sender (`rowq7a4i4y6x`, version V24, `rowobox2wocl`). V20 (`rowf1o939i2e`) is the version
+Group Sender (`<ROW_ID>`, version V24, `<ROW_ID>`). V20 (`<ROW_ID>`) is the version
 these notes were first written against; V24 is current, read the same way and at the same time:
 
 ```js
