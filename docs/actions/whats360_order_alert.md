@@ -4,7 +4,7 @@
 
 - key: `whats360_order_alert`
 - type: action (CREATE / Add)
-- version: V4 published (action `rowgdsb0c1e3`, version `rowrrpnminbu`, public, L1_VERIFIED)
+- version: V4 published (action `<ROW_ID>`, version `<ROW_ID>`, public, L1_VERIFIED)
 - history: V1 was the first published version. V2 made the three path fields accept either a JSONPath or an already-resolved value, because the builder turns a typed dotted path into a variable chip. V4 is the current version and adds the one-connection-one-account paragraph to the item's description.
 
 ## What it does
