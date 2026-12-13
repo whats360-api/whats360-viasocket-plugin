@@ -1,9 +1,9 @@
 {
   "_note": "Sanitised export of a live Whats360 flow. Phone numbers, JIDs, device ids and auth/connection ids are placeholders. Block metaData is pruned to the chosen action, its version and its selected values; the plug definition it caches (source code, input schema, help) is not part of the flow.",
   "source": {
-    "flow_id": "scripp5DAWI7",
+    "flow_id": "<FLOW_ID>",
     "read_at": "2026-12-12T16:11:46.117Z",
-    "api": "flow-api.viasocket.com/projects/proj20642/scripts/scripp5DAWI7?type=flow"
+    "api": "flow-api.viasocket.com/projects/proj<ORG_ID>/scripts/<FLOW_ID>?type=flow"
   },
   "flow": {
     "title": "From Trigger to Sender",
@@ -30,16 +30,16 @@
           }
         }
       },
-      "serviceId": "rowytqjdijwn",
+      "serviceId": "<ROW_ID>",
       "actionName": "New_Incoming_Message",
       "brandcolor": "#25D366",
       "sampleData": {
-        "url": "https://flow.sokt.io/func/xxxxxxxx",
+        "url": "https://flow.sokt.io/func/EXAMPLE",
         "body": {
           "event": "message_incoming",
           "phone": "<NUMBER>",
           "message": {
-            "id": "3EB0C767D097B7C7C030",
+            "id": "<MESSAGE_ID>",
             "type": "text",
             "source": "",
             "content": "Hello, is my order ready?",
@@ -72,12 +72,12 @@
           "type": "help"
         }
       ],
-      "performList": "const help = \"This is the exact shape Whats360 posts to your webhook URL. body.phone is YOUR device number, not the sender. The person who wrote in is body.message.sender_jid, a linked ID like <NUMBER>@lid, and it is NOT a phone number; body.message.sender_name is their WhatsApp name. The text is body.message.content, the message id is body.message.id - use it as the duplicate guard - and body.message.type tells you whether it is text, image, video, audio or document.\";\nreturn {\n  body: {\n    event: \"message_incoming\",\n    instance_id: \"ab12cd34ef56\",\n    message: {\n      chat_jid: \"<PHONE>@s.whatsapp.net\",\n      content: \"Hello, is my order ready?\",\n      id: \"3EB0C767D097B7C7C030\",\n      is_from_me: false,\n      is_group: false,\n      media_mime: \"\",\n      media_url: \"\",\n      sender_jid: \"<NUMBER>@lid\",\n      sender_name: \"Ahmed\",\n      source: \"\",\n      timestamp: \"2026-12-10T22:32:07Z\",\n      type: \"text\"\n    },\n    phone: \"<NUMBER>\",\n    timestamp: <NUMBER>\n  },\n  headers: { \"content-type\": \"application/json\" },\n  query: {},\n  requestType: \"POST\",\n  url: \"https://flow.sokt.io/func/xxxxxxxx\",\n  attachment: {},\n  viasocket_help: help\n};\n",
+      "performList": "const help = \"This is the exact shape Whats360 posts to your webhook URL. body.phone is YOUR device number, not the sender. The person who wrote in is body.message.sender_jid, a linked ID like <NUMBER>@lid, and it is NOT a phone number; body.message.sender_name is their WhatsApp name. The text is body.message.content, the message id is body.message.id - use it as the duplicate guard - and body.message.type tells you whether it is text, image, video, audio or document.\";\nreturn {\n  body: {\n    event: \"message_incoming\",\n    instance_id: \"ab12cd34ef56\",\n    message: {\n      chat_jid: \"<PHONE>@s.whatsapp.net\",\n      content: \"Hello, is my order ready?\",\n      id: \"<MESSAGE_ID>\",\n      is_from_me: false,\n      is_group: false,\n      media_mime: \"\",\n      media_url: \"\",\n      sender_jid: \"<NUMBER>@lid\",\n      sender_name: \"Ahmed\",\n      source: \"\",\n      timestamp: \"2026-12-10T22:32:07Z\",\n      type: \"text\"\n    },\n    phone: \"<NUMBER>\",\n    timestamp: <NUMBER>\n  },\n  headers: { \"content-type\": \"application/json\" },\n  query: {},\n  requestType: \"POST\",\n  url: \"https://flow.sokt.io/func/EXAMPLE\",\n  attachment: {},\n  viasocket_help: help\n};\n",
       "serviceName": "Whats360 — WhatsApp API",
       "triggerType": "manual_webhook",
       "authIdLookup": "<AUTH_ID>",
       "hasToPublish": false,
-      "selectedCreate": "rowb8fw7rd79",
+      "selectedCreate": "<ROW_ID>",
       "selectedValues": {
         "authData": {},
         "inputData": {
@@ -85,7 +85,7 @@
         }
       },
       "transferOption": null,
-      "actionVersionId": "row6diun8dz5",
+      "actionVersionId": "<ROW_ID>",
       "performSubscribe": null,
       "modifyTriggerData": null,
       "performUnsubscribe": null
@@ -102,10 +102,10 @@
         "status": "ACTIVE",
         "iconUrl": "https://raw.githubusercontent.com/whats360-api/whats360-viasocket-plugin/main/assets/whats360-icon-512.png",
         "service": {
-          "eventId": "rownlm37kog2",
-          "serviceId": "rowytqjdijwn",
+          "eventId": "<ROW_ID>",
+          "serviceId": "<ROW_ID>",
           "authVersionId": "<AUTH_ID>",
-          "actionVersionId": "rowyqb9be99j"
+          "actionVersionId": "<ROW_ID>"
         },
         "identifier": "functdRiWetw",
         "metaData": {}
@@ -115,10 +115,10 @@
         "status": "ACTIVE",
         "iconUrl": "https://raw.githubusercontent.com/whats360-api/whats360-viasocket-plugin/main/assets/whats360-icon-512.png",
         "service": {
-          "eventId": "rowkemkvsw11",
-          "serviceId": "rowytqjdijwn",
+          "eventId": "<ROW_ID>",
+          "serviceId": "<ROW_ID>",
           "authVersionId": "<AUTH_ID>",
-          "actionVersionId": "row3xzcz3h5v"
+          "actionVersionId": "<ROW_ID>"
         },
         "identifier": "func4aowarQf",
         "metaData": {}
@@ -128,10 +128,10 @@
         "status": "ACTIVE",
         "iconUrl": "https://raw.githubusercontent.com/whats360-api/whats360-viasocket-plugin/main/assets/whats360-icon-512.png",
         "service": {
-          "eventId": "row7wnlj2hpg",
-          "serviceId": "rowytqjdijwn",
+          "eventId": "<ROW_ID>",
+          "serviceId": "<ROW_ID>",
           "authVersionId": "<AUTH_ID>",
-          "actionVersionId": "rowd9xkweh0m"
+          "actionVersionId": "<ROW_ID>"
         },
         "identifier": "funcNoefCWIf",
         "metaData": {}
@@ -141,10 +141,10 @@
         "status": "ACTIVE",
         "iconUrl": "https://raw.githubusercontent.com/whats360-api/whats360-viasocket-plugin/main/assets/whats360-icon-512.png",
         "service": {
-          "eventId": "rowa4hek7d73",
-          "serviceId": "rowytqjdijwn",
+          "eventId": "<ROW_ID>",
+          "serviceId": "<ROW_ID>",
           "authVersionId": "<AUTH_ID>",
-          "actionVersionId": "rowv0xtvwiqu"
+          "actionVersionId": "<ROW_ID>"
         },
         "identifier": "func5lpdisJo",
         "metaData": {}
@@ -154,10 +154,10 @@
         "status": "ACTIVE",
         "iconUrl": "https://raw.githubusercontent.com/whats360-api/whats360-viasocket-plugin/main/assets/whats360-icon-512.png",
         "service": {
-          "eventId": "row84wi1cooj",
-          "serviceId": "rowytqjdijwn",
+          "eventId": "<ROW_ID>",
+          "serviceId": "<ROW_ID>",
           "authVersionId": "<AUTH_ID>",
-          "actionVersionId": "rowzeja1mb9e"
+          "actionVersionId": "<ROW_ID>"
         },
         "identifier": "func5E5jKZTb",
         "metaData": {}
