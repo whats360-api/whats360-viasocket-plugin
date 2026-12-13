@@ -19,11 +19,11 @@
 | # | النود | الأكشن | إصدار مربوط |
 |---|---|---|---|
 | ١ | `extract` | كود (function) | — |
-| ٢ | `Send_Text_Message` | Send Text Message | `rowzeja1mb9e` |
-| ٣ | `Send_Image` | Send Image | `row3xzcz3h5v` |
-| ٤ | `Send_Video` | Send Video | `rowd9xkweh0m` |
-| ٥ | `Send_Audio` | Send Audio | `rowyqb9be99j` |
-| ٦ | `Send_Document` | Send Document | `rowv0xtvwiqu` |
+| ٢ | `Send_Text_Message` | Send Text Message | `<ROW_ID>` |
+| ٣ | `Send_Image` | Send Image | `<ROW_ID>` |
+| ٤ | `Send_Video` | Send Video | `<ROW_ID>` |
+| ٥ | `Send_Audio` | Send Audio | `<ROW_ID>` |
+| ٦ | `Send_Document` | Send Document | `<ROW_ID>` |
 
 ## ملاحظات وحدود
 
