@@ -68,7 +68,7 @@ Runs on the Whats360 Webhook trigger and does nothing without it.
 - A device other than the one that received the message: the reply leaves from a different number, in a different thread.
 - An empty jid: the node has nowhere to send and the run fails.
 
-**Evidence**: confirmed in the 2026-12-12 test run; the flow `scri426dppHd` run at 15:27 shows the trigger event carrying `body.message.chat_jid` into the node and the reply going out from the receiving device. The rule that matters: the reply goes back to the conversation the message came from, from the device that received it.
+**Evidence**: confirmed in the 2026-12-12 test run; the flow `<FLOW_ID>` run at 15:27 shows the trigger event carrying `body.message.chat_jid` into the node and the reply going out from the receiving device. The rule that matters: the reply goes back to the conversation the message came from, from the device that received it.
 
 **الإعداد الصح**: التريجر Whats360 Webhook على الجهاز اللي بيستقبل الرسايل. خانة jid بتاخد `body.message.chat_jid` من التريجر، وممنوع تكتب رقم بإيدك فيها. الجهاز هو نفسه الجهاز اللي استقبل الرسالة. والقاعدة فيها كلمة مفتاحية واحدة على الأقل ومعاها نص الرد.
 
@@ -76,7 +76,7 @@ Runs on the Whats360 Webhook trigger and does nothing without it.
 
 **حقول بتكسر النود**: رقم مكتوب بإيد في خانة jid (الـAPI بيرد `invalid jid`)؛ استخدام `sender_jid` كمستقبل (ده LID مش رقم)؛ جهاز مختلف عن اللي استقبل (الرد بيطلع من رقم تاني وفي محادثة تانية)؛ jid فاضي (مفيش مكان يتبعت له).
 
-**الدليل**: مؤكد في تجربة 2026-12-12؛ تشغيل الفلو `scri426dppHd` الساعة 15:27 بيوري الحدث الوارد وهو بيدخل `body.message.chat_jid` على النود، والرد طالع من الجهاز اللي استقبل. القاعدة: الرد بيرجع على نفس المحادثة اللي جاية منها الرسالة، ومن نفس الجهاز اللي استقبلها.
+**الدليل**: مؤكد في تجربة 2026-12-12؛ تشغيل الفلو `<FLOW_ID>` الساعة 15:27 بيوري الحدث الوارد وهو بيدخل `body.message.chat_jid` على النود، والرد طالع من الجهاز اللي استقبل. القاعدة: الرد بيرجع على نفس المحادثة اللي جاية منها الرسالة، ومن نفس الجهاز اللي استقبلها.
 
 ## الناتج
 
