@@ -1,6 +1,6 @@
 Webhook URL
 
-https://flow.sokt.io/func/scrigTYu10vT
+https://flow.sokt.io/func/EXAMPLE
 
 🔗 Webhook Setup Guide / دليل ربط الويب هوك
 
