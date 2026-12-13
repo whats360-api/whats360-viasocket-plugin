@@ -1,9 +1,9 @@
 {
   "_note": "Sanitised export of a live Whats360 flow. Phone numbers, JIDs, device ids and auth/connection ids are placeholders. Block metaData is pruned to the chosen action, its version and its selected values; the plug definition it caches (source code, input schema, help) is not part of the flow.",
   "source": {
-    "flow_id": "scrigTYu10vT",
+    "flow_id": "<FLOW_ID>",
     "read_at": "2026-12-12T16:11:43.147Z",
-    "api": "flow-api.viasocket.com/projects/proj20642/scripts/scrigTYu10vT?type=flow"
+    "api": "flow-api.viasocket.com/projects/proj<ORG_ID>/scripts/<FLOW_ID>?type=flow"
   },
   "flow": {
     "title": "",
@@ -36,16 +36,16 @@
         }
       },
       "isDrafted": true,
-      "serviceId": "rowytqjdijwn",
+      "serviceId": "<ROW_ID>",
       "actionName": "Subscription_Ending",
       "brandcolor": "#25D366",
       "sampleData": {
-        "url": "https://flow.sokt.io/func/xxxxxxxx",
+        "url": "https://flow.sokt.io/func/EXAMPLE",
         "body": {
           "event": "",
           "phone": "<NUMBER>",
           "message": {
-            "id": "3EB0C767D097B7C7C030",
+            "id": "<MESSAGE_ID>",
             "type": "text",
             "source": "",
             "content": "Hello, is my order ready?",
@@ -83,17 +83,17 @@
           "type": "help"
         }
       ],
-      "performList": "const help = \"This is the exact shape Whats360 posts to your webhook URL. body.phone is YOUR device number, not the sender. The person who wrote in is body.message.sender_jid, a linked ID like <NUMBER>@lid, and it is NOT a phone number; body.message.sender_name is their WhatsApp name. The text is body.message.content, the message id is body.message.id - use it as the duplicate guard - and body.message.type tells you whether it is text, image, video, audio or document.\";\nreturn {\n  body: {\n    event: \"\",\n    instance_id: \"ab12cd34ef56\",\n    message: {\n      chat_jid: \"<PHONE>@s.whatsapp.net\",\n      content: \"Hello, is my order ready?\",\n      id: \"3EB0C767D097B7C7C030\",\n      is_from_me: false,\n      is_group: false,\n      media_mime: \"\",\n      media_url: \"\",\n      sender_jid: \"<NUMBER>@lid\",\n      sender_name: \"Ahmed\",\n      source: \"\",\n      timestamp: \"2026-12-10T22:32:07Z\",\n      type: \"text\"\n    },\n    phone: \"<NUMBER>\",\n    timestamp: <NUMBER>\n  },\n  headers: { \"content-type\": \"application/json\" },\n  query: {},\n  requestType: \"POST\",\n  url: \"https://flow.sokt.io/func/xxxxxxxx\",\n  attachment: {},\n  viasocket_help: help,\n  /* The event name for this webhook is set by Whats360; only message_incoming and message_outgoing are confirmed with a real event. The rest of the envelope is the same. */\n};\n",
+      "performList": "const help = \"This is the exact shape Whats360 posts to your webhook URL. body.phone is YOUR device number, not the sender. The person who wrote in is body.message.sender_jid, a linked ID like <NUMBER>@lid, and it is NOT a phone number; body.message.sender_name is their WhatsApp name. The text is body.message.content, the message id is body.message.id - use it as the duplicate guard - and body.message.type tells you whether it is text, image, video, audio or document.\";\nreturn {\n  body: {\n    event: \"\",\n    instance_id: \"ab12cd34ef56\",\n    message: {\n      chat_jid: \"<PHONE>@s.whatsapp.net\",\n      content: \"Hello, is my order ready?\",\n      id: \"<MESSAGE_ID>\",\n      is_from_me: false,\n      is_group: false,\n      media_mime: \"\",\n      media_url: \"\",\n      sender_jid: \"<NUMBER>@lid\",\n      sender_name: \"Ahmed\",\n      source: \"\",\n      timestamp: \"2026-12-10T22:32:07Z\",\n      type: \"text\"\n    },\n    phone: \"<NUMBER>\",\n    timestamp: <NUMBER>\n  },\n  headers: { \"content-type\": \"application/json\" },\n  query: {},\n  requestType: \"POST\",\n  url: \"https://flow.sokt.io/func/EXAMPLE\",\n  attachment: {},\n  viasocket_help: help,\n  /* The event name for this webhook is set by Whats360; only message_incoming and message_outgoing are confirmed with a real event. The rest of the envelope is the same. */\n};\n",
       "serviceName": "Whats360 — WhatsApp API",
       "triggerType": "manual_webhook",
       "authIdLookup": "<AUTH_ID>",
-      "selectedCreate": "rowoht7manm3",
+      "selectedCreate": "<ROW_ID>",
       "selectedValues": {
         "authData": {},
         "inputData": {}
       },
       "transferOption": null,
-      "actionVersionId": "roww5f6j4yce",
+      "actionVersionId": "<ROW_ID>",
       "performSubscribe": null,
       "modifyTriggerData": null,
       "performUnsubscribe": null
@@ -104,17 +104,17 @@
         "status": "DRAFTED",
         "iconUrl": "https://raw.githubusercontent.com/whats360-api/whats360-viasocket-plugin/main/assets/whats360-icon-512.png",
         "service": {
-          "eventId": "row41he6p0oy",
-          "serviceId": "rowytqjdijwn",
-          "actionVersionId": "rowgwqhgyihw"
+          "eventId": "<ROW_ID>",
+          "serviceId": "<ROW_ID>",
+          "actionVersionId": "<ROW_ID>"
         },
         "identifier": "func3cSXKTGV",
         "metaData": {
           "type": "action",
           "actionName": "Chatbot",
-          "actionVersionId": "rowgwqhgyihw",
+          "actionVersionId": "<ROW_ID>",
           "authIdLookup": "<AUTH_ID>",
-          "selectedCreate": "row41he6p0oy",
+          "selectedCreate": "<ROW_ID>",
           "selectedValues": {
             "authData": {},
             "inputData": {}
@@ -132,17 +132,17 @@
         "status": "DRAFTED",
         "iconUrl": "https://raw.githubusercontent.com/whats360-api/whats360-viasocket-plugin/main/assets/whats360-icon-512.png",
         "service": {
-          "eventId": "rownlm37kog2",
-          "serviceId": "rowytqjdijwn",
-          "actionVersionId": "rowz32pprrve"
+          "eventId": "<ROW_ID>",
+          "serviceId": "<ROW_ID>",
+          "actionVersionId": "<ROW_ID>"
         },
         "identifier": "funcGpzwhZBW",
         "metaData": {
           "type": "action",
           "actionName": "Send_Audio",
-          "actionVersionId": "rowz32pprrve",
+          "actionVersionId": "<ROW_ID>",
           "authIdLookup": "<AUTH_ID>",
-          "selectedCreate": "rownlm37kog2",
+          "selectedCreate": "<ROW_ID>",
           "selectedValues": {
             "authData": {},
             "inputData": {}
@@ -159,17 +159,17 @@
         "status": "DRAFTED",
         "iconUrl": "https://raw.githubusercontent.com/whats360-api/whats360-viasocket-plugin/main/assets/whats360-icon-512.png",
         "service": {
-          "eventId": "rowkemkvsw11",
-          "serviceId": "rowytqjdijwn",
-          "actionVersionId": "rowtqqi0y7b0"
+          "eventId": "<ROW_ID>",
+          "serviceId": "<ROW_ID>",
+          "actionVersionId": "<ROW_ID>"
         },
         "identifier": "funcP10otsgE",
         "metaData": {
           "type": "action",
           "actionName": "Send_Image",
-          "actionVersionId": "rowtqqi0y7b0",
+          "actionVersionId": "<ROW_ID>",
           "authIdLookup": "<AUTH_ID>",
-          "selectedCreate": "rowkemkvsw11",
+          "selectedCreate": "<ROW_ID>",
           "selectedValues": {
             "authData": {},
             "inputData": {}
@@ -186,17 +186,17 @@
         "status": "DRAFTED",
         "iconUrl": "https://raw.githubusercontent.com/whats360-api/whats360-viasocket-plugin/main/assets/whats360-icon-512.png",
         "service": {
-          "eventId": "row7wnlj2hpg",
-          "serviceId": "rowytqjdijwn",
-          "actionVersionId": "rowije58i9mv"
+          "eventId": "<ROW_ID>",
+          "serviceId": "<ROW_ID>",
+          "actionVersionId": "<ROW_ID>"
         },
         "identifier": "funcxvXAtntg",
         "metaData": {
           "type": "action",
           "actionName": "Send_Video",
-          "actionVersionId": "rowije58i9mv",
+          "actionVersionId": "<ROW_ID>",
           "authIdLookup": "<AUTH_ID>",
-          "selectedCreate": "row7wnlj2hpg",
+          "selectedCreate": "<ROW_ID>",
           "selectedValues": {
             "authData": {},
             "inputData": {}
@@ -213,17 +213,17 @@
         "status": "DRAFTED",
         "iconUrl": "https://raw.githubusercontent.com/whats360-api/whats360-viasocket-plugin/main/assets/whats360-icon-512.png",
         "service": {
-          "eventId": "rowq7a4i4y6x",
-          "serviceId": "rowytqjdijwn",
-          "actionVersionId": "rowobox2wocl"
+          "eventId": "<ROW_ID>",
+          "serviceId": "<ROW_ID>",
+          "actionVersionId": "<ROW_ID>"
         },
         "identifier": "funcXMlHRAkx",
         "metaData": {
           "type": "action",
           "actionName": "Group_Sender",
-          "actionVersionId": "rowobox2wocl",
+          "actionVersionId": "<ROW_ID>",
           "authIdLookup": "<AUTH_ID>",
-          "selectedCreate": "rowq7a4i4y6x",
+          "selectedCreate": "<ROW_ID>",
           "selectedValues": {
             "authData": {},
             "inputData": {}
@@ -250,17 +250,17 @@
         "status": "DRAFTED",
         "iconUrl": "https://raw.githubusercontent.com/whats360-api/whats360-viasocket-plugin/main/assets/whats360-icon-512.png",
         "service": {
-          "eventId": "row5pgxjwlca",
-          "serviceId": "rowytqjdijwn",
-          "actionVersionId": "rowu4m8uyvtq"
+          "eventId": "<ROW_ID>",
+          "serviceId": "<ROW_ID>",
+          "actionVersionId": "<ROW_ID>"
         },
         "identifier": "func8sHAMOoN",
         "metaData": {
           "type": "action",
           "actionName": "List_Devices",
-          "actionVersionId": "rowu4m8uyvtq",
+          "actionVersionId": "<ROW_ID>",
           "authIdLookup": "<AUTH_ID>",
-          "selectedCreate": "row5pgxjwlca",
+          "selectedCreate": "<ROW_ID>",
           "selectedValues": {
             "authData": {},
             "inputData": {}
@@ -292,17 +292,17 @@
         "status": "DRAFTED",
         "iconUrl": "https://raw.githubusercontent.com/whats360-api/whats360-viasocket-plugin/main/assets/whats360-icon-512.png",
         "service": {
-          "eventId": "rownwcu6wlva",
-          "serviceId": "rowytqjdijwn",
-          "actionVersionId": "rows2tiro6kl"
+          "eventId": "<ROW_ID>",
+          "serviceId": "<ROW_ID>",
+          "actionVersionId": "<ROW_ID>"
         },
         "identifier": "funcyQ3xwmeb",
         "metaData": {
           "type": "action",
           "actionName": "Create_Device",
-          "actionVersionId": "rows2tiro6kl",
+          "actionVersionId": "<ROW_ID>",
           "authIdLookup": "<AUTH_ID>",
-          "selectedCreate": "rownwcu6wlva",
+          "selectedCreate": "<ROW_ID>",
           "selectedValues": {
             "authData": {},
             "inputData": {}
@@ -319,17 +319,17 @@
         "status": "DRAFTED",
         "iconUrl": "https://raw.githubusercontent.com/whats360-api/whats360-viasocket-plugin/main/assets/whats360-icon-512.png",
         "service": {
-          "eventId": "row6lkbncy14",
-          "serviceId": "rowytqjdijwn",
-          "actionVersionId": "rowo4k6e3q90"
+          "eventId": "<ROW_ID>",
+          "serviceId": "<ROW_ID>",
+          "actionVersionId": "<ROW_ID>"
         },
         "identifier": "func53fypEiq",
         "metaData": {
           "type": "action",
           "actionName": "Delete_Device",
-          "actionVersionId": "rowo4k6e3q90",
+          "actionVersionId": "<ROW_ID>",
           "authIdLookup": "<AUTH_ID>",
-          "selectedCreate": "row6lkbncy14",
+          "selectedCreate": "<ROW_ID>",
           "selectedValues": {
             "authData": {},
             "inputData": {}
@@ -346,17 +346,17 @@
         "status": "DRAFTED",
         "iconUrl": "https://raw.githubusercontent.com/whats360-api/whats360-viasocket-plugin/main/assets/whats360-icon-512.png",
         "service": {
-          "eventId": "rowa4hek7d73",
-          "serviceId": "rowytqjdijwn",
-          "actionVersionId": "row6q5rvrmni"
+          "eventId": "<ROW_ID>",
+          "serviceId": "<ROW_ID>",
+          "actionVersionId": "<ROW_ID>"
         },
         "identifier": "funcG6uNtOb8",
         "metaData": {
           "type": "action",
           "actionName": "Send_Document",
-          "actionVersionId": "row6q5rvrmni",
+          "actionVersionId": "<ROW_ID>",
           "authIdLookup": "<AUTH_ID>",
-          "selectedCreate": "rowa4hek7d73",
+          "selectedCreate": "<ROW_ID>",
           "selectedValues": {
             "authData": {},
             "inputData": {}
@@ -373,17 +373,17 @@
         "status": "DRAFTED",
         "iconUrl": "https://raw.githubusercontent.com/whats360-api/whats360-viasocket-plugin/main/assets/whats360-icon-512.png",
         "service": {
-          "eventId": "row5mrme68xm",
-          "serviceId": "rowytqjdijwn",
-          "actionVersionId": "row12gteqr9p"
+          "eventId": "<ROW_ID>",
+          "serviceId": "<ROW_ID>",
+          "actionVersionId": "<ROW_ID>"
         },
         "identifier": "funcbAHyXeb7",
         "metaData": {
           "type": "action",
           "actionName": "Stop_Campaign",
-          "actionVersionId": "row12gteqr9p",
+          "actionVersionId": "<ROW_ID>",
           "authIdLookup": "<AUTH_ID>",
-          "selectedCreate": "row5mrme68xm",
+          "selectedCreate": "<ROW_ID>",
           "selectedValues": {
             "authData": {},
             "inputData": {}
@@ -400,17 +400,17 @@
         "status": "DRAFTED",
         "iconUrl": "https://raw.githubusercontent.com/whats360-api/whats360-viasocket-plugin/main/assets/whats360-icon-512.png",
         "service": {
-          "eventId": "rowwl8aptwxe",
-          "serviceId": "rowytqjdijwn",
-          "actionVersionId": "rowfscdcfx0y"
+          "eventId": "<ROW_ID>",
+          "serviceId": "<ROW_ID>",
+          "actionVersionId": "<ROW_ID>"
         },
         "identifier": "funcipX3utiR",
         "metaData": {
           "type": "action",
           "actionName": "Connect_Device",
-          "actionVersionId": "rowfscdcfx0y",
+          "actionVersionId": "<ROW_ID>",
           "authIdLookup": "<AUTH_ID>",
-          "selectedCreate": "rowwl8aptwxe",
+          "selectedCreate": "<ROW_ID>",
           "selectedValues": {
             "authData": {},
             "inputData": {}
@@ -427,17 +427,17 @@
         "status": "DRAFTED",
         "iconUrl": "https://raw.githubusercontent.com/whats360-api/whats360-viasocket-plugin/main/assets/whats360-icon-512.png",
         "service": {
-          "eventId": "rowoiwvozaik",
-          "serviceId": "rowytqjdijwn",
-          "actionVersionId": "rowbj9ooz3bf"
+          "eventId": "<ROW_ID>",
+          "serviceId": "<ROW_ID>",
+          "actionVersionId": "<ROW_ID>"
         },
         "identifier": "func5KyfeZzU",
         "metaData": {
           "type": "action",
           "actionName": "List_Campaigns",
-          "actionVersionId": "rowbj9ooz3bf",
+          "actionVersionId": "<ROW_ID>",
           "authIdLookup": "<AUTH_ID>",
-          "selectedCreate": "rowoiwvozaik",
+          "selectedCreate": "<ROW_ID>",
           "selectedValues": {
             "authData": {},
             "inputData": {}
@@ -493,17 +493,17 @@
         "status": "DRAFTED",
         "iconUrl": "https://raw.githubusercontent.com/whats360-api/whats360-viasocket-plugin/main/assets/whats360-icon-512.png",
         "service": {
-          "eventId": "row88xdps4ns",
-          "serviceId": "rowytqjdijwn",
-          "actionVersionId": "row6nml3fpna"
+          "eventId": "<ROW_ID>",
+          "serviceId": "<ROW_ID>",
+          "actionVersionId": "<ROW_ID>"
         },
         "identifier": "funcNQFarU58",
         "metaData": {
           "type": "action",
           "actionName": "Pause_Campaign",
-          "actionVersionId": "row6nml3fpna",
+          "actionVersionId": "<ROW_ID>",
           "authIdLookup": "<AUTH_ID>",
-          "selectedCreate": "row88xdps4ns",
+          "selectedCreate": "<ROW_ID>",
           "selectedValues": {
             "authData": {},
             "inputData": {}
@@ -520,17 +520,17 @@
         "status": "DRAFTED",
         "iconUrl": "https://raw.githubusercontent.com/whats360-api/whats360-viasocket-plugin/main/assets/whats360-icon-512.png",
         "service": {
-          "eventId": "rowh01dq8r20",
-          "serviceId": "rowytqjdijwn",
-          "actionVersionId": "rowpe74k8ebg"
+          "eventId": "<ROW_ID>",
+          "serviceId": "<ROW_ID>",
+          "actionVersionId": "<ROW_ID>"
         },
         "identifier": "funcsnYJVS9m",
         "metaData": {
           "type": "action",
           "actionName": "Start_Campaign",
-          "actionVersionId": "rowpe74k8ebg",
+          "actionVersionId": "<ROW_ID>",
           "authIdLookup": "<AUTH_ID>",
-          "selectedCreate": "rowh01dq8r20",
+          "selectedCreate": "<ROW_ID>",
           "selectedValues": {
             "authData": {},
             "inputData": {}
@@ -547,17 +547,17 @@
         "status": "DRAFTED",
         "iconUrl": "https://raw.githubusercontent.com/whats360-api/whats360-viasocket-plugin/main/assets/whats360-icon-512.png",
         "service": {
-          "eventId": "row1lfr8bq7x",
-          "serviceId": "rowytqjdijwn",
-          "actionVersionId": "rowd7xm2tl9n"
+          "eventId": "<ROW_ID>",
+          "serviceId": "<ROW_ID>",
+          "actionVersionId": "<ROW_ID>"
         },
         "identifier": "func33Kt5Dly",
         "metaData": {
           "type": "action",
           "actionName": "Create_Campaign",
-          "actionVersionId": "rowd7xm2tl9n",
+          "actionVersionId": "<ROW_ID>",
           "authIdLookup": "<AUTH_ID>",
-          "selectedCreate": "row1lfr8bq7x",
+          "selectedCreate": "<ROW_ID>",
           "selectedValues": {
             "authData": {},
             "inputData": {}
@@ -574,17 +574,17 @@
         "status": "DRAFTED",
         "iconUrl": "https://raw.githubusercontent.com/whats360-api/whats360-viasocket-plugin/main/assets/whats360-icon-512.png",
         "service": {
-          "eventId": "row0rnm1zxq3",
-          "serviceId": "rowytqjdijwn",
-          "actionVersionId": "row62ezfddla"
+          "eventId": "<ROW_ID>",
+          "serviceId": "<ROW_ID>",
+          "actionVersionId": "<ROW_ID>"
         },
         "identifier": "func3FaaFc2h",
         "metaData": {
           "type": "action",
           "actionName": "Delete_Campaign",
-          "actionVersionId": "row62ezfddla",
+          "actionVersionId": "<ROW_ID>",
           "authIdLookup": "<AUTH_ID>",
-          "selectedCreate": "row0rnm1zxq3",
+          "selectedCreate": "<ROW_ID>",
           "selectedValues": {
             "authData": {},
             "inputData": {}
@@ -601,17 +601,17 @@
         "status": "DRAFTED",
         "iconUrl": "https://raw.githubusercontent.com/whats360-api/whats360-viasocket-plugin/main/assets/whats360-icon-512.png",
         "service": {
-          "eventId": "row8yky0vtcq",
-          "serviceId": "rowytqjdijwn",
-          "actionVersionId": "rowfhjy5nz0j"
+          "eventId": "<ROW_ID>",
+          "serviceId": "<ROW_ID>",
+          "actionVersionId": "<ROW_ID>"
         },
         "identifier": "funcWpcgvO2c",
         "metaData": {
           "type": "action",
           "actionName": "Resume_Campaign",
-          "actionVersionId": "rowfhjy5nz0j",
+          "actionVersionId": "<ROW_ID>",
           "authIdLookup": "<AUTH_ID>",
-          "selectedCreate": "row8yky0vtcq",
+          "selectedCreate": "<ROW_ID>",
           "selectedValues": {
             "authData": {},
             "inputData": {}
@@ -628,17 +628,17 @@
         "status": "DRAFTED",
         "iconUrl": "https://raw.githubusercontent.com/whats360-api/whats360-viasocket-plugin/main/assets/whats360-icon-512.png",
         "service": {
-          "eventId": "row3zp4es4cl",
-          "serviceId": "rowytqjdijwn",
-          "actionVersionId": "rowjw1d5a3c7"
+          "eventId": "<ROW_ID>",
+          "serviceId": "<ROW_ID>",
+          "actionVersionId": "<ROW_ID>"
         },
         "identifier": "funcK268tO3X",
         "metaData": {
           "type": "action",
           "actionName": "Disconnect_Device",
-          "actionVersionId": "rowjw1d5a3c7",
+          "actionVersionId": "<ROW_ID>",
           "authIdLookup": "<AUTH_ID>",
-          "selectedCreate": "row3zp4es4cl",
+          "selectedCreate": "<ROW_ID>",
           "selectedValues": {
             "authData": {},
             "inputData": {}
@@ -655,17 +655,17 @@
         "status": "DRAFTED",
         "iconUrl": "https://raw.githubusercontent.com/whats360-api/whats360-viasocket-plugin/main/assets/whats360-icon-512.png",
         "service": {
-          "eventId": "rowk6wvxiqf8",
-          "serviceId": "rowytqjdijwn",
-          "actionVersionId": "row3x4kp5wty"
+          "eventId": "<ROW_ID>",
+          "serviceId": "<ROW_ID>",
+          "actionVersionId": "<ROW_ID>"
         },
         "identifier": "funcz3YiNfTY",
         "metaData": {
           "type": "action",
           "actionName": "Get_Device_Status",
-          "actionVersionId": "row3x4kp5wty",
+          "actionVersionId": "<ROW_ID>",
           "authIdLookup": "<AUTH_ID>",
-          "selectedCreate": "rowk6wvxiqf8",
+          "selectedCreate": "<ROW_ID>",
           "selectedValues": {
             "authData": {},
             "inputData": {}
@@ -687,17 +687,17 @@
         "status": "DRAFTED",
         "iconUrl": "https://raw.githubusercontent.com/whats360-api/whats360-viasocket-plugin/main/assets/whats360-icon-512.png",
         "service": {
-          "eventId": "rowpyhj4f5eg",
-          "serviceId": "rowytqjdijwn",
-          "actionVersionId": "row37ykzib02"
+          "eventId": "<ROW_ID>",
+          "serviceId": "<ROW_ID>",
+          "actionVersionId": "<ROW_ID>"
         },
         "identifier": "funcn7a5sI1C",
         "metaData": {
           "type": "action",
           "actionName": "Get_Device_QR_Code",
-          "actionVersionId": "row37ykzib02",
+          "actionVersionId": "<ROW_ID>",
           "authIdLookup": "<AUTH_ID>",
-          "selectedCreate": "rowpyhj4f5eg",
+          "selectedCreate": "<ROW_ID>",
           "selectedValues": {
             "authData": {},
             "inputData": {}
@@ -714,17 +714,17 @@
         "status": "DRAFTED",
         "iconUrl": "https://raw.githubusercontent.com/whats360-api/whats360-viasocket-plugin/main/assets/whats360-icon-512.png",
         "service": {
-          "eventId": "rowponj79kde",
-          "serviceId": "rowytqjdijwn",
-          "actionVersionId": "rowqcsbstk8i"
+          "eventId": "<ROW_ID>",
+          "serviceId": "<ROW_ID>",
+          "actionVersionId": "<ROW_ID>"
         },
         "identifier": "funcvAwoK5Ea",
         "metaData": {
           "type": "action",
           "actionName": "Get_Campaign_Status",
-          "actionVersionId": "rowqcsbstk8i",
+          "actionVersionId": "<ROW_ID>",
           "authIdLookup": "<AUTH_ID>",
-          "selectedCreate": "rowponj79kde",
+          "selectedCreate": "<ROW_ID>",
           "selectedValues": {
             "authData": {},
             "inputData": {}
@@ -752,17 +752,17 @@
         "status": "DRAFTED",
         "iconUrl": "https://raw.githubusercontent.com/whats360-api/whats360-viasocket-plugin/main/assets/whats360-icon-512.png",
         "service": {
-          "eventId": "rowgdsb0c1e3",
-          "serviceId": "rowytqjdijwn",
-          "actionVersionId": "row99jw70p8x"
+          "eventId": "<ROW_ID>",
+          "serviceId": "<ROW_ID>",
+          "actionVersionId": "<ROW_ID>"
         },
         "identifier": "funcDoD9a8GK",
         "metaData": {
           "type": "action",
           "actionName": "Whats360_Order_Alert",
-          "actionVersionId": "row99jw70p8x",
+          "actionVersionId": "<ROW_ID>",
           "authIdLookup": "<AUTH_ID>",
-          "selectedCreate": "rowgdsb0c1e3",
+          "selectedCreate": "<ROW_ID>",
           "selectedValues": {
             "authData": {},
             "inputData": {}
@@ -781,17 +781,17 @@
         "status": "DRAFTED",
         "iconUrl": "https://raw.githubusercontent.com/whats360-api/whats360-viasocket-plugin/main/assets/whats360-icon-512.png",
         "service": {
-          "eventId": "rowjft0iu8w0",
-          "serviceId": "rowytqjdijwn",
-          "actionVersionId": "rowc4fhg714m"
+          "eventId": "<ROW_ID>",
+          "serviceId": "<ROW_ID>",
+          "actionVersionId": "<ROW_ID>"
         },
         "identifier": "funcpITV1wdO",
         "metaData": {
           "type": "action",
           "actionName": "Send_Numbered_Options",
-          "actionVersionId": "rowc4fhg714m",
+          "actionVersionId": "<ROW_ID>",
           "authIdLookup": "<AUTH_ID>",
-          "selectedCreate": "rowjft0iu8w0",
+          "selectedCreate": "<ROW_ID>",
           "selectedValues": {
             "authData": {},
             "inputData": {}
@@ -809,17 +809,17 @@
         "status": "DRAFTED",
         "iconUrl": "https://raw.githubusercontent.com/whats360-api/whats360-viasocket-plugin/main/assets/whats360-icon-512.png",
         "service": {
-          "eventId": "rowgdsb0c1e3",
-          "serviceId": "rowytqjdijwn",
-          "actionVersionId": "row99jw70p8x"
+          "eventId": "<ROW_ID>",
+          "serviceId": "<ROW_ID>",
+          "actionVersionId": "<ROW_ID>"
         },
         "identifier": "funcjfZNJSGr",
         "metaData": {
           "type": "action",
           "actionName": "Whats360_Order_Alert",
-          "actionVersionId": "row99jw70p8x",
+          "actionVersionId": "<ROW_ID>",
           "authIdLookup": "<AUTH_ID>",
-          "selectedCreate": "rowgdsb0c1e3",
+          "selectedCreate": "<ROW_ID>",
           "selectedValues": {
             "authData": {},
             "inputData": {}
@@ -838,17 +838,17 @@
         "status": "DRAFTED",
         "iconUrl": "https://raw.githubusercontent.com/whats360-api/whats360-viasocket-plugin/main/assets/whats360-icon-512.png",
         "service": {
-          "eventId": "rowmea9nf1p4",
-          "serviceId": "rowytqjdijwn",
-          "actionVersionId": "rowd7w6pmhvr"
+          "eventId": "<ROW_ID>",
+          "serviceId": "<ROW_ID>",
+          "actionVersionId": "<ROW_ID>"
         },
         "identifier": "funcShMSIe8S",
         "metaData": {
           "type": "action",
           "actionName": "Add_Campaign_Recipients",
-          "actionVersionId": "rowd7w6pmhvr",
+          "actionVersionId": "<ROW_ID>",
           "authIdLookup": "<AUTH_ID>",
-          "selectedCreate": "rowmea9nf1p4",
+          "selectedCreate": "<ROW_ID>",
           "selectedValues": {
             "authData": {},
             "inputData": {}
