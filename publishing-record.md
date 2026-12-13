@@ -165,3 +165,13 @@ the environment, so `git push` fails. The patch handed to the user carries the s
 - **Device (`instance_id`)**: on every action except three — **List Devices** (no device; it returns the devices), **Create Device** (takes `device_id` because the device does not exist yet), and **Whats360 Order Alert** (payload translator: no connection, no device, no send).
 - **Triggers**: the five have no connection and no device by design. The panel carries Perform and a link message, because the Whats360 API has no endpoint that reads received messages; receiving is a webhook, and the account and device are bound in the Whats360 webhook row.
 - **Tested live**: 26 actions were exercised on test devices and succeeded.
+
+## The Arabic node guide (PDF)
+
+- **File**: `whats360-nodes-guide-ar.pdf` (handed over as an attachment; binary, so it is not in this repository)
+- **Pages**: 38 — cover, index with page numbers, an opening page on the counts and the three exceptions, then one page per node (32 nodes: the 26 published actions, the chatbot note and the 5 triggers)
+- **Content per node**: name, what it does in two lines, the full settings table in Arabic (field, key, required, explanation), and the node's own panel screenshot taken from the review report
+- **Screenshots**: 31 of the 32 nodes carry a panel image extracted from the review PDF; `match_numbered_reply` has no panel image in the review report and says so on its page
+- **Built from**: the Arabic pages in `docs/actions/` and `docs/triggers/` and the review report of 2026-12-13
+- **Updated**: 2026-12-13
+- **No real numbers**: every example uses the reserved `201234567890`
