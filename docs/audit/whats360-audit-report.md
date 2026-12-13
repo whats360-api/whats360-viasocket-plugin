@@ -1,6 +1,6 @@
 # Whats360 — WhatsApp API plug: six-check audit report
 
-Build audited: ViaSocket plug `rowytqjdijwn` (org 20642), slug `whats360`, published Public 2026-12-11T22:42Z.
+Build audited: ViaSocket plug `<ROW_ID>` (org <ORG_ID>), slug `whats360`, published Public 2026-12-11T22:42Z.
 Build identity: there is no binary or repo hash. The identity of this build is the publish event above plus the
 version row of every item, listed in `whats360-manifest.json` (`items[].version`, `items[].version_rowid`).
 Every check below ran against that published build. Fixes applied after 22:37Z are inside it; no fix landed after
@@ -22,20 +22,20 @@ Distribution file: none; the app definition is the deliverable and `whats360-man
 | S7 | XSS / HTML injection | HTML is only in help blocks authored by us (`setup_guide`), never built from user data. Message text is passed to Whats360, never rendered by the plug. | Passed |
 | S8 | File writes | None. The plug writes no files and reads no local paths. | Not Applicable |
 | S9 | CSRF | No browser-facing endpoints; actions run server-side from flows. | Not Applicable |
-| S10 | Data leakage in samples | All samples use placeholders (`201030741766`, `Ahmed`, example.com URLs). No customer number, chat, or message from the live account appears in the app definition. | Passed |
+| S10 | Data leakage in samples | All samples use placeholders (`201234567890`, `Ahmed`, example.com URLs). No customer number, chat, or message from the live account appears in the app definition. | Passed |
 
 ## 2. Functional testing — every action and trigger
 
-All sends went to one fixed test recipient only: the Whats360 official support number (+201030741766). Its LID is not printed here.
+All sends went to one fixed test recipient only: the Whats360 official support number (+201234567890). Its LID is not printed here.
 
 | Item | Exercised | Mode | Provider result | Result |
 |---|---|---|---|---|
-| Send Text Message | JID recipient | real send | id 3EB09443D57DBBBADAF5CB | Passed |
-| Send Text Message | plain number +201030741766 (official support) | real send | id 3EB099013D90316077272C, chat_jid 201030741766@s.whatsapp.net | Passed |
-| Send Image | PNG from affiegy.com | real send | id 3EB07B3B69EF58499E4805, image/png | Passed |
-| Send Video | MP4 | real send | id 3EB062B4ED4CC6DB302205, video/mp4 | Passed |
-| Send Audio | MP3 | real send | id 3EB090863E9CF2E6C8641C, audio/ogg opus | Passed |
-| Send Document | PDF | real send | id 3EB03522AEE0326EC008DF, application/pdf | Passed |
+| Send Text Message | JID recipient | real send | id <MESSAGE_ID> | Passed |
+| Send Text Message | plain number +201234567890 (official support) | real send | id <MESSAGE_ID>, chat_jid 201234567890@s.whatsapp.net | Passed |
+| Send Image | PNG from affiegy.com | real send | id <MESSAGE_ID>, image/png | Passed |
+| Send Video | MP4 | real send | id <MESSAGE_ID>, video/mp4 | Passed |
+| Send Audio | MP3 | real send | id <MESSAGE_ID>, audio/ogg opus | Passed |
+| Send Document | PDF | real send | id <MESSAGE_ID>, application/pdf | Passed |
 | List Devices | live account | real read | 1 device, status connected | Passed |
 | Get Device Status | live device | real read | connected/logged_in true | Passed |
 | Get Device QR | live device | real read | qr null (already connected) | Passed |
@@ -88,19 +88,19 @@ the message text, which is unique per row.
 
 | Action response (id, time UTC) | Dashboard inbox row | Direction | Agrees |
 |---|---|---|---|
-| Send Text Message 3EB09443D57DBBBADAF5CB 22:39:09Z | "viaSocket sweep 1/5: Send Text Message to a JID…" 12:39, API badge, double tick | out, from device | Yes |
-| Send Text Message 3EB099013D90316077272C 22:39:12Z | "viaSocket sweep: plain phone number (official support), no @suffix…" 12:39, API badge, double tick | out, from device | Yes |
-| Send Image 3EB07B3B69EF58499E4805 22:39:16Z | image bubble, caption "viaSocket sweep 2/5: Send Image" 12:39, API badge, double tick | out | Yes |
-| Send Video 3EB062B4ED4CC6DB302205 22:39:19Z | video bubble 0:05, caption "viaSocket sweep 3/5: Send Video" 12:39, API badge | out | Yes |
-| Send Audio 3EB090863E9CF2E6C8641C 22:39:23Z | audio bubble 0:07, 12:39, API badge | out | Yes |
-| Send Document 3EB03522AEE0326EC008DF 22:39:26Z | PDF bubble "dummy.pdf · PDF · 13 KB", caption "viaSocket sweep 5/5: Send Document" 12:39, API badge | out | Yes |
-| direct API probes 3EB0657A47DA798A0108C8 / 3EB0721113EA4DD6AA9475 / 3EB020F11B57E37D9C4BE6 22:35-22:43Z | "viaSocket test 1 of 2…", "viaSocket test 2 of 2: quoted reply probe (reply_to)", "viaSocket reply probe 2: param quoted_message_id" 12:35 and 12:43, API badge | out | Yes |
+| Send Text Message <MESSAGE_ID> 22:39:09Z | "viaSocket sweep 1/5: Send Text Message to a JID…" 12:39, API badge, double tick | out, from device | Yes |
+| Send Text Message <MESSAGE_ID> 22:39:12Z | "viaSocket sweep: plain phone number (official support), no @suffix…" 12:39, API badge, double tick | out, from device | Yes |
+| Send Image <MESSAGE_ID> 22:39:16Z | image bubble, caption "viaSocket sweep 2/5: Send Image" 12:39, API badge, double tick | out | Yes |
+| Send Video <MESSAGE_ID> 22:39:19Z | video bubble 0:05, caption "viaSocket sweep 3/5: Send Video" 12:39, API badge | out | Yes |
+| Send Audio <MESSAGE_ID> 22:39:23Z | audio bubble 0:07, 12:39, API badge | out | Yes |
+| Send Document <MESSAGE_ID> 22:39:26Z | PDF bubble "dummy.pdf · PDF · 13 KB", caption "viaSocket sweep 5/5: Send Document" 12:39, API badge | out | Yes |
+| direct API probes <MESSAGE_ID> / <MESSAGE_ID> / <MESSAGE_ID> 22:35-22:43Z | "viaSocket test 1 of 2…", "viaSocket test 2 of 2: quoted reply probe (reply_to)", "viaSocket reply probe 2: param quoted_message_id" 12:35 and 12:43, API badge | out | Yes |
 | Incoming trigger run A58B3D6D337B357EBDE5EFC50A4F3FFF 22:32:09Z | Arabic message "تجربه ارسال رساله…" 12:32, no API badge | in, from the test phone | Yes |
 | Incoming trigger run A5BAD2A95C17ADA29CBFAB0E92B76886 22:32:07Z | English message "Testing sending, capturing…" 12:32, no API badge | in | Yes |
 
 Mismatches found: none in direction, text or minute. Two honest limits:
 1. The dashboard renders no message id, so the id-to-row link is by unique text, not by id.
-2. The 22:27:40Z outgoing send (3EB06B26FABA1D5B33BD5C) is outside the portion of the thread captured in this read;
+2. The 22:27:40Z outgoing send (<MESSAGE_ID>) is outside the portion of the thread captured in this read;
    its own outgoing-trigger run carried the same id, so it is verified by the trigger, not by an inbox row here.
 
 Also observed while reconciling, and worth knowing: the owner's own requirement messages at 12:40-12:42 were sent from
