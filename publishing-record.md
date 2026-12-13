@@ -29,7 +29,7 @@ The plugin is frozen by the user's decision on 2026-12-13. No node edit, no publ
 - **brand_color**: #25D366
 - **domain**: whats360.live
 - **support_link**: https://whats360.live/user/tickets
-- **support_whatsapp**: +201234567890 (Whats360 official support)
+- **support_whatsapp**: +201030741766 (Whats360 official support)
 - **audit_verdict**: APPROVED WITH LIMITATIONS (re-audit, 2026-12-11)
 - **repository**: https://github.com/whats360-api/whats360-viasocket-plugin
 - **main_head_at_record**: `9191f35` (docs commits 5f8858d, 61cb987, f5a7ccc; manifest and record update follow)
@@ -185,4 +185,4 @@ Collector, the counts, the example-number swap and the flow document are on `mai
 - **Links**: [the PDF in the repository](https://github.com/whats360-api/whats360-viasocket-plugin/blob/main/guide/whats360-nodes-guide-ar.pdf) · [raw](https://raw.githubusercontent.com/whats360-api/whats360-viasocket-plugin/main/guide/whats360-nodes-guide-ar.pdf) · [the app page on ViaSocket](https://viasocket.com/integrations/whats360) · [App Details in the builder](https://flow.viasocket.com/developer/<ORG_ID>/plugin/<ROW_ID>/pluginDetails) · [the repository](https://github.com/whats360-api/whats360-viasocket-plugin)
 - **Built from**: `guide/manual/content_ar.py` (text) plus `guide/canvas/` and `guide/panels/` (the 53 source images), by `python3 guide/manual/build_manual.py`, then compressed with Ghostscript `/prepress` to fit the 5 MB upload limit
 - **Updated**: 2026-12-13
-- **No real numbers**: every example uses the reserved `201234567890`, and the screenshots carry no func URL, flow id, connection id or device number
+- **No real numbers**: every example uses the reserved `201030741766`, and the screenshots carry no func URL, flow id, connection id or device number
