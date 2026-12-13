@@ -1,15 +1,15 @@
 {
  "app_name": "Whats360 — WhatsApp API",
- "app_id": "rowytqjdijwn",
+ "app_id": "<ROW_ID>",
  "slug": "whats360",
  "marketplace_url": "https://viasocket.com/integrations/whats360",
- "org_id": "20642",
+ "org_id": "<ORG_ID>",
  "status": "published",
  "audience": "Public",
  "published_at_utc": "2026-12-10T22:42:00Z",
  "definition_updated_at": "2026-12-10T22:43:20.000Z",
  "connection_type": "Basic",
- "preferred_auth_version": "rowr6gf7jpc4",
+ "preferred_auth_version": "<ROW_ID>",
  "actions_count": 25,
  "triggers_count": 5,
  "categories": "Communication / Marketing / Notifications / Commerce",
@@ -18,14 +18,14 @@
  "icon_url": "https://raw.githubusercontent.com/whats360-api/whats360-viasocket-plugin/main/assets/whats360-icon-512.png",
  "brand_color": "#25D366",
  "domain": "whats360.live",
- "support_whatsapp": "+201030741766",
+ "support_whatsapp": "+201234567890",
  "support_link": "https://whats360.live/user/tickets",
  "audit_verdict": "APPROVED WITH LIMITATIONS",
  "manifest_sha256": "37551c3d259c6fae93c454af231e599c422e8dd6905e9104411f8b7915b1ad51",
  "actions": "Send Text Message | Send Image | Send Video | Send Audio | Send Document | List Devices | Get Device Status | Get Device QR Code | List Campaigns | Get Campaign Status | Create Campaign | Add Campaign Recipients | Start Campaign | Pause Campaign | Resume Campaign | Stop Campaign | Delete Campaign | Create Device | Connect Device | Disconnect Device | Delete Device",
  "triggers": "Whats360 Webhook | Outgoing Message Sent | Message Send Failed | Subscription Ending",
  "limitations": "No reply-to-message support (closed Whats360 API); the webhook Secret exists but its transmission is undocumented, so the trigger cannot verify origin, use body.message.id as the duplicate guard; unknown instance_id can fall back to another device on the same token; Message Send Failed and Subscription Ending triggers not fired in testing; the numbered options action's wire behaviour is unproven.",
- "evidence": "Real sends with ids 3EB09443D57DBBBADAF5CB, 3EB099013D90316077272C, 3EB07B3B69EF58499E4805, 3EB062B4ED4CC6DB302205, 3EB090863E9CF2E6C8641C, 3EB03522AEE0326EC008DF, all reconciled in the Whats360 dashboard inbox; campaign and device lifecycles run on throwaway objects and deleted.",
+ "evidence": "Real sends with ids <MESSAGE_ID>, <MESSAGE_ID>, <MESSAGE_ID>, <MESSAGE_ID>, <MESSAGE_ID>, <MESSAGE_ID>, all reconciled in the Whats360 dashboard inbox; campaign and device lifecycles run on throwaway objects and deleted.",
  "record_updated_at_utc": "2026-12-11T01:40:00Z",
  "main_head": "7f7dd92",
  "repository": "https://github.com/whats360-api/whats360-viasocket-plugin",
@@ -33,211 +33,211 @@
   {
    "key": "add_campaign_recipients",
    "type": "action",
-   "rowid": "rowmea9nf1p4",
-   "latest_version": "rowd7w6pmhvr",
+   "rowid": "<ROW_ID>",
+   "latest_version": "<ROW_ID>",
    "versions": 9
   },
   {
    "key": "connect_device",
    "type": "action",
-   "rowid": "rowwl8aptwxe",
-   "latest_version": "rowfscdcfx0y",
+   "rowid": "<ROW_ID>",
+   "latest_version": "<ROW_ID>",
    "versions": 6
   },
   {
    "key": "create_campaign",
    "type": "action",
-   "rowid": "row1lfr8bq7x",
-   "latest_version": "rowd7xm2tl9n",
+   "rowid": "<ROW_ID>",
+   "latest_version": "<ROW_ID>",
    "versions": 8
   },
   {
    "key": "create_device",
    "type": "action",
-   "rowid": "rownwcu6wlva",
-   "latest_version": "rows2tiro6kl",
+   "rowid": "<ROW_ID>",
+   "latest_version": "<ROW_ID>",
    "versions": 6
   },
   {
    "key": "delete_campaign",
    "type": "action",
-   "rowid": "row0rnm1zxq3",
-   "latest_version": "row62ezfddla",
+   "rowid": "<ROW_ID>",
+   "latest_version": "<ROW_ID>",
    "versions": 6
   },
   {
    "key": "delete_device",
    "type": "action",
-   "rowid": "row6lkbncy14",
-   "latest_version": "rowo4k6e3q90",
+   "rowid": "<ROW_ID>",
+   "latest_version": "<ROW_ID>",
    "versions": 6
   },
   {
    "key": "disconnect_device",
    "type": "action",
-   "rowid": "row3zp4es4cl",
-   "latest_version": "rowjw1d5a3c7",
+   "rowid": "<ROW_ID>",
+   "latest_version": "<ROW_ID>",
    "versions": 6
   },
   {
    "key": "get_campaign_status",
    "type": "action",
-   "rowid": "rowponj79kde",
-   "latest_version": "rowqcsbstk8i",
+   "rowid": "<ROW_ID>",
+   "latest_version": "<ROW_ID>",
    "versions": 6
   },
   {
    "key": "get_device_qr",
    "type": "action",
-   "rowid": "rowpyhj4f5eg",
-   "latest_version": "row37ykzib02",
+   "rowid": "<ROW_ID>",
+   "latest_version": "<ROW_ID>",
    "versions": 6
   },
   {
    "key": "get_device_status",
    "type": "action",
-   "rowid": "rowk6wvxiqf8",
-   "latest_version": "row3x4kp5wty",
+   "rowid": "<ROW_ID>",
+   "latest_version": "<ROW_ID>",
    "versions": 6
   },
   {
    "key": "list_campaigns",
    "type": "action",
-   "rowid": "rowoiwvozaik",
-   "latest_version": "rowbj9ooz3bf",
+   "rowid": "<ROW_ID>",
+   "latest_version": "<ROW_ID>",
    "versions": 6
   },
   {
    "key": "list_devices",
    "type": "action",
-   "rowid": "row5pgxjwlca",
-   "latest_version": "rowu4m8uyvtq",
+   "rowid": "<ROW_ID>",
+   "latest_version": "<ROW_ID>",
    "versions": 6
   },
   {
    "key": "match_numbered_reply",
    "type": "action",
-   "rowid": "row41he6p0oy",
-   "latest_version": "rowgwqhgyihw",
+   "rowid": "<ROW_ID>",
+   "latest_version": "<ROW_ID>",
    "versions": 19
   },
   {
    "key": "pause_campaign",
    "type": "action",
-   "rowid": "row88xdps4ns",
-   "latest_version": "row6nml3fpna",
+   "rowid": "<ROW_ID>",
+   "latest_version": "<ROW_ID>",
    "versions": 6
   },
   {
    "key": "resume_campaign",
    "type": "action",
-   "rowid": "row8yky0vtcq",
-   "latest_version": "rowfhjy5nz0j",
+   "rowid": "<ROW_ID>",
+   "latest_version": "<ROW_ID>",
    "versions": 6
   },
   {
    "key": "send_audio",
    "type": "action",
-   "rowid": "rownlm37kog2",
-   "latest_version": "rowz32pprrve",
+   "rowid": "<ROW_ID>",
+   "latest_version": "<ROW_ID>",
    "versions": 12
   },
   {
    "key": "send_document",
    "type": "action",
-   "rowid": "rowa4hek7d73",
-   "latest_version": "row6q5rvrmni",
+   "rowid": "<ROW_ID>",
+   "latest_version": "<ROW_ID>",
    "versions": 15
   },
   {
    "key": "send_image",
    "type": "action",
-   "rowid": "rowkemkvsw11",
-   "latest_version": "rowtqqi0y7b0",
+   "rowid": "<ROW_ID>",
+   "latest_version": "<ROW_ID>",
    "versions": 15
   },
   {
    "key": "send_numbered_options",
    "type": "action",
-   "rowid": "rowjft0iu8w0",
-   "latest_version": "rowc4fhg714m",
+   "rowid": "<ROW_ID>",
+   "latest_version": "<ROW_ID>",
    "versions": 6
   },
   {
    "key": "send_text_message",
    "type": "action",
-   "rowid": "row84wi1cooj",
-   "latest_version": "rowm08i3ax3f",
+   "rowid": "<ROW_ID>",
+   "latest_version": "<ROW_ID>",
    "versions": 14
   },
   {
    "key": "send_video",
    "type": "action",
-   "rowid": "row7wnlj2hpg",
-   "latest_version": "rowije58i9mv",
+   "rowid": "<ROW_ID>",
+   "latest_version": "<ROW_ID>",
    "versions": 15
   },
   {
    "key": "start_campaign",
    "type": "action",
-   "rowid": "rowh01dq8r20",
-   "latest_version": "rowpe74k8ebg",
+   "rowid": "<ROW_ID>",
+   "latest_version": "<ROW_ID>",
    "versions": 6
   },
   {
    "key": "stop_campaign",
    "type": "action",
-   "rowid": "row5mrme68xm",
-   "latest_version": "row12gteqr9p",
+   "rowid": "<ROW_ID>",
+   "latest_version": "<ROW_ID>",
    "versions": 6
   },
   {
    "key": "whats360_group_sender",
    "type": "action",
-   "rowid": "rowq7a4i4y6x",
-   "latest_version": "rowobox2wocl",
+   "rowid": "<ROW_ID>",
+   "latest_version": "<ROW_ID>",
    "versions": 24
   },
   {
    "key": "whats360_order_alert",
    "type": "action",
-   "rowid": "rowgdsb0c1e3",
-   "latest_version": "row99jw70p8x",
+   "rowid": "<ROW_ID>",
+   "latest_version": "<ROW_ID>",
    "versions": 10
   },
   {
    "key": "message_send_failed",
    "type": "trigger",
-   "rowid": "rowsp2pnfd1r",
-   "latest_version": "rowvt3k5bk7j",
+   "rowid": "<ROW_ID>",
+   "latest_version": "<ROW_ID>",
    "versions": 7
   },
   {
    "key": "new_incoming_message",
    "type": "trigger",
-   "rowid": "rowb8fw7rd79",
-   "latest_version": "row5h0fpmbot",
+   "rowid": "<ROW_ID>",
+   "latest_version": "<ROW_ID>",
    "versions": 14
   },
   {
    "key": "numbered_option_reply",
    "type": "trigger",
-   "rowid": "rowimgvzknr4",
-   "latest_version": "rowe6h3q4hz0",
+   "rowid": "<ROW_ID>",
+   "latest_version": "<ROW_ID>",
    "versions": 9
   },
   {
    "key": "outgoing_message_sent",
    "type": "trigger",
-   "rowid": "row0m2zep2t8",
-   "latest_version": "rowfrhb3qclc",
+   "rowid": "<ROW_ID>",
+   "latest_version": "<ROW_ID>",
    "versions": 8
   },
   {
    "key": "subscription_ending",
    "type": "trigger",
-   "rowid": "rowoht7manm3",
-   "latest_version": "roww5f6j4yce",
+   "rowid": "<ROW_ID>",
+   "latest_version": "<ROW_ID>",
    "versions": 7
   }
  ],
@@ -250,5 +250,5 @@
   "How Whats360 transmits the webhook Secret (the field exists in the product UI; the transmission method is undocumented)."
  ],
  "versions_read_at_utc": "2026-12-12T16:12:00Z",
- "versions_source": "GET https://flow-api.viasocket.com/developers/20642/get/actions?identifier=rowytqjdijwn&filter=getAllActions&includeFields=true"
+ "versions_source": "GET https://flow-api.viasocket.com/developers/<ORG_ID>/get/actions?identifier=<ROW_ID>&filter=getAllActions&includeFields=true"
 }
