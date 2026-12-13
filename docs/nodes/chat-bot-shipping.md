@@ -4,11 +4,11 @@ The node that answers WhatsApp replies by keyword, with a catch-all path that se
 keyword matches. It is built from the plug's **Match Numbered Reply** action plus one IF branch and a
 Break, and it lives in the shipping flow:
 
-- Flow: `scriS9g9Ciqv` — "Send text message", version 6.1.0, **Paused** (stopped on request on
+- Flow: `<FLOW_ID>` — "Send text message", version 6.1.0, **Paused** (stopped on request on
   2026-12-11)
-- Builder: https://flow.viasocket.com/projects/20642/proj20642/workflow/scriS9g9Ciqv/draft
-- Action used: Match Numbered Reply (`match_numbered_reply`, row `row41he6p0oy`, version
-  `rowjq7tt0hpx`)
+- Builder: https://flow.viasocket.com/projects/<ORG_ID>/proj<ORG_ID>/workflow/<FLOW_ID>/draft
+- Action used: Match Numbered Reply (`match_numbered_reply`, row `<ROW_ID>`, version
+  `<ROW_ID>`)
 - Arabic version of this page: [chat-bot-shipping-ar.md](chat-bot-shipping-ar.md)
 
 The JavaScript chat-bot variant that replies on its own from inside the code is a different node and is
