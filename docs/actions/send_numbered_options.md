@@ -4,7 +4,7 @@
 
 - key: `send_numbered_options`
 - type: action (CREATE / Send)
-- version: V6 published (action `rowjft0iu8w0`, live version record `rowc4fhg714m`, read 2026-12-12)
+- version: V6 published (action `<ROW_ID>`, live version record `<ROW_ID>`, read 2026-12-12)
 
 ## What it does
 
