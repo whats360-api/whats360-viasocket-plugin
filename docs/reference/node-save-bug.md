@@ -12,7 +12,7 @@ A node is pinned to an action version. When the action has published a newer ver
 
 Pressing Update moves the node to the new version and the panel re-renders. In that re-render the Device dropdown comes back empty (Select device) even though the connection is still set. Pressing Save in that state persists the empty device.
 
-On 2026-12-12 the Chatbot node in scriACRahzgb was pinned to row9kbf61fsb (16 fields) while the action carried 18. After Update to V13 the Device field read Select device; Save in that state would have written a blank device.
+On 2026-12-12 the Chatbot node in <FLOW_ID> was pinned to <ROW_ID> (16 fields) while the action carried 18. After Update to V13 the Device field read Select device; Save in that state would have written a blank device.
 
 A second, related trap: the panel renders only the fields it knows how to draw. With this action that is instance_id, jid, incoming_message and keyword_replies; fields such as is_group, reply_type, quote, contact_phone and is_from_me have no input at all. A guard that depends on one of those fields receives nothing unless the code falls back to context.req.body.message itself.
 
@@ -26,12 +26,12 @@ Guard code must not depend on a field the panel cannot render: read context.req.
 
 1. Open the node, read the values on screen.
 2. Press Save.
-3. Read the node back: GET https://flow-api.viasocket.com/projects/proj20642/scripts/<flowId>?type=flow and check used_variables.plugin.<Node>.
+3. Read the node back: GET https://flow-api.viasocket.com/projects/proj<ORG_ID>/scripts/<flowId>?type=flow and check used_variables.plugin.<Node>.
 
 Passing result, 2026-12-12, after re-picking the device:
 
-- Chatbot node: actionVersionId rowr9vlfvfyq, instance_id ab12cd34ef56, jid from body.message.chat_jid, keyword_replies 722 characters.
-- Group Sender node: actionVersionId rowf1o939i2e, instance_id ab12cd34ef56, jid 120363000000000000@g.us, keyword_replies 571 characters, 27 used_variables keys.
+- Chatbot node: actionVersionId <ROW_ID>, instance_id ab12cd34ef56, jid from body.message.chat_jid, keyword_replies 722 characters.
+- Group Sender node: actionVersionId <ROW_ID>, instance_id ab12cd34ef56, jid 120363000000000000@g.us, keyword_replies 571 characters, 27 used_variables keys.
 
 Nothing blanked in either case. A node that still blanks after this sequence is a different bug and must not be published.
 
@@ -39,10 +39,10 @@ Nothing blanked in either case. A node that still blanks after this sequence is 
 
 Publishing is not a share endpoint and there is no publish route. It is two updates:
 
-    PUT https://flow-api.viasocket.com/developers/20642/update/actions?identifier=<actionId>&filter=updateActionDetails
+    PUT https://flow-api.viasocket.com/developers/<ORG_ID>/update/actions?identifier=<actionId>&filter=updateActionDetails
     body: {"status":"published","actionversionrecordid":"<version rowid>"}
 
-    PUT https://flow-api.viasocket.com/developers/20642/update/action_version?identifier=<version rowid>&filter=updateActionVersionDetails
+    PUT https://flow-api.viasocket.com/developers/<ORG_ID>/update/action_version?identifier=<version rowid>&filter=updateActionVersionDetails
     body: {"status":"published"}
 
 Headers on both: content-type: application/json, x-dh-agent-via: chatbot, x-dh-agent-skill: viasocket-developer-hub-action.
@@ -51,7 +51,7 @@ The version rowid is the rowid field of the version row, not the V12 style label
 
 Writing an action version itself is one call:
 
-    PUT https://flow-api.viasocket.com/developers/20642/agent/plugs/rowytqjdijwn/actions
+    PUT https://flow-api.viasocket.com/developers/<ORG_ID>/agent/plugs/<ROW_ID>/actions
     body: {key, name, type, description (non-empty), inputFields: [...], code: {perform: "<code>"}}
 
 identifier, plugin_id, perform, inputjson and publish are rejected as body keys.
