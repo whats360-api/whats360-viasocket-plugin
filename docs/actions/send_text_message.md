@@ -12,7 +12,7 @@
 
 ## What it does
 
-Sends one WhatsApp text message from a Whats360 device to one chat and returns Whats360's envelope: message, success, and response with id, chat_jid, timestamp, type and sent_by_staff. Example: a WooCommerce order is paid, then send "Order #1234 is confirmed" to 201030741766@s.whatsapp.net. Recipient takes a phone number (201030741766) or a full JID (201030741766@s.whatsapp.net, a linked ID ending in @lid, or a group ending in @g.us); a plain number is converted to <number>@s.whatsapp.net. Message is the text body itself, not a template name or an ID. Device is the Whats360 device that sends, not the recipient. Fails with Whats360's own error when the device is not connected or WhatsApp rejects the send (HTTP 463).
+Sends one WhatsApp text message from a Whats360 device to one chat and returns Whats360's envelope: message, success, and response with id, chat_jid, timestamp, type and sent_by_staff. Example: a WooCommerce order is paid, then send "Order #1234 is confirmed" to 201234567890@s.whatsapp.net. Recipient takes a phone number (201234567890) or a full JID (201234567890@s.whatsapp.net, a linked ID ending in @lid, or a group ending in @g.us); a plain number is converted to <number>@s.whatsapp.net. Message is the text body itself, not a template name or an ID. Device is the Whats360 device that sends, not the recipient. Fails with Whats360's own error when the device is not connected or WhatsApp rejects the send (HTTP 463).
 
 يرسل رسالة واتساب نصية واحدة من جهاز Whats360 إلى محادثة واحدة ويعيد معرّف الرسالة وحالة الإرسال. المستقبل يقبل رقم هاتف أو معرّف JID كامل، والنص هو جسم الرسالة نفسه.
 
@@ -75,10 +75,10 @@ example for each field.
 | field | label | required | what it is | example |
 |---|---|---|---|---|
 | `instance_id` | Device | required | Select the Whats360 device this action works on. The list comes from your Whats360 account. | ab12cd34ef56 |
-| `jid` | Recipient (phone number or WhatsApp JID) | required | Enter the recipient's phone with country code (201030741766) or full JID (201030741766@s.whatsapp.net). | 201030741766@s.whatsapp.net |
+| `jid` | Recipient (phone number or WhatsApp JID) | required | Enter the recipient's phone with country code (201234567890) or full JID (201234567890@s.whatsapp.net). | 201234567890@s.whatsapp.net |
 | `msg` | Message | required | Enter the message text to send, e.g. Your order #1234 is confirmed. | Your order #1234 is confirmed. |
 | `contact_name` | Contact name ({name}) / اسم جهة الاتصال | optional | Optional. Fills {name} in the message, e.g. Ahmed. Leave empty to send {name} as written. | Ahmed |
-| `contact_phone` | Contact number ({phone}) / رقم جهة الاتصال | optional | Optional. Fills {phone} in the message, e.g. 201030741766. Leave empty to send {phone} as written. | 201030741766 |
+| `contact_phone` | Contact number ({phone}) / رقم جهة الاتصال | optional | Optional. Fills {phone} in the message, e.g. 201234567890. Leave empty to send {phone} as written. | 201234567890 |
 | `quote_ref` | Quote Reference (original message text) | optional | Optional. Paste the incoming message text (body.message.content) to quote it above your reply. | Hello, is my order ready? |
 
 ## Returns / المخرجات
