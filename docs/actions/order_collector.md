@@ -3,8 +3,8 @@
 Collects answers from one WhatsApp conversation step by step and sends every message itself through the
 Whats360 API: the next question, the error message and the finished order. The flow needs no send node.
 
-- Action key in the app: `Order_Collector` · published **V11** `row7zseii4qy` (2026-12-13)
-- Action page: https://flow.viasocket.com/developer/20642/plugin/rowytqjdijwn/action/rowiopil8s6k?versionId=row7zseii4qy
+- Action key in the app: `Order_Collector` · published **V11** `<ROW_ID>` (2026-12-13)
+- Action page: https://flow.viasocket.com/developer/<ORG_ID>/plugin/<ROW_ID>/action/<ROW_ID>?versionId=<ROW_ID>
 - Arabic version of this page: [order_collector-ar.md](order_collector-ar.md)
 - V11 changes the description only: the perform code is byte-identical to V10 (sha256
   `cffcddb0654976e8d145e8cf8ee23e74bcf8916840e4fbb4d341ad361e905fb2` on both).
@@ -61,9 +61,9 @@ Each key becomes a line in the order summary. The order of the questions is the 
 
 ## Proven success path
 
-Run on the live flow `scrihOwq0Oz3` on 2026-12-13: start keyword, then three answers (text, number, link). The
+Run on the live flow `<FLOW_ID>` on 2026-12-13: start keyword, then three answers (text, number, link). The
 customer received the completion message, the forward number received the order, and the group received it too
-(group message id `3EB0369FE0CC6B0F692D25`, 2026-12-13T15:32:05Z, text `طلب جديد / الاسم؟: هدى / الكمية؟: 5 /
+(group message id `<MESSAGE_ID>`, 2026-12-13T15:32:05Z, text `طلب جديد / الاسم؟: هدى / الكمية؟: 5 /
 اللينك؟: https://example.com/k / --- / الشات: …`).
 
 ## Returns
