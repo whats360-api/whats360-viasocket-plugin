@@ -2328,6 +2328,221 @@
     }
    ],
    "version_note": null
+  },
+  {
+   "key": "order_collector",
+   "name": "Order Collector",
+   "category": "CREATE",
+   "sub_category": "Conversation",
+   "type": "action",
+   "status": "published",
+   "version": "V11",
+   "version_rowid": "rowk0fmp9icx",
+   "description": "Collects answers from one WhatsApp conversation step by step and sends every message itself through the Whats360 API: the next question, the error message, and the finished order. State is kept in the Memory fields, so the flow needs no send node. Settings: connection and device, the Whats360 API token (optional, from https://whats360.live/user/developers), the start keyword, the Questions list (question text -> answer type: text, number, link, date, or choice with its allowed replies after a colon), the completion message, the invalid-answer message, the skip word, and two optional forward destinations: a WhatsApp number with the international code (for example 201234567890) and a group id from https://whats360.live/user/groups (shown under the group name, ends with @g.us). On the last answer it sends the customer a completion message with every question and answer, then the same order details to the number and to the group, and returns the message id of each send.",
+   "inputs": [
+    {
+     "key": "instance_id",
+     "label": "Device",
+     "type": "dropdown",
+     "required": true,
+     "default": null,
+     "help": "The Whats360 device that sends the questions and the completion message.",
+     "placeholder": "",
+     "dynamic": false
+    },
+    {
+     "key": "api_key",
+     "label": "Whats360 API token",
+     "type": "string",
+     "required": false,
+     "default": null,
+     "help": "Paste the Access Token from https://whats360.live/user/developers (tab Access Token). Used for every read and send from this node; the connection token is used only when this is empty.",
+     "placeholder": "",
+     "dynamic": false
+    },
+    {
+     "key": "start_keyword",
+     "label": "Start keyword",
+     "type": "string",
+     "required": true,
+     "default": null,
+     "help": "The message that always begins a new order, whatever state the chat is in. It resets the answers and asks the first question again.",
+     "placeholder": "طلب جديد",
+     "dynamic": false
+    },
+    {
+     "key": "done_text",
+     "label": "Completion message",
+     "type": "string",
+     "required": false,
+     "default": null,
+     "help": "Sent when the last question is answered.",
+     "placeholder": "تم استلام طلبك، شكرا!",
+     "dynamic": false
+    },
+    {
+     "key": "invalid_text",
+     "label": "Invalid answer message",
+     "type": "string",
+     "required": false,
+     "default": null,
+     "help": "Sent when an answer does not match the question type, followed by the same question again.",
+     "placeholder": "آسفين، الإجابة مش مفهومة. اكتب إجابة مناسبة للسؤال وحاول تاني.",
+     "dynamic": false
+    },
+    {
+     "key": "skip_word",
+     "label": "Skip word",
+     "type": "string",
+     "required": false,
+     "default": null,
+     "help": "A word that skips an optional question. Only works for questions marked not required.",
+     "placeholder": "تخطي",
+     "dynamic": false
+    },
+    {
+     "key": "questions",
+     "label": "Questions (JSON, optional)",
+     "type": "string",
+     "required": false,
+     "default": null,
+     "help": "Power-user shortcut: a JSON list like [{\"key\":\"name\",\"text\":\"الاسم؟\",\"type\":\"text\"}]. Leave empty if you filled the Questions rows above.",
+     "placeholder": "",
+     "dynamic": false
+    },
+    {
+     "key": "questions_map",
+     "label": "Questions",
+     "type": "dictionary1",
+     "required": false,
+     "default": null,
+     "help": "One row per question, in order: the key is the question text as the customer sees it, the value is the answer type: text, number, link, date, or choice. For choice add the allowed replies after a colon, e.g. \"choice: نعم,لا\". Example row: key \"الاسم؟\" value \"text\".",
+     "placeholder": "",
+     "dynamic": false
+    },
+    {
+     "key": "forward_group",
+     "label": "Forward to group (Group ID)",
+     "type": "string",
+     "required": false,
+     "default": null,
+     "help": "Group ID, optional. Open the groups page https://whats360.live/user/groups and copy the group id shown under the group name (it ends with @g.us). Example: 120363432307686626@g.us. Leave it empty for no group forward. Works on its own; if the number is filled too, the order goes to both.",
+     "placeholder": "120363432307686626@g.us",
+     "dynamic": false
+    },
+    {
+     "key": "forward_number",
+     "label": "Forward to WhatsApp number",
+     "type": "string",
+     "required": false,
+     "default": null,
+     "help": "WhatsApp number, optional. Write it with the international country code and no plus sign, for example 201234567890. Leave it empty for no number forward. Works on its own; if the group id is filled too, the order goes to both.",
+     "placeholder": "201234567890",
+     "dynamic": false
+    },
+    {
+     "key": "source_data",
+     "label": "Source data",
+     "type": "string",
+     "required": true,
+     "default": null,
+     "help": "Map the Whats360 webhook request body. It works whether the fields arrive nested under message or flat.",
+     "placeholder": "${context.req.body}",
+     "dynamic": false
+    },
+    {
+     "key": "memory",
+     "label": "State (from Memory step)",
+     "type": "string",
+     "required": false,
+     "default": null,
+     "help": "The state JSON the previous run returned, saved by the Memory step and mapped back here. Leave it empty on the first message.",
+     "placeholder": "",
+     "dynamic": false
+    },
+    {
+     "key": "group_id",
+     "label": "Group ID",
+     "type": "string",
+     "required": false,
+     "default": null,
+     "help": "Full JID ending in @g.us. Optional in direct mode; can be used alone or together with WhatsApp number.",
+     "placeholder": "",
+     "dynamic": false
+    },
+    {
+     "key": "dest_number",
+     "label": "WhatsApp number",
+     "type": "string",
+     "required": false,
+     "default": null,
+     "help": "International format with country code. Optional in direct mode; can be used together with Group ID.",
+     "placeholder": "",
+     "dynamic": false
+    }
+   ],
+   "outputs": [
+    {
+     "key": "handled",
+     "type": "boolean",
+     "description": "true when this message was part of the collection and the node dealt with it."
+    },
+    {
+     "key": "reply_jid",
+     "type": "string",
+     "description": "The chat the conversation is running in (the incoming chat JID)."
+    },
+    {
+     "key": "reply_text",
+     "type": "string",
+     "description": "The text the node sent to the customer: the next question, the invalid-answer message, or the finished order."
+    },
+    {
+     "key": "state_key",
+     "type": "string",
+     "description": "The Memory key the state is stored under (the chat JID)."
+    },
+    {
+     "key": "state_json",
+     "type": "string",
+     "description": "The state to write back to Memory: chat key, active flag, question index, answers, last message id and the question schema."
+    },
+    {
+     "key": "order_complete",
+     "type": "boolean",
+     "description": "true on the message that carried the last answer."
+    },
+    {
+     "key": "order.order_id",
+     "type": "string",
+     "description": "The incoming message id of the last answer, used as the order id."
+    },
+    {
+     "key": "order.answers",
+     "type": "object",
+     "description": "Every question key with the answer that was accepted."
+    },
+    {
+     "key": "summary_text",
+     "type": "string",
+     "description": "The order summary: one line per question with its answer."
+    },
+    {
+     "key": "forward_text",
+     "type": "string",
+     "description": "The summary plus the chat JID and the time, the body sent to the number and the group."
+    },
+    {
+     "key": "forward_jids",
+     "type": "array",
+     "description": "The destinations the order was forwarded to."
+    },
+    {
+     "key": "deliveries",
+     "type": "array",
+     "description": "One entry per send: jid, text and the Whats360 message id returned by the API."
+    }
+   ]
   }
  ],
  "screenshots": [],
@@ -2343,10 +2558,10 @@
   "security": "Whats360 sends no signature and no secret header; use body.message.id as the duplicate guard."
  },
  "live_check": {
-  "read_at": "2026-12-12T17:22Z",
+  "read_at": "2026-12-13T15:35Z",
   "source": "GET flow-api.viasocket.com/developers/20642/get/actions?identifier=rowytqjdijwn&filter=getAllActions&includeFields=true",
-  "rows": 31,
-  "published_actions": 25,
+  "rows": 32,
+  "published_actions": 26,
   "published_triggers": 5,
   "unpublished": [
    {
@@ -2386,7 +2601,8 @@
    "match_numbered_reply": "rowgwqhgyihw",
    "whats360_order_alert": "row99jw70p8x",
    "whats360_group_sender": "rowobox2wocl",
-   "chatbot": null
+   "chatbot": null,
+   "order_collector": "rowk0fmp9icx"
   },
   "row_ids": {
    "send_text_message": "row84wi1cooj",
@@ -2419,8 +2635,9 @@
    "match_numbered_reply": "row41he6p0oy",
    "whats360_order_alert": "rowgdsb0c1e3",
    "whats360_group_sender": "rowq7a4i4y6x",
-   "chatbot": "row0xtxb2kcb"
+   "chatbot": "row0xtxb2kcb",
+   "order_collector": "rowiopil8s6k"
   },
-  "note": "Authoritative row id and current version record id per key, read live. The V labels on the items are the documented ones; where a label is known to match its live id it is written here: group_sender V24 rowobox2wocl, order_alert V10 row99jw70p8x. Other labels need the hub UI to match label to id."
+  "note": "Authoritative row id and current version record id per key, read live. Read again 2026-12-13T15:35Z: 32 rows, 26 published actions and 5 published triggers, chatbot unpublished. Order Collector (V11 rowk0fmp9icx, action row rowiopil8s6k) is the 26th published action; its entry here was written from the live definition and the action body, not from a fresh hub export. Group Sender V24 rowobox2wocl, Order Alert V10 row99jw70p8x."
  }
-}
+  }
