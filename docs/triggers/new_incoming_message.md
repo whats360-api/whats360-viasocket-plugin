@@ -125,7 +125,7 @@ what each one is for.
 | `is_group` | bool | Whether the message came from a WhatsApp group (`true`) or a direct chat (`false`). | `false` |
 | `media_url` | str | The media file's URL when the message carried one. | `https://example.com/photo.jpg` |
 | `timestamp` | str | Whats360's timestamp for the event. | `1765400000` |
-| `message_id` | str | Whats360's id for the message. Use it as the duplicate guard. | `3EB0000000000000000000` |
+| `message_id` | str | Whats360's id for the message. Use it as the duplicate guard. | `<MESSAGE_ID>` |
 | `instance_id` | str | The device that received it. | `ab12cd34ef56` |
 | `sender_name` | str | The sender's WhatsApp display name. Can come back empty. | `Ahmed` |
 | `viasocket_help` | str | The setup note rendered for the step. Not data. | - |
