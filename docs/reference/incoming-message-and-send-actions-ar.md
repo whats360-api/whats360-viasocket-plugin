@@ -134,11 +134,11 @@ Contact name و Contact number حقول اختيارية: ضيفهم بالزر 
 
 | الأكشن | النتيجة |
 |--------|---------|
-| Send Text Message | معرّف `3EB00A82F4B182828DDD5A`، النص `أهلاً أحمد، تم استلام رسالتك من الرقم 201234567890@s.whatsapp.net` (الاسم من `sender_name`، والرقم بصيغة JID) |
-| Send Image | معرّف `3EB087F31089DA80576B58`، `image/png`، 8991 بايت |
-| Send Video | معرّف `3EB06EDA7AFF5E0EA6C3C6`، `video/mp4`، 991017 بايت |
-| Send Audio | معرّف `3EB019DD327E691B2F9D86`، `audio/ogg; codecs=opus`، 29372 بايت، 7 ثواني |
-| Send Document | معرّف `3EB0DCDD3C5C996A4B4004`، `dummy.pdf`، `application/pdf`، 13264 بايت |
+| Send Text Message | معرّف `<MESSAGE_ID>`، النص `أهلاً أحمد، تم استلام رسالتك من الرقم 201234567890@s.whatsapp.net` (الاسم من `sender_name`، والرقم بصيغة JID) |
+| Send Image | معرّف `<MESSAGE_ID>`، `image/png`، 8991 بايت |
+| Send Video | معرّف `<MESSAGE_ID>`، `video/mp4`، 991017 بايت |
+| Send Audio | معرّف `<MESSAGE_ID>`، `audio/ogg; codecs=opus`، 29372 بايت، 7 ثواني |
+| Send Document | معرّف `<MESSAGE_ID>`، `dummy.pdf`، `application/pdf`، 13264 بايت |
 
 مع جهة اتصال `sender_name` بتاعها فاضي، نفس الفلو سلّم `{name}` حرفيًا، وده سبب إن الصيغة المنشورة
 رقم فقط.
