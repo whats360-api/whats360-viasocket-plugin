@@ -39,7 +39,7 @@ two customers never share a conversation.
 | Questions | `questions_map` | no | The question list as key → question → type. Types: `text`, `number`, `link`, `date`, `choice`. A choice lists its allowed replies after a colon. | see the worked example |
 | Forward to WhatsApp number | `forward_number` | no | A number with the international code that receives every finished order. | `201234567890` |
 | Forward to group (Group ID) | `forward_group` | no | A group id from https://whats360.live/user/groups, shown under the group name and ending in `@g.us`. | `120363000000000000@g.us` |
-| Banned numbers | `banned_numbers` | no | Optional. Numbers that must never receive the order: a forward destination that matches one of them is not used. Comma-separated, with the international code. Leave it empty when nothing is banned. | `201234567890` |
+| Banned numbers | `banned_numbers` | no | Optional. Numbers that must never receive the order, comma-separated with the international code. A banned destination is dropped silently, with no error: a banned forward number is emptied and its line is skipped, banned entries are removed from the forward list before sending, and in direct mode the banned destination is removed from the destinations. The customer still gets the order confirmation, the group is not filtered (numbers only), and the only sign a destination was dropped is that it does not come back in `forward_jids`. | `201234567890` |
 | Source data | `source_data` | yes | The trigger body. The node reads `message.chat_jid`, the text and the message id from it. | the Webhook trigger output |
 | State (from Memory step) | `memory` | no | The Memory record the conversation state is read from and written back to. Empty on the first message of a chat. | the Get record output |
 
@@ -106,7 +106,7 @@ customer received the completion message, the forward number received the order,
 - **No buttons.** WhatsApp in this API sends no interactive buttons; the choice type matches typed replies only.
 - **Groups:** a group chat has one state, so a collection started in a group is shared by everyone in it. Run
   collections in direct chats.
-- **Banned numbers are never a destination.** Whatever is listed in `banned_numbers` is not used as a forward destination, whatever is typed in the forward fields.
+- **Banned numbers are dropped silently.** Nothing errors. A banned `forward_number` is emptied and its line skipped, banned entries are removed from the forward list before sending, and in direct mode the banned destination is removed from the destinations. The customer still gets the confirmation, the group is not filtered, and the only evidence is that the destination is missing from `forward_jids`.
 - **Sends are back to back.** The completion message and the two forwards go out immediately; a flow is aborted at
   50 seconds, so keep the forward list short.
 
