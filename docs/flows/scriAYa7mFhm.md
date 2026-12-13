@@ -18,12 +18,12 @@
 
 | # | النود | الأكشن | إصدار مربوط |
 |---|---|---|---|
-| ١ | `Whats360_Order_Alert` | Whats360 Order Alert | `row7j9mpn2y3` |
-| ٢ | `Send_Text_Message` | Send Text Message | `rowczekuea24` |
-| ٣ | `Send_Image` | Send Image | `rowq1xdzw2zt` |
-| ٤ | `Send_Video` | Send Video | `rowsjj8750v0` |
-| ٥ | `Send_Audio` | Send Audio | `rowavc35018j` |
-| ٦ | `Send_Document` | Send Document | `rowdksz584r7` |
+| ١ | `Whats360_Order_Alert` | Whats360 Order Alert | `<ROW_ID>` |
+| ٢ | `Send_Text_Message` | Send Text Message | `<ROW_ID>` |
+| ٣ | `Send_Image` | Send Image | `<ROW_ID>` |
+| ٤ | `Send_Video` | Send Video | `<ROW_ID>` |
+| ٥ | `Send_Audio` | Send Audio | `<ROW_ID>` |
+| ٦ | `Send_Document` | Send Document | `<ROW_ID>` |
 | ٧ | `response` | رد على الطلب | — |
 
 ## ملاحظات وحدود
