@@ -4,11 +4,11 @@
 مفيش كلمة طابقت. العقدة مبنيّة من أكشن **Match Numbered Reply** بتاع البلاجن، مع فرع IF واحد
 وخطوة Break، ومكانها فلو الشحن:
 
-- الفلو: `scriS9g9Ciqv` — «Send text message»، الإصدار 6.1.0، الحالة **Paused** (اتوقف بطلب من
+- الفلو: `<FLOW_ID>` — «Send text message»، الإصدار 6.1.0، الحالة **Paused** (اتوقف بطلب من
   صاحب الحساب في 2026-12-11)
-- لينك الفلو: https://flow.viasocket.com/projects/20642/proj20642/workflow/scriS9g9Ciqv/draft
-- الأكشن المستخدم: Match Numbered Reply (`match_numbered_reply`، السطر `row41he6p0oy`، الإصدار
-  `rowjq7tt0hpx`)
+- لينك الفلو: https://flow.viasocket.com/projects/<ORG_ID>/proj<ORG_ID>/workflow/<FLOW_ID>/draft
+- الأكشن المستخدم: Match Numbered Reply (`match_numbered_reply`، السطر `<ROW_ID>`، الإصدار
+  `<ROW_ID>`)
 - النسخة الإنجليزية: [chat-bot-shipping.md](chat-bot-shipping.md)
 
 نسخة الشات بوت المكتوبة JavaScript واللي بترد من جوه الكود عقدة تانية، وموثّقة في
