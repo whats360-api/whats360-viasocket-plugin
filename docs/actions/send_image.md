@@ -12,7 +12,7 @@
 
 ## What it does
 
-Sends one image from a public URL to one chat and returns Whats360's envelope with the message id, media_url, media_mime and timestamp. Example: send https://example.com/invoice.png with the caption "Your invoice" to 201030741766@s.whatsapp.net. Image URL must be a public link Whats360 can fetch, not a local file and not a base64 string; the file is downloaded by Whats360, so a link behind a login fails. Caption is the text shown under the image, leave it empty for a bare image. Recipient rules are the same as Send Text Message: phone number or full JID, and a plain number is converted to <number>@s.whatsapp.net.
+Sends one image from a public URL to one chat and returns Whats360's envelope with the message id, media_url, media_mime and timestamp. Example: send https://example.com/invoice.png with the caption "Your invoice" to 201234567890@s.whatsapp.net. Image URL must be a public link Whats360 can fetch, not a local file and not a base64 string; the file is downloaded by Whats360, so a link behind a login fails. Caption is the text shown under the image, leave it empty for a bare image. Recipient rules are the same as Send Text Message: phone number or full JID, and a plain number is converted to <number>@s.whatsapp.net.
 
 يرسل صورة واحدة من رابط عام إلى محادثة واحدة ويعيد معرّف الرسالة ونوع الملف ورابط الوسيط.
 
@@ -75,11 +75,11 @@ example for each field.
 | field | label | required | what it is | example |
 |---|---|---|---|---|
 | `instance_id` | Device | required | Select the Whats360 device this action works on. The list comes from your Whats360 account. | ab12cd34ef56 |
-| `jid` | Recipient (phone number or WhatsApp JID) | required | Enter the recipient's phone with country code (201030741766) or full JID (201030741766@s.whatsapp.net). | 201030741766@s.whatsapp.net |
+| `jid` | Recipient (phone number or WhatsApp JID) | required | Enter the recipient's phone with country code (201234567890) or full JID (201234567890@s.whatsapp.net). | 201234567890@s.whatsapp.net |
 | `imageurl` | Image URL | required | Enter a public link to the image, e.g. https://example.com/photo.jpg. | https://example.com/photo.jpg |
 | `caption` | Caption | optional | Enter a caption for the media, e.g. Your order #1234 is confirmed. Leave empty to send none. | Your order #1234 is confirmed. |
 | `contact_name` | Contact name ({name}) / اسم جهة الاتصال | optional | Optional. Fills {name} in the message, e.g. Ahmed. Leave empty to send {name} as written. | Ahmed |
-| `contact_phone` | Contact number ({phone}) / رقم جهة الاتصال | optional | Optional. Fills {phone} in the message, e.g. 201030741766. Leave empty to send {phone} as written. | 201030741766 |
+| `contact_phone` | Contact number ({phone}) / رقم جهة الاتصال | optional | Optional. Fills {phone} in the message, e.g. 201234567890. Leave empty to send {phone} as written. | 201234567890 |
 | `quote_ref` | Quote Reference (original message text) | optional | Optional. Paste the incoming message text (body.message.content) to quote it above your reply. | Hello, is my order ready? |
 
 ## Returns / المخرجات
