@@ -168,7 +168,7 @@ the environment, so `git push` fails. The patch handed to the user carries the s
 
 ## The Arabic node guide (PDF)
 
-- **File**: `whats360-nodes-guide-ar.pdf` (handed over as an attachment; binary, so it is not in this repository)
+- **File**: [guide/6-whats360-nodes-guide-ar.pdf](https://github.com/whats360-api/whats360-viasocket-plugin/blob/main/guide/6-whats360-nodes-guide-ar.pdf) · [raw](https://raw.githubusercontent.com/whats360-api/whats360-viasocket-plugin/main/guide/6-whats360-nodes-guide-ar.pdf) · 3,337,974 bytes, sha256 `cc7de3df159115deeeef7dbe685e95296a9704e7ae8a4439799ff75c43c052a4`. The `6-` prefix is the upload page's own file counter: the browser upload path is the only one available without a git credential, and renaming a binary through the editor empties it, so the name stays as uploaded.
 - **Pages**: 38 — cover, index with page numbers, an opening page on the counts and the three exceptions, then one page per node (32 nodes: the 26 published actions, the chatbot note and the 5 triggers)
 - **Content per node**: name, what it does in two lines, the full settings table in Arabic (field, key, required, explanation), and the node's own panel screenshot taken from the review report
 - **Screenshots**: 31 of the 32 nodes carry a panel image extracted from the review PDF; `match_numbered_reply` has no panel image in the review report and says so on its page
