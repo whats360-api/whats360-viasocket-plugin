@@ -4,8 +4,8 @@ A JS Code node that runs one guided Arabic conversation over WhatsApp and hands 
 order to a fixed number. One run per incoming message; the conversation itself lives in ViaSocket
 Memory, so each message picks up where the last one stopped.
 
-- Flow: `scriDqSOG4ys` — "Arabic contact info collection via chat", Live
-- Builder: https://flow.viasocket.com/projects/20642/proj20642/workflow/scriDqSOG4ys/draft
+- Flow: `<FLOW_ID>` — "Arabic contact info collection via chat", Live
+- Builder: https://flow.viasocket.com/projects/<ORG_ID>/proj<ORG_ID>/workflow/<FLOW_ID>/draft
 - Node type: JS Code · Function Name `collect info`
 - Arabic version of this page: [collect-info-ar.md](collect-info-ar.md)
 
@@ -203,19 +203,19 @@ the newest `ci_updated`. On the last answer the state is reset to
 
 | Message | id | Node result |
 |---------|----|-------------|
-| `ابدأ` | TS9101 | `started: true`, sends «اكتب اسمك من فضلك.» → `3EB0892E17586484348248` |
-| `نور` | TS9102 | `question_index: 1`, sends «كام سنك؟» → `3EB0D6B0D74F807DD880A3` |
-| `abc` | TS9103 | `invalid: true`, sends «السن لازم يكون رقم، اكتبه تاني.» → `3EB012C79A82ADC03DE6E7`, then «كام سنك؟» → `3EB04E54EC221804D14CBC`, still `question_index: 1` |
-| `40` | TS9104 | `question_index: 2`, sends «ايه عنوانك بالتفصيل؟» → `3EB030D85BEC7F4C708D59` |
-| `شارع الجيش، المنصورة` | TS9105 | `order_complete: true`, sends «تم استلام طلبك، شكرا!» → `3EB0D2F242AC0B5CFCC111`, then the order to `201234567890` → `3EB058E06AFFC8EDFF8D1F` |
+| `ابدأ` | TS9101 | `started: true`, sends «اكتب اسمك من فضلك.» → `<MESSAGE_ID>` |
+| `نور` | TS9102 | `question_index: 1`, sends «كام سنك؟» → `<MESSAGE_ID>` |
+| `abc` | TS9103 | `invalid: true`, sends «السن لازم يكون رقم، اكتبه تاني.» → `<MESSAGE_ID>`, then «كام سنك؟» → `<MESSAGE_ID>`, still `question_index: 1` |
+| `40` | TS9104 | `question_index: 2`, sends «ايه عنوانك بالتفصيل؟» → `<MESSAGE_ID>` |
+| `شارع الجيش، المنصورة` | TS9105 | `order_complete: true`, sends «تم استلام طلبك، شكرا!» → `<MESSAGE_ID>`, then the order to `201234567890` → `<MESSAGE_ID>` |
 
 Order text of that run: `طلب جديد / الاسم: نور / السن: 40 / العنوان: شارع الجيش، المنصورة`.
 
 **B. A real WhatsApp conversation (same flow, 11:37 UTC)**
 
-`ابدأ` → `محمد` → `عشرة` (rejected as a number, error id `3EB0BDB1A20328F794E9A5`, question repeated
-with id `3EB045AF8C65FDB0901397`) → `٤٠` (accepted as 40; Arabic-Indic digits are converted) →
-`مصر` → done with id `3EB00D5D12771703A45A50`, order id `3EB04A09F44D9EA5E81FDE`, order text
+`ابدأ` → `محمد` → `عشرة` (rejected as a number, error id `<MESSAGE_ID>`, question repeated
+with id `<MESSAGE_ID>`) → `٤٠` (accepted as 40; Arabic-Indic digits are converted) →
+`مصر` → done with id `<MESSAGE_ID>`, order id `<MESSAGE_ID>`, order text
 `طلب جديد / الاسم: محمد / السن: ٤٠ / العنوان: مصر`.
 
 **C. A message outside the flow**
@@ -224,7 +224,7 @@ A message that is not the start keyword while no conversation is open returns
 `handled: false`, `skipped: "no active conversation and not the start keyword"` and `sent: []`.
 Nothing is sent and the stored state is unchanged. The same message id sent twice returns
 `duplicate: true` with `sent: []`; the duplicate guard was proven on the earlier build of this node
-(flow `scri9E80j7gy`, Version 6, 13:29 EET): first run answered with id `3EB07DDC5C1B0B69FEFE55`,
+(flow `<FLOW_ID>`, Version 6, 13:29 EET): first run answered with id `<MESSAGE_ID>`,
 the repeat returned `duplicate: true` and no send.
 
 ---
