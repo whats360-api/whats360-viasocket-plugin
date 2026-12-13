@@ -14,7 +14,7 @@
 | --- | --- | --- | --- | --- |
 | Device | `instance_id` | آه | الجهاز اللي شغّال عليه الحملة. | جهازك المتصل |
 | Campaign ID | `campaign_id` | آه | آي دي الحملة اللي رجع من Create Campaign. | `1234` |
-| Recipients | `recipients` | آه | القايمة: JSON array أو أرقام مفصولة. | `[{"phone":"201234567890","name":"Ahmed"}]` |
+| Recipients | `recipients` | آه | القايمة: JSON array أو أرقام مفصولة. | `[{"phone":"201030741766","name":"Ahmed"}]` |
 
 ## الناتج
 
