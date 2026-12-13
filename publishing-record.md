@@ -8,16 +8,16 @@
 - **status**: published
 - **audience**: Public
 - **first_published_at_utc**: 2026-12-10T22:42:00Z
-- **record_updated_at_utc**: 2026-12-11T17:20:00Z
+- **record_updated_at_utc**: 2026-12-13T15:40:00Z
 - **definition_updated_at**: the publish event that followed the last field-help patch (see the version table below; every item's live version is listed there)
 - **connection_type**: Basic (token + device id)
 - **preferred_auth_version**: `rowr6gf7jpc4`
-- **actions_count**: 25 published, plus one unpublished draft (`chatbot`, row0xtxb2kcb). Read live on 2026-12-12T17:22Z.
-- **triggers_count**: 5, all published. Read live on 2026-12-12T17:22Z.
+- **actions_count**: 26 published, plus one unpublished draft (`chatbot`, row0xtxb2kcb). Read live on 2026-12-13T15:35Z. The 26th is Order Collector, V11 `rowk0fmp9icx` (action row `rowiopil8s6k`), published 2026-12-13.
+- **triggers_count**: 5, all published. Read live on 2026-12-13T15:35Z.
 - **categories**: Communication / Marketing / Notifications / Commerce
 - **tags_count**: 33
-- **description_chars**: 2879 (read on a fresh page load of App Details, 2026-12-11T11:54Z)
-- **icon_url**: https://affiegy.com/wp-content/uploads/2026/12/whats360-icon-512-b06d5966.png
+- **description_chars**: 5900 (read from the App Details field, 2026-12-13T15:33Z; the description was rewritten that day)
+- **icon_url**: https://raw.githubusercontent.com/whats360-api/whats360-viasocket-plugin/main/assets/whats360-icon-512.png (512x512 PNG, 289,201 bytes, sha256 96bb4690b8132dc23998228ae401cecabb3ba17e6a3222cc703e90154732a1a6; the App Details field points at this file)
 - **brand_color**: #25D366
 - **domain**: whats360.live
 - **support_link**: https://whats360.live/user/tickets
@@ -85,6 +85,7 @@
 | list_campaigns | action | `rowoiwvozaik` | `rowbj9ooz3bf` | 6 |
 | list_devices | action | `row5pgxjwlca` | `rowu4m8uyvtq` | 6 |
 | match_numbered_reply | action | `row41he6p0oy` | `rowgwqhgyihw` | 19 |
+| order_collector | action | `rowiopil8s6k` | `rowk0fmp9icx` | 11 |
 | pause_campaign | action | `row88xdps4ns` | `row6nml3fpna` | 6 |
 | resume_campaign | action | `row8yky0vtcq` | `rowfhjy5nz0j` | 6 |
 | send_audio | action | `rownlm37kog2` | `rowz32pprrve` | 12 |
@@ -139,3 +140,19 @@ Pending because of it:
 3. The manifest re-export, and the action pages that are generated from it.
 
 Everything else in this repository is current: the real identifiers are redacted, the official support number stands with the tickets link beside it, and both guide PDFs were regenerated from the current HTML.
+
+## Flow and links
+
+- **Order Collector flow**: `scrihOwq0Oz3` — Live. Builder: https://flow.viasocket.com/projects/20642/proj20642/workflow/scrihOwq0Oz3/draft · webhook `https://flow.sokt.io/func/scrihOwq0Oz3`
+- **Flow document**: [docs/flows/scrihOwq0Oz3.md](docs/flows/scrihOwq0Oz3.md) — the nodes, their order, the collector's settings and the run that proved it
+- **Sanitised flow export**: [docs/flows/scrihOwq0Oz3.json](docs/flows/scrihOwq0Oz3.json) — structure, node types and action versions only; no field values, account id or connection id
+- **Order Collector action page**: https://flow.viasocket.com/developer/20642/plugin/rowytqjdijwn/action/rowiopil8s6k?versionId=rowk0fmp9icx
+- **Order Collector pages in the repository**: [English](docs/actions/order_collector.md) · [بالعربي](docs/actions/order_collector-ar.md)
+- **App Details (plugin description and icon)**: https://flow.viasocket.com/developer/20642/plugin/rowytqjdijwn/pluginDetails
+- **Node panel screenshots**: none in this record yet. The node screenshots are being captured by the node review pass; this line is replaced with the file list once they are in the repository under `assets/screenshots/`.
+
+## Commits pending push
+
+The documentation changes for Order Collector, the counts, the example-number swap and the flow document are committed
+locally and not yet on GitHub: the connected GitHub account gives API reads only, and no git credential is available in
+the environment, so `git push` fails. The patch handed to the user carries the same commits.
