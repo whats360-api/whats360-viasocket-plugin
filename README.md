@@ -29,7 +29,7 @@ This repository is generated from that manifest, not written by hand.
 - `assets/whats360-icon-512.png` — the icon used in the listing.
 - `guide/1-whats360-guide.pdf` · [HTML](guide/whats360-guide.html) — the bilingual guide generated from the same manifest: the single-send warning, how sending works, the campaign defaults, every action and trigger with each field's help, and the known limits.
 - `guide/2-whats360-guide-final.pdf` · [HTML](guide/whats360-guide-final.html) — the same guide with the Arabic headings first.
-- `guide/whats360-nodes-guide-ar.pdf` — the Arabic node guide, 101 pages: one chapter per node with its fields, keyword and reply rules, limits, traps and common mistakes, and two screenshots per node (the node in the flow and its panel).
+- `guide/4-whats360-nodes-guide-ar.pdf` — the Arabic node guide, 101 pages: one chapter per node with its fields, keyword and reply rules, limits, traps and common mistakes, and two screenshots per node (the node in the flow and its panel).
 
 ## Start here
 
