@@ -4,9 +4,9 @@ Source of truth: the live ViaSocket app definition, exported to `manifest/whats3
 This repository is generated from that manifest, not written by hand.
 
 - Marketplace: https://viasocket.com/integrations/whats360
-- App id: `rowytqjdijwn` · slug `whats360` · org 20642
-- Status: published · audience Public · **26 published actions + 5 published triggers = 31 published items**, confirmed against the live rows on 2026-12-13T17:50Z. One more action, `chatbot` (`row0xtxb2kcb`), is unpublished and empty (version null, code length 0): it is not part of the live app and is documented as a note only. Order Collector is V11 `row7zseii4qy`. Whats360 Order Alert was added to the manifest by hand on 2026-12-12, marked `hand_added` with its provenance, and the next real export replaces that entry.
-- Connection: Basic (token + device id), preferred version `rowr6gf7jpc4`
+- App id: `<ROW_ID>` · slug `whats360` · org <ORG_ID>
+- Status: published · audience Public · **26 published actions + 5 published triggers = 31 published items**, confirmed against the live rows on 2026-12-13T17:50Z. One more action, `chatbot` (`<ROW_ID>`), is unpublished and empty (version null, code length 0): it is not part of the live app and is documented as a note only. Order Collector is V11 `<ROW_ID>`. Whats360 Order Alert was added to the manifest by hand on 2026-12-12, marked `hand_added` with its provenance, and the next real export replaces that entry.
+- Connection: Basic (token + device id), preferred version `<ROW_ID>`
 - Manifest generated: 2026-12-12T00:30:00Z · Order Collector entry added 2026-12-13
 
 ## Layout
@@ -42,7 +42,7 @@ marketplace items: you build them in a flow the same way the pages describe.
 
 - [The collect-info node «جمع المعلومات»](docs/nodes/collect-info.md) · [بالعربي](docs/nodes/collect-info-ar.md) — a guided Arabic conversation (start keyword, ordered questions, a per-question error message, state in ViaSocket Memory, the finished order to one number).
 - [The chat-bot node of the شحن flow](docs/nodes/chat-bot-shipping.md) · [بالعربي](docs/nodes/chat-bot-shipping-ar.md) — keyword matching with a catch-all path that sends nothing on an unmatched message.
-- [Whats360 Order Alert](docs/actions/whats360_order_alert.md) · [بالعربي](docs/actions/whats360_order_alert-ar.md) — the seventh item and the only one that is a translator: a store posts an order at Whats360 Webhook, this node turns the payload into phone, name, message, media_url and media_type, and the send actions take it from there. Published V10 in the app (action `rowgdsb0c1e3`); its manifest entry is hand-added with the version read from the owner, not from the hub, because the hub was down.
+- [Whats360 Order Alert](docs/actions/whats360_order_alert.md) · [بالعربي](docs/actions/whats360_order_alert-ar.md) — the seventh item and the only one that is a translator: a store posts an order at Whats360 Webhook, this node turns the payload into phone, name, message, media_url and media_type, and the send actions take it from there. Published V10 in the app (action `<ROW_ID>`); its manifest entry is hand-added with the version read from the owner, not from the hub, because the hub was down.
 
 ## Actions (26)
 
