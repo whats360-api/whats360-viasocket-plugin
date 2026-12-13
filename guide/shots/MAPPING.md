@@ -19,4 +19,4 @@ against `docs/reference/panel-captures/`.
 | numbered-option-reply-fields.png | cloud-browser-20261212-145732 | Numbered Option Reply (trigger) |
 
 Redaction: the builder masks the connection id itself (de7******609). One capture in the
-source set showed a real test number; it is masked to 201234567890 before any file is committed here.
+source set showed a real test number; it is masked to 201030741766 before any file is committed here.
