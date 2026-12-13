@@ -1,9 +1,9 @@
 {
  "_note": "Sanitised structural export of the live Whats360 flow that carries the Order Collector node. Node order, node types, the chosen action version of every plugin node and the branch structure are real, read from the live flow. Account id, connection auth version and every configured field value (device, keywords, numbers, group ids, dictionary ids, record ids) are not in this file: they are either replaced by a placeholder or left out. The plug definition each node caches (source code, input schema, help text) is not part of the flow.",
  "source": {
-  "flow_id": "scrihOwq0Oz3",
+  "flow_id": "<FLOW_ID>",
   "read_at": "2026-12-13T15:51:32.575Z",
-  "api": "flow-api.viasocket.com/projects/proj20642/scripts/scrihOwq0Oz3?type=flow"
+  "api": "flow-api.viasocket.com/projects/proj<ORG_ID>/scripts/<FLOW_ID>?type=flow"
  },
  "flow": {
   "title": "Collect orders and send text replies",
@@ -63,10 +63,10 @@
     "status": "ACTIVE",
     "identifier": "funcxfA6RqGc",
     "service": {
-     "eventId": "rowydwlj91yi",
-     "serviceId": "rowhc2623dta",
+     "eventId": "<ROW_ID>",
+     "serviceId": "<ROW_ID>",
      "authVersionId": "<connection auth version placeholder>",
-     "actionVersionId": "rowsj0z7935e"
+     "actionVersionId": "<ROW_ID>"
     },
     "description": "Find dictionary1  Record",
     "iconUrl": "https://stuff.thingsofbrand.com/viasocket.com/images/img7_Workspace-memory-mui.svg"
@@ -90,10 +90,10 @@
     "status": "ACTIVE",
     "identifier": "funcndUV7CNR",
     "service": {
-     "eventId": "rowienujp1av",
-     "serviceId": "rowhc2623dta",
+     "eventId": "<ROW_ID>",
+     "serviceId": "<ROW_ID>",
      "authVersionId": "<connection auth version placeholder>",
-     "actionVersionId": "row9gk5ts93m"
+     "actionVersionId": "<ROW_ID>"
     },
     "description": "Create Record dictionary1",
     "iconUrl": "https://stuff.thingsofbrand.com/viasocket.com/images/img7_Workspace-memory-mui.svg"
@@ -103,10 +103,10 @@
     "status": "ACTIVE",
     "identifier": "funczYFnURKx",
     "service": {
-     "eventId": "row63kwpihzm",
-     "serviceId": "rowhc2623dta",
+     "eventId": "<ROW_ID>",
+     "serviceId": "<ROW_ID>",
      "authVersionId": "<connection auth version placeholder>",
-     "actionVersionId": "rowsz3f4n4k7"
+     "actionVersionId": "<ROW_ID>"
     },
     "iconUrl": "https://stuff.thingsofbrand.com/viasocket.com/images/img7_Workspace-memory-mui.svg"
    },
@@ -115,10 +115,10 @@
     "status": "ACTIVE",
     "identifier": "func2wbyJI8A",
     "service": {
-     "eventId": "rowiopil8s6k",
-     "serviceId": "rowytqjdijwn",
+     "eventId": "<ROW_ID>",
+     "serviceId": "<ROW_ID>",
      "authVersionId": "<connection auth version placeholder>",
-     "actionVersionId": "row7zseii4qy"
+     "actionVersionId": "<ROW_ID>"
     },
     "iconUrl": "https://raw.githubusercontent.com/whats360-api/whats360-viasocket-plugin/main/assets/whats360-icon-512.png"
    },
@@ -127,10 +127,10 @@
     "status": "ACTIVE",
     "identifier": "func2VR6LCFG",
     "service": {
-     "eventId": "rowfkqdql7vj",
-     "serviceId": "rowhc2623dta",
+     "eventId": "<ROW_ID>",
+     "serviceId": "<ROW_ID>",
      "authVersionId": "<connection auth version placeholder>",
-     "actionVersionId": "rowjsps4ul22"
+     "actionVersionId": "<ROW_ID>"
     },
     "iconUrl": "https://stuff.thingsofbrand.com/viasocket.com/images/img7_Workspace-memory-mui.svg"
    }
