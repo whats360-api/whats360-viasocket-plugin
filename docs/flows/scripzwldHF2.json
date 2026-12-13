@@ -1,9 +1,9 @@
 {
   "_note": "Sanitised export of a live Whats360 flow. Phone numbers, JIDs, device ids and auth/connection ids are placeholders. Block metaData is pruned to the chosen action, its version and its selected values; the plug definition it caches (source code, input schema, help) is not part of the flow.",
   "source": {
-    "flow_id": "scripzwldHF2",
+    "flow_id": "<FLOW_ID>",
     "read_at": "2026-12-12T16:11:45.385Z",
-    "api": "flow-api.viasocket.com/projects/proj20642/scripts/scripzwldHF2?type=flow"
+    "api": "flow-api.viasocket.com/projects/proj<ORG_ID>/scripts/<FLOW_ID>?type=flow"
   },
   "flow": {
     "title": "Blueprint - Three Nodes",
@@ -25,10 +25,10 @@
         "status": "ACTIVE",
         "iconUrl": "https://raw.githubusercontent.com/whats360-api/whats360-viasocket-plugin/main/assets/whats360-icon-512.png",
         "service": {
-          "eventId": "row84wi1cooj",
-          "serviceId": "rowytqjdijwn",
+          "eventId": "<ROW_ID>",
+          "serviceId": "<ROW_ID>",
           "authVersionId": "<AUTH_ID>",
-          "actionVersionId": "rowm08i3ax3f"
+          "actionVersionId": "<ROW_ID>"
         },
         "identifier": "func6nxKrilL",
         "metaData": {}
@@ -38,10 +38,10 @@
         "status": "ACTIVE",
         "iconUrl": "https://raw.githubusercontent.com/whats360-api/whats360-viasocket-plugin/main/assets/whats360-icon-512.png",
         "service": {
-          "eventId": "row84wi1cooj",
-          "serviceId": "rowytqjdijwn",
+          "eventId": "<ROW_ID>",
+          "serviceId": "<ROW_ID>",
           "authVersionId": "<AUTH_ID>",
-          "actionVersionId": "rowm08i3ax3f"
+          "actionVersionId": "<ROW_ID>"
         },
         "identifier": "funci2K32g3m",
         "metaData": {}
@@ -51,10 +51,10 @@
         "status": "ACTIVE",
         "iconUrl": "https://raw.githubusercontent.com/whats360-api/whats360-viasocket-plugin/main/assets/whats360-icon-512.png",
         "service": {
-          "eventId": "row84wi1cooj",
-          "serviceId": "rowytqjdijwn",
+          "eventId": "<ROW_ID>",
+          "serviceId": "<ROW_ID>",
           "authVersionId": "<AUTH_ID>",
-          "actionVersionId": "rowm08i3ax3f"
+          "actionVersionId": "<ROW_ID>"
         },
         "identifier": "func5lxOqvLE",
         "metaData": {}
