@@ -4,7 +4,7 @@
 
 - key: `numbered_option_reply`
 - type: trigger (fires on every incoming WhatsApp message)
-- version: V9 published (trigger `rowimgvzknr4`, live version record `rowe6h3q4hz0`, read 2026-12-12)
+- version: V9 published (trigger `<ROW_ID>`, live version record `<ROW_ID>`, read 2026-12-12)
 
 ## What it does
 
