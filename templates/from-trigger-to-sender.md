@@ -134,12 +134,12 @@ Until you do, live traffic runs the previous version.
 
 Real inbound text message; the flow answered in the same chat:
 
-* Text reply, message id `3EB00A82F4B182828DDD5A`,
+* Text reply, message id `<MESSAGE_ID>`,
   delivered text: `أهلاً أحمد، تم استلام رسالتك من الرقم <recipient>@s.whatsapp.net`
-* Image, id `3EB087F31089DA80576B58`, `image/png`, 8991 bytes
-* Video, id `3EB06EDA7AFF5E0EA6C3C6`, `video/mp4`, 991017 bytes
-* Audio, id `3EB019DD327E691B2F9D86`, `audio/ogg; codecs=opus`, 29372 bytes, 7 s
-* Document, id `3EB0DCDD3C5C996A4B4004`, `application/pdf`, 13264 bytes
+* Image, id `<MESSAGE_ID>`, `image/png`, 8991 bytes
+* Video, id `<MESSAGE_ID>`, `video/mp4`, 991017 bytes
+* Audio, id `<MESSAGE_ID>`, `audio/ogg; codecs=opus`, 29372 bytes, 7 s
+* Document, id `<MESSAGE_ID>`, `application/pdf`, 13264 bytes
 
 Two lessons from that run:
 
