@@ -24,7 +24,7 @@ Webhook
   → Find_record        (يدوّر على سجل المحادثة في Dictionary)
   → Get_all_records
   → JS_Code_2          (يقرر recordId ويربط الحالة)
-  → Order_Collector    (V11 rowk0fmp9icx — الأكشن الوحيدة اللي بتكلم Whats360)
+  → Order_Collector    (V11 row7zseii4qy — الأكشن الوحيدة اللي بتكلم Whats360)
   → swtcL11hiTOa
        ├── ifcbL11hiTOa → Update_a_record
        └── ifcb3y3lto7T → Create_a_record
@@ -36,12 +36,13 @@ Webhook
 
 | الحقل | القيمة على اللايف |
 | --- | --- |
-| Action | `rowytqjdijwn` · event `rowiopil8s6k` · version **V11** `rowk0fmp9icx` |
+| Action | `rowytqjdijwn` · event `rowiopil8s6k` · version **V11** `row7zseii4qy` |
 | Device | جهاز الحساب المتصل (`whats360user`)، وبيظهر في البانل كاسم الجهاز |
 | Start keyword | الكلمة اللي بتبدأ الطلب من الأول |
 | Completion / invalid / skip | نصوص الرسايل التلاتة |
 | Questions | قايمة الأسئلة (مفتاح → سؤال → نوع) |
 | Forward | رقم بكود الدولة و/أو Group ID ينتهي بـ`@g.us` |
+| Banned numbers | حقل اختياري `banned_numbers`: أرقام ممنوع تستقبل الطلب، مش بتستخدم كوجهة تحويل |
 | Memory | حالة المحادثة بترجع للـDictionary في نفس الفلو |
 
 الرسايل بتطلع من النود نفسها عن طريق `https://whats360.live/api/v1/send-text`، ومفيش نود إرسال منفصلة.
