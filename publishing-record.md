@@ -168,10 +168,10 @@ the environment, so `git push` fails. The patch handed to the user carries the s
 
 ## The Arabic node guide (PDF)
 
-- **File**: [guide/6-whats360-nodes-guide-ar.pdf](https://github.com/whats360-api/whats360-viasocket-plugin/blob/main/guide/6-whats360-nodes-guide-ar.pdf) · [raw](https://raw.githubusercontent.com/whats360-api/whats360-viasocket-plugin/main/guide/6-whats360-nodes-guide-ar.pdf) · 3,337,974 bytes, sha256 `cc7de3df159115deeeef7dbe685e95296a9704e7ae8a4439799ff75c43c052a4`. The `6-` prefix is the upload page's own file counter: the browser upload path is the only one available without a git credential, and renaming a binary through the editor empties it, so the name stays as uploaded.
-- **Pages**: 38 — cover, index with page numbers, an opening page on the counts and the three exceptions, then one page per node (32 nodes: the 26 published actions, the chatbot note and the 5 triggers)
-- **Content per node**: name, what it does in two lines, the full settings table in Arabic (field, key, required, explanation), and the node's own panel screenshot taken from the review report
-- **Screenshots**: 31 of the 32 nodes carry a panel image extracted from the review PDF; `match_numbered_reply` has no panel image in the review report and says so on its page
-- **Built from**: the Arabic pages in `docs/actions/` and `docs/triggers/` and the review report of 2026-12-13
+- **File**: [guide/whats360-nodes-guide-ar.pdf](https://github.com/whats360-api/whats360-viasocket-plugin/blob/main/guide/whats360-nodes-guide-ar.pdf) · [raw](https://raw.githubusercontent.com/whats360-api/whats360-viasocket-plugin/main/guide/whats360-nodes-guide-ar.pdf) · 4001103 bytes, sha256 `08d7625bfe0529937e8c62c295613197f38eb18fee0e13ad3dcf7035c4a1aac3`. Pushed through git, so the name carries no numeric prefix. It replaces `guide/6-whats360-nodes-guide-ar.pdf` (38 pages), which is deleted.
+- **Pages**: 101 — cover with the marketplace and repository links, index, the rules chapter, then one chapter per node, then the field-by-field appendix
+- **Content per node**: name, what it does, the full settings table in Arabic (field, key, required, explanation), the keyword and reply rules, the limits, the traps and the common mistakes, then two screenshots: the node in the flow and its panel with every field
+- **Screenshots**: 53 images — 25 nodes with a canvas shot plus a panel shot, and the three trigger cards that sit on a flow (`whats360_webhook`, `message_send_failed`, `subscription_ending`). `outgoing_message_sent` and `numbered_option_reply` are on no flow, so their pages carry a line saying the shot is not available instead of an image.
+- **Built from**: `guide/manual/content_ar.py` (text) plus `guide/canvas/` and `guide/panels/` (images), by `python3 guide/manual/build_manual.py`, then compressed with Ghostscript `/prepress` to fit the 5 MB upload limit
 - **Updated**: 2026-12-13
-- **No real numbers**: every example uses the reserved `201234567890`
+- **No real numbers**: every example uses the reserved `201234567890`, and the screenshots carry no func URL, flow id, connection id or device number

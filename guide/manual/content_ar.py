@@ -188,8 +188,8 @@ NODE_TEXT = node_chapter(
     [
         ("p", "بيبعت رسالة نصية واحدة من جهاز Whats360 لرقم واحد أو jid واحد، وبيرجع ظرف Whats360 "
               "فيه message id والوقت. ده النود اللي هتستخدمه في 80% من الردود."),
-        ("shot", "guide/shots/send-text-message-fields.png",
-         "لقطة حقيقية: نود Send Text Message مفتوح في المحرر بكل حقوله"),
+("shot", "guide/canvas/Send_Text_Message.png", "النود Send Text Message في الفلو"),
+        ("shot", "guide/panels/Send_Text_Message.png", "لقطة حقيقية: نود Send Text Message مفتوح في المحرر بكل حقوله"),
     ],
     [
         {"key": "instance_id", "name": "Device / الجهاز", "req": True,
@@ -281,7 +281,8 @@ NODE_IMAGE = node_chapter(
               "الصورة مش بترفع من جهازك: الإضافة بتبعت الرابط لـ Whats360 وهي اللي بتنزّل وتبعت."),
         ("warn", "الرابط لازم يكون متاح للعامة. رابط من درايف محمي أو من سيرفر داخلي بياخد 403 عند Whats360 "
                  "والرسالة تفشل، ومش هتلاقي سبب واضح في ViaSocket لأن الرفض جاي من Whats360."),
-        ("shot", "guide/shots/send-image-fields.png", "نود Send Image بكل حقوله في المحرر"),
+("shot", "guide/canvas/Send_Image.png", "النود Send Image في الفلو"),
+        ("shot", "guide/panels/Send_Image.png", "نود Send Image بكل حقوله في المحرر"),
     ],
     [DEVICE_FIELD, RECIPIENT_FIELD,
      {"key": "imageurl", "name": "Image URL / رابط الصورة", "req": True,
@@ -306,7 +307,8 @@ NODE_VIDEO = node_chapter(
     [
         ("p", "بيبعت فيديو من رابط عام لرقم واحد. نفس منطق الصورة: Whats360 هي اللي بتنزّل الملف من الرابط. "
               "الفيديو أتقل، فالتأخير بين الويب هوك ووصول الرسالة أطول من النص."),
-        ("shot", "guide/shots/send-video-fields.png", "نود Send Video بكل حقوله في المحرر"),
+("shot", "guide/canvas/Send_Video.png", "النود Send Video في الفلو"),
+        ("shot", "guide/panels/Send_Video.png", "نود Send Video بكل حقوله في المحرر"),
     ],
     [DEVICE_FIELD, RECIPIENT_FIELD,
      {"key": "videourl", "name": "Video URL / رابط الفيديو", "req": True,
@@ -329,7 +331,8 @@ NODE_AUDIO = node_chapter(
     [
         ("p", "بيبعت ملف صوت من رابط عام لرقم واحد. أسهل نود في الإضافة: أربع حقول بس، "
               "ومفيش تعليق ولا اقتباس. لو محتاج نص مع الصوت، ابعته في نود نص قبله أو بعده."),
-        ("shot", "guide/shots/send-audio-fields.png", "نود Send Audio بكل حقوله في المحرر"),
+("shot", "guide/canvas/Send_Audio.png", "النود Send Audio في الفلو"),
+        ("shot", "guide/panels/Send_Audio.png", "نود Send Audio بكل حقوله في المحرر"),
     ],
     [DEVICE_FIELD, RECIPIENT_FIELD,
      {"key": "audiourl", "name": "Audio URL / رابط الصوت", "req": True,
@@ -349,7 +352,8 @@ NODE_DOCUMENT = node_chapter(
               "وعروض الأسعار وأي ملف العميل محتاج يحتفظ بيه."),
         ("note", "اسم الملف اللي العميل هيشوفه في واتساب مش بييجي من حقل في النود، "
                  "بييجي من آخر جزء في الرابط. فخلي الرابط ينتهي بـ invoice-1234.pdf."),
-        ("shot", "guide/shots/send-document-fields.png", "نود Send Document بكل حقوله في المحرر"),
+("shot", "guide/canvas/Send_Document.png", "النود Send Document في الفلو"),
+        ("shot", "guide/panels/Send_Document.png", "نود Send Document بكل حقوله في المحرر"),
     ],
     [DEVICE_FIELD, RECIPIENT_FIELD,
      {"key": "docurl", "name": "Document URL / رابط المستند", "req": True,
@@ -380,8 +384,8 @@ NODE_NUMOPT = node_chapter(
         ("warn", "النود ده مش بيحفظ أي حالة. يعني الفلو الواحد بيدير سؤال واحد مفتوح في المرة. "
                  "لو محتاج تسأل عميل عن حاجتين مختلفتين في نفس الوقت، لازم تخزن الحالة بره (شيت مثلا) "
                  "وتقراها في النود اللي بعديه."),
-        ("shot", "guide/shots/send-numbered-options-fields.png",
-         "نود Send Numbered Options بالحقول السبعة زي ما هي في المحرر"),
+("shot", "guide/canvas/Send_Numbered_Options.png", "النود Send Numbered Options في الفلو"),
+        ("shot", "guide/panels/Send_Numbered_Options.png", "نود Send Numbered Options بالحقول السبعة زي ما هي في المحرر"),
     ],
     [DEVICE_FIELD, RECIPIENT_FIELD,
      {"key": "question", "name": "Question / السؤال", "req": True,
@@ -419,8 +423,8 @@ NODE_CHATBOT = node_chapter(
                  "ومنه بيتحدد هل الرسالة تطابق كلمة من كلماتك ولا تروح للرد الافتراضي."),
         ("warn", "حماية أساسية: لو الفلو بيرد على رسايل جاية على نفس الرقم، لازم تفلتر is_from_me قبل الرد، "
                  "وإلا النود بيرد على رده ويفضل يلف لحد ما الحد اليومي يخلص."),
-        ("shot", "guide/shots/chatbot-fields.png",
-         "نود Chatbot كما يظهر في المحرر: ثلاثة حقول إدخال والباقي مكتوب كنص في الشرح"),
+("shot", "guide/canvas/Chatbot.png", "النود Chatbot في الفلو"),
+        ("shot", "guide/panels/Chatbot.png", "نود Chatbot كما يظهر في المحرر: ثلاثة حقول إدخال والباقي مكتوب كنص في الشرح"),
         ("h2", "شكل القاعدة الواحدة"),
         ("p", "كل قاعدة سطر واحد بخمس خانات مفصولة بخط عمودي: الكلمات | طريقة المطابقة | الرد | نوع الرد | "
               "اللينك. الخانتين الأولانيين أساسيتين، والرد بيتبعت من القاعدة نفسها. قاعدة نص مش محتاجة "
@@ -542,7 +546,8 @@ NODE_GROUP = node_chapter(
         ("warn", "الردود بالكلمات المفتاحية في نود الجروب خطيرة لو مش محمية. في جروب فيه عشرة أعضاء، "
                  "كل رسالة من أي حد بتدخل الفلو، ولو الكلمة المفتاحية عامة النود بيرد على الكل. "
                  "افلتر is_from_me وحدد الكلمات بدقة قبل ما تشغل النود."),
-        ("shot", "guide/shots/group-sender-fields.png", "نود Group Sender بالحقول زي ما هي في المحرر"),
+("shot", "guide/canvas/Group_Sender.png", "النود Group Sender في الفلو"),
+        ("shot", "guide/panels/Group_Sender.png", "نود Group Sender بالحقول زي ما هي في المحرر"),
         ("h2", "فرق بين الـ manifest والواجهة"),
         ("p", "الـ manifest فيه 16 حقل لهذا النود (V17)، والواجهة الحية بتعرض 19: زيادة incoming_jid وis_from_me وsource. "
               "التلاتة دول مش موجودين في تعريف الأكشن، فلو بتستورد الفلو من نسخة تانية ممكن يضيعوا. "
@@ -642,8 +647,7 @@ NODE_NUMREPLY = node_chapter(
               "موسوم كنسخة قديمة (V4): لو بتبني فلو جديد، استخدم Send Numbered Options مع Chatbot بدل الاتنين دول."),
         ("note", "الفرق المهم: ده تريجر مش أكشن. يعني بيبدأ الفلو، ومش بيتحط في النص. "
                  "ومينفعش يشتغل لوحده من غير Send Numbered Options قبله في فلو تاني."),
-        ("shot", "guide/shots/numbered-option-reply-fields.png",
-         "تريجر Numbered Option Reply في المحرر: خريطة الكلمات، وطريقة المطابقة، والرد على أي رسالة أخرى"),
+("note", "اللقطة مش متاحة لأن التريجر مش مضاف على أي فلو في الحساب — إضافته تعديل، واتمنع بقرار المستخدم"),
     ],
     [
         {"key": "keyword_map", "name": "Keyword map (one option per line) / خريطة الكلمات", "req": True,
@@ -680,7 +684,7 @@ NODE_WEBHOOK = node_chapter(
                 "ابعت رسالة تجريبية من رقم تاني، وشوفها بتوصل في اللوج ولا لأ."]),
         ("note", "رسايل الجروبات بتوصل بنفس الشكل، بس jid المحادثة بينتهي بـ @g.us. "
                  "فلتر is_from_me وis_group قبل أي رد، وإلا الفلو بيرد على رسايله في كل جروب فيه."),
-        ("shot", "guide/shots/webhook-trigger.png", "تريجر Whats360 Webhook في المحرر مع خطوات التظبيط"),
+("shot", "guide/canvas/trigger-whats360-webhook.png", "تريجر Whats360 Webhook في الفلو (رابط الـfunc مخفي)"),
     ],
     [
         {"key": "setup_guide", "name": "Note — Setup guide", "req": False,
@@ -705,7 +709,8 @@ NODE_ALERT = node_chapter(
               "ويبعتهم كتنبيه على واتساب. مش بيستقبل أي حاجة بنفسه: التريجر هو اللي بيستقبل (الويب هوك أو ويب هوك المتجر)."),
         ("p", "الفكرة: متجرك (زي Shopify) بيبعت بيانات الأوردر، وإنت بتقول للنود فين رقم العميل وفين اسمه "
               "وفين نص الرسالة وفين رابط الفاتورة، والنود بيجمعهم ويبعتهم."),
-        ("shot", "guide/shots/order-alert-fields.png", "نود Whats360 Order Alert بكل حقوله في المحرر"),
+("shot", "guide/canvas/Whats360_Order_Alert.png", "النود Whats360 Order Alert في الفلو"),
+        ("shot", "guide/panels/Whats360_Order_Alert.png", "نود Whats360 Order Alert بكل حقوله في المحرر"),
     ],
     [
         {"key": "template", "name": "Template / القالب", "req": True,
@@ -901,7 +906,8 @@ CH_LIST_DEVICES = node_chapter(
               "id، الاسم، الرقم، الحالة، والرسايل اللي مقروءة واللي لأ. من غيره إنت بتكتب device id بإيدك، "
               "وده أول مكان بيغلط فيه الناس."),
         ("p", "مش بيبعت أي حاجة ومش بيغيّر أي حاجة: قراءة بس."),
-        ("shot", "guide/shots/panel-list-devices.png", "نود List Devices في المحرر: الحقل الوحيد Response fields وشرح النود"),
+("shot", "guide/canvas/List_Devices.png", "النود List Devices في الفلو"),
+        ("shot", "guide/panels/List_Devices.png", "نود List Devices في المحرر: الحقل الوحيد Response fields وشرح النود"),
         ("note", "في نسخة المحرر اللي صورناها، لوحة النود بتفتح فاضية (مستطيل رمادي بدون حقول) لحد ما تختار "
                  "Using Connection. الصورة فوق من الحالة دي، والحقول تحت من الـ manifest نفسه، فلو شفتها فاضية "
                  "مش معناها إن النود بايظ."),
@@ -925,7 +931,8 @@ CH_DEV_STATUS = node_chapter(
         ("p", "بيقرا جهاز واحد ويرجع: connected، logged_in، status، phone، push_name، name. "
               "ده الحارس اللي بتحطه قبل أي إرسال: لو الجهاز مش متصل، الفلو يقف بهدوء بدل ما الإرسال يفشل في النص."),
         ("p", "قراءة بس: مش بيوصل ومش بيفصل الجهاز."),
-        ("shot", "guide/shots/panel-get-device-status.png", "نود Get Device Status في المحرر: حقل Device وشرح النود"),
+("shot", "guide/canvas/Get_Device_Status.png", "النود Get Device Status في الفلو"),
+        ("shot", "guide/panels/Get_Device_Status.png", "نود Get Device Status في المحرر: حقل Device وشرح النود"),
     ],
     [
         {"key": "instance_id", "name": "Device / الجهاز", "req": True,
@@ -946,7 +953,8 @@ CH_DEV_QR = node_chapter(
               "بتظبط فيها جهاز جديد، أو لما الجلسة تقع والجهاز محتاج إعادة ربط."),
         ("p", "اللي بيرجع غالبا status = qr_pending ومعاه كود الـ QR. بعد ما تمسح الكود، الحالة بتتغير لـ connected، "
               "وبتتأكد منها بـ Get Device Status."),
-        ("shot", "guide/shots/panel-get-device-qr.png", "نود Get Device QR Code في المحرر: حقل Device وشرح النود"),
+("shot", "guide/canvas/Get_Device_QR_Code.png", "النود Get Device QR Code في الفلو"),
+        ("shot", "guide/panels/Get_Device_QR_Code.png", "نود Get Device QR Code في المحرر: حقل Device وشرح النود"),
         ("warn", "الكود بيبطل بعد وقت قصير. لو سيبته في ورقة أو شاشة ومحدش مسحه، هتحتاج تشغل النود تاني عشان كود جديد."),
     ],
     [
@@ -967,7 +975,8 @@ CH_LIST_CAMPAIGNS = node_chapter(
         ("p", "بيسرد حملات جهاز واحد، ويرجع data.count و data.campaigns، وكل حملة فيها id و name و status و "
               "total و sent و failed و skipped. منه بتجيب campaign id اللي كل نودز الحملة التانية محتاجاه."),
         ("p", "قراءة بس: مش بيغير ولا بيبعت."),
-        ("shot", "guide/shots/panel-list-campaigns.png", "نود List Campaigns في المحرر: الحقلين وشرح النود"),
+("shot", "guide/canvas/List_Campaigns.png", "النود List Campaigns في الفلو"),
+        ("shot", "guide/panels/List_Campaigns.png", "نود List Campaigns في المحرر: الحقلين وشرح النود"),
     ],
     [
         {"key": "instance_id", "name": "Device / الجهاز", "req": True,
@@ -991,8 +1000,8 @@ CH_CAMPAIGN_STATUS = node_chapter(
         ("p", "بيقرا حملة واحدة ويرجع تقدمها: status، total، sent، failed، skipped، started_at، "
               "completed_at، و error لو فيه. ده النود اللي بتستخدمه بعد Start Campaign عشان تعرف خلصت ولا لسه."),
         ("p", "قراءة بس، بس هو اللي بيقولك إمتى تكتب النتيجة في شيت أو تبعت تقرير."),
-                ("shot", "guide/shots/panel-get-campaign-status.png",
-         "نود Get Campaign Status في المحرر: الحقلين وشرح النود"),
+("shot", "guide/canvas/Get_Campaign_Status.png", "النود Get Campaign Status في الفلو"),
+                ("shot", "guide/panels/Get_Campaign_Status.png", "نود Get Campaign Status في المحرر: الحقلين وشرح النود"),
     ],
     [
         {"key": "instance_id", "name": "Device / الجهاز", "req": True,
@@ -1017,7 +1026,8 @@ CH_CREATE_CAMPAIGN = node_chapter(
               "ومش بتبعت أي حاجة: الإرسال بيبدأ بس لما تشغل Start Campaign بعد ما تضيف المستلمين."),
         ("p", "ده النود اللي فيه كل إعدادات الإرسال الجماعي: النص، الحد اليومي، الفواصل، حجم الدفعة، وساعات الإرسال. "
               "الحقول الاختيارية كلها ليها افتراضي في Whats360، ولو سيبتها فاضية بتاخد الافتراضي."),
-        ("shot", "guide/shots/panel-create-campaign.png", "نود Create Campaign في المحرر: حقل Device وباقي إعدادات الحملة"),
+("shot", "guide/canvas/Create_Campaign.png", "النود Create Campaign في الفلو"),
+        ("shot", "guide/panels/Create_Campaign.png", "نود Create Campaign في المحرر: حقل Device وباقي إعدادات الحملة"),
         ("note", "الـ 11 حقل تحت هم الـ manifest بالكامل. الحقول الاختيارية بتظهر في المحرر بعد ما تضغط على "
                  "\"Optional fields\"، فمتبصش على اللوحة وتقول الحقول ناقصة."),
     ],
@@ -1084,8 +1094,8 @@ CH_ADD_RECIPIENTS = node_chapter(
               "مش بيلاقي حد يبعتله."),
         ("p", "بيقبل شكلين: JSON array من objects فيها phone و name، أو ليستة أرقام بسيطة مفصولة بفواصل أو مسافات "
               "أو سطور جديدة."),
-                ("shot", "guide/shots/panel-add-recipients.png",
-         "نود Add Campaign Recipients في المحرر: الحقلين وشرح النود"),
+("shot", "guide/canvas/Add_Campaign_Recipients.png", "النود Add Campaign Recipients في الفلو"),
+                ("shot", "guide/panels/Add_Campaign_Recipients.png", "نود Add Campaign Recipients في المحرر: الحقلين وشرح النود"),
     ],
     [
         {"key": "instance_id", "name": "Device / الجهاز", "req": True,
@@ -1117,16 +1127,16 @@ CH_CAMPAIGN_LIFECYCLE = node_chapter(
         ("p", "الترتيب الطبيعي: Create Campaign، بعدها Add Campaign Recipients، بعدها Start Campaign، "
               "وبعدها Get Campaign Status كل فترة، وPause لو احتجت توقف مؤقت، وResume لما ترجع، "
               "وStop لو خلاص مش عايز تكمل، وDelete بعد ما تخلص."),
-                ("shot", "guide/shots/panel-start-campaign.png",
-         "نود Start Campaign في المحرر"),
-        ("shot", "guide/shots/panel-pause-campaign.png",
-         "نود Pause Campaign في المحرر"),
-        ("shot", "guide/shots/panel-resume-campaign.png",
-         "نود Resume Campaign في المحرر"),
-        ("shot", "guide/shots/panel-stop-campaign.png",
-         "نود Stop Campaign في المحرر"),
-        ("shot", "guide/shots/panel-delete-campaign.png",
-         "نود Delete Campaign في المحرر"),
+("shot", "guide/canvas/Start_Campaign.png", "النود Start Campaign في الفلو"),
+                ("shot", "guide/panels/Start_Campaign.png", "نود Start Campaign في المحرر"),
+("shot", "guide/canvas/Pause_Campaign.png", "النود Pause Campaign في الفلو"),
+        ("shot", "guide/panels/Pause_Campaign.png", "نود Pause Campaign في المحرر"),
+("shot", "guide/canvas/Resume_Campaign.png", "النود Resume Campaign في الفلو"),
+        ("shot", "guide/panels/Resume_Campaign.png", "نود Resume Campaign في المحرر"),
+("shot", "guide/canvas/Stop_Campaign.png", "النود Stop Campaign في الفلو"),
+        ("shot", "guide/panels/Stop_Campaign.png", "نود Stop Campaign في المحرر"),
+("shot", "guide/canvas/Delete_Campaign.png", "النود Delete Campaign في الفلو"),
+        ("shot", "guide/panels/Delete_Campaign.png", "نود Delete Campaign في المحرر"),
         ("h2", "الفرق بين الخمسة في سطر واحد"),
         ("ul", ["Start: بيبدأ الإرسال. من غيره الحملة draft للأبد. ومش بيبدأ لو مفيش مستلمين.",
                 "Pause: بيوقف مؤقتا وبيحفظ اللي لسه مابعتش، فتقدر تكمل.",
@@ -1157,8 +1167,8 @@ CH_CREATE_DEVICE = node_chapter(
         ("p", "بيعمل جهاز جديد في حساب Whats360 ويرجع instance فيه id و name و status. "
               "بعد كده بتوصل الجهاز بـ Connect Device وتاخد QR، وبعدها تختاره في أي نود إرسال."),
         ("p", "ده نود إداري: مش بيوصل واتساب بنفسه، ومش بيبعت."),
-                ("shot", "guide/shots/panel-create-device.png",
-         "نود Create Device في المحرر: حقل Device ID وشرح النود"),
+("shot", "guide/canvas/Create_Device.png", "النود Create Device في الفلو"),
+                ("shot", "guide/panels/Create_Device.png", "نود Create Device في المحرر: حقل Device ID وشرح النود"),
     ],
     [
         {"key": "device_id", "name": "Device ID / معرّف الجهاز", "req": True,
@@ -1183,12 +1193,12 @@ CH_DEVICE_OPS = node_chapter(
         ("ul", ["Connect: بيبدأ الربط ويرجع qr و phone و status. غالبا status = qr_pending لحد ما تمسح الكود.",
                 "Disconnect: بيفصل جلسة الواتساب بس. الجهاز بيفضل في الحساب وحملاته وتقاريره، وتقدر توصل تاني.",
                 "Delete: بيمسح الجهاز من الحساب نهائيا، والجلسة بتنتهي، وحملاته وتقاريره تروح معاه."]),
-                ("shot", "guide/shots/panel-connect-device.png",
-         "نود Connect Device في المحرر"),
-        ("shot", "guide/shots/panel-disconnect-device.png",
-         "نود Disconnect Device في المحرر"),
-        ("shot", "guide/shots/panel-delete-device.png",
-         "نود Delete Device في المحرر"),
+("shot", "guide/canvas/Connect_Device.png", "النود Connect Device في الفلو"),
+                ("shot", "guide/panels/Connect_Device.png", "نود Connect Device في المحرر"),
+("shot", "guide/canvas/Disconnect_Device.png", "النود Disconnect Device في الفلو"),
+        ("shot", "guide/panels/Disconnect_Device.png", "نود Disconnect Device في المحرر"),
+("shot", "guide/canvas/Delete_Device.png", "النود Delete Device في الفلو"),
+        ("shot", "guide/panels/Delete_Device.png", "نود Delete Device في المحرر"),
     ],
     [
         {"key": "instance_id", "name": "Device / الجهاز", "req": True,
@@ -1214,12 +1224,9 @@ CH_TRIGGERS_OUT = node_chapter(
                 "وبعدها قرر: تعيد الإرسال بـ Send Text Message ولا تسجل الحالة وتكلم الدعم.",
                 "Subscription Ending (V3): بيشتغل لما Whats360 يبعت حدث قرب انتهاء الاشتراك لبوت من بوتباتك. "
                 "بتختار البوت اللي الحدث بتاعه، والباقي زي أي حدث Whats360 تاني."]),
-                ("shot", "guide/shots/panel-trigger-outgoing-sent.png",
-         "تريجر Outgoing Message Sent: رابط الويب هوك ودليل الإعداد"),
-        ("shot", "guide/shots/panel-trigger-send-failed.png",
-         "تريجر Message Send Failed: نفس الرابط، وحدث إرسال فشل"),
-        ("shot", "guide/shots/panel-trigger-subscription-ending.png",
-         "تريجر Subscription Ending: نفس الرابط، وحدث انتهاء الاشتراك"),
+("note", "اللقطة مش متاحة لأن التريجر مش مضاف على أي فلو في الحساب — إضافته تعديل، واتمنع بقرار المستخدم"),
+("shot", "guide/canvas/trigger-message-send-failed.png", "تريجر Message Send Failed في الفلو"),
+("shot", "guide/canvas/trigger-subscription-ending.png", "تريجر Subscription Ending في الفلو"),
     ],
     [],
     ["شغلنا Outgoing Message Sent جوه نفس الفلو اللي بيبعت، فبقى تشغيل متكرر بلا نهاية.",

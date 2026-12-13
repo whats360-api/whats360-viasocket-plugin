@@ -55,6 +55,9 @@ td { border:1px solid #e2ecea; padding:1.8mm 2.4mm; vertical-align: top; }
 .cover .sub { font-size:14pt; color:#4b5f5b; margin-bottom:10mm; }
 .cover .meta { font-size:10pt; color:#6b7f7b; line-height:2; }
 .cover .rule { width:60mm; height:4px; background:#128C7E; margin:8mm auto; }
+.cover .links { margin-top:9mm; font-size:10.5pt; color:#1c2b29; line-height:2.1; }
+.cover .links .lbl { color:#4b5f5b; }
+.cover .links a { color:#0b6b60; text-decoration:none; direction:ltr; unicode-bidi:embed; }
 .toc { page-break-after: always; }
 .toc ol { padding-inline-start: 6mm; }
 .toc li { margin-bottom:1.2mm; font-size:11pt; }
@@ -175,8 +178,16 @@ def build():
     out.append("<!doctype html><html lang='ar' dir='rtl'><head><meta charset='utf-8'>")
     out.append("<title>%s</title><style>%s</style></head><body>" % (esc(C.TITLE), CSS))
     out.append('<div class="cover"><h1>%s</h1><div class="rule"></div>'
-               '<div class="sub">%s</div><div class="meta">%s</div></div>'
+               '<div class="sub">%s</div><div class="meta">%s</div>'
                % (esc(C.TITLE), esc(C.SUBTITLE), "<br/>".join(esc(m) for m in C.COVER_META)))
+    out.append('<div class="links">'
+               '<div><span class="lbl">الإضافة على ViaSocket: </span>'
+               '<a href="https://viasocket.com/integrations/whats360">'
+               'https://viasocket.com/integrations/whats360</a></div>'
+               '<div><span class="lbl">المستودع على GitHub: </span>'
+               '<a href="https://github.com/whats360-api/whats360-viasocket-plugin">'
+               'https://github.com/whats360-api/whats360-viasocket-plugin</a></div>'
+               '</div></div>')
     # table of contents
     out.append('<div class="toc"><h2>الفهرس</h2><ol>')
     for ch in C.CHAPTERS:
