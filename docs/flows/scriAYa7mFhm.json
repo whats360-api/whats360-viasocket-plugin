@@ -1,9 +1,9 @@
 {
   "_note": "Sanitised export of a live Whats360 flow. Phone numbers, JIDs, device ids and auth/connection ids are placeholders. Block metaData is pruned to the chosen action, its version and its selected values; the plug definition it caches (source code, input schema, help) is not part of the flow.",
   "source": {
-    "flow_id": "scriAYa7mFhm",
+    "flow_id": "<FLOW_ID>",
     "read_at": "2026-12-12T16:11:42.358Z",
-    "api": "flow-api.viasocket.com/projects/proj20642/scripts/scriAYa7mFhm?type=flow"
+    "api": "flow-api.viasocket.com/projects/proj<ORG_ID>/scripts/<FLOW_ID>?type=flow"
   },
   "flow": {
     "title": "WhatsApp order alert with media replies",
@@ -25,10 +25,10 @@
         "status": "ACTIVE",
         "iconUrl": "https://raw.githubusercontent.com/whats360-api/whats360-viasocket-plugin/main/assets/whats360-icon-512.png",
         "service": {
-          "eventId": "rownlm37kog2",
-          "serviceId": "rowytqjdijwn",
+          "eventId": "<ROW_ID>",
+          "serviceId": "<ROW_ID>",
           "authVersionId": "<AUTH_ID>",
-          "actionVersionId": "rowavc35018j"
+          "actionVersionId": "<ROW_ID>"
         },
         "identifier": "funcPkZAaW5z",
         "metaData": {}
@@ -38,10 +38,10 @@
         "status": "ACTIVE",
         "iconUrl": "https://raw.githubusercontent.com/whats360-api/whats360-viasocket-plugin/main/assets/whats360-icon-512.png",
         "service": {
-          "eventId": "rowkemkvsw11",
-          "serviceId": "rowytqjdijwn",
+          "eventId": "<ROW_ID>",
+          "serviceId": "<ROW_ID>",
           "authVersionId": "<AUTH_ID>",
-          "actionVersionId": "rowq1xdzw2zt"
+          "actionVersionId": "<ROW_ID>"
         },
         "identifier": "funcXJDV5i6F",
         "metaData": {}
@@ -51,10 +51,10 @@
         "status": "ACTIVE",
         "iconUrl": "https://raw.githubusercontent.com/whats360-api/whats360-viasocket-plugin/main/assets/whats360-icon-512.png",
         "service": {
-          "eventId": "row7wnlj2hpg",
-          "serviceId": "rowytqjdijwn",
+          "eventId": "<ROW_ID>",
+          "serviceId": "<ROW_ID>",
           "authVersionId": "<AUTH_ID>",
-          "actionVersionId": "rowsjj8750v0"
+          "actionVersionId": "<ROW_ID>"
         },
         "identifier": "funcADGVrE8k",
         "metaData": {}
@@ -64,10 +64,10 @@
         "status": "ACTIVE",
         "iconUrl": "https://raw.githubusercontent.com/whats360-api/whats360-viasocket-plugin/main/assets/whats360-icon-512.png",
         "service": {
-          "eventId": "rowa4hek7d73",
-          "serviceId": "rowytqjdijwn",
+          "eventId": "<ROW_ID>",
+          "serviceId": "<ROW_ID>",
           "authVersionId": "<AUTH_ID>",
-          "actionVersionId": "rowdksz584r7"
+          "actionVersionId": "<ROW_ID>"
         },
         "identifier": "func7RmEEfd2",
         "metaData": {}
@@ -77,10 +77,10 @@
         "status": "ACTIVE",
         "iconUrl": "https://raw.githubusercontent.com/whats360-api/whats360-viasocket-plugin/main/assets/whats360-icon-512.png",
         "service": {
-          "eventId": "row84wi1cooj",
-          "serviceId": "rowytqjdijwn",
+          "eventId": "<ROW_ID>",
+          "serviceId": "<ROW_ID>",
           "authVersionId": "<AUTH_ID>",
-          "actionVersionId": "rowczekuea24"
+          "actionVersionId": "<ROW_ID>"
         },
         "identifier": "funcpY1zsoRs",
         "metaData": {}
@@ -90,10 +90,10 @@
         "status": "ACTIVE",
         "iconUrl": "https://raw.githubusercontent.com/whats360-api/whats360-viasocket-plugin/main/assets/whats360-icon-512.png",
         "service": {
-          "eventId": "rowgdsb0c1e3",
-          "serviceId": "rowytqjdijwn",
+          "eventId": "<ROW_ID>",
+          "serviceId": "<ROW_ID>",
           "authVersionId": "<AUTH_ID>",
-          "actionVersionId": "row7j9mpn2y3"
+          "actionVersionId": "<ROW_ID>"
         },
         "identifier": "funcyLdnnWUI",
         "metaData": {}
