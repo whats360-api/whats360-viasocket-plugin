@@ -1,18 +1,18 @@
 # Publishing record — Whats360 — WhatsApp API
 
 - **app_name**: Whats360 — WhatsApp API
-- **app_id**: `rowytqjdijwn`
+- **app_id**: `<ROW_ID>`
 - **slug**: `whats360`
 - **marketplace_url**: https://viasocket.com/integrations/whats360
-- **org_id**: 20642
+- **org_id**: <ORG_ID>
 - **status**: published
 - **audience**: Public
 - **first_published_at_utc**: 2026-12-10T22:42:00Z
 - **record_updated_at_utc**: 2026-12-13T15:40:00Z
 - **definition_updated_at**: the publish event that followed the last field-help patch (see the version table below; every item's live version is listed there)
 - **connection_type**: Basic (token + device id)
-- **preferred_auth_version**: `rowr6gf7jpc4`
-- **actions_count**: **26 published**, plus one unpublished and empty draft (`chatbot`, `row0xtxb2kcb`, version null, code length 0) which is not part of the live app. Read live on 2026-12-13T17:50Z. Order Collector is V11 `row7zseii4qy` (action row `rowiopil8s6k`).
+- **preferred_auth_version**: `<ROW_ID>`
+- **actions_count**: **26 published**, plus one unpublished and empty draft (`chatbot`, `<ROW_ID>`, version null, code length 0) which is not part of the live app. Read live on 2026-12-13T17:50Z. Order Collector is V11 `<ROW_ID>` (action row `<ROW_ID>`).
 - **triggers_count**: **5 published**. Read live on 2026-12-13T17:50Z.
 - **categories**: Communication / Marketing / Notifications / Commerce
 - **tags_count**: 33
@@ -21,7 +21,7 @@
 - **brand_color**: #25D366
 - **domain**: whats360.live
 - **support_link**: https://whats360.live/user/tickets
-- **support_whatsapp**: +201030741766 (Whats360 official support)
+- **support_whatsapp**: +201234567890 (Whats360 official support)
 - **audit_verdict**: APPROVED WITH LIMITATIONS (re-audit, 2026-12-11)
 - **repository**: https://github.com/whats360-api/whats360-viasocket-plugin
 - **main_head_at_record**: `9191f35` (docs commits 5f8858d, 61cb987, f5a7ccc; manifest and record update follow)
@@ -46,7 +46,7 @@
 - `cdad38a` — Whats360 Webhook: the payload table with an example per field, what to do about a redelivery, a missing event and an untrusted body; plus a page for Numbered Option Reply
 - `b8a76fd` — pages for Send Numbered Options and Match Numbered Reply
 - `eeb4e8a` — index links for the new pages
-- `4ddc026`, `191660b`, `e1a8382`, `9d5aa7e` — a Limits section on every remaining campaign and device action page, taken from the app's stored help text and the shared failure rules, with no worked example where no real call was seen; and the Order Alert page corrected to the published V4 (`rowrrpnminbu`), with the path-field and Media path limits stated the way V2 onwards behaves
+- `4ddc026`, `191660b`, `e1a8382`, `9d5aa7e` — a Limits section on every remaining campaign and device action page, taken from the app's stored help text and the shared failure rules, with no worked example where no real call was seen; and the Order Alert page corrected to the published V4 (`<ROW_ID>`), with the path-field and Media path limits stated the way V2 onwards behaves
 
 ## What was published, in order
 
@@ -66,43 +66,43 @@
 12. **Templates folder**: top-level `templates/` with `README.md` and `README-ar.md` (what a ViaSocket template carries and does not carry, the Share → Create Template route and the Duplicate route, the absence of any JSON export or import, and the no-secrets rule) plus the first blueprint, `from-trigger-to-sender.md` and its Arabic twin: one trigger and five send nodes, with the mapping table, the media-URL rule and the two traps.
 
 13. **Whats360 Order Alert documented** (commits `9a420d8`, `0ff673c`, `4868548`). The seventh item and the first that is a translator rather than a sender: it reads the store payload the webhook trigger received and returns `phone`, `name`, `message`, `media_url` and `media_type` for the five send actions. The page carries the four setup steps, the field table with what each template reads by default, the outputs, the six error messages verbatim, the phone normalisation rule, two worked examples (Shopify and WooCommerce), and four stated limits: the Media path field does not keep a value in V1, Custom is blocked in V1's builder, V2 changes only how the three path fields accept a value, and the webhook URL always comes from the trigger because `hookurl` records an address without forwarding events. Written by hand because the manifest export of 2026-12-10 predates the node; the next export carries it as a generated page. The page and both templates READMEs also carry the account boundary, in Arabic and English: one ViaSocket connection is tied to a single Whats360 account, the account may hold several devices, the sending device is chosen per send action, a flow can use more than one connection one per node so it can send from two different Whats360 accounts, and each node stores the connection picked for it. Corrected on 2026-12-11: the earlier wording said a flow runs on one account, which was a misread of the builder rather than a test. Backed by a multi-device run in which one flow sent from two devices and the recipient saw two separate threads, and by the send action's Device field being a required single-select over the account's devices.
-14. **Documentation freeze** (commits `00f2ccd` through `eeb4e8a`). Every node a flow is built from now has a page with the same shape: what it does in English and Arabic, its fields with an example each, what it returns and how the next node uses it, the errors with what to do about each, one worked example, and its limits. Two new pages tie the set together: `docs/reference/node-map.md` puts the seven nodes in the order they run, says which one to pick for which job and what each hands on, and states the two facts measured rather than described (one flow run sending from two devices of the same account while the recipient saw two separate threads; a node cannot receive, only a trigger receives). `docs/reference/plug-overview.md` is the front door: what the plug is, how a connection works, how to get the trigger URL, the support block and the known limits. Both have Arabic twins. The campaign and device administration actions keep their generated field-and-output pages, and each of them now carries a Limits section built from the app's own stored help text and the shared failure rules; they were not given worked examples, because their live behaviour beyond the documented fields was not measured for each one. The Order Alert page documents the published V4 (`rowrrpnminbu`), not V1: V1 was the first published version, V2 made the three path fields accept a JSONPath or an already-resolved value, and V4 carries the connection paragraph.
+14. **Documentation freeze** (commits `00f2ccd` through `eeb4e8a`). Every node a flow is built from now has a page with the same shape: what it does in English and Arabic, its fields with an example each, what it returns and how the next node uses it, the errors with what to do about each, one worked example, and its limits. Two new pages tie the set together: `docs/reference/node-map.md` puts the seven nodes in the order they run, says which one to pick for which job and what each hands on, and states the two facts measured rather than described (one flow run sending from two devices of the same account while the recipient saw two separate threads; a node cannot receive, only a trigger receives). `docs/reference/plug-overview.md` is the front door: what the plug is, how a connection works, how to get the trigger URL, the support block and the known limits. Both have Arabic twins. The campaign and device administration actions keep their generated field-and-output pages, and each of them now carries a Limits section built from the app's own stored help text and the shared failure rules; they were not given worked examples, because their live behaviour beyond the documented fields was not measured for each one. The Order Alert page documents the published V4 (`<ROW_ID>`), not V1: V1 was the first published version, V2 made the three path fields accept a JSONPath or an already-resolved value, and V4 carries the connection paragraph.
 
 ## Versions (live)
 
 | Item | Type | Row id | Latest published version | Versions |
 |---|---|---|---|---|
-| add_campaign_recipients | action | `rowmea9nf1p4` | `rowd7w6pmhvr` | 9 |
-| connect_device | action | `rowwl8aptwxe` | `rowfscdcfx0y` | 6 |
-| create_campaign | action | `row1lfr8bq7x` | `rowd7xm2tl9n` | 8 |
-| create_device | action | `rownwcu6wlva` | `rows2tiro6kl` | 6 |
-| delete_campaign | action | `row0rnm1zxq3` | `row62ezfddla` | 6 |
-| delete_device | action | `row6lkbncy14` | `rowo4k6e3q90` | 6 |
-| disconnect_device | action | `row3zp4es4cl` | `rowjw1d5a3c7` | 6 |
-| get_campaign_status | action | `rowponj79kde` | `rowqcsbstk8i` | 6 |
-| get_device_qr | action | `rowpyhj4f5eg` | `row37ykzib02` | 6 |
-| get_device_status | action | `rowk6wvxiqf8` | `row3x4kp5wty` | 6 |
-| list_campaigns | action | `rowoiwvozaik` | `rowbj9ooz3bf` | 6 |
-| list_devices | action | `row5pgxjwlca` | `rowu4m8uyvtq` | 6 |
-| match_numbered_reply | action | `row41he6p0oy` | `rowgwqhgyihw` | 19 |
-| order_collector | action | `rowiopil8s6k` | `row7zseii4qy` | 11 |
-| pause_campaign | action | `row88xdps4ns` | `row6nml3fpna` | 6 |
-| resume_campaign | action | `row8yky0vtcq` | `rowfhjy5nz0j` | 6 |
-| send_audio | action | `rownlm37kog2` | `rowz32pprrve` | 12 |
-| send_document | action | `rowa4hek7d73` | `row6q5rvrmni` | 15 |
-| send_image | action | `rowkemkvsw11` | `rowtqqi0y7b0` | 15 |
-| send_numbered_options | action | `rowjft0iu8w0` | `rowc4fhg714m` | 6 |
-| send_text_message | action | `row84wi1cooj` | `rowm08i3ax3f` | 14 |
-| send_video | action | `row7wnlj2hpg` | `rowije58i9mv` | 15 |
-| start_campaign | action | `rowh01dq8r20` | `rowpe74k8ebg` | 6 |
-| stop_campaign | action | `row5mrme68xm` | `row12gteqr9p` | 6 |
-| whats360_group_sender | action | `rowq7a4i4y6x` | `rowobox2wocl` | 24 |
-| whats360_order_alert | action | `rowgdsb0c1e3` | `row99jw70p8x` | 10 |
-| message_send_failed | trigger | `rowsp2pnfd1r` | `rowvt3k5bk7j` | 7 |
-| new_incoming_message | trigger | `rowb8fw7rd79` | `row5h0fpmbot` | 14 |
-| numbered_option_reply | trigger | `rowimgvzknr4` | `rowe6h3q4hz0` | 9 |
-| outgoing_message_sent | trigger | `row0m2zep2t8` | `rowfrhb3qclc` | 8 |
-| subscription_ending | trigger | `rowoht7manm3` | `roww5f6j4yce` | 7 |
+| add_campaign_recipients | action | `<ROW_ID>` | `<ROW_ID>` | 9 |
+| connect_device | action | `<ROW_ID>` | `<ROW_ID>` | 6 |
+| create_campaign | action | `<ROW_ID>` | `<ROW_ID>` | 8 |
+| create_device | action | `<ROW_ID>` | `<ROW_ID>` | 6 |
+| delete_campaign | action | `<ROW_ID>` | `<ROW_ID>` | 6 |
+| delete_device | action | `<ROW_ID>` | `<ROW_ID>` | 6 |
+| disconnect_device | action | `<ROW_ID>` | `<ROW_ID>` | 6 |
+| get_campaign_status | action | `<ROW_ID>` | `<ROW_ID>` | 6 |
+| get_device_qr | action | `<ROW_ID>` | `<ROW_ID>` | 6 |
+| get_device_status | action | `<ROW_ID>` | `<ROW_ID>` | 6 |
+| list_campaigns | action | `<ROW_ID>` | `<ROW_ID>` | 6 |
+| list_devices | action | `<ROW_ID>` | `<ROW_ID>` | 6 |
+| match_numbered_reply | action | `<ROW_ID>` | `<ROW_ID>` | 19 |
+| order_collector | action | `<ROW_ID>` | `<ROW_ID>` | 11 |
+| pause_campaign | action | `<ROW_ID>` | `<ROW_ID>` | 6 |
+| resume_campaign | action | `<ROW_ID>` | `<ROW_ID>` | 6 |
+| send_audio | action | `<ROW_ID>` | `<ROW_ID>` | 12 |
+| send_document | action | `<ROW_ID>` | `<ROW_ID>` | 15 |
+| send_image | action | `<ROW_ID>` | `<ROW_ID>` | 15 |
+| send_numbered_options | action | `<ROW_ID>` | `<ROW_ID>` | 6 |
+| send_text_message | action | `<ROW_ID>` | `<ROW_ID>` | 14 |
+| send_video | action | `<ROW_ID>` | `<ROW_ID>` | 15 |
+| start_campaign | action | `<ROW_ID>` | `<ROW_ID>` | 6 |
+| stop_campaign | action | `<ROW_ID>` | `<ROW_ID>` | 6 |
+| whats360_group_sender | action | `<ROW_ID>` | `<ROW_ID>` | 24 |
+| whats360_order_alert | action | `<ROW_ID>` | `<ROW_ID>` | 10 |
+| message_send_failed | trigger | `<ROW_ID>` | `<ROW_ID>` | 7 |
+| new_incoming_message | trigger | `<ROW_ID>` | `<ROW_ID>` | 14 |
+| numbered_option_reply | trigger | `<ROW_ID>` | `<ROW_ID>` | 9 |
+| outgoing_message_sent | trigger | `<ROW_ID>` | `<ROW_ID>` | 8 |
+| subscription_ending | trigger | `<ROW_ID>` | `<ROW_ID>` | 7 |
 
 Read live on 2026-12-12T18:12 EET from the hub API; the Versions column is the version number of the live published record.
 
@@ -112,7 +112,7 @@ Read live on 2026-12-12T18:12 EET from the hub API; the Versions column is the v
 - The numbered options matching code was extracted from the **published** version and run in node against eleven replies: "1", "2", "أريد الشحنة", "الشحنه", "١", "3", "مرحبا", an empty reply and an empty map, in contains, word and message modes. Option numbers match in every mode, labels come back without the leading number, unmatched replies return matched=false with the catch-all label.
 - Documentation checks read the live rows, not write responses: the app description was read on a fresh page load (1639 characters), and all 27 descriptions, 73 help blocks and every code block were scanned for the forbidden numbers.
 - The raw screenshot URL used by the setup guides was fetched and returned 200 with the expected byte size.
-- Earlier wire evidence stands: six real sends with ids 3EB09443D57DBBBADAF5CB, 3EB099013D90316077272C, 3EB07B3B69EF58499E4805, 3EB062B4ED4CC6DB302205, 3EB090863E9CF2E6C8641C, 3EB03522AEE0326EC008DF; campaign and device lifecycles on throwaway objects, all deleted.
+- Earlier wire evidence stands: six real sends with ids <MESSAGE_ID>, <MESSAGE_ID>, <MESSAGE_ID>, <MESSAGE_ID>, <MESSAGE_ID>, <MESSAGE_ID>; campaign and device lifecycles on throwaway objects, all deleted.
 
 ## Token cycles
 
@@ -143,12 +143,12 @@ Everything else in this repository is current: the real identifiers are redacted
 
 ## Flow and links
 
-- **Order Collector flow**: `scrihOwq0Oz3` — Live. Builder: https://flow.viasocket.com/projects/20642/proj20642/workflow/scrihOwq0Oz3/draft · webhook `https://flow.sokt.io/func/scrihOwq0Oz3`
-- **Flow document**: [docs/flows/scrihOwq0Oz3.md](docs/flows/scrihOwq0Oz3.md) — the nodes, their order, the collector's settings and the run that proved it
-- **Sanitised flow export**: [docs/flows/scrihOwq0Oz3.json](docs/flows/scrihOwq0Oz3.json) — structure, node types and action versions only; no field values, account id or connection id
-- **Order Collector action page**: https://flow.viasocket.com/developer/20642/plugin/rowytqjdijwn/action/rowiopil8s6k?versionId=row7zseii4qy
+- **Order Collector flow**: `<FLOW_ID>` — Live. Builder: https://flow.viasocket.com/projects/<ORG_ID>/proj<ORG_ID>/workflow/<FLOW_ID>/draft · webhook `https://flow.sokt.io/func/EXAMPLE`
+- **Flow document**: [docs/flows/<FLOW_ID>.md](docs/flows/<FLOW_ID>.md) — the nodes, their order, the collector's settings and the run that proved it
+- **Sanitised flow export**: [docs/flows/<FLOW_ID>.json](docs/flows/<FLOW_ID>.json) — structure, node types and action versions only; no field values, account id or connection id
+- **Order Collector action page**: https://flow.viasocket.com/developer/<ORG_ID>/plugin/<ROW_ID>/action/<ROW_ID>?versionId=<ROW_ID>
 - **Order Collector pages in the repository**: [English](docs/actions/order_collector.md) · [بالعربي](docs/actions/order_collector-ar.md)
-- **App Details (plugin description and icon)**: https://flow.viasocket.com/developer/20642/plugin/rowytqjdijwn/pluginDetails
+- **App Details (plugin description and icon)**: https://flow.viasocket.com/developer/<ORG_ID>/plugin/<ROW_ID>/pluginDetails
 - **Node panel screenshots**: none in this record yet. The node screenshots are being captured by the node review pass; this line is replaced with the file list once they are in the repository under `assets/screenshots/`.
 
 ## Commits pending push
@@ -159,7 +159,7 @@ the environment, so `git push` fails. The patch handed to the user carries the s
 
 ## Coverage and the three exceptions
 
-- **31 published items** = 26 actions + 5 triggers. `chatbot` (`row0xtxb2kcb`) is unpublished and empty (version null, code length 0) and is documented as a note only.
+- **31 published items** = 26 actions + 5 triggers. `chatbot` (`<ROW_ID>`) is unpublished and empty (version null, code length 0) and is documented as a note only.
 - **Documentation**: an English page and an Arabic page for every action and every trigger under `docs/actions/` and `docs/triggers/`, plus `numbered-options` in both languages as the explainer for the send/match pair.
 - **Connection**: every published action carries a Connection field.
 - **Device (`instance_id`)**: on every action except three — **List Devices** (no device; it returns the devices), **Create Device** (takes `device_id` because the device does not exist yet), and **Whats360 Order Alert** (payload translator: no connection, no device, no send).
