@@ -4,9 +4,10 @@
 
 The plugin is frozen by the user's decision on 2026-12-13. No node edit, no publish, no change to App Details, no new version.
 
-- **What is frozen, exactly**: **26 actions + 5 triggers** in the plugin definition, the Arabic node guide at **101 pages** (4,001,103 bytes · sha256 `08d7625bfe0529937e8c62c295613197f38eb18fee0e13ad3dcf7035c4a1aac3`), the repository `main` at the commit that adds this section (the guide itself landed in `83b281f`), and the guide built from `guide/canvas/` and `guide/panels/`.
+- **What is frozen, exactly**: **26 actions + 5 triggers** in the plugin definition, the Arabic node guide at **`guide/4-whats360-nodes-guide-ar.pdf`** — **101 pages**, **3,988,756 bytes**, sha256 `3745557d919a30eb82a4b2f6ab06e58d1ed0cf74d163377228ea56fb5ad5f3f2` — the repository `main` at the commit that adds this section (the guide itself landed in `83b281f`), and the guide built from `guide/canvas/` and `guide/panels/`.
 - **The public marketplace page is behind**: https://viasocket.com/integrations/whats360 still shows the last publish — **21 actions and 4 triggers** — and that is stopped by the freeze. Bringing it to 26/5 needs a Publish, and no Publish happens without the user's approval.
 - **Any node edit or any publish after 2026-12-13 opens a new version and breaks this freeze.** Treat such a change as a new decision, not as maintenance.
+- **The freeze is on the content**: 26 actions + 5 triggers, the same pages and the same structure. The only change made after the freeze is the business contact line — `WhatsApp: +201030741766` with `https://wa.me/201030741766` — added to the guides' last page; the node definitions, the guide text and the screenshots are unchanged.
 
 - **app_name**: Whats360 — WhatsApp API
 - **app_id**: `<ROW_ID>`
