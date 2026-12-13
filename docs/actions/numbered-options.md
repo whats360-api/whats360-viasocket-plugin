@@ -54,8 +54,8 @@ imply the platform stores the state.
 
 ## What was actually built
 
-Published public as two items: Send Numbered Options (action, rowjft0iu8w0) and Numbered Option Reply
-(trigger, rowimgvzknr4). Two parts of this spec changed when it was built, both to keep the pair
+Published public as two items: Send Numbered Options (action, <ROW_ID>) and Numbered Option Reply
+(trigger, <ROW_ID>). Two parts of this spec changed when it was built, both to keep the pair
 honest about what it can prove:
 
 1. No storage. The action stores nothing and the trigger matches against its own keyword map, so one
