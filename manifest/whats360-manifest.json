@@ -2337,7 +2337,7 @@
    "type": "action",
    "status": "published",
    "version": "V11",
-   "version_rowid": "rowk0fmp9icx",
+   "version_rowid": "row7zseii4qy",
    "description": "Collects answers from one WhatsApp conversation step by step and sends every message itself through the Whats360 API: the next question, the error message, and the finished order. State is kept in the Memory fields, so the flow needs no send node. Settings: connection and device, the Whats360 API token (optional, from https://whats360.live/user/developers), the start keyword, the Questions list (question text -> answer type: text, number, link, date, or choice with its allowed replies after a colon), the completion message, the invalid-answer message, the skip word, and two optional forward destinations: a WhatsApp number with the international code (for example 201234567890) and a group id from https://whats360.live/user/groups (shown under the group name, ends with @g.us). On the last answer it sends the customer a completion message with every question and answer, then the same order details to the number and to the group, and returns the message id of each send.",
    "inputs": [
     {
@@ -2479,6 +2479,16 @@
      "help": "International format with country code. Optional in direct mode; can be used together with Group ID.",
      "placeholder": "",
      "dynamic": false
+    },
+    {
+     "key": "banned_numbers",
+     "label": "Banned numbers",
+     "type": "string",
+     "required": false,
+     "default": null,
+     "help": "Optional. Numbers that must never receive the order: a forward destination that matches one of them is not used. Leave it empty when nothing is banned. Comma-separated, with the international code.",
+     "placeholder": "201234567890",
+     "dynamic": false
     }
    ],
    "outputs": [
@@ -2558,7 +2568,7 @@
   "security": "Whats360 sends no signature and no secret header; use body.message.id as the duplicate guard."
  },
  "live_check": {
-  "read_at": "2026-12-13T15:35Z",
+  "read_at": "2026-12-13T18:50Z",
   "source": "GET flow-api.viasocket.com/developers/20642/get/actions?identifier=rowytqjdijwn&filter=getAllActions&includeFields=true",
   "rows": 32,
   "published_actions": 26,
@@ -2602,7 +2612,7 @@
    "whats360_order_alert": "row99jw70p8x",
    "whats360_group_sender": "rowobox2wocl",
    "chatbot": null,
-   "order_collector": "rowk0fmp9icx"
+   "order_collector": "row7zseii4qy"
   },
   "row_ids": {
    "send_text_message": "row84wi1cooj",
@@ -2638,6 +2648,6 @@
    "chatbot": "row0xtxb2kcb",
    "order_collector": "rowiopil8s6k"
   },
-  "note": "Authoritative row id and current version record id per key, read live. Read again 2026-12-13T15:35Z: 32 rows, 26 published actions and 5 published triggers, chatbot unpublished. Order Collector (V11 rowk0fmp9icx, action row rowiopil8s6k) is the 26th published action; its entry here was written from the live definition and the action body, not from a fresh hub export. Group Sender V24 rowobox2wocl, Order Alert V10 row99jw70p8x."
+  "note": "Authoritative row id and current version record id per key, read live. Read again 2026-12-13T15:35Z: 32 rows, 26 published actions and 5 published triggers, chatbot unpublished. Order Collector (V11 row7zseii4qy, action row rowiopil8s6k) is the 26th published action; its entry here was written from the live definition and the action body, not from a fresh hub export. Group Sender V24 rowobox2wocl, Order Alert V10 row99jw70p8x."
  }
   }
