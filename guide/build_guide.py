@@ -88,7 +88,7 @@ def build(path, manifest):
     prefix = prefix.replace(
         "<tr><td><strong>Support</strong></td><td>https://whats360.live/user/tickets</td></tr>",
         "<tr><td><strong>Support</strong></td><td>https://whats360.live/user/tickets · "
-        "WhatsApp +201030741766 (Whats360 official support)</td></tr>")
+        "WhatsApp +201234567890 (Whats360 official support)</td></tr>")
     prefix = re.sub(r"<tr><td><strong>Generated</strong></td><td>[^<]*</td></tr>",
                     "<tr><td><strong>Generated</strong></td><td>2026-12-11 export of the live app, "
                     "regenerated 2026-12-12 from the manifest</td></tr>", prefix)
