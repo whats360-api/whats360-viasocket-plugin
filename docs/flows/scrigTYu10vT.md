@@ -22,7 +22,7 @@
 `List_Campaigns` · `Get_Campaign_Status` · `Create_Campaign` · `Add_Campaign_Recipients` · `Start_Campaign` ·
 `Pause_Campaign` · `Resume_Campaign` · `Stop_Campaign` · `Delete_Campaign`
 
-كل نود مربوطة بإصدارها الحي وقت التصدير (مثال: Chatbot `rowgwqhgyihw` V19، Group Sender `rowobox2wocl` V24).
+كل نود مربوطة بإصدارها الحي وقت التصدير (مثال: Chatbot `<ROW_ID>` V19، Group Sender `<ROW_ID>` V24).
 
 ## ملاحظات وحدود
 
