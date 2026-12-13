@@ -12,8 +12,8 @@
 - **definition_updated_at**: the publish event that followed the last field-help patch (see the version table below; every item's live version is listed there)
 - **connection_type**: Basic (token + device id)
 - **preferred_auth_version**: `rowr6gf7jpc4`
-- **actions_count**: 26 published, plus one unpublished draft (`chatbot`, row0xtxb2kcb). Read live on 2026-12-13T15:35Z. The 26th is Order Collector, V11 `row7zseii4qy` (action row `rowiopil8s6k`), published 2026-12-13.
-- **triggers_count**: 5, all published. Read live on 2026-12-13T15:35Z.
+- **actions_count**: **26 published**, plus one unpublished and empty draft (`chatbot`, `row0xtxb2kcb`, version null, code length 0) which is not part of the live app. Read live on 2026-12-13T17:50Z. Order Collector is V11 `row7zseii4qy` (action row `rowiopil8s6k`).
+- **triggers_count**: **5 published**. Read live on 2026-12-13T17:50Z.
 - **categories**: Communication / Marketing / Notifications / Commerce
 - **tags_count**: 33
 - **description_chars**: 5900 (read from the App Details field, 2026-12-13T15:33Z; the description was rewritten that day)
@@ -156,3 +156,12 @@ Everything else in this repository is current: the real identifiers are redacted
 The documentation changes for Order Collector, the counts, the example-number swap and the flow document are committed
 locally and not yet on GitHub: the connected GitHub account gives API reads only, and no git credential is available in
 the environment, so `git push` fails. The patch handed to the user carries the same commits.
+
+## Coverage and the three exceptions
+
+- **31 published items** = 26 actions + 5 triggers. `chatbot` (`row0xtxb2kcb`) is unpublished and empty (version null, code length 0) and is documented as a note only.
+- **Documentation**: an English page and an Arabic page for every action and every trigger under `docs/actions/` and `docs/triggers/`, plus `numbered-options` in both languages as the explainer for the send/match pair.
+- **Connection**: every published action carries a Connection field.
+- **Device (`instance_id`)**: on every action except three — **List Devices** (no device; it returns the devices), **Create Device** (takes `device_id` because the device does not exist yet), and **Whats360 Order Alert** (payload translator: no connection, no device, no send).
+- **Triggers**: the five have no connection and no device by design. The panel carries Perform and a link message, because the Whats360 API has no endpoint that reads received messages; receiving is a webhook, and the account and device are bound in the Whats360 webhook row.
+- **Tested live**: 26 actions were exercised on test devices and succeeded.
