@@ -1,9 +1,9 @@
 {
   "_note": "Sanitised export of a live Whats360 flow. Phone numbers, JIDs, device ids and auth/connection ids are placeholders. Block metaData is pruned to the chosen action, its version and its selected values; the plug definition it caches (source code, input schema, help) is not part of the flow.",
   "source": {
-    "flow_id": "scriOOmq6Z8o",
+    "flow_id": "<FLOW_ID>",
     "read_at": "2026-12-12T16:11:44.660Z",
-    "api": "flow-api.viasocket.com/projects/proj20642/scripts/scriOOmq6Z8o?type=flow"
+    "api": "flow-api.viasocket.com/projects/proj<ORG_ID>/scripts/<FLOW_ID>?type=flow"
   },
   "flow": {
     "title": "Blueprint - Three Nodes",
@@ -25,18 +25,18 @@
         "status": "DRAFTED",
         "iconUrl": "https://raw.githubusercontent.com/whats360-api/whats360-viasocket-plugin/main/assets/whats360-icon-512.png",
         "service": {
-          "eventId": "row84wi1cooj",
-          "serviceId": "rowytqjdijwn",
+          "eventId": "<ROW_ID>",
+          "serviceId": "<ROW_ID>",
           "authVersionId": "<AUTH_ID>",
-          "actionVersionId": "rowm08i3ax3f"
+          "actionVersionId": "<ROW_ID>"
         },
         "identifier": "funcMQItXv4I",
         "metaData": {
           "type": "action",
           "actionName": "Send_Text_Message",
-          "actionVersionId": "rowm08i3ax3f",
+          "actionVersionId": "<ROW_ID>",
           "authIdLookup": "<AUTH_ID>",
-          "selectedCreate": "row84wi1cooj",
+          "selectedCreate": "<ROW_ID>",
           "selectedValues": {
             "authData": {
               "id": "<AUTH_ID>",
@@ -68,18 +68,18 @@
         "status": "DRAFTED",
         "iconUrl": "https://raw.githubusercontent.com/whats360-api/whats360-viasocket-plugin/main/assets/whats360-icon-512.png",
         "service": {
-          "eventId": "row84wi1cooj",
-          "serviceId": "rowytqjdijwn",
+          "eventId": "<ROW_ID>",
+          "serviceId": "<ROW_ID>",
           "authVersionId": "<AUTH_ID>",
-          "actionVersionId": "rowm08i3ax3f"
+          "actionVersionId": "<ROW_ID>"
         },
         "identifier": "funcjif4Zqi7",
         "metaData": {
           "type": "action",
           "actionName": "Send_Text_Message",
-          "actionVersionId": "rowm08i3ax3f",
+          "actionVersionId": "<ROW_ID>",
           "authIdLookup": "<AUTH_ID>",
-          "selectedCreate": "row84wi1cooj",
+          "selectedCreate": "<ROW_ID>",
           "selectedValues": {
             "authData": {
               "id": "<AUTH_ID>",
@@ -111,18 +111,18 @@
         "status": "DRAFTED",
         "iconUrl": "https://raw.githubusercontent.com/whats360-api/whats360-viasocket-plugin/main/assets/whats360-icon-512.png",
         "service": {
-          "eventId": "row84wi1cooj",
-          "serviceId": "rowytqjdijwn",
+          "eventId": "<ROW_ID>",
+          "serviceId": "<ROW_ID>",
           "authVersionId": "<AUTH_ID>",
-          "actionVersionId": "rowm08i3ax3f"
+          "actionVersionId": "<ROW_ID>"
         },
         "identifier": "funcs3rbg7rs",
         "metaData": {
           "type": "action",
           "actionName": "Send_Text_Message",
-          "actionVersionId": "rowm08i3ax3f",
+          "actionVersionId": "<ROW_ID>",
           "authIdLookup": "<AUTH_ID>",
-          "selectedCreate": "row84wi1cooj",
+          "selectedCreate": "<ROW_ID>",
           "selectedValues": {
             "authData": {
               "id": "basicr1lH6gr_rowytqjdijwn",
