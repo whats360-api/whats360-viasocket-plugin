@@ -6,7 +6,7 @@ This page moved. The full page for this node is [chatbot.md](chatbot.md), and it
 - **The technical key is still `match_numbered_reply`.** The row was published under that name and the
   key never changed when the node was renamed to Chatbot, so existing links, bookmarks and search by
   that key still land here.
-- **Live state:** action `row41he6p0oy`, version V19, record `rowgwqhgyihw` (read from the hub API on
+- **Live state:** action `<ROW_ID>`, version V19, record `<ROW_ID>` (read from the hub API on
   2026-12-12).
 
 ## History: the node as Match Numbered Reply
