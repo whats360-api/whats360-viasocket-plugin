@@ -3,8 +3,8 @@
 Collects answers from one WhatsApp conversation step by step and sends every message itself through the
 Whats360 API: the next question, the error message and the finished order. The flow needs no send node.
 
-- Action key in the app: `Order_Collector` · published **V11** `rowk0fmp9icx` (2026-12-13)
-- Action page: https://flow.viasocket.com/developer/20642/plugin/rowytqjdijwn/action/rowiopil8s6k?versionId=rowk0fmp9icx
+- Action key in the app: `Order_Collector` · published **V11** `row7zseii4qy` (2026-12-13)
+- Action page: https://flow.viasocket.com/developer/20642/plugin/rowytqjdijwn/action/rowiopil8s6k?versionId=row7zseii4qy
 - Arabic version of this page: [order_collector-ar.md](order_collector-ar.md)
 - V11 changes the description only: the perform code is byte-identical to V10 (sha256
   `cffcddb0654976e8d145e8cf8ee23e74bcf8916840e4fbb4d341ad361e905fb2` on both).
@@ -39,6 +39,7 @@ two customers never share a conversation.
 | Questions | `questions_map` | no | The question list as key → question → type. Types: `text`, `number`, `link`, `date`, `choice`. A choice lists its allowed replies after a colon. | see the worked example |
 | Forward to WhatsApp number | `forward_number` | no | A number with the international code that receives every finished order. | `201234567890` |
 | Forward to group (Group ID) | `forward_group` | no | A group id from https://whats360.live/user/groups, shown under the group name and ending in `@g.us`. | `120363000000000000@g.us` |
+| Banned numbers | `banned_numbers` | no | Optional. Numbers that must never receive the order: a forward destination that matches one of them is not used. Comma-separated, with the international code. Leave it empty when nothing is banned. | `201234567890` |
 | Source data | `source_data` | yes | The trigger body. The node reads `message.chat_jid`, the text and the message id from it. | the Webhook trigger output |
 | State (from Memory step) | `memory` | no | The Memory record the conversation state is read from and written back to. Empty on the first message of a chat. | the Get record output |
 
@@ -105,6 +106,7 @@ customer received the completion message, the forward number received the order,
 - **No buttons.** WhatsApp in this API sends no interactive buttons; the choice type matches typed replies only.
 - **Groups:** a group chat has one state, so a collection started in a group is shared by everyone in it. Run
   collections in direct chats.
+- **Banned numbers are never a destination.** Whatever is listed in `banned_numbers` is not used as a forward destination, whatever is typed in the forward fields.
 - **Sends are back to back.** The completion message and the two forwards go out immediately; a flow is aborted at
   50 seconds, so keep the forward list short.
 
