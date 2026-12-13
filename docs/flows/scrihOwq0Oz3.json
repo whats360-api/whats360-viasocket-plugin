@@ -1,0 +1,139 @@
+{
+ "_note": "Sanitised structural export of the live Whats360 flow that carries the Order Collector node. Node order, node types, the chosen action version of every plugin node and the branch structure are real, read from the live flow. Account id, connection auth version and every configured field value (device, keywords, numbers, group ids, dictionary ids, record ids) are not in this file: they are either replaced by a placeholder or left out. The plug definition each node caches (source code, input schema, help text) is not part of the flow.",
+ "source": {
+  "flow_id": "scrihOwq0Oz3",
+  "read_at": "2026-12-13T15:51:32.575Z",
+  "api": "flow-api.viasocket.com/projects/proj20642/scripts/scrihOwq0Oz3?type=flow"
+ },
+ "flow": {
+  "title": "Collect orders and send text replies",
+  "status": "1",
+  "order": {
+   "root": [
+    "JS_Code",
+    "Find_record",
+    "Get_all_records",
+    "JS_Code_2",
+    "Order_Collector",
+    "swtcL11hiTOa",
+    "JS_Code_1"
+   ],
+   "ifcb3y3lto7T": [
+    "Create_a_record"
+   ],
+   "ifcbL11hiTOa": [
+    "Update_a_record"
+   ],
+   "swtcL11hiTOa": [
+    "ifcbL11hiTOa",
+    "ifcb3y3lto7T"
+   ]
+  },
+  "trigger": {
+   "type": "published",
+   "triggerType": "webhook",
+   "userId": "<account id placeholder>"
+  },
+  "blocks": {
+   "JS_Code": {
+    "type": "function",
+    "status": "ACTIVE",
+    "identifier": "funcooOmSWUf",
+    "description": "Customers receive a text reply to their order request."
+   },
+   "response": {
+    "type": "response",
+    "status": "DRAFTED",
+    "identifier": "response"
+   },
+   "JS_Code_1": {
+    "type": "function",
+    "status": "ACTIVE",
+    "identifier": "func6d5qPDdB",
+    "description": "Customers receive a text reply to their order request."
+   },
+   "JS_Code_2": {
+    "type": "function",
+    "status": "ACTIVE",
+    "identifier": "funcOuzQeuMO",
+    "description": "Customers receive a text reply to their order request."
+   },
+   "Find_record": {
+    "type": "plugin",
+    "status": "ACTIVE",
+    "identifier": "funcxfA6RqGc",
+    "service": {
+     "eventId": "rowydwlj91yi",
+     "serviceId": "rowhc2623dta",
+     "authVersionId": "<connection auth version placeholder>",
+     "actionVersionId": "rowsj0z7935e"
+    },
+    "description": "Find dictionary1  Record",
+    "iconUrl": "https://stuff.thingsofbrand.com/viasocket.com/images/img7_Workspace-memory-mui.svg"
+   },
+   "ifcb3y3lto7T": {
+    "type": "ifBlock",
+    "status": "ACTIVE",
+    "identifier": "ifcb3y3lto7T"
+   },
+   "ifcbL11hiTOa": {
+    "type": "ifBlock",
+    "status": "ACTIVE",
+    "identifier": "ifcbL11hiTOa"
+   },
+   "swtcL11hiTOa": {
+    "type": "ifGroup",
+    "identifier": "swtcL11hiTOa"
+   },
+   "Create_a_record": {
+    "type": "plugin",
+    "status": "ACTIVE",
+    "identifier": "funcndUV7CNR",
+    "service": {
+     "eventId": "rowienujp1av",
+     "serviceId": "rowhc2623dta",
+     "authVersionId": "<connection auth version placeholder>",
+     "actionVersionId": "row9gk5ts93m"
+    },
+    "description": "Create Record dictionary1",
+    "iconUrl": "https://stuff.thingsofbrand.com/viasocket.com/images/img7_Workspace-memory-mui.svg"
+   },
+   "Get_all_records": {
+    "type": "plugin",
+    "status": "ACTIVE",
+    "identifier": "funczYFnURKx",
+    "service": {
+     "eventId": "row63kwpihzm",
+     "serviceId": "rowhc2623dta",
+     "authVersionId": "<connection auth version placeholder>",
+     "actionVersionId": "rowsz3f4n4k7"
+    },
+    "iconUrl": "https://stuff.thingsofbrand.com/viasocket.com/images/img7_Workspace-memory-mui.svg"
+   },
+   "Order_Collector": {
+    "type": "plugin",
+    "status": "ACTIVE",
+    "identifier": "func2wbyJI8A",
+    "service": {
+     "eventId": "rowiopil8s6k",
+     "serviceId": "rowytqjdijwn",
+     "authVersionId": "<connection auth version placeholder>",
+     "actionVersionId": "rowk0fmp9icx"
+    },
+    "iconUrl": "https://raw.githubusercontent.com/whats360-api/whats360-viasocket-plugin/main/assets/whats360-icon-512.png"
+   },
+   "Update_a_record": {
+    "type": "plugin",
+    "status": "ACTIVE",
+    "identifier": "func2VR6LCFG",
+    "service": {
+     "eventId": "rowfkqdql7vj",
+     "serviceId": "rowhc2623dta",
+     "authVersionId": "<connection auth version placeholder>",
+     "actionVersionId": "rowjsps4ul22"
+    },
+    "iconUrl": "https://stuff.thingsofbrand.com/viasocket.com/images/img7_Workspace-memory-mui.svg"
+   }
+  }
+ }
+}
