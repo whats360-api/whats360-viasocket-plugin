@@ -6,10 +6,10 @@
 رسالة الإكمال، ويحوّل نفس الطلب لرقم و/أو جروب. النود الوحيدة اللي بتكلم Whats360 هي **Order Collector**،
 فالفلو مش فيه أي نود إرسال.
 
-- Flow id: `scrihOwq0Oz3` — الحالة Live
-- Builder: https://flow.viasocket.com/projects/20642/proj20642/workflow/scrihOwq0Oz3/draft
-- Webhook: `https://flow.sokt.io/func/scrihOwq0Oz3` (نفس الرابط اللي في نود التريجر)
-- تصدير مُنقّى للتعريف: [scrihOwq0Oz3.json](scrihOwq0Oz3.json)
+- Flow id: `<FLOW_ID>` — الحالة Live
+- Builder: https://flow.viasocket.com/projects/<ORG_ID>/proj<ORG_ID>/workflow/<FLOW_ID>/draft
+- Webhook: `https://flow.sokt.io/func/EXAMPLE` (نفس الرابط اللي في نود التريجر)
+- تصدير مُنقّى للتعريف: [<FLOW_ID>.json](<FLOW_ID>.json)
 
 ## التريجر
 
@@ -24,7 +24,7 @@ Webhook
   → Find_record        (يدوّر على سجل المحادثة في Dictionary)
   → Get_all_records
   → JS_Code_2          (يقرر recordId ويربط الحالة)
-  → Order_Collector    (V11 row7zseii4qy — الأكشن الوحيدة اللي بتكلم Whats360)
+  → Order_Collector    (V11 <ROW_ID> — الأكشن الوحيدة اللي بتكلم Whats360)
   → swtcL11hiTOa
        ├── ifcbL11hiTOa → Update_a_record
        └── ifcb3y3lto7T → Create_a_record
@@ -36,7 +36,7 @@ Webhook
 
 | الحقل | القيمة على اللايف |
 | --- | --- |
-| Action | `rowytqjdijwn` · event `rowiopil8s6k` · version **V11** `row7zseii4qy` |
+| Action | `<ROW_ID>` · event `<ROW_ID>` · version **V11** `<ROW_ID>` |
 | Device | جهاز الحساب المتصل (`whats360user`)، وبيظهر في البانل كاسم الجهاز |
 | Start keyword | الكلمة اللي بتبدأ الطلب من الأول |
 | Completion / invalid / skip | نصوص الرسايل التلاتة |
@@ -58,7 +58,7 @@ Webhook
 ## إثبات إنه شغال
 
 أوردر كامل بعد ربط V11: بداية، وبعدها تلات إجابات (نص، رقم، لينك). العميل استلم رسالة الإكمال، ورقم التحويل
-استلم الطلب، والجروب استلمه: رسالة `3EB0369FE0CC6B0F692D25` الساعة 2026-12-13T15:32:05Z بنص
+استلم الطلب، والجروب استلمه: رسالة `<MESSAGE_ID>` الساعة 2026-12-13T15:32:05Z بنص
 `طلب جديد / الاسم؟: هدى / الكمية؟: 5 / اللينك؟: https://example.com/k / --- / الشات: …`.
 
 ## اللي مش في التصدير
