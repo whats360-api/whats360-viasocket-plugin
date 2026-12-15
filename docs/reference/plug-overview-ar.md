@@ -14,7 +14,7 @@ English: [plug-overview.md](plug-overview.md).
 
 - المتجر: https://viasocket.com/integrations/whats360
 - معرّف التطبيق `<ROW_ID>` · slug `whats360` · org <ORG_ID> · الجمهور Public
-- 24 أكشن و5 تريجرات، في Communication / Marketing / Notifications / Commerce
+- 26 أكشن و5 تريجرات، في Communication / Marketing / Notifications / Commerce
 - الموقع: https://whats360.live
 - الدعم: https://whats360.live/user/tickets · واتساب الدعم +201030741766
 

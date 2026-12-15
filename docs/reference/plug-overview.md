@@ -15,6 +15,7 @@ inside a flow, and react to the messages that arrive on it.
 - Marketplace: https://viasocket.com/integrations/whats360
 - App id `<ROW_ID>` · slug `whats360` · org <ORG_ID> · audience Public
 - 26 actions and 5 triggers, in Communication / Marketing / Notifications / Commerce
+- The public listing at https://viasocket.com/integrations/whats360 shows 25 actions while the plugin definition holds 26; the page catches up when viaSocket refreshes the listing.
 - Site: https://whats360.live
 - Support: https://whats360.live/user/tickets · support WhatsApp +201030741766
 
