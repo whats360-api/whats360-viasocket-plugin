@@ -97,7 +97,7 @@ there is no loop node. A recipient list belongs in a campaign.
   the server code is closed to changes. The Quote Reference field quotes the incoming text above the
   reply, which is the closest the API allows.
 - Whats360's webhook dialog offers an optional Secret described as being for verifying the request
-  source, but Whats360 sends it as X-Webhook-Signature: sha256=<hex> (an HMAC-SHA256 of the raw body keyed by that Secret), so Whats360 Webhook can verify it. Use
+  source, and Whats360 sends it as X-Webhook-Signature: sha256=<hex> (an HMAC-SHA256 of the raw body keyed by that Secret), so Whats360 Webhook can verify it. Use
   `body.message.id` as the duplicate guard.
 - An unknown `instance_id` is rejected: a send answers `400 {"error":"instance not found"}` and
   `instances/status` answers `404` with the same message. Verified 29 December 2026; nothing falls
