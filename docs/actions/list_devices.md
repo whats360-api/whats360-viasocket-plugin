@@ -43,8 +43,8 @@ Lists every Whats360 device in the account and returns data.count plus data.inst
 **بيسرد كل أجهزة الحساب، حتى اللي لسه محتاج مسح QR.** الجهاز اللي في حالة qr_pending بيظهر في اللستة، فاللستة مش دليل إن الجهاز يقدر يبعت. اقرا حالته قبل ما تستخدم معرّفه في نود إرسال.
 *إزاي عرفنا:* خانة Device الحقيقية بتعرض كل أجهزة الحساب، حتى اللي حالتها qr_pending.
 
-**An unknown device id does not error on the Whats360 API.** It can fall back to another device on the same token, so a wrong id may send from the wrong number rather than fail. Read the id from this action instead of hardcoding it.
+**An unknown device id is rejected.** A send with a device id that is not on the token answers `400 {"error":"instance not found","success":false}`, and `instances/status` answers `404` with the same message. Nothing falls back to another device. Verified on 29 December 2026 against the live API; read the id from this action instead of hardcoding it.
 *How we know:* the app's known limitations record this behaviour.
 
-**معرّف جهاز غلط ما بيرجعش خطأ في API Whats360.** ممكن يقع على جهاز تاني على نفس التوكن، فالمعرّف الغلط ممكن يبعت من رقم غلط بدل ما يفشل. اقرا المعرّف من الأكشن دي بدل ما تكتبه ثابت.
+**معرّف الجهاز الغلط بيترفض.** الإرسال بمعرّف جهاز مش تابع للتوكن بيرد `400 {"error":"instance not found","success":false}`، و`instances/status` بيرد `404` بنفس الرسالة. مفيش أي وقوع على جهاز تاني. متحقق بتاريخ 29 ديسمبر 2026 على الـAPI الحقيقي؛ اقرا المعرّف من الأكشن دي بدل ما تكتبه ثابت.
 *إزاي عرفنا:* حدود التطبيق المعروفة مسجلة السلوك ده.
