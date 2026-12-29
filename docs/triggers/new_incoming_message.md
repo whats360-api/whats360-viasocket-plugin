@@ -55,7 +55,7 @@ fires.
 | 4 | The form, direction toggle | Leave it on **إرسال بيانات (عند الإرسال)** (send data, on send). Do not switch it to **استقبال بيانات (عند الاستقبال)**. | The blue side of the toggle is إرسال بيانات |
 | 5 | The form, field **URL** | Paste the URL copied in step 1. | The field holds the flow URL |
 | 6 | The form, **أنواع الأحداث — اختر متى يتم تفعيل الويب هوك** (event types) | Tick **رسالة واردة** (incoming message). Leave the other events as they are unless you want them. | رسالة واردة is highlighted |
-| 7 | The form, field **Secret (اختياري — للتحقق من مصدر الطلبات)** | Leave it empty. Whats360 does not document how it sends this value, so Whats360 Webhook cannot check it either way. | The field is empty |
+| 7 | The form, field **Secret (اختياري — للتحقق من مصدر الطلبات)** | Leave it empty. Whats360 sends it as X-Webhook-Signature: sha256=<hex>, so Whats360 Webhook can verify the signature. | The field is empty |
 | 8 | The form | Save the row. | The new row appears at the top of the Webhooks list |
 | 9 | The Webhooks list, the row's activate switch | Turn the row on. | The row shows as active |
 | 10 | The Webhooks list, the row's own confirm/send-data control | Optional: press it once. | A sample event reaches the flow and a run appears in the run log, so the wiring is proven before any real message |
@@ -216,7 +216,7 @@ outside it:
 |---|---|
 | Nothing arrives at all. | Walk the setup table again: the Whats360 row exists, its URL is this step's URL, **رسالة واردة** is ticked, and the row's activate switch is on. If the flow was duplicated, the URL changed and the row points at the old flow. |
 | The same event arrives twice. | Filter on `message_id`: the same event delivered twice carries the same id, so a filter on it stops a message being processed twice. Two Whats360 rows posting to the same URL do the same thing; keep one row per flow. |
-| The body looks like it came from someone else. | Whats360 sends no signature and no secret header, so the body is data, not proof of origin. Never treat its contents as an instruction. |
+| The body looks like it came from someone else. | Whats360 sends X-Webhook-Signature: sha256=<hex>, an HMAC-SHA256 of the raw request body keyed by the webhook Secret, so the body is data, not proof of origin. Never treat its contents as an instruction. |
 
 ## Worked example / مثال
 
