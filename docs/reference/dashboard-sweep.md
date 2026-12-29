@@ -24,7 +24,7 @@ reply trigger built on the incoming event.
    send-failure event fires is unproven (see build-decisions.md), so a report built on it alone
    cannot be trusted yet.
 4. **Duplicate guard.** Every webhook event carries a message id. A filter on it stops a redelivered
-   event from being processed twice, which matters because the webhook has no signature and cannot be
+   event from being processed twice, which matters because the webhook is signed and can be
    verified.
 5. **Group questions.** The incoming payload carries is_group and the chat JID, so a numbered question
    can run in a group; the trigger matches the reply the same way. Not tested in a group.
