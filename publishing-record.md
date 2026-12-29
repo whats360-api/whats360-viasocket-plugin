@@ -63,7 +63,7 @@ The plugin is frozen by the user's decision on 2026-12-13. No node edit, no publ
 2. **Subscription Ending trigger description.** It had been empty. It now states what the trigger does, which payload fields it carries, and the documented-codes limitation in both languages.
 3. **Numbered options pair.** `send_numbered_options` (action) and `numbered_option_reply` (trigger). Three matching modes with the product's own labels, keyword map, first match in list order, catch-all label, option numbers as implicit keywords in Latin and Arabic-Indic digits, Arabic letter normalisation, no storage.
 4. **Field help ordering line.** The keyword map help now says to put longer, more specific keywords above shorter ones.
-5. **Setup guides.** All five triggers show the New Webhook dialog screenshot from the raw GitHub URL, state that the Secret field exists but its transmission is undocumented, and explain the retry settings behind the duplicate guard.
+5. **Setup guides.** All five triggers show the New Webhook dialog screenshot from the raw GitHub URL, state that the Secret field exists but it is sent as X-Webhook-Signature (an HMAC-SHA256 of the raw body), and explain the retry settings behind the duplicate guard.
 6. **Support links.** Every one of the 27 item descriptions now ends with the tickets URL.
 7. **Forbidden number removed.** `outgoing_message_sent` carried `2011…57224` in its sample payload, its performlist code and its row description; replaced with a placeholder and republished.
 8. **App description.** Updated to 22 actions and 5 triggers, names the numbered options pair, and carries the support link.
@@ -134,7 +134,7 @@ Five fine-grained GitHub token cycles this session (one for the initial upload, 
 - The conditions under which Whats360 emits the subscription-ending event (documentation silent).
 - Per-plan quotas and fixed response wording (undocumented; the errors note is user-supplied and unverified).
 - The Send Numbered Options action on the wire (its matching logic was tested in node; no real message was sent from it).
-- How Whats360 transmits the webhook Secret (the field exists in the product UI; the transmission method is undocumented).
+- How Whats360 transmits the webhook Secret (the field exists in the product UI; documented 29 Dec 2026: X-Webhook-Signature: sha256=<hex>, an HMAC-SHA256 of the raw body keyed by the Secret).
 
 ## Pending documentation paths (freeze, 2026-12-12)
 

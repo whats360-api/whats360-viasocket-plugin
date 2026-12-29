@@ -24,7 +24,7 @@
  "manifest_sha256": "37551c3d259c6fae93c454af231e599c422e8dd6905e9104411f8b7915b1ad51",
  "actions": "Send Text Message | Send Image | Send Video | Send Audio | Send Document | List Devices | Get Device Status | Get Device QR Code | List Campaigns | Get Campaign Status | Create Campaign | Add Campaign Recipients | Start Campaign | Pause Campaign | Resume Campaign | Stop Campaign | Delete Campaign | Create Device | Connect Device | Disconnect Device | Delete Device",
  "triggers": "Whats360 Webhook | Outgoing Message Sent | Message Send Failed | Subscription Ending",
- "limitations": "No reply-to-message support (closed Whats360 API); the webhook Secret exists but its transmission is undocumented, so the trigger cannot verify origin, use body.message.id as the duplicate guard; unknown instance_id can fall back to another device on the same token; Message Send Failed and Subscription Ending triggers not fired in testing; the numbered options action's wire behaviour is unproven.",
+ "limitations": "No reply-to-message support (closed Whats360 API); the webhook Secret exists but it is sent as X-Webhook-Signature (an HMAC-SHA256 of the raw body), so the trigger cannot verify origin, use body.message.id as the duplicate guard; an unknown instance_id is rejected with 400 instance not found; Message Send Failed and Subscription Ending triggers not fired in testing; the numbered options action's wire behaviour is unproven.",
  "evidence": "Real sends with ids <MESSAGE_ID>, <MESSAGE_ID>, <MESSAGE_ID>, <MESSAGE_ID>, <MESSAGE_ID>, <MESSAGE_ID>, all reconciled in the Whats360 dashboard inbox; campaign and device lifecycles run on throwaway objects and deleted.",
  "record_updated_at_utc": "2026-12-11T01:40:00Z",
  "main_head": "7f7dd92",
@@ -247,7 +247,7 @@
   "The conditions under which Whats360 emits the subscription-ending event (documentation silent).",
   "Per-plan quotas and fixed response wording (undocumented; the errors note is user-supplied and unverified).",
   "The Send Numbered Options action on the wire (its matching logic was tested in node; no real message was sent from it).",
-  "How Whats360 transmits the webhook Secret (the field exists in the product UI; the transmission method is undocumented)."
+  "How Whats360 transmits the webhook Secret (the field exists in the product UI; documented 29 Dec 2026: X-Webhook-Signature: sha256=<hex>, an HMAC-SHA256 of the raw body keyed by the Secret)."
  ],
  "versions_read_at_utc": "2026-12-12T16:12:00Z",
  "versions_source": "GET https://flow-api.viasocket.com/developers/<ORG_ID>/get/actions?identifier=<ROW_ID>&filter=getAllActions&includeFields=true"

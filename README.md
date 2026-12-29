@@ -106,7 +106,7 @@ The five triggers have neither, for the reason above.
 
 - Reply to a specific message is not supported: the Whats360 send endpoint has no reply parameter and the server code is closed to changes.
 - Whats360's webhook dialog offers an optional Secret described as being for verifying the request
-  source, but how it is transmitted is not documented, so Whats360 Webhook cannot check it. Use
+  source, but Whats360 sends it as X-Webhook-Signature: sha256=<hex> (an HMAC-SHA256 of the raw body keyed by that Secret), so Whats360 Webhook can verify it. Use
   `body.message.id` as the duplicate guard.
 - An unknown `instance_id` is rejected: a send answers `400 {"error":"instance not found"}` and `instances/status` answers `404` with the same message. Verified 29 December 2026; nothing falls back to another device.
 
