@@ -28,8 +28,8 @@ done by hand, in this order:
 5. **URL**: paste the URL from step 1.
 6. **أنواع الأحداث - اختر متى يتم تفعيل الويب هوك**: tick **رسالة واردة** (incoming message). Leave the
    other events as they are.
-7. **Secret (اختياري - للتحقق من مصدر الطلبات)**: leave it empty. Whats360 does not document how it
-   sends this value, so Whats360 Webhook cannot check it either way.
+7. **Secret (اختياري - للتحقق من مصدر الطلبات)**: set it to a value of your own. Whats360 sends it
+   as X-Webhook-Signature: sha256=<hex>, an HMAC-SHA256 of the raw body, so the trigger can verify the signature.
 8. Save the row. The new row appears at the top of the Webhooks list.
 9. Turn the row on with its activate switch. The row shows as active.
 10. Send a WhatsApp message to the device that belongs to that account. A new run appears in the flow's
