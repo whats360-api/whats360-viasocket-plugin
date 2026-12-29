@@ -99,8 +99,9 @@ there is no loop node. A recipient list belongs in a campaign.
 - Whats360's webhook dialog offers an optional Secret described as being for verifying the request
   source, but how it is transmitted is not documented, so Whats360 Webhook cannot check it. Use
   `body.message.id` as the duplicate guard.
-- An unknown `instance_id` does not error on the Whats360 API; it can fall back to another device on
-  the same token.
+- An unknown `instance_id` is rejected: a send answers `400 {"error":"instance not found"}` and
+  `instances/status` answers `404` with the same message. Verified 29 December 2026; nothing falls
+  back to another device.
 - 403 is documented only as "limit reached (messages or requests)"; the docs do not separate an
   expired subscription from an exhausted package.
 
