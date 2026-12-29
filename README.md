@@ -1,116 +1,186 @@
-# Whats360 — WhatsApp API (viaSocket plug)
+# Templates
 
-Source of truth: the live ViaSocket app definition, exported to `manifest/whats360-manifest.json`.
-This repository is generated from that manifest, not written by hand.
+Blueprints for the workflows built on the Whats360 app, written so another person can rebuild the
+same flow in their own workspace. Arabic version: [README-ar.md](README-ar.md).
 
-- Marketplace: https://viasocket.com/integrations/whats360
-- App id: `<ROW_ID>` · slug `whats360` · org <ORG_ID>
-- Status: published · audience Public · **26 published actions + 5 published triggers = 31 published items**, confirmed against the live rows on 2026-12-13T17:50Z. One more action, `chatbot` (`<ROW_ID>`), is unpublished and empty (version null, code length 0): it is not part of the live app and is documented as a note only. Order Collector is V11 `<ROW_ID>`. Whats360 Order Alert was added to the manifest by hand on 2026-12-12, marked `hand_added` with its provenance, and the next real export replaces that entry.
-- Connection: Basic (token + device id), preferred version `<ROW_ID>`
-- Manifest generated: 2026-12-12T00:30:00Z · Order Collector entry added 2026-12-13
-
-## Layout
-
-- `manifest/whats360-manifest.json` — machine-readable app definition: every action and trigger with inputs, outputs, version ids, plus listing, auth and webhook facts.
-- `docs/actions/*.md`, `docs/triggers/*.md` — one page per item, generated from the manifest.
-- `docs/audit/whats360-audit-report.md` — the six-check audit and its verdict.
-- `docs/audit/re-audit-2026-12-11.md` — the re-audit after the numbered options pair: security scan, documentation surfaces, cleanup state and the current unproven list.
-- `docs/reference/dashboard-sweep.md` — what else the dashboard and API surface can do, and the two candidate additions that were not built.
-- `docs/reference/plug-overview.md` — the front door: what the plug is, how a connection works (one connection, one account, and a flow can use several), how to get the webhook URL, the support block and the known limits (Arabic: `-ar.md`).
-- `docs/reference/node-map.md` — the seven nodes that make a flow, the order they run in, which one for which job, what each hands to the next, and the two things measured rather than described (Arabic: `-ar.md`).
-- `docs/reference/build-decisions.md` — the standing rules and build decisions for this plug and for every workflow-platform plug after it (Zapier, Make, n8n): what was settled, what was proven by test, what stays unproven and why.
-- `docs/reference/subscription-and-failure-signals.md` — the documented error codes, the in-band 403 reporting, and the no-polling decision.
-- `docs/actions/numbered-options.md` — the numbered options pair and what it actually does.
-- `docs/actions/group-sender.md` · [بالعربي](docs/actions/group-sender-ar.md) — the Group Sender node: send into a group, keyword replies with the rule grammar and the matching behaviour, the per-rule reply types and their extensions, the media limits, the two-flow shape and the save-vs-publish trap. The webhook device and the reply device can differ (the reply goes out from the device chosen on the node, which must be in the group), and The node ignores its own messages: a message that comes from the same device that sends the reply still reaches the flow, and the node skips it without replying.
-- `docs/reference/whats360-reply-to-patch.md` — reference patch for reply support, kept for the record; the Whats360 server code is closed, so it is not applied.
-- `docs/nodes/` — the two flow nodes, in Arabic and English: the collect-info node and the chat-bot node of the shipping flow.
-- `templates/` — workflow blueprints another person can follow by hand, with a README on what a ViaSocket template carries, the two supported routes and the no-secrets rule (Arabic: `README-ar.md`).
-- `docs/reference/incoming-message-and-send-actions.md` — the Whats360 Webhook node field by field, how a variable binds through the mapping icon, the per-action mapping for the five send actions, the media URL rule and the `{name}` trap (Arabic: `-ar.md`).
-- `assets/whats360-icon-512.png` — the icon used in the listing.
-- `guide/1-whats360-guide.pdf` · [HTML](guide/whats360-guide.html) — the bilingual guide generated from the same manifest: the single-send warning, how sending works, the campaign defaults, every action and trigger with each field's help, and the known limits.
-- `guide/2-whats360-guide-final.pdf` · [HTML](guide/whats360-guide-final.html) — the same guide with the Arabic headings first.
-- `guide/4-whats360-nodes-guide-ar.pdf` — the Arabic node guide, 101 pages: one chapter per node with its fields, keyword and reply rules, limits, traps and common mistakes, and two screenshots per node (the node in the flow and its panel).
-
-## Start here
-
-- [The plug at a glance](docs/reference/plug-overview.md) · [بالعربي](docs/reference/plug-overview-ar.md) — what the app is, the connection model, the webhook URL, support.
-- [The nodes and how they fit together](docs/reference/node-map.md) · [بالعربي](docs/reference/node-map-ar.md) — the seven nodes, the order they run in, and what each hands on.
-
-## Flow nodes
-
-Two nodes built on this app, documented end to end in both languages. They are flow nodes, not
-marketplace items: you build them in a flow the same way the pages describe.
-
-- [The collect-info node «جمع المعلومات»](docs/nodes/collect-info.md) · [بالعربي](docs/nodes/collect-info-ar.md) — a guided Arabic conversation (start keyword, ordered questions, a per-question error message, state in ViaSocket Memory, the finished order to one number).
-- [The chat-bot node of the شحن flow](docs/nodes/chat-bot-shipping.md) · [بالعربي](docs/nodes/chat-bot-shipping-ar.md) — keyword matching with a catch-all path that sends nothing on an unmatched message.
-- [Whats360 Order Alert](docs/actions/whats360_order_alert.md) · [بالعربي](docs/actions/whats360_order_alert-ar.md) — the seventh item and the only one that is a translator: a store posts an order at Whats360 Webhook, this node turns the payload into phone, name, message, media_url and media_type, and the send actions take it from there. Published V10 in the app (action `<ROW_ID>`); its manifest entry is hand-added with the version read from the owner, not from the hub, because the hub was down.
-
-## Actions (26)
+A blueprint is a hand-written recipe, not an importable file. Section 3 explains why.
 
 > ⚠️ إرسال فردي: رقم واحد ورسالة واحدة. ممنوع تستخدمها لقايمة مستلمين، لأنها بتبعت ورا بعضها من غير فواصل. للإرسال الجماعي استخدم نود الحملات.
 >
 > ⚠️ Single send only: one recipient, one message. Do not use with a recipient list, sends fire back to back with no spacing. Use the campaign action for bulk sends.
 
-- [Whats360 Order Alert](docs/actions/whats360_order_alert.md) · [بالعربي](docs/actions/whats360_order_alert-ar.md) — turns a store order payload into the five values the send actions use
-- [Group Sender](docs/actions/group-sender.md) · [بالعربي](docs/actions/group-sender-ar.md) — sends into a group, with keyword replies and the rule grammar; the reply can go out from a different device than the webhook row, and «النود بتتجاهل رسايلها»
-- [Send Text Message](docs/actions/send_text_message.md) · [بالعربي](docs/actions/send_text_message-ar.md)
-- [Send Image](docs/actions/send_image.md) · [بالعربي](docs/actions/send_image-ar.md)
-- [Send Video](docs/actions/send_video.md) · [بالعربي](docs/actions/send_video-ar.md)
-- [Send Audio](docs/actions/send_audio.md) · [بالعربي](docs/actions/send_audio-ar.md)
-- [Send Document](docs/actions/send_document.md) · [بالعربي](docs/actions/send_document-ar.md)
-- [Send Numbered Options](docs/actions/send_numbered_options.md) · [بالعربي](docs/actions/send_numbered_options-ar.md)
-- [List Devices](docs/actions/list_devices.md) · [بالعربي](docs/actions/list_devices-ar.md)
-- [Get Device Status](docs/actions/get_device_status.md) · [بالعربي](docs/actions/get_device_status-ar.md)
-- [Get Device QR Code](docs/actions/get_device_qr.md) · [بالعربي](docs/actions/get_device_qr-ar.md)
-- [List Campaigns](docs/actions/list_campaigns.md) · [بالعربي](docs/actions/list_campaigns-ar.md)
-- [Get Campaign Status](docs/actions/get_campaign_status.md) · [بالعربي](docs/actions/get_campaign_status-ar.md)
-- [Create Campaign](docs/actions/create_campaign.md) · [بالعربي](docs/actions/create_campaign-ar.md)
-- [Add Campaign Recipients](docs/actions/add_campaign_recipients.md) · [بالعربي](docs/actions/add_campaign_recipients-ar.md)
-- [Start Campaign](docs/actions/start_campaign.md) · [بالعربي](docs/actions/start_campaign-ar.md)
-- [Pause Campaign](docs/actions/pause_campaign.md) · [بالعربي](docs/actions/pause_campaign-ar.md)
-- [Resume Campaign](docs/actions/resume_campaign.md) · [بالعربي](docs/actions/resume_campaign-ar.md)
-- [Stop Campaign](docs/actions/stop_campaign.md) · [بالعربي](docs/actions/stop_campaign-ar.md)
-- [Delete Campaign](docs/actions/delete_campaign.md) · [بالعربي](docs/actions/delete_campaign-ar.md)
-- [Create Device](docs/actions/create_device.md) · [بالعربي](docs/actions/create_device-ar.md)
-- [Connect Device](docs/actions/connect_device.md) · [بالعربي](docs/actions/connect_device-ar.md)
-- [Disconnect Device](docs/actions/disconnect_device.md) · [بالعربي](docs/actions/disconnect_device-ar.md)
-- [Delete Device](docs/actions/delete_device.md) · [بالعربي](docs/actions/delete_device-ar.md)
-- [Order Collector](docs/actions/order_collector.md) · [بالعربي](docs/actions/order_collector-ar.md) — runs a guided WhatsApp order conversation in ViaSocket Memory and sends every message itself: the next question, the invalid-answer message and the finished order, then the same order to a number and to a group; no send node needed
-- [Chatbot](docs/actions/chatbot.md) · [بالعربي](docs/actions/chatbot-ar.md) — answers a direct message from keyword rules, text or media, optional quote (technical key `match_numbered_reply`; that page is a short pointer to this one)
 
-## Triggers (5)
+---
 
-Each trigger has an Arabic page next to its English one. Triggers have **no connection and no device by design**: the panel carries Perform and a link message, because the Whats360 API has no endpoint that reads received messages, so receiving is a webhook and the account and device are bound in the Whats360 webhook row.
+## 0) First: the Whats360 Webhook's one manual step
 
-### Connection and device: the exceptions
+**Whats360 Webhook** makes its own webhook URL. You then paste that URL into your Whats360 account.
+Nothing else connects the two, no API can create that row for you, so this step is required and it is
+done by hand, in this order:
 
-Every published action carries a Connection field. Device (`instance_id`, a dropdown) is on every action **except three**:
+1. **ViaSocket, inside the flow:** add **Whats360 Webhook**, open the step, copy the URL it shows
+   (`https://flow.sokt.io/func/<flow id>`).
+2. **Whats360, left menu -> Webhooks** (`whats360.live/user/webhooks`): the form **إنشاء ويب هوك جديد**
+   (Create new webhook) is at the top of the page.
+3. **اسم الويب هوك** (webhook name): type any name you will recognise, for example the flow's name.
+4. Leave the direction on **إرسال بيانات (عند الإرسال)** (send data, on send). Do not switch it to
+   **استقبال بيانات (عند الاستقبال)**.
+5. **URL**: paste the URL from step 1.
+6. **أنواع الأحداث - اختر متى يتم تفعيل الويب هوك**: tick **رسالة واردة** (incoming message). Leave the
+   other events as they are.
+7. **Secret (اختياري - للتحقق من مصدر الطلبات)**: set it to a value of your own. Whats360 sends it
+   as X-Webhook-Signature: sha256=<hex>, an HMAC-SHA256 of the raw body, so the trigger can verify the signature.
+8. Save the row. The new row appears at the top of the Webhooks list.
+9. Turn the row on with its activate switch. The row shows as active.
+10. Send a WhatsApp message to the device that belongs to that account. A new run appears in the flow's
+    run log, carrying the message text and `chat_jid`.
 
-- **List Devices** has no device: it is the action that returns the devices.
-- **Create Device** takes `device_id` instead of `instance_id`, because the device does not exist yet.
-- **Whats360 Order Alert** is a payload translator: no connection, no device, no send.
+**Group messages arrive on the same row.** `is_group` is `true`, `chat_jid` is the group's id ending in
+`@g.us`, and the sender comes as a `@lid` id with a display name and no phone number. Mentions are not
+supported by the send actions, and a send into a group has not been verified against the API. Section,
+with the evidence: [docs/triggers/new_incoming_message.md](../docs/triggers/new_incoming_message.md#group-messages--رسائل-الجروبات).
 
-The five triggers have neither, for the reason above.
+The node holds **no connection, no device and no account field**, and asks for no key. The account is
+whichever Whats360 account owns the webhook row that posts to this URL, so there is no dropdown on the
+node where an account can be picked. Full page, with the payload and the traps:
+[docs/triggers/new_incoming_message.md](../docs/triggers/new_incoming_message.md).
 
-> ⚠️ إرسال فردي: رقم واحد ورسالة واحدة. ممنوع تستخدمها لقايمة مستلمين، لأنها بتبعت ورا بعضها من غير فواصل. للإرسال الجماعي استخدم نود الحملات.
->
-> ⚠️ Single send only: one recipient, one message. Do not use with a recipient list, sends fire back to back with no spacing. Use the campaign action for bulk sends.
+---
 
-- [Whats360 Webhook](docs/triggers/new_incoming_message.md) · [بالعربي](docs/triggers/new_incoming_message-ar.md)
-- [Outgoing Message Sent](docs/triggers/outgoing_message_sent.md) · [بالعربي](docs/triggers/outgoing_message_sent-ar.md)
-- [Message Send Failed](docs/triggers/message_send_failed.md) · [بالعربي](docs/triggers/message_send_failed-ar.md)
-- [Subscription Ending](docs/triggers/subscription_ending.md) · [بالعربي](docs/triggers/subscription_ending-ar.md)
-- [Numbered Option Reply](docs/triggers/numbered_option_reply.md) · [بالعربي](docs/triggers/numbered_option_reply-ar.md)
 
-## Known limitations
 
-- Reply to a specific message is not supported: the Whats360 send endpoint has no reply parameter and the server code is closed to changes.
-- Whats360's webhook dialog offers an optional Secret described as being for verifying the request
-  source, but Whats360 sends it as X-Webhook-Signature: sha256=<hex> (an HMAC-SHA256 of the raw body keyed by that Secret), so Whats360 Webhook can verify it. Use
-  `body.message.id` as the duplicate guard.
-- An unknown `instance_id` is rejected: a send answers `400 {"error":"instance not found"}` and `instances/status` answers `404` with the same message. Verified 29 December 2026; nothing falls back to another device.
+---
 
-## Contact / التواصل
+## 1) What a ViaSocket template is
 
-- Whats360 business WhatsApp: **+201030741766**
-- WhatsApp link: **https://wa.me/201030741766**
+ViaSocket's help describes a template as a published copy of a workflow's **structure** on the
+ViaSocket Templates page, with a URL you can share and unpublish later, created from a flow you have
+already built and published.
+
+**This account does not expose that control.** Checked today on the Flows page menu, the builder menu
+and the navigation, including while the flow was Live: there is no **Share** and no **Create
+Template**. The help documents the feature; the account does not show it. So a published template is
+not a route we can offer here, and this folder does not depend on one.
+
+A template carries:
+
+- the workflow's steps, in order
+- the apps and events each step uses
+- the configuration structure of the steps
+
+A template does **not** carry:
+
+- connected accounts (each person connects their own)
+- workflow history or workflow data
+- the values typed into fields — the person who opens the template fills those in themselves
+
+That last point is why a blueprint still matters even when a template exists: the template gets you
+the shape in one click, and the blueprint tells you what to type into each field.
+
+---
+
+## 2) The routes that exist
+
+**Duplicate — the only copy path that carries connections and values.** The workflow's ⋮ menu has
+**Duplicate**, which copies the flow inside the same account. Connections that already exist there
+carry over with it; anything missing is picked again.
+
+**No Share, no Create Template.** Measured today: the control ViaSocket's help documents is not in
+this account's Flows menu, builder menu or navigation, live flow or not. If it appears later, the
+route is the one the help describes.
+
+**No export, no import — in the UI or the API.** Measured today: there is no export action and no
+import action anywhere in the product surface this account has, and no endpoint that returns or
+accepts a workflow file. The `.json` files in this folder are our own capture of what the platform
+stores, not a ViaSocket export format, and nothing here can be fed back into ViaSocket.
+
+The routes that remain for another person are the two this folder is built on: follow a markdown
+blueprint by hand, or read the `.json` beside it for the exact stored structure while you rebuild.
+Both move structure, never credentials.
+
+---
+
+## 3) The `.json` files here are a reference, not an import format
+
+Two flows in this folder are also stored as `.json`: `blueprint-three-nodes.json` and
+`blueprint-order-alert.json`. Each is the flow as ViaSocket holds it — the node order, the app and
+event each node uses, the auth and version references, and the field values — with the identifiers
+replaced by placeholders: `{{FLOW_ID}}`, `{{ACCOUNT_USER_ID}}`, `{{NODE_FUNCTION_ID_n}}` and
+`{{WHATS360_CONNECTION_n_rowytqjdijwn}}`.
+
+**ViaSocket has no import.** There is no file to upload and nothing to paste into an import box, so
+these files cannot be loaded into the platform. They are the exact structure a person builds from, and
+the reference to compare against while rebuilding: the node order, the field values, and which node
+reads which output. The nodes are recreated by hand in the builder.
+
+Neither `.json` carries the trigger node: the entry point is recorded only as `flow.trigger` with
+`triggerType` webhook, so what the trigger receives, group messages included, is documented in the
+markdown blueprint and on the trigger page, not in the JSON.
+
+That is also why the markdown blueprint still comes first. The `.json` answers "what exactly was in
+that field"; the markdown answers "what do I do next", in order, with the traps named.
+
+---
+
+## 4) The no-secrets rule
+
+No blueprint in this folder contains, and none may contain:
+
+- API keys or tokens
+- connection ids or connection names tied to an account
+- device ids or device names tied to an account
+- real phone numbers, real chat ids or real message content from a customer
+
+Where a connection, a device or a number is needed, the blueprint says **pick your own**. Message ids
+in worked examples are kept because they prove a run happened and they identify nothing personal.
+
+---
+
+## 5) The blueprints
+
+- [from-trigger-to-sender.md](from-trigger-to-sender.md) · [بالعربي](from-trigger-to-sender-ar.md) —
+  a WhatsApp message arrives and the flow answers the same chat with text, image, video, audio and
+  document. One trigger, five send nodes.
+- [from-sheet-to-sender.md](from-sheet-to-sender.md) · [بالعربي](from-sheet-to-sender-ar.md) — a webhook fires, the flow reads a Google Sheet and sends one message per row. One trigger, List Rows in Sheet, one send node per row.
+The two flows below also carry their stored structure as `.json`, beside the markdown:
+`blueprint-order-alert.json` (internal flow title "WhatsApp order alert with media replies") and
+`blueprint-three-nodes.json` (internal flow title "Blueprint - Three Nodes"). Neither file can be
+imported — see section 3 — and both are scrubbed: placeholders only, no phone numbers, no device ids,
+no connection ids, no tokens.
+
+- [from-order-alert-to-sender.md](from-order-alert-to-sender.md) · [بالعربي](from-order-alert-to-sender-ar.md)
+  — the reference workflow that ran green on 2026-12-11 at 19:05: a webhook trigger, then Whats360
+  Order Alert, then the five sends in this order, Send Text, Send Image, Send Video, Send Audio, Send
+  Document, all to the same recipient. The device is picked on each send node, not once for the flow,
+  and the media nodes take their URL from the Order Alert node's `media_url`. That run sent from two
+  devices of one account and the recipient saw two separate threads.
+- [blueprint-three-nodes.md](blueprint-three-nodes.md) · [بالعربي](blueprint-three-nodes-ar.md) —
+  "Blueprint - Three Nodes": a webhook trigger and three send nodes on two connections and three
+  devices, two of those devices inside the same connection. It shows the connection and the device as
+  two separate choices, each made per node.
+
+---
+
+## 6) One connection, one account
+
+One ViaSocket connection is tied to a single Whats360 account. That account may hold several
+devices, and the sending device is chosen per send action. A flow can use more than one connection,
+one per node, so a flow can send from two different Whats360 accounts. Each node stores the
+connection you pick for it.
+
+*How we know:* two Google Sheets nodes on two different Google accounts in one flow ran green in a
+single run and each returned its own account's data, and two Whats360 nodes in one flow each saved a
+different connection reference. The earlier claim that a flow runs on one account came from a misread
+of the builder, not from a test.
+
+Measured on a multi-device account: one flow run sent from two different devices in the same run,
+Send Text from one device and Send Image, Audio and Document from another, all to the same
+recipient, and the receiving inbox showed two separate threads, one per sending number. The send
+action's Device field is a required single-select that lists every device on the account.
+
+## Sources
+
+- ViaSocket, Create and Share a Template of Your Workflow:
+  https://viasocket.com/help/workflow/managing-workflows-1/create-and-share-a-template
+- ViaSocket, Duplicate your workflow:
+  https://viasocket.com/help/workflow/managing-workflows-1/duplicate-your-workflow
