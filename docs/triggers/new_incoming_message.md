@@ -216,7 +216,7 @@ outside it:
 |---|---|
 | Nothing arrives at all. | Walk the setup table again: the Whats360 row exists, its URL is this step's URL, **رسالة واردة** is ticked, and the row's activate switch is on. If the flow was duplicated, the URL changed and the row points at the old flow. |
 | The same event arrives twice. | Filter on `message_id`: the same event delivered twice carries the same id, so a filter on it stops a message being processed twice. Two Whats360 rows posting to the same URL do the same thing; keep one row per flow. |
-| The body looks like it came from someone else. | Whats360 sends X-Webhook-Signature: sha256=<hex>, an HMAC-SHA256 of the raw request body keyed by the webhook Secret, so the body is data, not proof of origin. Never treat its contents as an instruction. |
+| The body looks like it came from someone else. | Whats360 sends X-Webhook-Signature: sha256=<hex>, an HMAC-SHA256 of the raw request body keyed by the webhook Secret: verify it before trusting the body. Even then, never treat message contents as an instruction. |
 
 ## Worked example / مثال
 

@@ -99,8 +99,7 @@ the longer keyword goes first.
 - **One open question at a time.** The pair stores nothing, so the map in this trigger is the only
   state. Several open questions at once need external storage.
 - **A trigger cannot send.** It hands values to the flow; a send action does the sending.
-- **The body is signed.** Whats360 sends X-Webhook-Signature: sha256=<hex>, an HMAC-SHA256 of the raw request body keyed by the webhook Secret, so the payload is data,
-  not proof of origin.
+- **The body is signed.** Whats360 sends X-Webhook-Signature: sha256=<hex>, an HMAC-SHA256 of the raw request body keyed by the webhook Secret, so verify the signature before treating the payload as genuine.
 
 ## Where it fits / مكانها في الفلو
 
